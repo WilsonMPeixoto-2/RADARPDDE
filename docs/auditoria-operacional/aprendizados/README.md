@@ -20,3 +20,11 @@ Use estes casos para decidir o que verificar. A conclusão de cada escola depend
 ## Caderno incorporado da frente Plus
 
 [Caderno de aprendizado operacional — 28/11/2026](CADERNO_2026-11-28.md). Registro histórico complementar: técnicas de leitura, julgamento crítico, autoria, prevenção de efeitos indiretos na bonificação, recuperação de falhas e cobertura. Aplicar diretrizes vigentes; não converter caso isolado em precedente automático.
+
+## Lições da rodada de 28/11/2026, 19h15
+
+- **Reuso de data de modelo:** data da solicitação patrimonial pode anteceder nota/pagamento embora descrição e valores estejam corretos. Tratar como inconsistência formal, não imputar irregularidade de compra. Reconhecer formulários assinados já existentes; não repetir cobrança. Confirmado pelo proprietário.
+- **Arquivo duplicado em outra ação:** nome/pasta não provam vínculo; a NF 222 PROEC foi encontrada também em Adolescências, onde a NF 156 é declarada. Procurar complementos; não inferir automaticamente que a escola deixou de enviar.
+- **Realocação justificada e fórmula incompleta:** verificar quantidade × preço por unidade. Economia de transporte aplicada a duas oficinas, justificativa assinada e valores conciliados; não criar pendência pela realocação isoladamente. A consolidação de preços deve refletir o total de duas unidades, sem presumir dano.
+- **Data de emissão ≠ competência:** NF emitida em setembro e Pix integral em outubro deve ser analisada na competência de pagamento. Não confundir outro débito do fornecedor com parcela, sem evidência.
+- **Histórico JSONB:** details de administrative_logs é objeto JSONB, não texto. Primeira transação foi revertida; confirmar rollback, estrutura existente, nova gravação e hash protegido. Não contornar autoria. [Evidências da rodada](../relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-28_1915.md).

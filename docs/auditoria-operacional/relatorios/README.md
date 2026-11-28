@@ -26,3 +26,7 @@ Na Biblioteca da frente Plus foram recuperadas as referências `PROMPT_MESTRE_RA
 - [Checkpoint Qualidade setembro de 28/11](QUALIDADE_SETEMBRO_2026_CHECKPOINT.md) — intervenções confirmadas, fontes, situação de identificação e retomada.
 
 Os dois DOCX de origem continuam na Biblioteca. Estas edições Markdown preservam o conteúdo operacional necessário e as referências, com esclarecimentos supervenientes; não são cópias binárias dos Word. A autorização para publicar conhecimento individualizado foi expressamente concedida; manter fora do GitHub público credenciais, dados pessoais/bancários sensíveis e originais de acesso restrito.
+
+## Rodada posterior — 28/11/2026, 19h15
+
+[Qualidade setembro: Armando Fajardo e Ministro Lafayette](QUALIDADE_SETEMBRO_2026_RODADA_2026-11-28_1915.md). Ficha de continuidade individualizada, evidências, gravações, verificação e bloqueios. A fotografia cadastral anterior é histórica; esta rodada acrescenta duas pendências patrimoniais e quatro atualizações técnicas verificadas.
