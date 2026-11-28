@@ -12,8 +12,6 @@ Posição de 28/11/2026. O escopo permanece em 27 unidades, agrupadas na ordem d
 
 ## Retomada
 
-Grupos 1 e 2 com as fichas de dez unidades. Seis concluíram a análise de outubro. Quatro aguardam extratos para completar a conciliação. O próximo grupo da sequência é o Grupo 3.
+Grupos 1 a 3 com as fichas de 15 unidades. Oito concluíram a análise de outubro. Nas demais, as fichas apontam os documentos bancários necessários à conciliação completa. O próximo grupo é o Grupo 4.
 
-Para evitar dupla contagem, é preciso conferir se uma saída sem ação definida corresponde a despesa já cadastrada. Quando o vínculo estiver demonstrado e ainda pendente no RADAR, registrar a situação na ficha e preservar o lançamento fiscal existente.
-
-As fichas de evidência e as referências de lançamentos estão no Word de trabalho `PDDE_Qualidade_Outubro_2026_Registro_por_Escola.docx` e no RADAR.
+Quando o extrato mostrar uma saída com nota já cadastrada, conferir o vínculo e somar a operação uma única vez. Quando o documento fiscal estiver faltando, manter a identificação como pendência e indicar o dado necessário. As fichas de evidência e as referências dos registros estão no Word de trabalho `PDDE_Qualidade_Outubro_2026_Registro_por_Escola.docx` e no RADAR.
