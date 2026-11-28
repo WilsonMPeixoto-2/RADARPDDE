@@ -12,3 +12,13 @@ Este registro liga as diretrizes atuais à origem das decisões. Consulte o [Pro
 | 28/11/2026 | Adotar um ponto único de entrada e um checkpoint por missão, com relatório publicável e registro da divisão proposta entre setembro e outubro. | Auditoria da memória operacional apresentada pelo proprietário. [Estado atual](CURRENT_STAGE.md) |
 
 Ao registrar decisão futura, indique data, origem, efeito, documento atualizado e as etapas afetadas. Atualize a diretriz vigente ou o método no mesmo commit.
+
+## Complementação de 28/11/2026
+
+Por solicitação do proprietário, incorporados protocolo integral v2.2 publicável, Caderno de Aprendizado, escopo de 27 unidades e modelo de cobertura. Preservar a divisão Plus/setembro e Business/outubro. Original integral e relatórios detalhados ficam em destinos autorizados. As duas orientações supervenientes do proprietário esclarecem expressamente os limites de autonomia e o conteúdo da memória:
+
+**Ambientes compartilhados:** antes de criar, carregar, editar, mover, excluir, renomear ou compartilhar arquivos/pastas em SharePoint, OneDrive ou outro ambiente de trabalho compartilhado, alterar permissões ou enviar comunicações a terceiros, apresentar finalidade, destino, conteúdo e público com acesso e obter autorização expressa do proprietário. A autorização de leitura e de registro técnico no RADAR não se estende a essas ações. Sem confirmação, conservar material na conversa/Biblioteca e continuar as tarefas independentes.
+
+A tentativa de criação de subpasta de trabalho recebeu 403; nenhuma pasta foi criada. Não repetir sem confirmação.
+
+**Memória individualizada:** preservar por escola, programa/ação, competência, despesa e ocorrência a evidência, a análise, a decisão, a intervenção, a verificação e o próximo ato. Publicar no GitHub os registros individualizados aptos à divulgação, não somente totais. Não publicar credenciais, dados pessoais/bancários sensíveis, documentos originais de acesso restrito ou informações cuja divulgação não seja autorizada. Manter evidências integrais em destino autorizado, com referência e acesso comprovado; consultar o proprietário se houver dúvida de publicidade. Não confundir individualização com exposição de dados sensíveis.

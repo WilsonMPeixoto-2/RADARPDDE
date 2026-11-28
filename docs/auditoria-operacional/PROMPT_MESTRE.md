@@ -31,3 +31,11 @@ Escreva em português do Brasil. Apresente a ocorrência e a providência em lin
 - O repositório atual recebe registros de continuidade e versões Word publicáveis. Use os destinos institucionais ou de trabalho autorizados para evidências individualizadas e documentos originais. Exclua credenciais, dados bancários individualizados e documentos fiscais das versões públicas. A forma de guarda do relatório permite que a análise e os lançamentos autorizados prossigam.
 
 [Origem e vigência das orientações](DECISION_LOG.md).
+
+## Precedência, memória e autorização
+
+O [protocolo integral v2.2](PROMPT_MESTRE_INTEGRAL.md) detalha os 29 capítulos, controles e critérios de encerramento. As decisões posteriores expressas prevalecem nos pontos esclarecidos; o estado atual define a missão. Documentos históricos não reativam restrições revogadas.
+
+**Memória individualizada:** preservar por escola, programa/ação, competência, despesa e ocorrência a evidência, a análise, a decisão, a intervenção, a verificação e o próximo ato. Publicar no GitHub os registros individualizados aptos à divulgação, não somente totais. Não publicar credenciais, dados pessoais/bancários sensíveis, documentos originais de acesso restrito ou informações cuja divulgação não seja autorizada. Manter evidências integrais em destino autorizado, com referência e acesso comprovado; consultar o proprietário se houver dúvida de publicidade. Não confundir individualização com exposição de dados sensíveis.
+
+**Ambientes compartilhados:** antes de criar, carregar, editar, mover, excluir, renomear ou compartilhar arquivos/pastas em SharePoint, OneDrive ou outro ambiente de trabalho compartilhado, alterar permissões ou enviar comunicações a terceiros, apresentar finalidade, destino, conteúdo e público com acesso e obter autorização expressa do proprietário. A autorização de leitura e de registro técnico no RADAR não se estende a essas ações. Sem confirmação, conservar material na conversa/Biblioteca e continuar as tarefas independentes.

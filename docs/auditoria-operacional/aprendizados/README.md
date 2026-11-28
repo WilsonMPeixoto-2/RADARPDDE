@@ -16,3 +16,7 @@ Use estes casos para decidir o que verificar. A conclusão de cada escola depend
 | Arquivo tem “Investimento” no título | A primeira página pode mostrar conta corrente. Classifique pelo título bancário, conta, competência, saldos e dados do fundo. |
 
 [Registro original dos aprendizados](../../continuity/metodologia-auditoria-documental-radar-pdde.md).
+
+## Caderno incorporado da frente Plus
+
+[Caderno de aprendizado operacional — 28/11/2026](CADERNO_2026-11-28.md). Registro histórico complementar: técnicas de leitura, julgamento crítico, autoria, prevenção de efeitos indiretos na bonificação, recuperação de falhas e cobertura. Aplicar diretrizes vigentes; não converter caso isolado em precedente automático.

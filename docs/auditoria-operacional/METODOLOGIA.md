@@ -42,3 +42,7 @@ Abra nova pendência quando existir uma exigência comprovada e sem registro equ
 Revise a escola diante das fontes. Confira cobertura, fórmulas e totais, pagamentos conciliados, pendências por situação e origem, obstáculos e patrimônio. Valide as gravações e anote o que a próxima pessoa deve buscar. Quando a análise parar por falta de documento, indique a verificação que ficou pendente e avance na sequência apenas depois de documentar o ponto.
 
 Consolide por ação e escola, revise as fichas contra os dados estruturados e atualize o relatório em Word e o checkpoint. Confirme a persistência remota. Registre o aprendizado novo quando ele mudar uma decisão ou evitar retrabalho. Use o [guia de passagem](handoffs/README.md).
+
+## Controles complementares
+
+Use o [protocolo integral](PROMPT_MESTRE_INTEGRAL.md) para pesquisa de preços, tributos, documentos comuns, patrimônio e encerramento. Registre cobertura no [modelo de matriz](missoes/MATRIZ_MODELO.md). Não confundir cadastro com evidência documental, nem somar débito a identificar à despesa correspondente sem conciliação. O [caderno histórico](aprendizados/CADERNO_2026-11-28.md) reúne lições e fontes. A memória deve preservar a análise individualizada, e a autorização de armazenamento em ambiente compartilhado deve observar as [decisões vigentes](DECISION_LOG.md).
