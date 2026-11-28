@@ -30,3 +30,7 @@ Os dois DOCX de origem continuam na Biblioteca. Estas edições Markdown preserv
 ## Rodada posterior — 28/11/2026, 19h15
 
 [Qualidade setembro: Armando Fajardo e Ministro Lafayette](QUALIDADE_SETEMBRO_2026_RODADA_2026-11-28_1915.md). Ficha de continuidade individualizada, evidências, gravações, verificação e bloqueios. A fotografia cadastral anterior é histórica; esta rodada acrescenta duas pendências patrimoniais e quatro atualizações técnicas verificadas.
+
+## Joseph Bloch — 28/11/2026, 20h53
+
+[Relatório individualizado de setembro](QUALIDADE_SETEMBRO_2026_JOSEPH_BLOCH_2026-11-28.md). Conciliação, recomposição comprovada, nota mista, pesquisa de preços, intervenção patrimonial e próximos atos.

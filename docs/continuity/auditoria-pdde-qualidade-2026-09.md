@@ -118,3 +118,7 @@ A auditoria deve ser crítica, contextual, interpretativa e baseada no conjunto 
 ## Rodada operacional de 28/11/2026, 19h07–19h15
 
 [Registro individualizado e evidências](../auditoria-operacional/relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-28_1915.md). Duas pendências patrimoniais em Armando Fajardo, quatro avaliações técnicas nas duas escolas (inclui Lafayette); bonificação protegida. 63 pendências abertas no módulo e 20 no campo A identificar. Oito movimentos das duas unidades ainda abertos, sete com original localizado. Próxima Joseph Bloch; revalidar fila. Identificação atômica depende de sessão autenticada. Não declarar conclusão integral.
+
+## Rodada Joseph Bloch — 28/11/2026, 20h53
+
+[Relatório individualizado](../auditoria-operacional/relatorios/QUALIDADE_SETEMBRO_2026_JOSEPH_BLOCH_2026-11-28.md). Dois débitos conciliados documentalmente, recomposição de encargos R$ 5,15 comprovada, NF-e 32 mista (capital R$ 548,32, custeio R$ 400). Uma pendência patrimonial aberta e avaliação técnica atualizada, verificadas; bonificação intacta. Vínculos ainda bloqueados pela ausência de sessão autenticada. Próxima Cardeal Câmara.

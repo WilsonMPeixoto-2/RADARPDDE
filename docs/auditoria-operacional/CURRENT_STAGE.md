@@ -26,3 +26,7 @@ Na leitura de 28/11/2026 às 17h18, o RADAR registrava **49 despesas** no recort
 ## Atualização Qualidade setembro — 28/11/2026, 19h15
 
 Frente Plus: [rodada Armando Fajardo e Lafayette](relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-28_1915.md). Quatro análises patrimoniais atualizadas, duas pendências patrimoniais abertas e confirmadas; bonificação íntegra. 63 abertas, 8 resolvidas, 7 canceladas; 20 A identificar (R$ 19.895,32). Oito movimentos nessas duas unidades ainda aguardam identificação no sistema; sete com original localizado. Próxima escola 04.31.015 Joseph Bloch (grupo 3, posição 13), 2 débitos. Não reexecutar os registros confirmados. Outubro: agente Business; conferir divergência de data de pagamento da NF 155 da Lafayette na ficha de outubro, sem modificar essa competência pela frente Plus.
+
+## Atualização Qualidade setembro — 28/11/2026, 20h53
+
+Frente Plus: [Joseph Bloch](relatorios/QUALIDADE_SETEMBRO_2026_JOSEPH_BLOCH_2026-11-28.md). Dois débitos (R$ 1.203,46) identificados documentalmente; recomposição de encargos comprovada. Uma nova pendência patrimonial e uma atualização técnica confirmadas; nenhuma alteração da bonificação. Agora 64 abertas no módulo, 8 resolvidas, 7 canceladas, 20 A identificar (R$ 19.895,32). Próxima da fila: 04.31.017 Cardeal Câmara (grupo 3, posição 15), cinco movimentos. Revalidar fila; não repetir intervenções confirmadas. Vínculos canônicos de Armando/Lafayette/Joseph ainda dependem de sessão autenticada.
