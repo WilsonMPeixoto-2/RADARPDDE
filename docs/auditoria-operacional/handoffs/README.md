@@ -12,3 +12,7 @@ Ao concluir uma escola ou antes de pausar a rodada, deixe no checkpoint da miss�
 6. Versão do Word, local confirmado e link para a versão publicável, quando disponível.
 
 Atualize o [estado atual](../CURRENT_STAGE.md) quando mudar a fila, o responsável de referência ou o estado da missão. Releia o checkpoint remoto antes de avisar que a passagem foi registrada.
+
+## Controle de sobreposição e transferência
+
+Identifique escola, ação e competência, consulte checkpoint e versão atual antes de escrever. Pendências de competências anteriores podem cruzar frentes: coordenar a intervenção específica. Não sobrescrever decisão posterior com snapshot antigo. Use a [matriz de cobertura](../missoes/MATRIZ_MODELO.md); preserve a análise individualizada, a evidência, a decisão e o próximo ato. Informe local de relatório efetivamente acessível. Antes de criar, carregar, editar, mover, excluir, renomear ou compartilhar arquivos/pastas em ambientes de trabalho compartilhados (SharePoint/OneDrive e outros), alterar permissões ou comunicar terceiros, apresentar finalidade, destino, conteúdo e público com acesso e obter autorização expressa do proprietário. A autorização de leitura e de registro técnico no RADAR não abrange essas ações. Sem confirmação, conservar material na conversa/Biblioteca.

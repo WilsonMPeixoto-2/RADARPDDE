@@ -17,3 +17,7 @@ Proteja a bonificação pela comparação antes e depois. Um método já usado c
 No Qualidade, o campo de saídas sem ação definida guarda pendências de identificação. Conte o débito uma vez, inclusive se houver uma despesa já cadastrada com os mesmos dados. Para identificar ou vincular uma saída, confirme a conta, a ação, a despesa, a data, o valor e a operação usada pelo sistema.
 
 Na rodada de outubro, o formulário observado abria um novo cadastro. A operação `identify_quality_provisional_movement` exigia uma sessão com identidade de operador. A tentativa pelo conector administrativo retornou ausência dessa identidade e foi revertida. A retomada depende do fluxo autenticado apropriado para relacionar a saída à despesa existente. Registre quais vínculos permanecem por concluir.
+
+## Autoria e integridade
+
+Acesso administrativo não equivale a identidade de operador. Não simular sessão, não contornar RLS, autoria ou atomicidade. Operação compatível exige escopo, versão, transação, consistência e autoria verdadeira. Omitir patch de bonificação integralmente; comparar campos, resultado, indicador de consolidação e histórico antes/depois. Verificar persistência em consulta independente. Se não houver interface autenticada, declarar verificação visual pendente. Consulte o [protocolo integral](../PROMPT_MESTRE_INTEGRAL.md).

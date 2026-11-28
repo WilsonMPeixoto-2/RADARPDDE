@@ -15,3 +15,7 @@ Os checkpoints de origem conservam orientações de outras datas e etapas. A [di
 
 - [Revisão cadastral e primeiras conferências](../../continuity/auditoria-pdde-qualidade-2026-10.md).
 - [Rodada dos primeiros lançamentos](../../continuity/auditoria-pdde-qualidade-2026-10-rodada-2026-11-28.md).
+
+## Universo e cobertura
+
+[27 unidades em ordem aprovada](ESCOPO_XXXI_RA.md) · [Matriz cadastral individualizada de 28/11/2026](MATRIZ_CADASTRAL_2026-11-28.md) · [Modelo de matriz documental e operacional](MATRIZ_MODELO.md). A composição dos grupos vale para as quatro missões quando confirmado o mesmo escopo. Contagens cadastrais não comprovam conclusão individual.

@@ -18,3 +18,7 @@ Verifique a conta Rioeduca e a abertura efetiva do acervo PDDE 2026 da CRE. O co
 - Excel. Leia com `openpyxl` em modo normal para ver fórmulas e com `data_only=True` para ver os valores armazenados. Confira abas, células mescladas, figuras e assinaturas. Verifique cálculos com as quantidades e preços de fato apresentados. Mantenha o original e indique célula, linha e aba na ficha.
 
 Anote na ficha o nome do arquivo, pasta, versão ou data relevante, página ou célula e momento da consulta. Evite registrar links com compartilhamento restrito ou acesso embutido no GitHub público.
+
+## Estado da evidência e autorização
+
+Distinguir pasta localizada, arquivo listado, download íntegro, conteúdo inspecionado e conciliado. O conector institucional direto pode funcionar sem navegador; conferir acesso real antes de repetir tentativas. Uma conta pode ler originais sem poder criar pastas. Erro 403 não é ausência documental escolar; não contornar a permissão. Antes de criar, carregar, editar, mover, excluir, renomear ou compartilhar arquivos/pastas em ambientes de trabalho compartilhados (SharePoint/OneDrive e outros), alterar permissões ou comunicar terceiros, apresentar finalidade, destino, conteúdo e público com acesso e obter autorização expressa do proprietário. A autorização de leitura e de registro técnico no RADAR não abrange essas ações. Sem confirmação, conservar material na conversa/Biblioteca.

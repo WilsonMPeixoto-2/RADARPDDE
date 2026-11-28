@@ -10,3 +10,11 @@ O Word publicável contém escopo, cobertura, resultados agregados, limitações
 | Básico · outubro de 2026 | Sem versão publicável nesta coleção | `RADAR_PDDE_Basico_Outubro_2026_Relatorio.docx` |
 
 Consulte a [missão correspondente](../missoes/README.md) para conferir a versão, a cobertura e a situação dos lançamentos. Atualize este índice quando um novo Word for publicado. Para conferir uma fotografia anterior, use o histórico do arquivo no GitHub.
+
+## Memória individualizada e disponibilidade dos relatórios
+
+A autorização do proprietário de 28/11/2026 abrange publicar no GitHub as informações necessárias à memória, ao aprendizado compartilhado e à continuidade lógica do projeto. Não reduzir relatórios a resumos agregados: preservar análise por escola, despesa, evidência, decisão e operação. Enquanto o repositório estiver público, não divulgar credenciais, dados pessoais/bancários sensíveis ou documentos de acesso restrito; consultar o proprietário diante de dúvida de publicidade. A eventual mudança de visibilidade será realizada pelo próprio proprietário; conferir o estado real antes de tratar o destino como privado.
+
+Na Biblioteca da frente Plus foram recuperadas as referências `PROMPT_MESTRE_RADAR_PDDE_OPERACIONAL_v2.2.txt`, `RADAR_PDDE_Caderno_de_Aprendizado_Operacional_20261128.md`, `RADAR_PDDE_Diagnostico_Operacional_20261128.docx` e `PDDE_Qualidade_Setembro_2026_Checkpoint_20261128.docx`. Os relatórios integrais Business continuam dependendo de disponibilização pelo executor. Os nomes registrados não comprovam acesso entre contas. A tentativa de criação de subpasta institucional retornou 403; nenhuma pasta foi criada. Antes de criar, carregar, editar, mover, excluir, renomear ou compartilhar arquivos/pastas em ambientes de trabalho compartilhados (SharePoint/OneDrive e outros), alterar permissões ou comunicar terceiros, apresentar finalidade, destino, conteúdo e público com acesso e obter autorização expressa do proprietário. A autorização de leitura e de registro técnico no RADAR não abrange essas ações. Sem confirmação, conservar material na conversa/Biblioteca.
+
+[Protocolo integral publicável](../PROMPT_MESTRE_INTEGRAL.md) · [Matriz individualizada](../missoes/MATRIZ_CADASTRAL_2026-11-28.md) · [Caderno](../aprendizados/CADERNO_2026-11-28.md).
