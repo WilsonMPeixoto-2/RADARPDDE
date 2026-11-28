@@ -18,3 +18,11 @@ A autorização do proprietário de 28/11/2026 abrange publicar no GitHub as inf
 Na Biblioteca da frente Plus foram recuperadas as referências `PROMPT_MESTRE_RADAR_PDDE_OPERACIONAL_v2.2.txt`, `RADAR_PDDE_Caderno_de_Aprendizado_Operacional_20261128.md`, `RADAR_PDDE_Diagnostico_Operacional_20261128.docx` e `PDDE_Qualidade_Setembro_2026_Checkpoint_20261128.docx`. Os relatórios integrais Business continuam dependendo de disponibilização pelo executor. Os nomes registrados não comprovam acesso entre contas. A tentativa de criação de subpasta institucional retornou 403; nenhuma pasta foi criada. Antes de criar, carregar, editar, mover, excluir, renomear ou compartilhar arquivos/pastas em ambientes de trabalho compartilhados (SharePoint/OneDrive e outros), alterar permissões ou comunicar terceiros, apresentar finalidade, destino, conteúdo e público com acesso e obter autorização expressa do proprietário. A autorização de leitura e de registro técnico no RADAR não abrange essas ações. Sem confirmação, conservar material na conversa/Biblioteca.
 
 [Protocolo integral publicável](../PROMPT_MESTRE_INTEGRAL.md) · [Matriz individualizada](../missoes/MATRIZ_CADASTRAL_2026-11-28.md) · [Caderno](../aprendizados/CADERNO_2026-11-28.md).
+
+
+## Memória individualizada publicada pela frente Plus
+
+- [Diagnóstico operacional de 28/11](DIAGNOSTICO_OPERACIONAL_2026-11-28.md) — edição de continuidade do Word, com achados por escola e despesa, referências e próximos atos.
+- [Checkpoint Qualidade setembro de 28/11](QUALIDADE_SETEMBRO_2026_CHECKPOINT.md) — intervenções confirmadas, fontes, situação de identificação e retomada.
+
+Os dois DOCX de origem continuam na Biblioteca. Estas edições Markdown preservam o conteúdo operacional necessário e as referências, com esclarecimentos supervenientes; não são cópias binárias dos Word. A autorização para publicar conhecimento individualizado foi expressamente concedida; manter fora do GitHub público credenciais, dados pessoais/bancários sensíveis e originais de acesso restrito.
