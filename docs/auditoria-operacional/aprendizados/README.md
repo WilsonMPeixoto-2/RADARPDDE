@@ -1,0 +1,18 @@
+# Aprendizados de conferências reais
+
+Use estes casos para decidir o que verificar. A conclusão de cada escola depende dos seus próprios documentos. Atualize este registro quando uma verificação confirmar o caminho para resolver ou delimitar um caso.
+
+| Situação | O que a conferência mostrou |
+| --- | --- |
+| Boleto de internet com juros e multa | O boleto, o comprovante, a justificativa assinada e o crédito posterior vincularam o ressarcimento à despesa. A recomposição integral permitiu encerrar a identificação e registrar o valor líquido. |
+| Créditos pequenos sem origem na planilha | Comprovantes anteriores e justificativas identificaram parte dos créditos como ressarcimentos. A pendência passou a pedir a escrituração dos créditos e do rendimento. Outro crédito de valor coincidente ficou por confirmar. |
+| Fatura com identificador recorrente ou “Nosso Número” | Compare mês, vencimento, fornecedor, documento da cobrança, valor e débito. O mesmo código pode aparecer em meses distintos. A troca da referência fiscal deve preservar o registro e o histórico da despesa. |
+| Dois pagamentos de mesmo valor | Referências e horários bancários confirmaram dois débitos. Os comprovantes disponibilizados repetiam a mesma cobrança. Cada pendência passou a pedir o documento da própria operação. |
+| Pix devolvido | Relacione o débito e o crédito. Se a devolução for integral, o efeito líquido é zero. Despesas de mesmo valor em outro programa exigem confronto do beneficiário e do documento antes de qualquer vínculo. |
+| Planilha com fórmula incompleta e consolidação assinada | A fórmula começava depois da primeira linha de item. Registre a célula e a faixa corretas e reconheça a consolidação assinada já apresentada. |
+| Valor líquido correto com diferença no documento | Desconto, retenção ou ajuste respaldado pode explicar o débito. Ainda pode existir erro próprio na pesquisa de preços ou no Demonstrativo. Refaça o cálculo e indique a correção do documento pertinente. |
+| Demonstrativo informa recursos próprios e o Pix indica o CEC | Compare a conta pagadora no comprovante com a escrituração e com o extrato. Procure eventual lançamento no mês seguinte, justificativa ou recomposição antes de decidir. |
+| Itens de consumo e bens na mesma nota | Some a parcela de capital conforme o item. Confira a etapa do inventário e o vínculo existente. Número de processo, documento assinado e tombamento são evidências de etapas distintas. |
+| Arquivo tem “Investimento” no título | A primeira página pode mostrar conta corrente. Classifique pelo título bancário, conta, competência, saldos e dados do fundo. |
+
+[Registro original dos aprendizados](../../continuity/metodologia-auditoria-documental-radar-pdde.md).

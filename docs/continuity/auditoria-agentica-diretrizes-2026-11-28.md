@@ -1,5 +1,7 @@
 # Diretrizes da auditoria agêntica — decisão do proprietário em 28/11/2026
 
+**Registro de origem das decisões.** A versão vigente está no [Prompt Mestre](../auditoria-operacional/PROMPT_MESTRE.md). Consulte o [estado atual](../auditoria-operacional/CURRENT_STAGE.md) para retomar uma competência.
+
 Registro de autorização operacional, separado de alterações de código ou regras de negócio.
 
 ## Objetivo vigente

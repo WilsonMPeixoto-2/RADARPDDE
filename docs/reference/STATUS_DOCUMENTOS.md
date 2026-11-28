@@ -1,5 +1,12 @@
 # Matriz de validade documental
 
+## Auditoria operacional das prestações de contas
+
+- [Índice da auditoria](../auditoria-operacional/README.md) — rota de entrada da frente institucional.
+- [Prompt Mestre](../auditoria-operacional/PROMPT_MESTRE.md) e [metodologia](../auditoria-operacional/METODOLOGIA.md) — diretrizes vigentes do proprietário e sua aplicação à conferência documental.
+- [Estado atual da auditoria](../auditoria-operacional/CURRENT_STAGE.md) — quadro de retomada com um [checkpoint vigente por missão](../auditoria-operacional/missoes/README.md).
+- [Decisões operacionais](../auditoria-operacional/DECISION_LOG.md) — origem, vigência e efeito das decisões. As diretrizes avulsas e as notas de conferências anteriores preservam seu valor histórico nas datas indicadas.
+
 **Rota persistente de retomada T0–T6:** [registro/protocolo](../continuity/prontuario-t0-t6/README.md), [decisões e sugestões rastreadas](../continuity/prontuario-t0-t6/registry.json) e [checkpoint operacional](../continuity/prontuario-t0-t6/CHECKPOINT.md). Classe: **registro de proveniência e estado transitório**, subordinado às decisões funcionais aprovadas. O [handoff de 15/11](../handoff/2026-11-15-prontuario-integracao-verificada.md) e as seções antigas com título “vigente” são **fontes históricas datadas**, não roteadores de execução concorrentes. Atualizar checkpoint e registro antes de encerrar chat com avanço material.
 
 

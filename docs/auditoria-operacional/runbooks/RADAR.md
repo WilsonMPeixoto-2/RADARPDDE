@@ -1,0 +1,19 @@
+# RADAR e Supabase na auditoria operacional
+
+## Consulte os vínculos vigentes
+
+O site é o ponto de uso do controlador. Use o Supabase institucional autorizado para confirmar o cadastro, a abrangência e as gravações. Inspecione o esquema vigente. Estruturas consultadas incluem `schools`, `programs`, `school_programs`, `competences`, `verifications`, `registered_invoices`, `pendencies`, `assets` e `quality_provisional_movements`. Cruze também histórico, observações e retificações quando disponíveis. Classifique a ação pelo cadastro e pela conta pertinente.
+
+Antes de modificar, confira a situação e a versão do registro. Busque no histórico se a providência já foi executada. Confira o contexto da despesa, da pendência e do bem. Quando o vínculo for comprovado, corrija a despesa existente. A categoria de boleto de internet verificada nos lançamentos é `boleto_internet`. Se a aplicação exigir dado fiscal ainda indisponível, mantenha a posição de identificação e indique o que falta.
+
+## Grave e releia
+
+Use a operação técnica autorizada que preserve vínculos, versões e histórico. Valide escola, ação, competência, identificador e `row_version`. Confira coluna e propriedade correspondente do `payload` quando o esquema usar as duas. Grave o histórico pela operação pertinente. Verifique o efeito real da chamada e releia o registro em consulta separada. Confira a projeção no site quando houver acesso autenticado.
+
+Proteja a bonificação pela comparação antes e depois. Um método já usado compara a impressão digital das linhas de `verifications` da escola, agregadas em ordem de identificador. Use um alias inequívoco para a linha completa, como `to_jsonb(assessment.*)`. Um alias que coincidiu com uma coluna de versão invalidou a conferência. Se o fluxo técnico puder alterar a bonificação, use uma operação que preserve a invariância antes de concluir a gravação.
+
+## Saída sem ação definida
+
+No Qualidade, o campo de saídas sem ação definida guarda pendências de identificação. Conte o débito uma vez, inclusive se houver uma despesa já cadastrada com os mesmos dados. Para identificar ou vincular uma saída, confirme a conta, a ação, a despesa, a data, o valor e a operação usada pelo sistema.
+
+Na rodada de outubro, o formulário observado abria um novo cadastro. A operação `identify_quality_provisional_movement` exigia uma sessão com identidade de operador. A tentativa pelo conector administrativo retornou ausência dessa identidade e foi revertida. A retomada depende do fluxo autenticado apropriado para relacionar a saída à despesa existente. Registre quais vínculos permanecem por concluir.

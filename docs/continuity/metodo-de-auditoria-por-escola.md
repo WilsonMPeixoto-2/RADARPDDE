@@ -1,5 +1,7 @@
 # Método de auditoria documental por escola
 
+**Registro original do método.** A sequência vigente está na [metodologia de auditoria por escola](../auditoria-operacional/METODOLOGIA.md).
+
 Guia de continuidade do RADAR PDDE. Complementa a decisão [D024](prontuario-t0-t6/D024_ESCOPO_AUDITORIA_AGENTICA.md).
 
 ## Uma escola por vez

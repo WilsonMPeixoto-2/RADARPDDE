@@ -1,0 +1,14 @@
+# Passagem entre agentes
+
+Comece pelo [estado atual](../CURRENT_STAGE.md) e abra o checkpoint da frente. Consulte o RADAR antes de gravar, especialmente se houve outra sessão desde o último relatório. A execução simultânea pode avançar em competências diferentes. Coordene a passagem no checkpoint antes de assumir a mesma escola, programa e competência.
+
+Ao concluir uma escola ou antes de pausar a rodada, deixe no checkpoint da missão o suficiente para a próxima pessoa retomar.
+
+1. Programa, competência, grupo, data da consulta e executor de referência.
+2. Quantas escolas foram conferidas, quais etapas ficaram pendentes e quais dependem de complemento.
+3. Registros gravados e verificados, com rastreabilidade detalhada na ficha de trabalho. Informe os pontos de bonificação conferidos.
+4. Próxima posição da lista, documento ou registro a localizar e primeiro ato necessário.
+5. Dificuldade encontrada, tentativa feita, alternativa verificada e referência para repetir o caminho.
+6. Versão do Word, local confirmado e link para a versão publicável, quando disponível.
+
+Atualize o [estado atual](../CURRENT_STAGE.md) quando mudar a fila, o responsável de referência ou o estado da missão. Releia o checkpoint remoto antes de avisar que a passagem foi registrada.

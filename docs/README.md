@@ -1,5 +1,7 @@
 # Documentação do RADAR PDDE
 
+**Auditoria operacional PDDE.** A [entrada da auditoria](auditoria-operacional/README.md) reúne diretrizes, metodologia, missões, relatórios e retomada dos lançamentos institucionais.
+
 **FRENTE VIGENTE EM 25/11/2026:** [continuidade e protocolo](continuity/prontuario-t0-t6/README.md) · [checkpoint único](continuity/prontuario-t0-t6/CHECKPOINT.md) · [decisões e contribuições](continuity/prontuario-t0-t6/registry.json). T0–T5 estão publicados; o [PR #565](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/565) e o checkpoint registram merge, migration 69 e T5 ativo. A continuidade cobre as lacunas posteriores e a [D023 — registro remoto sistemático e usabilidade humana permanente](continuity/prontuario-t0-t6/D023_CONTINUIDADE_REMOTA_E_USABILIDADE.md), aplicada na política, catálogo, método e gate existentes. Revalidar ambiente quando necessário, sem repetir releases concluídas.
 
 **Arquivo histórico — registro de 14/11 (não é rota vigente):** [contrato funcional de destino](reference/PRONTUARIO_CORRECAO_CONTRATO.md), [plano integrado original](superpowers/plans/2026-11-14-prontuario-visual-correcao-integrada.md) e [handoff original](handoff/2026-11-14-prontuario-correcao-integrada.md). Estes arquivos preservam contexto e decisões; execução corrente segue o checkpoint acima.

@@ -1,5 +1,7 @@
 # RADAR PDDE 2.0 — Memória da auditoria documental
 
+**Memória original de 28/11/2026.** O [índice da auditoria operacional](../auditoria-operacional/README.md) leva à [metodologia vigente](../auditoria-operacional/METODOLOGIA.md), aos [aprendizados](../auditoria-operacional/aprendizados/README.md) e aos [procedimentos técnicos](../auditoria-operacional/runbooks/README.md).
+
 Atualizado em 28/11/2026. Procedimento para continuar a análise técnica de prestações de contas em diferentes programas e competências. Complementa a decisão [D024](prontuario-t0-t6/D024_ESCOPO_AUDITORIA_AGENTICA.md).
 
 ## Escopo e ordem

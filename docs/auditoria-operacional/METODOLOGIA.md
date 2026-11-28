@@ -1,0 +1,44 @@
+# Metodologia de auditoria por escola
+
+O [Prompt Mestre](PROMPT_MESTRE.md) contém as diretrizes vigentes. O [estado atual](CURRENT_STAGE.md) aponta a tarefa a retomar. Use a ficha da escola como ligação entre originais, decisões, lançamentos e verificações.
+
+## 1. Leia o RADAR e as pendências da unidade
+
+Confirme código, programa, competência, classificação e vigência das ações integradas. Liste avaliações, despesas, bens, observações e saídas a identificar. Identifique avaliações ausentes pelo vínculo de cada ação. Leia as pendências do mês e todas as anteriores ainda ativas. Preserve a competência de origem, a situação, o texto integral, a despesa vinculada, as tentativas e as retificações. Capture a referência de bonificação para conferência antes e depois da gravação.
+
+## 2. Confira os originais
+
+Use a conta institucional, a pasta PDDE 2026 e as áreas compartilhada e interna da unidade. Localize Demonstrativo, extratos de conta corrente e investimento, BB Gestão Ágil, comprovantes por ação, justificativas, atas, pesquisas, consultas e patrimônio. Abra as peças pertinentes. Confirme escola, competência e conteúdo pelo corpo do documento. Procure complementos enviados posteriormente. Se o acesso falhar, siga o [procedimento do SharePoint](runbooks/SHAREPOINT.md) e registre até onde foi possível conferir.
+
+## 3. Reconcilie as movimentações e o Demonstrativo
+
+- Confira titularidade, conta, referência, data de emissão, intervalo, saldos e cada movimento. Verifique se o extrato corrente abrange o mês. Confira o extrato de investimento pelo saldo, aplicações, resgates, rendimentos e tributos do fundo. Pareie transferências internas e exclua-as do total de despesas.
+- Compare cada pagamento externo com a linha do Demonstrativo, o documento fiscal ou cobrança, o comprovante e a despesa no RADAR. Use o favorecido, o documento, as datas, o valor, a ação e a natureza. Aplique a competência financeira pertinente e conserve as datas fiscal, de pagamento e de contabilização bancária em campos próprios.
+- Trate a conta Qualidade de forma consolidada e atribua cada despesa à ação comprovada. Se ainda faltar identificação, use o registro pertinente e confira a sobreposição com lançamentos existentes. Débito, despesa cadastrada e pagamento conciliado devem ter totais próprios.
+- Verifique cobranças agrupadas, parcelas, pagamentos complementares, valores bruto e líquido, retenções, descontos, tarifas, juros, estornos, devoluções e ressarcimentos. Em retenções, confira a orientação, as guias, os recolhimentos e as datas. Relacione o pagamento ao fornecedor e o recolhimento de tributos à mesma despesa. Use os documentos do caso para explicar diferenças.
+- Na planilha, confira número, data, fornecedor, identificação fiscal, objeto, natureza e valores. Verifique lançamentos em zero, duplicatas e fórmulas. Indique a aba, a linha ou a célula a corrigir.
+
+## 4. Examine documentos fiscais, compras e declarações
+
+- Confira emitente, destinatário, número, data, descrição, quantidades, valores unitários e totais, tributos e ação. Examine visualmente atestos, recibos, assinaturas, carimbos, rasuras e datas manuscritas. Compare pagamento e quitação com banco e fornecedor. Registre a autenticação apresentada pela escola, a consulta ao portal efetivamente realizada e a validação criptográfica apenas quando executadas.
+- Examine as abas relevantes da pesquisa. Compare propostas, objeto, quantidades, data, valores, descontos e fornecedor. Refaça o cálculo e confira a versão assinada. Ao divergir da menor proposta, procure a justificativa. Descreva separadamente uma falta documental, incompletude, erro de cálculo ou divergência a esclarecer.
+- Em serviço com mão de obra, confira a regra aplicável à Assessoria Contábil, o serviço, o prestador, a data da consulta, a resposta e o cumprimento das orientações. Use observação quando a resposta dispensar providências. Registre dúvida de interpretação para orientação.
+- No termo BB Gestão Ágil, confira escola, CEC, CNPJ, intervalo mensal, data, preenchimento e assinatura. Abra cada página relevante de um arquivo com múltiplos meses e compare pelo período declarado.
+
+Para as técnicas de leitura de PDF e planilhas, consulte o [procedimento do SharePoint](runbooks/SHAREPOINT.md).
+
+## 5. Confira o patrimônio
+
+Classifique cada item conforme sua natureza e as regras patrimoniais. Separe custeio e capital numa nota mista. Compare nota, demonstrativo, quantidade, valores, Solicitação, Relação de Bens e Termo de Doação. Identifique o que está adquirido, lançado, assinado, encaminhado e tombado. Um número de processo exige conferência da etapa. Use o vínculo patrimonial existente e corrija seus dados quando a evidência justificar.
+
+## 6. Decida e grave
+
+Faça a busca de equivalentes por escola, competência, ação, documento, favorecido, data, valor, vínculo e motivo. Em pendência existente, mantenha, saneie, atualize, cancele ou encaminhe para reanálise conforme a evidência e a operação disponível. Em caso de regra incerta ou fonte inacessível, registre orientação necessária ou ocorrência ainda não verificável. Mantenha resoluções e cancelamentos anteriores rastreáveis. Registre falhas cadastrais do RADAR com a sua origem.
+
+Abra nova pendência quando existir uma exigência comprovada e sem registro equivalente. Atualize despesas, bens e observações na unidade e na ação corretas. Confira a gravação, histórico, vínculo e bonificação com o [procedimento do RADAR](runbooks/RADAR.md). Se a ação depender de documento, autorização ou capacidade técnica específica, registre exatamente o que falta para retomar.
+
+## 7. Feche a ficha e o grupo
+
+Revise a escola diante das fontes. Confira cobertura, fórmulas e totais, pagamentos conciliados, pendências por situação e origem, obstáculos e patrimônio. Valide as gravações e anote o que a próxima pessoa deve buscar. Quando a análise parar por falta de documento, indique a verificação que ficou pendente e avance na sequência apenas depois de documentar o ponto.
+
+Consolide por ação e escola, revise as fichas contra os dados estruturados e atualize o relatório em Word e o checkpoint. Confirme a persistência remota. Registre o aprendizado novo quando ele mudar uma decisão ou evitar retrabalho. Use o [guia de passagem](handoffs/README.md).

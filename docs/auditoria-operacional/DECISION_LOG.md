@@ -1,0 +1,14 @@
+# Decisões da auditoria operacional
+
+Este registro liga as diretrizes atuais à origem das decisões. Consulte o [Prompt Mestre](PROMPT_MESTRE.md) para aplicá-las.
+
+| Data | Decisão | Origem |
+| --- | --- | --- |
+| 25/11/2026 | Profissionalizar o fluxo de análise documental e registros autorizados como frente institucional própria. | [D024](../continuity/prontuario-t0-t6/D024_ESCOPO_AUDITORIA_AGENTICA.md) |
+| 28/11/2026 | Lançar e corrigir no RADAR os achados comprovados. Parametrizar programa, competência e escolas. Tratar o Word como memória verificável do trabalho. Usar o repositório atual para continuidade. | [Registro original do alinhamento](../continuity/auditoria-agentica-diretrizes-2026-11-28.md) |
+| 28/11/2026 | Preservar integralmente a bonificação fechada. Usar textos humanos, curtos e objetivos para as ocorrências e providências. | [Aprovação final do método](../continuity/auditoria-pdde-qualidade-2026-09.md#aprovação-final-do-método--28112026) |
+| 28/11/2026 | Tratar despesa a identificar como pendência. Investigar situações atípicas com documentos, extratos e justificativas antes de decidir. | [Esclarecimentos do proprietário](../continuity/auditoria-pdde-qualidade-2026-09.md) |
+| 28/11/2026 | Concluir cada escola no próprio grupo, registrar a etapa efetivamente alcançada e manter a memória de problemas, soluções e técnicas aplicadas. | [Instrução de trabalho por escola](../continuity/metodo-de-auditoria-por-escola.md) e [memória original](../continuity/metodologia-auditoria-documental-radar-pdde.md) |
+| 28/11/2026 | Adotar um ponto único de entrada e um checkpoint por missão, com relatório publicável e registro da divisão proposta entre setembro e outubro. | Auditoria da memória operacional apresentada pelo proprietário. [Estado atual](CURRENT_STAGE.md) |
+
+Ao registrar decisão futura, indique data, origem, efeito, documento atualizado e as etapas afetadas. Atualize a diretriz vigente ou o método no mesmo commit.
