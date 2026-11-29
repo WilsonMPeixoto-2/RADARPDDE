@@ -6,6 +6,7 @@ Escopos confirmados pelo proprietário em **28/11/2026**. Os horários abaixo s�
 | --- | --- | --- | --- |
 | PDDE Qualidade · outubro de 2026 | **ChatGPT Business** · `qualidade-2026-10-business-01` | **29/11, releitura a partir das 03h37.** Conferência das 27 fichas, 23 pendências abertas nesta rodada confirmadas no RADAR e quatro apontamentos duplicados excluídos. | Reanalisar as pendências quando as escolas entregarem a documentação. [Checkpoint de outubro](../continuity/auditoria-pdde-qualidade-2026-10-por-unidade.md) · [Registro da correção](handoffs/QUALIDADE_OUTUBRO_2026_BUSINESS_2026-11-28.md) |
 | PDDE Qualidade · setembro de 2026 | **ChatGPT pessoal (Plus)** · `qualidade-2026-09-plus-01` | **29/11, 02h56.** Onze avaliações de sete escolas concluídas e relidas. Uma pendência de Assessoria foi registrada. 50/58 avaliações sem campos Não analisado; 8 em cinco escolas com insuficiência de evidências. Cinco saídas abertas. | **Matriz final de cobertura e reconciliação das lacunas**, distinguir trabalho executável de documentação aguardada; não repetir pendências. [Registro da rodada](relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-29_0256.md) |
+| PDDE Básico · novembro de 2026 | **ChatGPT pessoal (Plus), novo chat** · `basico-2026-11-plus-01` | **29/11/2026.** Grupo 1: cinco demonstrativos e quatro extratos parciais conferidos; competência ainda em curso. | [Checkpoint do grupo 1](relatorios/BASICO_NOVEMBRO_2026_GRUPO_1_2026-11-29.md). Aguardar documentos exigíveis; reanálise anterior identificada, sem gravação. |
 
 Um avanço em outra rodada é referência para conciliar evidências e evitar duplicidades. A atribuição de um escopo, sua transferência ou uma segunda conferência dependem da indicação do proprietário. A segunda conferência terá data, executor, cobertura e conclusão próprios, ligados à rodada anterior.
 
@@ -22,3 +23,6 @@ Os checkpoints do [Básico de setembro](../continuity/auditoria-pdde-basico-2026
 ## Controle de continuidade — esclarecimento de 28/11/2026
 
 A tabela acima preserva as duas atribuições independentes. A revisão retrospectiva da conta pessoal e a conferência cadastral da conta Business não encerram nem transferem missões. A [sequência e controle de rodadas](missoes/REGISTRO_DE_RODADAS.md) distingue análise documental, execução e verificação. Para Plus, retomar **a própria rodada qualidade-2026-09-plus-01**, pelo checkpoint mais recente da própria linha acima, sem assumir Herbert Moses/outubro. Para Business, manter sua própria atribuição e checkpoint, sem assumir setembro. As missões Básico só serão assumidas quando designadas. Futuras revisões cruzadas terão novo checkpoint próprio e vínculo com a rodada anterior; não sobrescrever o resultado inicial.
+
+
+**Designação superveniente de 29/11/2026:** este chat Plus assume somente Básico novembro, grupo 1; outro chat mantém a finalização de setembro. Não transferir a fila de setembro para a nova rodada.
