@@ -16,7 +16,7 @@ Em 28/11/2026, o Grupo 5 avançou na conferência de extratos, notas, pesquisas 
 
 A análise e a gravação foram executadas pela ChatGPT Business. A partir das 22h34, dois novos registros manuais foram gravados e relidos. O total desta retomada é de **três pendências abertas no RADAR**. A releitura do Supabase confirmou a persistência e as versões, as datas de atualização e os resultados das 12 avaliações das seis unidades conferidas.
 
-A releitura de 28/11/2026 confrontou as **27 fichas** com o RADAR. A análise documental está concluída nas **27 escolas**. A busca e a conferência do material disponível foram realizadas, e as faltas verificadas têm pendência registrada. Em **25 escolas**, a situação apurada já está registrada. Nas outras **duas**, os documentos foram analisados e foram encontrados quatro provisórios indevidos referentes a despesas já identificadas. A revisão dos quatro provisórios cabe ao analista.
+A releitura de 28/11/2026 confrontou as **27 fichas** com o RADAR. A análise documental está concluída nas **27 escolas**. A busca e a conferência do material disponível foram realizadas, e as faltas verificadas têm pendência registrada. Em **28/11**, 25 escolas tinham todos os registros da rodada concluídos. Nas outras duas, a conferência encontrou quatro apontamentos indevidos para despesas já identificadas. A correção de 29/11 encerrou essa etapa nas **27 escolas**.
 
 **Retificação pelo proprietário.** A documentação disponível já identificava as quatro despesas. A dúvida dizia respeito à ação integrada. O diagnóstico anterior de falha do botão foi retirado. Antes de eventual correção autorizada que remova um provisório, transcreva sua observação e a referência ao lançamento válido na ficha individual da escola no relatório de trabalho autorizado da rodada. Releia a ficha para conferir a preservação. As pendências fiscais independentes seguem sua própria tramitação. [Procedimento do RADAR](../runbooks/RADAR.md#saída-sem-ação-definida).
 
@@ -28,7 +28,15 @@ A releitura de 28/11/2026 confrontou as **27 fichas** com o RADAR. A análise do
 - Quando o valor debitado divergir da fatura, compare o identificador da cobrança, o beneficiário e a data. Documente o valor efetivamente pago e espere evidência para atribuir o abatimento a desconto.
 - Na listagem do SharePoint, aguarde o comando Baixar aparecer após abrir Mais. Confirmar pelo teclado com Enter funcionou quando o menu recolhia antes do clique.
 
-O Word detalhado foi atualizado para a versão 7. As observações dos quatro apontamentos e os identificadores das despesas válidas constam nas duas fichas escolares. A revisão confirmou que as quatro entradas seguem abertas na fila. Para retomar esta rodada, consultar as novas entregas das escolas e reanalisar as pendências correspondentes. Aplicar a retificação acima ao revisar os quatro registros.
+## Exclusão dos quatro apontamentos indevidos em 29/11/2026
+
+**Execução e verificação** ChatGPT Business, rodada `qualidade-2026-10-business-01`. Com autorização do proprietário, foram excluídos na fila Despesa a identificar do RADAR os quatro apontamentos indevidos de outubro, dois em cada unidade. As despesas correspondentes já estavam registradas nas ações integradas.
+
+Às **02h50**, a releitura confirmou as filas vazias nas duas unidades e a ausência dos quatro registros no Supabase. Comparados com a leitura anterior, os nove registros de despesa, as nove pendências, as sete avaliações, incluindo a bonificação, e os dois registros patrimoniais de outubro nas duas unidades permaneceram iguais.
+
+O Word de trabalho `PDDE_Qualidade_Outubro_2026_Registro_por_Escola.docx`, versão 8, preserva as observações originais dos apontamentos e as referências às despesas válidas nas duas fichas. A retomada desta rodada é a reanálise das pendências quando as escolas apresentarem documentos novos.
+
+**Aprendizado operacional.** Quando o RADAR confirmar a autenticação e informar que o ambiente de trabalho não carregou, use **Recarregar ambiente** e confira escola e competência antes de gravar. Após uma exclusão, aguarde a atualização da lista. A conferência final deve demonstrar a retirada do apontamento e a preservação dos registros da despesa.
 
 [Resumo Word atualizado em 29/11](../relatorios/PDDE_Qualidade_Outubro_2026_Resumo_Publicavel.docx).
 
