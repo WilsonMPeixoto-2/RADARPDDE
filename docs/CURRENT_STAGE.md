@@ -4,7 +4,7 @@
 
 ## Manutenção independente de dependências — 29/11/2026
 
-Autorizada pelo proprietário: seis dependências de desenvolvimento de baixo risco e dois componentes de CI. A preparação por GitHub Actions ([run 46300310637](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/46300310637)) passou na instalação, arquitetura, CSS, MSW, tipos e política de segurança; blobs gerados conferidos. [Registro de manutenção e continuidade](audits/2026-11-29-low-risk-dependency-refresh.md). Candidata em `chore/deps-low-risk-20261129`; homologação completa e integração pendentes. Não reabrir T0–T6 nem alterar operações institucionais, Supabase ou dados de Production.
+**Encerrada e publicada.** O [PR #582](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/582) integra seis dependências de desenvolvimento de baixo risco e duas Actions, autorizado expressamente pelo proprietário. HEAD homologado `84f15365`: 20/20 workflows aprovados; merge `1a66c7b9`: 7/7 workflows pós-integração aprovados, inclusive monitoramento de Production. npm audit da candidata: zero vulnerabilidades, assinaturas e Knip aprovados. Status Vercel success para o merge e para a main `82a4a3b1`; manifesto público conferido no segundo SHA (somente documentação operacional adicional), Production / supabase-production e cinco flags preservadas. [Registro e provas](audits/2026-11-29-low-risk-dependency-refresh.md). Não repetir o lote, não reabrir T0–T6 nem alterar operações institucionais ou Supabase; outras candidatas não foram autorizadas.
 
 ## Etapa vigente — ciclo T0–T6 encerrado
 
