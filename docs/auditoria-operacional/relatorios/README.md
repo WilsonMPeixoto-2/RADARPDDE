@@ -61,3 +61,8 @@ O índice deve relacionar cada ficha/relatório à rodada, ao executor documenta
 ## Rodada Plus — 29/11/2026, 02h56
 
 [Fechamento de lacunas em lote](QUALIDADE_SETEMBRO_2026_RODADA_2026-11-29_0256.md) — evidência de extratos, patrimônio, consulta à assessoria e remanescentes por escola.
+
+
+## Básico novembro — rodada Plus de 29/11/2026
+
+[Conferência inicial do grupo 1](BASICO_NOVEMBRO_2026_GRUPO_1_2026-11-29.md) — escopo de cinco escolas, evidência documental parcial, achado histórico e próximo ato. Relatório de trabalho: `PDDE_Basico_Novembro_2026_Grupo_1_2026-11-29.docx`, entregue na conversa; não publicado no GitHub.
