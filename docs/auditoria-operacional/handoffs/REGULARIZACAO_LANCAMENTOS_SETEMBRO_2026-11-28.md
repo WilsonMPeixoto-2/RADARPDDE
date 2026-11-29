@@ -28,3 +28,27 @@ Conector Supabase funciona como postgres, auth.uid nulo. Função identify_quali
 
 ## Critérios de conclusão
 Cada lançamento só concluído após persistência e consulta independente; verificar status identified, vínculo/valores/ação, patrimônio quando aplicável, pendências, logs, versão e preservação integral da bonificação. Identificação e regularidade fiscal são distintas. Registrar observações conforme decisão do proprietário; nenhuma pendência automática pelos dois achados Lafayette acima. Informar separadamente visualização efetivamente testada e estado remoto. Não alterar SharePoint ou outras competências.
+
+## Regularização executada — 28/11/2026 (Brasília), sessão autenticada recuperada
+
+Nove dos dez movimentos da fila foram identificados no RADAR, com consulta independente ao Supabase. Débitos vinculados R$ 6.638,43; despesas cadastradas R$ 6.633,28 (diferença R$ 5,15 de encargos integralmente recompostos em Joseph Bloch). Um movimento permanece aberto por insuficiência documental, não por falha de acesso.
+
+| Escola | Documento | ID da despesa vinculada | Valor registrado | Fiscal |
+| --- | --- | --- | ---: | --- |
+| 04.31.010 | Boleto 1565622 | nota-72620db3-2147-4336-89a3-b29a0ff362d3 | 114,99 | Não analisado |
+| 04.31.010 | NF-e 970 | nota-f02655d6-e788-4217-89f3-017e22f5c76e | 1.820,00 | Não analisado |
+| 04.31.010 | NF-e 971 | nota-797e0378-83f0-426d-b202-630b03691e0b | 780,00 | Não analisado |
+| 04.31.014 | Boleto 1572107 | nota-79337e01-806d-4df8-b5cb-024db5c97199 | 109,99 | Correto |
+| 04.31.014 | Boleto 1572108 | nota-e3c6fb0f-4ddd-4039-854f-6b53d9af86f3 | 109,99 | Correto |
+| 04.31.014 | NFS-e 222 | nota-ec3e1766-c9f9-46bf-8414-abc24392b939 | 1.600,00 | Não analisado; assessoria Correto |
+| 04.31.014 | NFS-e 12 | nota-08ba17ae-2fc2-412d-ba5b-79d7b245c29c | 900,00 | Não analisado; assessoria Correto |
+| 04.31.015 | Boleto 79388 | nota-5a2492ad-046a-4e99-95e3-dcbb5e95c790 | 249,99 | Correto |
+| 04.31.015 | NF-e 32 | nota-e3af3611-e883-4fd6-b722-cf8c3892c064 | 948,32 | Incorreto |
+
+NF-e 156 da Lafayette: movimento 2fb1d5ec-a22b-40c4-95cf-8e7e44a083aa, R$ 2.000,00, permanece open, versão 2; referência e observação do documento faltante gravadas no próprio campo, confirmadas no banco. Não duplicar pendência. As duas ocorrências formais dispensadas pelo proprietário permanecem observações, sem nova cobrança.
+
+Bens novos: bem-797e0378-83f0-426d-b202-630b03691e0b, microscópio R$ 780,00; bem-e3af3611-e883-4fd6-b722-cf8c3892c064, switch e roteador R$ 548,32. Ambos Não encaminhada, pendências patrimoniais anteriores preservadas. NF-e 32 foi mantida como documento único com valor total R$ 948,32, tipo operacional permanente, parcela de custeio R$ 400,00 discriminada na descrição; somente R$ 548,32 no patrimônio. Não confundir tipo operacional do registro com valor patrimonial. Evitar edição automática que volte a projetar valor total como patrimônio. Pendência fiscal nova pend-1e02c4ae-fa36-482f-80ea-57514d1b7314 vinculada à NF-e 32, aberta: apresentar consolidação datada e assinada com CNPJ do vencedor corrigido; nota e três propostas já localizadas. Não criar cobrança pela recomposição comprovada.
+
+Proteção: hashes completos dos campos protegidos antes/depois nas três escolas iguais (Armando 58298d70cd4c8214764ef1bc9979714c; Lafayette b53c1a8cc4fdd1646d67be1523a3c122; Joseph 759a568fbaba2226d49aae98a70afaae). As identificações foram feitas com sessão Controlador autenticada, pela operação canônica; nas operações com projeções automáticas, preservar a bonificação fechada e enviar somente o patch técnico pertinente. Sem alteração de código, autenticação, perfis, regras ou SharePoint. O perfil de navegador `radar-pdde-operacional` foi recuperado após encerramento de sessão; autenticação permaneceu disponível nesta rodada. Não persistir credenciais, cookies, tokens ou links de tomada de controle.
+
+Universo Qualidade setembro, XXXI RA: 11 movimentos abertos, R$ 13.256,89 (antes 20, R$ 19.895,32); módulo principal 65 abertas, 8 resolvidas, 7 canceladas. Identificação não equivale a conclusão fiscal. Retomar a conferência fiscal final dos cinco documentos Não analisado da tabela e, na fila de identificação, Cardeal Câmara 04.31.017. Não repetir os nove vínculos nem alterar a bonificação.

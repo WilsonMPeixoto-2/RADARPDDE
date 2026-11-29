@@ -21,3 +21,7 @@ Na rodada de outubro, o formulário observado abria um novo cadastro. A operaç�
 ## Autoria e integridade
 
 Acesso administrativo não equivale a identidade de operador. Não simular sessão, não contornar RLS, autoria ou atomicidade. Operação compatível exige escopo, versão, transação, consistência e autoria verdadeira. Omitir patch de bonificação integralmente; comparar campos, resultado, indicador de consolidação e histórico antes/depois. Verificar persistência em consulta independente. Se não houver interface autenticada, declarar verificação visual pendente. Consulte o [protocolo integral](../PROMPT_MESTRE_INTEGRAL.md).
+
+## Recuperação de acesso confirmada — 28/11/2026
+
+O perfil persistente de navegador Firecrawl `radar-pdde-operacional` conservou a sessão do Controlador após encerramento e reabertura. Verificar a sessão e o perfil efetivos antes de qualquer gravação; navegação direta para /escolas/{código} e seleção explícita da competência, pois reload pode restaurar outubro. Quando o modal permanecer aberto após salvar, consultar Supabase antes de reenviar; a persistência pode ter ocorrido mesmo sem fechamento do modal. Usar identificação canônica autenticada; preservar integralmente o estado consolidado, inclusive projeções automáticas de assessoria e patrimônio. Não guardar credenciais ou links de controle. [Resultados reais](../handoffs/REGULARIZACAO_LANCAMENTOS_SETEMBRO_2026-11-28.md).
