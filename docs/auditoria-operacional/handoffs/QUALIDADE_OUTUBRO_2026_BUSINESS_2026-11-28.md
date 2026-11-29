@@ -28,8 +28,8 @@ A releitura de 28/11/2026 confrontou as **27 fichas** com o RADAR. A análise do
 - Quando o valor debitado divergir da fatura, compare o identificador da cobrança, o beneficiário e a data. Documente o valor efetivamente pago e espere evidência para atribuir o abatimento a desconto.
 - Na listagem do SharePoint, aguarde o comando Baixar aparecer após abrir Mais. Confirmar pelo teclado com Enter funcionou quando o menu recolhia antes do clique.
 
-O Word detalhado está atualizado para a versão 6. Para retomar esta rodada, consultar as novas entregas das escolas e reanalisar as pendências correspondentes. Aplicar a retificação acima ao revisar os quatro registros.
+O Word detalhado foi atualizado para a versão 7. As observações dos quatro apontamentos e os identificadores das despesas válidas constam nas duas fichas escolares. A revisão confirmou que as quatro entradas seguem abertas na fila. Para retomar esta rodada, consultar as novas entregas das escolas e reanalisar as pendências correspondentes. Aplicar a retificação acima ao revisar os quatro registros.
 
-[Resumo Word de 28/11, anterior à retificação dos quatro provisórios](../relatorios/PDDE_Qualidade_Outubro_2026_Resumo_Publicavel.docx).
+[Resumo Word atualizado em 29/11](../relatorios/PDDE_Qualidade_Outubro_2026_Resumo_Publicavel.docx).
 
 [Registro de rodadas](../missoes/REGISTRO_DE_RODADAS.md) · [Escopo](../missoes/ESCOPO_XXXI_RA.md) · [Resolução CD/FNDE nº 15/2021](https://www.gov.br/fnde/pt-br/acesso-a-informacao/legislacao/resolucoes/2021/resolucao-no-15-de-16-de-setembro-de-2021).

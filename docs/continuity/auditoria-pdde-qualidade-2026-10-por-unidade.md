@@ -1,10 +1,16 @@
 # PDDE Qualidade — outubro de 2026
 
-**ChatGPT Business** · rodada `qualidade-2026-10-business-01` · 27 unidades em seis grupos. Último lançamento registrado em 28/11/2026, até 17h40 (Brasília). [Estado atual](../auditoria-operacional/CURRENT_STAGE.md) · [Registro de rodadas](../auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md).
+**ChatGPT Business** · rodada `qualidade-2026-10-business-01` · 27 unidades em seis grupos. Conferência documental concluída nas 27 escolas. Diagnóstico da fila relido em 29/11/2026 (Brasília). [Estado atual](../auditoria-operacional/CURRENT_STAGE.md) · [Registro de rodadas](../auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md).
 
-## Ponto de retomada
+## Ponto de retomada em 29/11/2026
 
-**Herbert Moses, Grupo 5, posição 22.** A revisão do RADAR e o inventário das pastas foram feitos. Abra os extratos de outubro, a Sistemática e o comprovante de PROEC já localizados. Conclua a conciliação e a conferência documental da unidade, grave o que a evidência sustentar e releia os registros. Depois, siga a [ordem das unidades](../auditoria-operacional/missoes/ESCOPO_XXXI_RA.md).
+A conferência do material disponível foi concluída nos seis grupos. As faltas verificadas têm pendência registrada no RADAR. A última retomada dos Grupos 5 e 6 teve três novas pendências gravadas e relidas em 28/11.
+
+A ChatGPT Business confirmou quatro entradas **Despesa a identificar** que repetem despesas já cadastradas em duas unidades. A correção é retirar os apontamentos indevidos e preservar as despesas e as pendências próprias. Os quatro registros continuam abertos após a revisão de leitura. As pendências documentais serão reanalisadas quando houver complementos. [Registro de outubro atualizado](../auditoria-operacional/handoffs/QUALIDADE_OUTUBRO_2026_BUSINESS_2026-11-28.md).
+
+## Posição histórica de retomada em 28/11/2026, após 17h40
+
+**Herbert Moses, Grupo 5, posição 22, na posição anterior.** A revisão do RADAR e o inventário das pastas já haviam sido feitos. Abra os extratos de outubro, a Sistemática e o comprovante de PROEC já localizados. Conclua a conciliação e a conferência documental da unidade, grave o que a evidência sustentar e releia os registros. Depois, siga a [ordem das unidades](../auditoria-operacional/missoes/ESCOPO_XXXI_RA.md).
 
 - **Andrade Neves, posição 21.** Os originais disponíveis foram conferidos. Uma pendência do Demonstrativo foi aberta, três pendências existentes foram atualizadas e os dados de uma despesa de internet foram corrigidos e relidos. Os extratos acessados cobrem até 16/10. Ficam em acompanhamento os extratos completos e os comprovantes dos três pagamentos declarados em 20 e 22/10.
 - **Zélia Braune, posição 23.** Três pagamentos do PROEC foram conciliados. Estão pendentes a origem de um pagamento de Educação Conectada e a conferência da documentação patrimonial e da cronologia das propostas.

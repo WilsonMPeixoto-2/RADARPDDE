@@ -199,7 +199,9 @@ Analise a conta bancária de maneira consolidada, mas discrimine as despesas por
 
 Não contabilize o mesmo débito várias vezes por aparecer em avaliações de ações diferentes.
 
-Quando não houver evidência suficiente para identificar a ação financiadora, mantenha a movimentação como a identificar e indique a informação necessária para classificá-la.
+Use o campo **Despesa a identificar** quando os documentos e os demais elementos disponíveis ainda não permitirem identificar o gasto. No Qualidade, a fila fica fora das ações integradas. Ao identificar a despesa e cadastrar o documento, informe a ação financiadora comprovada. No Básico, a identificação ocorre dentro do próprio programa.
+
+Quando o gasto estiver identificado e a dúvida se limitar à ação financiadora, apure a classificação e indique a evidência que falta. Se já houver despesa cadastrada para o mesmo débito, confira a correspondência e trate a entrada repetida da fila como lançamento indevido, preservando a despesa e as pendências próprias. [Procedimento do RADAR](runbooks/RADAR.md#saída-sem-ação-definida).
 
 ## 7. PRIMEIRA ETAPA — LEVANTAMENTO CADASTRAL NO RADAR
 
@@ -1231,7 +1233,7 @@ Inicie ou retome imediatamente a execução da missão vigente. Priorize precis�
 
 ## Complementos vinculantes do proprietário — 28/11/2026
 
-Toda despesa a identificar constitui pendência, inclusive no campo específico do Qualidade. Identificar sem duplicar despesas ou cobranças. Divergências de valor/data exigem reconstrução da operação com evidências, incluindo estornos, retenções, ressarcimentos, recomposição e justificativas. Não criar pendência quando comprovadamente regularizada; se restar dúvida material, consultar o proprietário e prosseguir nas tarefas independentes. Bonificação integralmente intocável, inclusive efeitos indiretos e históricos. Redação humana, objetiva e concisa.
+Toda despesa a identificar constitui pendência, inclusive no campo específico do Qualidade. Use o campo quando faltam elementos para identificar o gasto. Dúvida somente sobre a ação financiadora é uma questão de classificação. Identifique sem duplicar despesas ou cobranças. Divergências de valor/data exigem reconstrução da operação com evidências, incluindo estornos, retenções, ressarcimentos, recomposição e justificativas. Não criar pendência quando comprovadamente regularizada; se restar dúvida material, consultar o proprietário e prosseguir nas tarefas independentes. Bonificação integralmente intocável, inclusive efeitos indiretos e históricos. Redação humana, objetiva e concisa.
 
 **Memória individualizada:** conservar escola, ação, competência, achado, evidência, análise, decisão, intervenção, verificação e próximo ato. Não reduzir a memória a totais agregados. O GitHub público pode conter escopo e registros individualizados publicáveis; distinguir informações institucionais aptas à divulgação de documentos originais, credenciais, dados pessoais/bancários sensíveis ou outros dados de acesso restrito. Preservar integralmente estes últimos no relatório de trabalho autorizado, com referência para recuperação, sem divulgá-los publicamente. Em caso de dúvida sobre publicidade, consultar o proprietário. Não tornar a política de armazenamento obstáculo à auditoria.
 
