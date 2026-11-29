@@ -5,6 +5,7 @@ O Word publicável contém escopo, cobertura, resultados agregados, limitações
 | Missão | Word no GitHub | Relatório de trabalho identificado |
 | --- | --- | --- |
 | Qualidade · novembro de 2026 · grupo 1 | [Resumo publicável de 29/11/2026](PDDE_Qualidade_Novembro_2026_Grupo_1_Resumo_Publicavel.docx) · [Checkpoint](../handoffs/QUALIDADE_NOVEMBRO_2026_BUSINESS_2026-11-29.md) | `PDDE_Qualidade_Novembro_2026_Grupo_1_Relatorio.docx` |
+| Qualidade · novembro de 2026 · grupo 2 | [Resumo publicável de 29/11/2026](PDDE_Qualidade_Novembro_2026_Grupo_2_Resumo_Publicavel.docx) · [Checkpoint](../handoffs/QUALIDADE_NOVEMBRO_2026_GRUPO_2_BUSINESS_2026-11-29.md) | `PDDE_Qualidade_Novembro_2026_Grupo_2_Relatorio.docx` |
 | Qualidade · outubro de 2026 | [Resumo publicável de 28/11/2026](PDDE_Qualidade_Outubro_2026_Resumo_Publicavel.docx). Para os quatro provisórios, prevalece a [retificação da rodada](../handoffs/QUALIDADE_OUTUBRO_2026_BUSINESS_2026-11-28.md). | `PDDE_Qualidade_Outubro_2026_Registro_por_Escola.docx` |
 | Qualidade · setembro de 2026 | Sem versão publicável nesta coleção | `PDDE_Qualidade_Setembro_2026_Relatorio_27_Escolas.docx` |
 | Básico · setembro de 2026 | Sem versão publicável nesta coleção | `PDDE_Setembro_2026_Relatorio_das_27_Escolas.docx` |

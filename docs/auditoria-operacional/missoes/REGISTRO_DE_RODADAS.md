@@ -6,7 +6,7 @@ Use o [estado atual](../CURRENT_STAGE.md) para retomar sua missão e este regist
 
 | Rodada | Escopo atribuído | Executor da análise | Natureza | Registro de trabalho |
 | --- | --- | --- | --- | --- |
-| `qualidade-2026-11-business-01` | PDDE Qualidade · novembro de 2026 · sequência da XXXI RA, em grupos de oito | ChatGPT Business | Conferência dos originais e registro da análise técnica | [Checkpoint do grupo 1](../handoffs/QUALIDADE_NOVEMBRO_2026_BUSINESS_2026-11-29.md) |
+| `qualidade-2026-11-business-01` | PDDE Qualidade · novembro de 2026 · sequência da XXXI RA, em grupos de oito | ChatGPT Business | Conferência dos originais e registro da análise técnica | [Grupo 1](../handoffs/QUALIDADE_NOVEMBRO_2026_BUSINESS_2026-11-29.md) · [Grupo 2](../handoffs/QUALIDADE_NOVEMBRO_2026_GRUPO_2_BUSINESS_2026-11-29.md) |
 | `qualidade-2026-10-business-01` | PDDE Qualidade · outubro de 2026 · 27 unidades em seis grupos | ChatGPT Business | Análise operacional em sequência por escola | [Checkpoint de outubro](../../continuity/auditoria-pdde-qualidade-2026-10-por-unidade.md) |
 | `qualidade-2026-09-plus-01` | PDDE Qualidade · setembro de 2026 · mesmas 27 unidades | ChatGPT pessoal (Plus) | Análise operacional e regularização da fila de setembro | [Checkpoint de setembro](../../continuity/auditoria-pdde-qualidade-2026-09.md) · [Última regularização](../handoffs/REGULARIZACAO_LANCAMENTOS_SETEMBRO_2026-11-28.md) |
 | `basico-2026-11-plus-02` | PDDE Básico · novembro · posições 9–16 da XXXI RA | ChatGPT pessoal (Plus), segundo chat | Primeira conferência deste grupo, atribuição do proprietário em 29/11 | [Checkpoint do grupo 2](../relatorios/BASICO_NOVEMBRO_2026_GRUPO_2_2026-11-29.md) |
@@ -40,6 +40,7 @@ Horários de Brasília. O horário de cada linha é o do ato descrito. O commit 
 
 | 29/11/2026, manhã | ChatGPT pessoal (Plus), novo chat | Básico novembro, grupo 1: cinco demonstrativos, quatro extratos parciais, 36 pendências anteriores; nenhuma gravação operacional nesta passagem. | [Registro](../relatorios/BASICO_NOVEMBRO_2026_GRUPO_1_2026-11-29.md) |
 | 29/11/2026, 14h49 | ChatGPT Business | Qualidade novembro, grupo 1. Conferidos os originais disponíveis das oito escolas. Verificada a persistência de 14 despesas, 11 novas pendências, seis observações patrimoniais e um saneamento anterior. | [Checkpoint](../handoffs/QUALIDADE_NOVEMBRO_2026_BUSINESS_2026-11-29.md) · [Word publicável](../relatorios/PDDE_Qualidade_Novembro_2026_Grupo_1_Resumo_Publicavel.docx) |
+| 29/11/2026, 15h23 | ChatGPT Business | Qualidade novembro, grupo 2. Originais disponíveis das oito escolas conferidos. Confirmadas 13 despesas, 11 pendências abertas e quatro observações patrimoniais no RADAR. | [Checkpoint](../handoffs/QUALIDADE_NOVEMBRO_2026_GRUPO_2_BUSINESS_2026-11-29.md) · [Word publicável](../relatorios/PDDE_Qualidade_Novembro_2026_Grupo_2_Resumo_Publicavel.docx) |
 
 ## O que registrar a cada avanço
 
