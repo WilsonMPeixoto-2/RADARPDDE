@@ -1,10 +1,10 @@
 # Passagem entre agentes
 
-Comece pelo [estado atual](../CURRENT_STAGE.md) e abra o checkpoint da frente. Consulte o RADAR antes de gravar, especialmente se houve outra sessão desde o último relatório. A execução simultânea pode avançar em competências diferentes. Coordene a passagem no checkpoint antes de assumir a mesma escola, programa e competência.
+Comece pelo [estado atual](../CURRENT_STAGE.md) e abra o checkpoint da rodada atribuída pelo proprietário. Consulte o RADAR antes de gravar, especialmente após outra sessão. Use avanços de outras contas como referência. Registre no [histórico de rodadas](../missoes/REGISTRO_DE_RODADAS.md) a data e o alcance de uma transferência ou nova conferência designada pelo proprietário.
 
-Ao concluir uma escola ou antes de pausar a rodada, deixe no checkpoint da missão o suficiente para a próxima pessoa retomar.
+Ao concluir uma escola ou antes de pausar a rodada, deixe no checkpoint o suficiente para retomar o trabalho, inclusive quando houver transferência designada.
 
-1. Programa, competência, grupo, data da consulta e executor de referência.
+1. Rodada, programa, competência, grupo e executor. Informe as datas da análise, da gravação e da verificação, atribuindo cada ato ao executor correspondente.
 2. Quantas escolas foram conferidas, quais etapas ficaram pendentes e quais dependem de complemento.
 3. Registros gravados e verificados, com rastreabilidade detalhada na ficha de trabalho. Informe os pontos de bonificação conferidos.
 4. Próxima posição da lista, documento ou registro a localizar e primeiro ato necessário.

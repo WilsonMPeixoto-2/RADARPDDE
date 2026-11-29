@@ -1,6 +1,6 @@
 # Aprendizados de conferências reais
 
-Use estes casos para decidir o que verificar. A conclusão de cada escola depende dos seus próprios documentos. Atualize este registro quando uma verificação confirmar o caminho para resolver ou delimitar um caso.
+Use estes casos para decidir o que verificar. A conclusão de cada escola depende dos seus próprios documentos. Ao incluir um novo aprendizado, informe a data, a rodada e a evidência da solução ou do impedimento. [Registro de rodadas](../missoes/REGISTRO_DE_RODADAS.md).
 
 | Situação | O que a conferência mostrou |
 | --- | --- |

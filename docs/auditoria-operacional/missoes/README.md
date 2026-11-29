@@ -7,9 +7,9 @@
 | Básico · setembro de 2026 | [Conferência e lançamentos de setembro](../../continuity/auditoria-pdde-basico-2026-09.md) |
 | Básico · outubro de 2026 | [Continuidade de outubro](../../continuity/auditoria-pdde-basico-2026-10.md) |
 
-Os checkpoints mantêm os caminhos já usados pelos agentes. O [estado atual](../CURRENT_STAGE.md) aponta o próximo ato de cada missão. Quando houver novo avanço, atualize o checkpoint da missão indicada nesta tabela.
+Os checkpoints mantêm os caminhos já usados pelos agentes. O [estado atual](../CURRENT_STAGE.md) identifica os escopos atribuídos e o próximo ato de cada executor. Ao avançar, atualize o checkpoint da sua rodada. O [registro de rodadas](REGISTRO_DE_RODADAS.md) reúne autores, datas e referências.
 
-Os checkpoints de origem conservam orientações de outras datas e etapas. A [diretriz vigente](../PROMPT_MESTRE.md) rege as próximas análises em todas as missões. A ordem proposta das frentes consta no estado atual.
+Os checkpoints de origem conservam as orientações de cada data e etapa. Use a [diretriz vigente](../PROMPT_MESTRE.md) e a atribuição da sua frente no estado atual.
 
 ## Histórico do Qualidade de outubro
 

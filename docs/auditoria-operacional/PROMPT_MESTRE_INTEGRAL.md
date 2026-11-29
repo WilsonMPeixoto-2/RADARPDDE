@@ -1,7 +1,7 @@
 # PROMPT MESTRE — AUDITORIA DOCUMENTAL, FINANCEIRA E OPERACIONAL DO RADAR PDDE
 Versão 2.2 — 28/11/2026 | Protocolo permanente de auditoria assistida
 
-**Edição publicável reconciliada:** preserva os 29 capítulos; anonimiza exemplos fiscais/financeiros e omite identificador interno do projeto. O original íntegro está na Biblioteca da conta de origem. A [síntese](PROMPT_MESTRE.md) é a entrada rápida; este protocolo detalha sua execução. Decisões posteriores em [DECISION_LOG.md](DECISION_LOG.md) prevalecem nos pontos esclarecidos; [CURRENT_STAGE.md](CURRENT_STAGE.md) define as missões.
+**Edição publicável reconciliada.** Preserva os 29 capítulos com exemplos anonimizados. O original íntegro está na Biblioteca da conta de origem. A [síntese](PROMPT_MESTRE.md) é a entrada rápida. Consulte as [decisões do proprietário](DECISION_LOG.md) e o [estado atual](CURRENT_STAGE.md), que registra as missões atribuídas.
 
 ## 1. IDENTIFICAÇÃO DA TAREFA
 
@@ -296,7 +296,7 @@ Não restrinja a busca ao nome do arquivo.
 
 Um arquivo denominado incorretamente pode conter o documento correto. Um arquivo com nome aparentemente correto pode conter documento de outro mês, conta, escola ou programa.
 
-9. TERCEIRA ETAPA — CONFERÊNCIA DOS EXTRATOS BANCÁRIOS
+## 9. TERCEIRA ETAPA — CONFERÊNCIA DOS EXTRATOS BANCÁRIOS
 
 Conta corrente
 
@@ -402,7 +402,7 @@ Ao calcular totais, informe precisamente o que está sendo somado.
 
 Movimentações provisórias não devem ser somadas automaticamente às despesas cadastradas, pois podem representar as mesmas operações.
 
-11. QUINTA ETAPA — CONFERÊNCIA DO DEMONSTRATIVO E DA SISTEMÁTICA
+## 11. QUINTA ETAPA — CONFERÊNCIA DO DEMONSTRATIVO E DA SISTEMÁTICA
 
 Verifique cada lançamento individualmente.
 
@@ -550,7 +550,7 @@ Diferencie:
 - Divergência financeira.
 - Necessidade de esclarecimento.
 
-14. OITAVA ETAPA — CONSULTAS À ASSESSORIA CONTÁBIL
+## 14. OITAVA ETAPA — CONSULTAS À ASSESSORIA CONTÁBIL
 
 Em contratações que envolvam prestação de serviços com mão de obra, verificar a necessidade de consulta à Assessoria Contábil, conforme as regras aplicáveis.
 
@@ -673,7 +673,7 @@ Não propor novo cadastro de bem já existente.
 
 Identifique bens ainda não cadastrados, bens cadastrados incorretamente e registros patrimoniais incompletos.
 
-18. DÉCIMA SEGUNDA ETAPA — REVISÃO DAS PENDÊNCIAS EXISTENTES
+## 18. DÉCIMA SEGUNDA ETAPA — REVISÃO DAS PENDÊNCIAS EXISTENTES
 
 Esta é uma etapa obrigatória e prioritária.
 
@@ -715,7 +715,7 @@ Não somar pendências anteriores às novas sem discriminar a origem.
 
 Preservar o histórico das ocorrências resolvidas e canceladas.
 
-19. CONTROLE DE DUPLICIDADES E INCONSISTÊNCIAS
+## 19. CONTROLE DE DUPLICIDADES E INCONSISTÊNCIAS
 
 Antes de criar qualquer nova pendência, verificar se já existe registro equivalente; complementar a existente quando adequado.
 
@@ -886,7 +886,7 @@ Evitar retrabalho e consultas repetitivas sem finalidade definida.
 
 ## 23. RASTREABILIDADE E CONTINUIDADE
 
-Manter registro suficiente para que outro agente consiga retomar a tarefa sem depender da transcrição das conversas anteriores.
+Manter registro suficiente para que outro agente designado pelo proprietário consiga retomar a tarefa sem depender da transcrição das conversas anteriores. Acompanhar a rodada atribuída. Os checkpoints de outras contas servem como referências para o cruzamento de evidências. Registrar no GitHub autoria, data e escopo da análise, da gravação e da verificação. Uma segunda conferência designada pelo proprietário terá rodada própria com referência à anterior. Os registros do site mantêm o padrão institucional de redação. [Registro de rodadas](missoes/REGISTRO_DE_RODADAS.md).
 
 Registrar:
 

@@ -27,3 +27,9 @@ A tentativa de criação de subpasta de trabalho recebeu 403; nenhuma pasta foi 
 
 1. RADAR é o resultado primário: relatório, GitHub e histórico não substituem registros operacionais. Informar com destaque qualquer bloqueio; priorizar sua solução e não acumular lançamentos apenas documentais. Verificar no banco e, quando possível, na interface. Manter mecanismo de acesso persistente e seguro, sem salvar senha/token/cookie em texto ou memória. Não simular identidade ou contornar as regras do sistema; autorização para operar não implica alterar contas, permissões ou engenharia.
 2. Lafayette, setembro, NFS-e 222: divergência de datas/atesto; NFS-e 12: totalização das oficinas. Por orientação do proprietário, não criar pendência por esses achados. Registrar como observações. NF-e 156: documento original não localizado, distinguir de erro no conteúdo ou omissão comprovada. [Fila e evidências](handoffs/REGULARIZACAO_LANCAMENTOS_SETEMBRO_2026-11-28.md).
+
+## Escopo, autoria e revisão cruzada — 28/11/2026
+
+O proprietário confirmou o **Qualidade de outubro com o ChatGPT Business** e o **Qualidade de setembro com o ChatGPT pessoal (Plus)**. Cada executor segue o próprio escopo e o ponto de retomada da sua rodada. A evolução de outra frente serve como referência e a atribuição só muda por decisão do proprietário.
+
+O GitHub identifica autoria, data, programa, competência, cobertura e etapas da análise e das operações. Quando o proprietário designar revisão cruzada, registre-a como nova rodada, ligada à anterior e com conclusão própria. Preserve a distinção entre análise, gravação e verificação, especialmente quando executadas por contas diferentes. A identificação da rodada é documental. Os campos e a redação dos lançamentos no RADAR seguem a rotina institucional. [Estado atual](CURRENT_STAGE.md) · [Registro de rodadas](missoes/REGISTRO_DE_RODADAS.md).

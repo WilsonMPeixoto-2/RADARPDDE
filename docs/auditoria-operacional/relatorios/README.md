@@ -11,6 +11,8 @@ O Word publicável contém escopo, cobertura, resultados agregados, limitações
 
 Consulte a [missão correspondente](../missoes/README.md) para conferir a versão, a cobertura e a situação dos lançamentos. Atualize este índice quando um novo Word for publicado. Para conferir uma fotografia anterior, use o histórico do arquivo no GitHub.
 
+As fichas e relatórios de 28/11 estão ligados a seus executores no [registro de rodadas](../missoes/REGISTRO_DE_RODADAS.md). O resumo Word de outubro é a posição do ChatGPT Business às 17h18. Os registros individualizados recentes de setembro são da conta pessoal (Plus). Vincule versões futuras à rodada e à data de cada conferência.
+
 ## Memória individualizada e disponibilidade dos relatórios
 
 A autorização do proprietário de 28/11/2026 abrange publicar no GitHub as informações necessárias à memória, ao aprendizado compartilhado e à continuidade lógica do projeto. Não reduzir relatórios a resumos agregados: preservar análise por escola, despesa, evidência, decisão e operação. Enquanto o repositório estiver público, não divulgar credenciais, dados pessoais/bancários sensíveis ou documentos de acesso restrito; consultar o proprietário diante de dúvida de publicidade. A eventual mudança de visibilidade será realizada pelo próprio proprietário; conferir o estado real antes de tratar o destino como privado.

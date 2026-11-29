@@ -1,40 +1,20 @@
 # Estado atual da auditoria operacional
 
-Atualizado em **28/11/2026, às 17h18 (Brasília)**. Use o checkpoint de cada missão para conferir o estágio antes de assumir a próxima unidade.
+Escopos confirmados pelo proprietário em **28/11/2026**. Os horários abaixo são de Brasília. Cada executor retoma a própria rodada pelo checkpoint indicado. O [registro de rodadas](missoes/REGISTRO_DE_RODADAS.md) guarda a autoria, as datas e a sequência dos avanços.
 
-| Missão | Situação | Executor de referência proposto | Próximo ato |
+| Missão | Executor designado | Último avanço confirmado | Retomada |
 | --- | --- | --- | --- |
-| Qualidade · setembro de 2026 | Retomada documental e patrimonial | ChatGPT Plus | Concluir a análise patrimonial da unidade indicada e conciliar os débitos de setembro ainda em identificação. [Checkpoint](../continuity/auditoria-pdde-qualidade-2026-09.md) |
-| Qualidade · outubro de 2026 | Grupo 5 em andamento | ChatGPT Business | Usar o novo procedimento de abertura de originais na primeira unidade ainda impedida do Grupo 5 e seguir a sequência registrada. [Checkpoint](../continuity/auditoria-pdde-qualidade-2026-10-por-unidade.md) |
-| Básico · setembro de 2026 | Conferência documental registrada. Lançamentos em reconciliação. | A definir | Confrontar as providências do relatório com o RADAR atual e verificar as avaliações e despesas remanescentes. [Checkpoint](../continuity/auditoria-pdde-basico-2026-09.md) |
-| Básico · outubro de 2026 | Fechamento dos registros remanescentes em aberto | A definir | Revalidar o acesso e a situação das pendências, corrigir os registros comprovados e reler a gravação. [Checkpoint](../continuity/auditoria-pdde-basico-2026-10.md) |
+| PDDE Qualidade · outubro de 2026 | **ChatGPT Business** · `qualidade-2026-10-business-01` | **28/11, até 17h40.** Andrade Neves com originais disponíveis conferidos e registros relidos no RADAR. Três pagamentos declarados depois de 16/10 aguardam os extratos completos e os comprovantes. | **Herbert Moses, Grupo 5, posição 22.** Abrir os extratos, a Sistemática e os comprovantes localizados. Prosseguir na [ordem das 27 unidades](missoes/ESCOPO_XXXI_RA.md) e acompanhar os complementos da Andrade e da Zélia. [Checkpoint de outubro](../continuity/auditoria-pdde-qualidade-2026-10-por-unidade.md) |
+| PDDE Qualidade · setembro de 2026 | **ChatGPT pessoal (Plus)** · `qualidade-2026-09-plus-01` | **28/11, 21h49.** Nove dos dez movimentos da fila vinculados às despesas. A releitura de 21h56 confirmou os nove vínculos e um movimento em aberto. | Concluir a análise fiscal dos cinco documentos ainda sem parecer, acompanhar o original que falta na Lafayette e retomar **Cardeal Câmara, Grupo 3, posição 15**, na fila de identificação. [Retomada de setembro](handoffs/REGULARIZACAO_LANCAMENTOS_SETEMBRO_2026-11-28.md#regularização-executada--28112026-brasília-sessão-autenticada-recuperada) |
 
-Setembro e outubro do Qualidade podem avançar em paralelo. A coluna de executor registra a divisão de trabalho proposta. Na passagem entre sessões, confira o checkpoint e os registros oficiais para evitar análise ou lançamento repetido.
+Um avanço em outra rodada é referência para conciliar evidências e evitar duplicidades. A atribuição de um escopo, sua transferência ou uma segunda conferência dependem da indicação do proprietário. A segunda conferência terá data, executor, cobertura e conclusão próprios, ligados à rodada anterior.
 
-## Última conferência do Qualidade de outubro
+## Outras missões registradas
 
-Há **23 fichas de trabalho** no universo de 27 unidades e **10 análises de outubro concluídas**. Onze fichas têm conciliação pendente e duas dependem de retomar a abertura dos originais. Quatro unidades ainda aguardam ficha nesta rodada. O novo procedimento de abertura direta de PDFs e planilhas já recuperou os originais pertinentes de uma unidade do Grupo 5.
+Os checkpoints do [Básico de setembro](../continuity/auditoria-pdde-basico-2026-09.md) e do [Básico de outubro](../continuity/auditoria-pdde-basico-2026-10.md) conservam suas filas. O alinhamento de 28/11 identifica os executores das duas frentes do Qualidade.
 
-Na leitura de 28/11/2026 às 17h18, o RADAR registrava **49 despesas** no recorte de **5 ações com vínculo vigente**. Havia **111 pendências abertas**, **0 aguardando reanálise**, **6 resolvidas** e **6 canceladas**, pela competência de origem. Quatro pendências de identificação estavam abertas no campo específico, à parte dessa contagem. Quatro das aberturas correspondem à rodada posterior à que registrou 15 novas pendências. Os totais são válidos na hora da consulta.
+## Referências da posição atual
 
-[Relatório Word publicável](relatorios/PDDE_Qualidade_Outubro_2026_Resumo_Publicavel.docx) · [Procedimento recuperado](runbooks/SHAREPOINT.md) · [Passagem entre agentes](handoffs/README.md).
-
-## Precisão da retomada — 28/11/2026, após 18h11
-
-[Ordem aprovada das 27 unidades](missoes/ESCOPO_XXXI_RA.md) · [Matriz cadastral individualizada](missoes/MATRIZ_CADASTRAL_2026-11-28.md). Qualidade setembro: grupo 2, posição 9, 04.31.010 — Armando Fajardo; concluir conferência patrimonial e conciliação de setembro. Qualidade outubro: grupo 5, posição 21, 04.31.024 — Andrade Neves, conforme a ordem e checkpoint das 17h18; depois 04.31.026, 04.31.027, 04.31.501 e 04.31.502; grupo 6: 04.31.601 e 04.31.602. Revalidar a fila antes de agir. A nova leitura confirmou 112 pendências ativas do módulo no Qualidade de outubro (uma a mais que a fotografia das 17h18), sem atribuição a agente específico. Não inferir quais das primeiras 20 escolas estão encerradas sem as fichas. Nenhuma nova auditoria documental ou gravação escolar nesta rodada. Destino comum para relatórios integrais ainda não confirmado; não criar pasta institucional sem autorização específica.
-
-## Atualização Qualidade setembro — 28/11/2026, 19h15
-
-Frente Plus: [rodada Armando Fajardo e Lafayette](relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-28_1915.md). Quatro análises patrimoniais atualizadas, duas pendências patrimoniais abertas e confirmadas; bonificação íntegra. 63 abertas, 8 resolvidas, 7 canceladas; 20 A identificar (R$ 19.895,32). Oito movimentos nessas duas unidades ainda aguardam identificação no sistema; sete com original localizado. Próxima escola 04.31.015 Joseph Bloch (grupo 3, posição 13), 2 débitos. Não reexecutar os registros confirmados. Outubro: agente Business; conferir divergência de data de pagamento da NF 155 da Lafayette na ficha de outubro, sem modificar essa competência pela frente Plus.
-
-## Atualização Qualidade setembro — 28/11/2026, 20h53
-
-Frente Plus: [Joseph Bloch](relatorios/QUALIDADE_SETEMBRO_2026_JOSEPH_BLOCH_2026-11-28.md). Dois débitos (R$ 1.203,46) identificados documentalmente; recomposição de encargos comprovada. Uma nova pendência patrimonial e uma atualização técnica confirmadas; nenhuma alteração da bonificação. Agora 64 abertas no módulo, 8 resolvidas, 7 canceladas, 20 A identificar (R$ 19.895,32). Próxima da fila: 04.31.017 Cardeal Câmara (grupo 3, posição 15), cinco movimentos. Revalidar fila; não repetir intervenções confirmadas. Vínculos canônicos de Armando/Lafayette/Joseph ainda dependem de sessão autenticada.
-
-## Prioridade superveniente — 28/11/2026, após 21h05
-
-**Frente Plus: regularização dos lançamentos impedidos antes de avançar a fila.** [Handoff de identificação](handoffs/REGULARIZACAO_LANCAMENTOS_SETEMBRO_2026-11-28.md): dez movimentos de Armando, Lafayette e Joseph, R$ 8.638,43, nove com originais localizados e um NF 156 ainda sem original. Proprietário orientou não criar pendência pelos achados formais das NFS-e 222/12 Lafayette. Três observações já persistidas no histórico institucional; não equivalem à identificação. Retomar Cardeal Câmara após solução operacional, ou somente tarefas independentes que possam ser integralmente gravadas sem ampliar o passivo de identificação. Não apresentar bloqueio como conclusão. Nenhuma alteração de bonificação.
-
-## Regularização da fila de identificação — 28/11/2026
-
-[Resultados confirmados no RADAR](handoffs/REGULARIZACAO_LANCAMENTOS_SETEMBRO_2026-11-28.md#regularização-executada--28112026-brasília-sessão-autenticada-recuperada): 9 vínculos definitivos, R$ 6.638,43 em débitos (R$ 6.633,28 cadastrados líquidos), 2 bens, 1 nova pendência fiscal. NF-e 156 Lafayette permanece a identificar com observação gravada. Bonificação das três escolas intacta. Total atual: 11 A identificar, R$ 13.256,89; 65 abertas no módulo, 8 resolvidas, 7 canceladas. Cinco documentos vinculados ainda Não analisado fiscal; concluir sua conferência. Próxima unidade na fila de identificação: Cardeal Câmara. Perfil autenticado recuperado nesta rodada; revalidar sessão, usar operações canônicas e não repetir lançamentos.
+- A cobertura documentada de outubro soma **23 fichas e 10 escolas com análise concluída**. A versão Word publicável retrata **17h18**. As gravações posteriores da Andrade constam do [checkpoint de outubro](../continuity/auditoria-pdde-qualidade-2026-10-por-unidade.md). [Word publicável](relatorios/PDDE_Qualidade_Outubro_2026_Resumo_Publicavel.docx)
+- A matriz cadastral preserva o retrato de **28/11 após 18h11**. Para acompanhamento das intervenções mais recentes, use o registro da respectiva rodada. [Matriz cadastral](missoes/MATRIZ_CADASTRAL_2026-11-28.md)
+- As posições anteriores deste quadro estão preservadas na [versão histórica de 28/11](https://github.com/WilsonMPeixoto-2/RADARPDDE/blob/358753f86ba8dcd1a11782d7926484b3461e29a3/docs/auditoria-operacional/CURRENT_STAGE.md). A [passagem entre agentes](handoffs/README.md) explica como registrar um próximo ato.

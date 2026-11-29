@@ -1,6 +1,6 @@
 # Metodologia de auditoria por escola
 
-O [Prompt Mestre](PROMPT_MESTRE.md) contém as diretrizes vigentes. O [estado atual](CURRENT_STAGE.md) aponta a tarefa a retomar. Use a ficha da escola como ligação entre originais, decisões, lançamentos e verificações.
+O [Prompt Mestre](PROMPT_MESTRE.md) contém as diretrizes vigentes. Use o [estado atual](CURRENT_STAGE.md) para localizar a rodada atribuída. A ficha da escola liga originais, decisões, lançamentos e verificações. O [registro de rodadas](missoes/REGISTRO_DE_RODADAS.md) identifica autoria, datas e escopo das conferências sucessivas.
 
 ## 1. Leia o RADAR e as pendências da unidade
 

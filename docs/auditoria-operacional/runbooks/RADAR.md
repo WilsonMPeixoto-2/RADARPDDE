@@ -22,6 +22,8 @@ Na rodada de outubro, o formulário observado abria um novo cadastro. A operaç�
 
 Acesso administrativo não equivale a identidade de operador. Não simular sessão, não contornar RLS, autoria ou atomicidade. Operação compatível exige escopo, versão, transação, consistência e autoria verdadeira. Omitir patch de bonificação integralmente; comparar campos, resultado, indicador de consolidação e histórico antes/depois. Verificar persistência em consulta independente. Se não houver interface autenticada, declarar verificação visual pendente. Consulte o [protocolo integral](../PROMPT_MESTRE_INTEGRAL.md).
 
-## Recuperação de acesso confirmada — 28/11/2026
+## Recuperação de acesso confirmada em setembro — 28/11/2026
 
 O perfil persistente de navegador Firecrawl `radar-pdde-operacional` conservou a sessão do Controlador após encerramento e reabertura. Verificar a sessão e o perfil efetivos antes de qualquer gravação; navegação direta para /escolas/{código} e seleção explícita da competência, pois reload pode restaurar outubro. Quando o modal permanecer aberto após salvar, consultar Supabase antes de reenviar; a persistência pode ter ocorrido mesmo sem fechamento do modal. Usar identificação canônica autenticada; preservar integralmente o estado consolidado, inclusive projeções automáticas de assessoria e patrimônio. Não guardar credenciais ou links de controle. [Resultados reais](../handoffs/REGULARIZACAO_LANCAMENTOS_SETEMBRO_2026-11-28.md).
+
+A recuperação foi comprovada pela conta pessoal (Plus) na rodada de setembro. Em outro contexto, confirme a sessão e o fluxo da operação específica. Para as saídas de outubro com despesa já cadastrada, confira o vínculo suportado com o registro existente antes de confirmar qualquer gravação. [Registro de rodadas](../missoes/REGISTRO_DE_RODADAS.md).
