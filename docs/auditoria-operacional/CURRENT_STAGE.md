@@ -15,7 +15,7 @@ Os checkpoints do [Básico de setembro](../continuity/auditoria-pdde-basico-2026
 
 ## Referências da posição atual
 
-- O Word publicável de outubro registra a cobertura das **27 escolas** e as exclusões de 29/11. A releitura dos lançamentos confirmou as três pendências manuais. O campo técnico de inventário conferido na ficha segue vinculado à pendência de documento assinado. [Word publicável](relatorios/PDDE_Qualidade_Outubro_2026_Resumo_Publicavel.docx)
+- O Word publicável de outubro registra a cobertura das **27 escolas** e as exclusões de 29/11. A releitura confirmou as três pendências manuais. Dois resultados técnicos ainda aguardam correção em itens que já têm pendência aberta. [Registro dos ajustes](handoffs/QUALIDADE_OUTUBRO_2026_BUSINESS_2026-11-28.md#resultado-técnico-de-documento-faltante-ou-incompleto-em-29112026) · [Word publicável](relatorios/PDDE_Qualidade_Outubro_2026_Resumo_Publicavel.docx)
 - A matriz cadastral preserva o retrato de **28/11 após 18h11**. Para acompanhamento das intervenções mais recentes, use o registro da respectiva rodada. [Matriz cadastral](missoes/MATRIZ_CADASTRAL_2026-11-28.md)
 - As posições anteriores deste quadro estão preservadas na [versão histórica de 28/11](https://github.com/WilsonMPeixoto-2/RADARPDDE/blob/358753f86ba8dcd1a11782d7926484b3461e29a3/docs/auditoria-operacional/CURRENT_STAGE.md). A [passagem entre agentes](handoffs/README.md) explica como registrar um próximo ato.
 
