@@ -1,0 +1,73 @@
+name: Preparar lockfile do lote de baixo risco (temporário)
+on:
+  push:
+    branches:
+      - chore/deps-low-risk-20261129
+    paths:
+      - .github/workflows/prepare-deps-low-risk-20261129.yml
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - name: Obter baseline
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Configurar Node 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+      - name: Gerar lockfile com npm, sem scripts de instalação
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          npm --version
+          test "$(node -p 'process.versions.node.split(".")[0]')" = 24
+          test "$(npm --version | cut -d. -f1)" = 11
+          npm install --package-lock-only --ignore-scripts --save-dev --save-exact --no-audit --no-fund @axe-core/playwright@4.14.1 @types/node@24.19.4 msw@3.0.8 dependency-cruiser@18.9.0 stylelint@18.1.0 stylelint-config-recommended@19.1.0
+          git diff --stat -- package.json package-lock.json
+          git diff -- package.json
+          mkdir -p "$RUNNER_TEMP/radar-deps"
+          cp package.json package-lock.json "$RUNNER_TEMP/radar-deps/"
+          git diff -- package.json package-lock.json > "$RUNNER_TEMP/radar-deps/npm.patch"
+          node --version > "$RUNNER_TEMP/radar-deps/node-version.txt"
+          npm --version > "$RUNNER_TEMP/radar-deps/npm-version.txt"
+      - name: Preservar artefatos gerados
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: radar-deps-low-risk-lockfile
+          path: ${{ runner.temp }}/radar-deps
+          if-no-files-found: error
+          retention-days: 7
+      - name: Instalação reproduzível
+        run: npm ci
+      - name: Validar grafo, CSS, rede simulada e tipos
+        run: |
+          npm run check:architecture
+          npm run lint:css
+          npm run test:network-failures
+          npm run typecheck:database
+      - name: Aplicar política de segurança vigente
+        shell: bash
+        run: |
+          mkdir -p dependency-health
+          set +e
+          npm audit --json > dependency-health/npm-audit.json
+          audit_exit=$?
+          set -e
+          printf '{"exitCode":%s}\n' "$audit_exit" > dependency-health/npm-audit-exit.json
+          npm run audit:exceljs-policy
+      - name: Preservar auditoria
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: radar-deps-low-risk-audit
+          path: dependency-health
+          if-no-files-found: warn
+          retention-days: 7
