@@ -16,7 +16,9 @@ Proteja a bonificação pela comparação antes e depois. Um método já usado c
 
 Use **Despesa a identificar** quando houver um débito no extrato e a documentação disponível naquele momento for insuficiente para identificar a despesa. Examine a nota, o boleto, o comprovante e os demais indícios que permitam reconhecer o bem, o serviço ou o fornecedor. Se a despesa já estiver identificada e faltar apenas determinar a ação integrada, registre a dúvida de classificação na análise e apure a ação.
 
-Quando a escola apresentar a documentação de uma saída efetivamente desconhecida, use **Identificar despesa** a partir da própria saída. O formulário permite registrar a despesa identificada no programa correspondente. Conte o débito uma única vez.
+No **PDDE Qualidade**, várias ações compartilham a conta. Por isso, **Despesa a identificar** fica fora das ações. Enquanto a despesa é desconhecida, falta fundamento para atribuí-la, por exemplo, à Educação Conectada. A indefinição da ação é consequência da falta de identificação da despesa. No **PDDE Básico**, o campo pode ficar dentro do próprio programa porque ele não tem essa subdivisão. O critério para usar o campo é o mesmo nos dois programas.
+
+Quando a escola apresentar os documentos de uma saída provisória do Qualidade, selecione a ação correspondente na própria saída, use **Identificar despesa**, confira os dados e confirme. A confirmação encerra a pendência de identificação e encaminha a despesa para análise na ação escolhida. A análise fiscal ocorre nessa etapa posterior. Conte o débito uma única vez.
 
 **Retificação da rodada de outubro.** O proprietário esclareceu que já havia documentação identificadora e que a dúvida era a ação específica. Os quatro provisórios foram classificados indevidamente. Na retomada, trate o erro de cadastro preservando as despesas válidas e as pendências fiscais independentes. Fica superado o pedido anterior de uma função para vincular esses provisórios a despesas existentes.
 
