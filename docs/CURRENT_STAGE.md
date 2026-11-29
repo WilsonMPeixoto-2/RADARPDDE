@@ -2,6 +2,10 @@
 
 # RADAR PDDE — estado atual e continuidade verificável
 
+## Manutenção independente de dependências — 29/11/2026
+
+Autorizada pelo proprietário: seis dependências de desenvolvimento de baixo risco e dois componentes de CI. A preparação por GitHub Actions ([run 46300310637](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/46300310637)) passou na instalação, arquitetura, CSS, MSW, tipos e política de segurança; blobs gerados conferidos. [Registro de manutenção e continuidade](audits/2026-11-29-low-risk-dependency-refresh.md). Candidata em `chore/deps-low-risk-20261129`; homologação completa e integração pendentes. Não reabrir T0–T6 nem alterar operações institucionais, Supabase ou dados de Production.
+
 ## Etapa vigente — ciclo T0–T6 encerrado
 
 **Encerramento vigente — 26/11/2026 (D025):** ciclo T0–T6 encerrado no escopo entregue e publicado, com aceite visual expresso do proprietário. Marco funcional `8e9033b2`, 17/17 workflows finais do #577, 28/28 jornadas autenticadas e manifesto Production confirmado. A consolidação não certifica todas as jornadas históricas, pranchas ausentes ou combinações de perfil/viewport. Não reabrir T0–T6 automaticamente. #570 é regularização institucional separada; D024 exige planejamento específico e aprovação antes de evolução agêntica. Nenhuma nova autorização de escrita ou desenvolvimento. [Decisão e termo de encerramento](continuity/prontuario-t0-t6/D025_ENCERRAMENTO_T0_T6.md). Próximo ato: aguardar definição expressa da nova etapa; não iniciar a lista histórica abaixo.
