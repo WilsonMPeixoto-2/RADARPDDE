@@ -49,3 +49,7 @@ O índice deve relacionar cada ficha/relatório à rodada, ao executor documenta
 ## República do Líbano — 28/11/2026, 23h01
 
 [Ficha individualizada de setembro](QUALIDADE_SETEMBRO_2026_REPUBLICA_LIBANO_2026-11-28.md) — conciliação, desconto de pontualidade, pesquisa posterior à aquisição, demonstrativo não preenchido e intervenções confirmadas.
+
+## Rodada Plus — 28/11/2026, 23h16
+
+[Andrade Neves, Eneyda e São João Batista](QUALIDADE_SETEMBRO_2026_RODADA_2026-11-28_2316.md) — fatura regular, documento de mês errado, devolução provável e gravações confirmadas.

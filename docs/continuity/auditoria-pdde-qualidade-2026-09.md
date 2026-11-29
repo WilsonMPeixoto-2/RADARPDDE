@@ -137,3 +137,7 @@ A auditoria deve ser crítica, contextual, interpretativa e baseada no conjunto 
 ## Rodada Plus — 28/11/2026, 23h01
 
 [Ficha República do Líbano](../auditoria-operacional/relatorios/QUALIDADE_SETEMBRO_2026_REPUBLICA_LIBANO_2026-11-28.md): três vínculos R$ 4.189,90, três pendências fiscais, três avaliações técnicas confirmadas. Desconto de pontualidade não é irregularidade. Bonificação intacta. Quatro movimentos R$ 2.726,99 abertos; próxima Andrade Neves setembro, não outubro. Completar cobertura documental/patrimonial.
+
+## Rodada Plus — 28/11/2026, 23h16
+
+[Registro individualizado](../auditoria-operacional/relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-28_2316.md). Andrade Neves: boleto R$ 167,00 identificado/correto. Eneyda: pendência existente confirmada e patrimonial correto. São João: atualização da pendência de possível devolução, sem duplicar NF 127 Básico. Três movimentos atuais abertos R$ 2.559,99 e um legado R$ 160,00. Retomar cobertura na ordem de setembro, Jorge de Gouveia e demais unidades. Sem mudança de bonificação ou escopo.

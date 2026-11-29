@@ -29,6 +29,8 @@ Horários de Brasília. O horário de cada linha é o do ato descrito. O commit 
 
 | 28/11/2026, até 23h01 | ChatGPT pessoal (Plus) | Setembro. República do Líbano: três vínculos, três análises fiscais, três pendências, três avaliações técnicas confirmadas. Quatro movimentos em aberto. | [Ficha individualizada](../relatorios/QUALIDADE_SETEMBRO_2026_REPUBLICA_LIBANO_2026-11-28.md) |
 
+| 28/11/2026, 23h11–23h16 | ChatGPT pessoal (Plus) | Setembro: Andrade Neves, Eneyda e São João. Um vínculo correto, uma conferência patrimonial e uma observação atualizada, confirmados no RADAR. Três movimentos atuais abertos, um legado separado. | [Registro da rodada](../relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-28_2316.md) |
+
 ## O que registrar a cada avanço
 
 - Rodada, escopo efetivamente conferido e executor da análise. Quando outra conta gravar ou verificar, registre o executor de cada ato.
