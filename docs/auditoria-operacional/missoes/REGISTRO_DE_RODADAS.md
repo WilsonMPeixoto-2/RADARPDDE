@@ -8,6 +8,7 @@ Use o [estado atual](../CURRENT_STAGE.md) para retomar sua missão e este regist
 | --- | --- | --- | --- | --- |
 | `qualidade-2026-10-business-01` | PDDE Qualidade · outubro de 2026 · 27 unidades em seis grupos | ChatGPT Business | Análise operacional em sequência por escola | [Checkpoint de outubro](../../continuity/auditoria-pdde-qualidade-2026-10-por-unidade.md) |
 | `qualidade-2026-09-plus-01` | PDDE Qualidade · setembro de 2026 · mesmas 27 unidades | ChatGPT pessoal (Plus) | Análise operacional e regularização da fila de setembro | [Checkpoint de setembro](../../continuity/auditoria-pdde-qualidade-2026-09.md) · [Última regularização](../handoffs/REGULARIZACAO_LANCAMENTOS_SETEMBRO_2026-11-28.md) |
+| `basico-2026-11-plus-01` | PDDE Básico · novembro de 2026 · Grupo 1 (5 unidades) | ChatGPT pessoal (Plus), novo chat | Conferência documental inicial, sem encerramento do mês | [Checkpoint](../relatorios/BASICO_NOVEMBRO_2026_GRUPO_1_2026-11-29.md) |
 
 Escopos confirmados pelo proprietário em 28/11/2026. A sequência numérica distingue rodadas do mesmo executor, programa e competência. Nas referências anteriores, atribua autoria somente quando ela estiver identificada na conversa ou na documentação da execução. Use **autoria não confirmada** quando a única indicação for a conta que publicou o commit.
 
@@ -34,6 +35,8 @@ Horários de Brasília. O horário de cada linha é o do ato descrito. O commit 
 | 29/11/2026, 00h09–00h22 | ChatGPT pessoal (Plus) | Setembro: complemento grupos 4–6; quatro despesas, duas novas saídas abertas, cinco pendências, um bem e nove avaliações confirmadas; cinco saídas abertas no total. | [Registro da rodada](../relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-29_0022.md) |
 
 | 29/11/2026, até 02h56 | ChatGPT pessoal (Plus) | Setembro: onze avaliações em sete escolas e uma pendência de assessoria confirmadas; oito avaliações remanescentes em cinco escolas. | [Registro da rodada](../relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-29_0256.md) |
+
+| 29/11/2026, manhã | ChatGPT pessoal (Plus), novo chat | Básico novembro, grupo 1: cinco demonstrativos, quatro extratos parciais, 36 pendências anteriores; nenhuma gravação operacional nesta passagem. | [Registro](../relatorios/BASICO_NOVEMBRO_2026_GRUPO_1_2026-11-29.md) |
 
 ## O que registrar a cada avanço
 
