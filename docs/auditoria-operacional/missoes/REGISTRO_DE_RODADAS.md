@@ -33,6 +33,8 @@ Horários de Brasília. O horário de cada linha é o do ato descrito. O commit 
 
 | 29/11/2026, 00h09–00h22 | ChatGPT pessoal (Plus) | Setembro: complemento grupos 4–6; quatro despesas, duas novas saídas abertas, cinco pendências, um bem e nove avaliações confirmadas; cinco saídas abertas no total. | [Registro da rodada](../relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-29_0022.md) |
 
+| 29/11/2026, até 02h56 | ChatGPT pessoal (Plus) | Setembro: onze avaliações em sete escolas e uma pendência de assessoria confirmadas; oito avaliações remanescentes em cinco escolas. | [Registro da rodada](../relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-29_0256.md) |
+
 ## O que registrar a cada avanço
 
 - Rodada, escopo efetivamente conferido e executor da análise. Quando outra conta gravar ou verificar, registre o executor de cada ato.

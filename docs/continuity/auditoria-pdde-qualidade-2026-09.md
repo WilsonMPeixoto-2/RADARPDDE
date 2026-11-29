@@ -147,3 +147,7 @@ A auditoria deve ser crítica, contextual, interpretativa e baseada no conjunto 
 ## Rodada Plus — 29/11/2026, 00h22
 
 [Registro individualizado](../auditoria-operacional/relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-29_0022.md). Quatro despesas R$ 6.788,34, duas saídas novas R$ 960,00, cinco pendências, um bem e nove avaliações mensais confirmadas. Bonificação preservada. Cinco saídas abertas R$ 3.519,99; 19 avaliações com campos Não analisado. Retomar lacunas de cobertura, primeiro David Perez. Não declarar auditoria encerrada nem assumir outubro.
+
+## Rodada Plus — 29/11/2026, 02h56
+
+[Registro individualizado](../auditoria-operacional/relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-29_0256.md). Onze avaliações de sete escolas, uma análise individual de assessoria e uma pendência confirmadas. Bonificação intacta. 50/58 avaliações sem campos Não analisado; oito em cinco escolas dependem de evidência complementar. Cinco saídas abertas R$ 3.519,99 e um legado já com pendência. Retomar matriz final de cobertura e reconciliação de lacunas, não outra competência por inferência.

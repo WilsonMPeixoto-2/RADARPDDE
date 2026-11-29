@@ -1,0 +1,26 @@
+# Qualidade setembro/2026 — fechamento de lacunas em lote
+
+**Rodada:** qualidade-2026-09-plus-01. **Executor documental:** ChatGPT pessoal (Plus). Continuação da primeira conferência, 29/11/2026 (Brasília). Releitura no Supabase de produção às 02h56min40s. Não constitui segunda auditoria nem transferência de outubro/Business.
+
+Estratégia de aceleração autorizada pelo proprietário: agrupar consultas por escola, abrir originais que sustentem as lacunas, gravar operações independentes em transação com controle de versão, ausência de duplicidade e comparação dos campos protegidos. Não reexaminar sistematicamente originais já validados nem aprovar campos apenas para zerar contadores. 
+
+| Escola | Ação | Evidência de setembro | Alteração confirmada |
+| --- | --- | --- | --- |
+| Alfredo Gomes 04.31.004 | Conectada | 09 EXTRATO CC 2205-5.pdf p.1: único débito CASTRUM R$ 129,99 em 14/09, boleto 311444 já correto | Assessoria e patrimônio Corretos; v23→24 |
+| Embaixador Barros Hurtado 04.31.007 | Conectada | 09 EXTRATO CC 01986-0.pdf p.1: boleto R$ 99,99 em 14/09, crédito R$ 2,22 reaplicado, nenhum bem permanente | Patrimônio Correto; v10→11 |
+| Odilon Braga 04.31.008 | Conectada e PROEC | 09 EXTRATO CC 1987-9.pdf p.1: boleto R$ 109,90 em 08/09, serviço R$ 2.500,00 em 21/09, dois ressarcimentos R$ 4,55 reaplicados | Patrimônio Correto nas duas ações, v9→10 e v12→13 |
+| Roraima 04.31.009 | Conectada, PROEC, Adolescências | Extrato conta corrente - Setembro.pdf p.1, conta Qualidade 712-9, mês integral, saldo inicial e final zero, sem pagamentos | Fiscal, assessoria e patrimônio Corretos por ausência de despesa identificada no extrato; três versões 1→2; pendências de investimento preservadas |
+| Montese 04.31.013 | Conectada | extrato - qualidade - 09.pdf p.1, emitido 18/11, sem movimentação de setembro | Fiscal, assessoria e patrimônio Corretos por ausência de despesa; v1→2; pendências investimento/BB Ágil preservadas |
+| São João Batista 04.31.006 | Conectada e PROEC | 09 Extrato CC 2214-4.pdf p.1, seis despesas já cadastradas; bens permanentes de R$ 370,50 e R$ 780 pertencem a Leitura e Adolescências, três serviços de R$ 1.000 no PROEC, boleto R$ 109,90 Conectada. R$ 400 em aberto refere-se a provável devolução de serviço de inspeção | Patrimônio Correto nas duas ações v10→11 e v12→13; pendências de patrimônio das outras ações e saída R$ 400 preservadas |
+| Cruzada São Sebastião 04.31.016 | Conectada | Extrato setembro 2026 conta 2213-6.pdf p.1: boleto R$ 115 e recarga de extintores R$ 750; EXTINTEC MESCLADO.pdf pp.1–4, nota, atesto, CNPJ e Pix; consulta à assessoria não localizada nas pastas examinadas de comprovantes Básico/Qualidade | Patrimônio Correto, assessoria Incorreto; v11→12. NFS-e 168 nota-7e8d7bb3-c9eb-4213-8fd9-42c6b5ae5391, assessoria Não analisado→Incorreto v1→2; pend-66d595fa-6627-443e-a83e-aa73bc4f67bf aberta e confirmada, solicita consulta e resposta. Pendência de destinação do recurso mantida. |
+
+Onze avaliações mensais, 19 campos técnicos, uma análise individual de assessoria e uma pendência nova confirmados. As decisões de não aplicabilidade técnica não alteram a bonificação; os hashes protegidos de todas as sete escolas permanecem iguais. Gravação direta no Supabase, releitura independente; não realizada inspeção visual posterior de todas as telas. Não alterar patrimônio de outra ação, Básico, outubro, código, perfis ou arquivos do SharePoint.
+
+## Remanescentes verificados
+58 avaliações do recorte: 50 sem campos Não analisado; 8 avaliações em cinco escolas com campos ainda sem conclusão. O número é indicador cadastral, não prova de cobertura documental integral.
+- David Perez 04.31.002 (Conectada) e Raul Pederneiras 04.31.011 (Conectada, Adolescências): ausência de extratos CC/INV e termos, já objeto de pendências. Listagens compartilhadas de CC continuam vazias. Não inferir inexistência de despesa, assessoria ou patrimônio.
+- Barbosa Lima Sobrinho 04.31.602 (Conectada): pastas internas CC/INV/BB Ágil vazias, pasta compartilhada não localizada, três pendências existentes confirmadas na rodada 00h22.
+- Lafayette 04.31.014 (Adolescências): original da NF 156 R$ 2.000 não localizado, movimento aberto e observado; fiscal/patrimonial sem conclusão.
+- Graciliano 04.31.502 (Conectada, PROEC, Adolescências): duas saídas sem original R$ 800 e R$ 160, NF 270 com classificação de itens a confirmar. Não encerrar análise patrimonial nem presumir inexistência de aquisição permanente.
+Total: 78 abertas no módulo, 8 resolvidas, 7 canceladas; 5 saídas abertas R$ 3.519,99, mais 1 legado Eneyda R$ 160 já com pendência fiscal. Não duplicar passivos. 52 despesas registradas; nenhuma nova despesa nesta rodada.
+Próximo ato: matriz final de cobertura por escola/ação e evidência, distinguir pendências que aguardam a escola das análises ainda executáveis pelo auditor. Conferir se outras conclusões anteriores carecem de registro ou se há débitos não cadastrados, sem refazer fichas já confirmadas; concluir a primeira conferência quando os casos elegíveis estiverem tratados. Não iniciar outra competência por inferência: novembro é próximo objetivo mencionado pelo proprietário, ainda sem atribuição específica de programa/recorte.
