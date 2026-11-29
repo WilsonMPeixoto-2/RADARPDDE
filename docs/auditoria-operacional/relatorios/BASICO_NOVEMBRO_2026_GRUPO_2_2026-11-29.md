@@ -14,3 +14,7 @@ Rodada `basico-2026-11-plus-02`, ChatGPT pessoal (Plus). Em 29/11/2026 o proprie
 | 16 | 04.31.018 — E.M. República do Líbano |
 
 Leitura inicial de produção em 29/11: oito vínculos Básico, zero avaliações, despesas, bens vinculados ou pendências de novembro no grupo. Há 66 pendências anteriores abertas (6 de agosto, 24 de setembro e 36 de outubro). Foram localizados os oito demonstrativos escolares. Competência em curso até 30/11. Próximo ato: confrontar os arquivos originais e conferir cada despesa também nas competências vizinhas antes de gravar. Nenhuma alteração escolar nesta leitura.
+
+## Transferência expressa pelo proprietário — 29/11/2026
+
+O primeiro chat Plus assume a continuidade do grupo 2, em razão da indisponibilidade de cota do segundo chat. Mantém-se o ID da rodada original `basico-2026-11-plus-02`; a autoria inicial é do segundo chat, e a complementação é do primeiro. Na releitura inicial da transferência: Raul Pederneiras já possuía avaliação e duas despesas (NF 18821, R$ 3.695,00; NF 18888, R$ 107,05), ambas ainda sem análise fiscal e sem pendências. As outras sete unidades não tinham avaliação nem despesa de novembro. Nenhuma pendência de novembro nas oito. Preservar as despesas existentes e avaliar os documentos. A transferência não é segunda auditoria independente.
