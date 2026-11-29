@@ -18,7 +18,7 @@ A análise e a gravação foram executadas pela ChatGPT Business. A partir das 2
 
 A releitura de 28/11/2026 confrontou as **27 fichas** com o RADAR. A análise documental está concluída nas **27 escolas**. A busca e a conferência do material disponível foram realizadas, e as faltas verificadas têm pendência registrada. Em **25 escolas**, a situação apurada já está registrada. Nas outras **duas**, os documentos foram analisados e restam quatro vínculos com despesas já cadastradas. A escola regulariza a pendência quando apresentar ou corrigir a documentação.
 
-Quatro saídas já conciliadas ainda exigem vínculo com despesas existentes. A sessão do RADAR abriu um formulário de cadastro sem opção de selecionar uma despesa existente. A fila permanece aberta. Antes de confirmar uma identificação, verifique se a operação reutiliza o cadastro e preserva o histórico.
+Quatro saídas já conciliadas ainda aguardam vínculo com despesas já cadastradas. Em 28/11/2026, a interface autenticada e o comando em produção foram conferidos. A tela abre um cadastro e o sistema recusa a associação da saída a um registro existente. Os documentos de identificação já constam da observação na fila. As pendências fiscais correspondem a outras correções. A conferência foi de leitura e os quatro vínculos continuam em aberto. [Procedimento do RADAR](../runbooks/RADAR.md#saída-sem-ação-definida).
 
 ## Aprendizados das últimas fichas
 

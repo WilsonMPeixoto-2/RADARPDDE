@@ -16,7 +16,9 @@ Proteja a bonificação pela comparação antes e depois. Um método já usado c
 
 No Qualidade, o campo de saídas sem ação definida guarda pendências de identificação. Conte o débito uma vez, inclusive se houver uma despesa já cadastrada com os mesmos dados. Para identificar ou vincular uma saída, confirme a conta, a ação, a despesa, a data, o valor e a operação usada pelo sistema.
 
-Na rodada de outubro, o formulário observado abria um novo cadastro. A operação `identify_quality_provisional_movement` exigia uma sessão com identidade de operador. A tentativa pelo conector administrativo retornou ausência dessa identidade e foi revertida. A retomada depende do fluxo autenticado apropriado para relacionar a saída à despesa existente. Registre quais vínculos permanecem por concluir.
+Em 28/11/2026, a conferência no RADAR e no Supabase de produção confirmou que **Identificar despesa** abre um formulário de cadastro. O comando `identify_quality_provisional_movement` recusa o identificador de uma despesa já cadastrada e exige um novo documento fiscal para dar baixa. A mensagem do formulário promete um vínculo sem esclarecer essa exigência. [Regra do comando](../../../supabase/migrations/20261024120000_quality_provisional_movements.sql#L152-L157).
+
+Para uma saída com despesa já cadastrada, a baixa depende de um fluxo que vincule o cadastro existente. As pendências de correção fiscal têm tramitação própria, conforme os documentos examinados. Registre quais vínculos ainda precisam ser concluídos e preserve o histórico dos dois registros.
 
 ## Autoria e integridade
 
