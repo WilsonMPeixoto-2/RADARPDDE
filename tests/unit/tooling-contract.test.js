@@ -34,7 +34,7 @@ test('mantém o renderer institucional interno e fixa ExcelJS somente para o pro
     assert.match(prettierIgnore, /^vendor\/$/m);
     assert.equal(packageJson.devDependencies.eslint, '10.15.0');
     assert.equal(packageJson.devDependencies.knip, '6.45.1');
-    assert.equal(packageJson.devDependencies['dependency-cruiser'], '18.8.0');
+    assert.equal(packageJson.devDependencies['dependency-cruiser'], '18.9.0');
     assert.equal(packageJson.devDependencies['eslint-plugin-no-unsanitized'], '4.1.5');
     assert.equal(packageJson.devDependencies['eslint-plugin-playwright'], '2.12.2');
     assert.equal(packageJson.devDependencies.lighthouse, '13.6.0');
@@ -263,8 +263,8 @@ test('tooling A/B fixa ambiente, qualidade CSS, revisão de dependências e regr
     const visualConfig = read('playwright.visual.config.js');
 
     assert.equal(packageJson.devDependencies['@supabase/supabase-js'], '2.119.0');
-    assert.equal(packageJson.devDependencies.stylelint, '18.0.0');
-    assert.equal(packageJson.devDependencies['stylelint-config-recommended'], '19.0.0');
+    assert.equal(packageJson.devDependencies.stylelint, '18.1.0');
+    assert.equal(packageJson.devDependencies['stylelint-config-recommended'], '19.1.0');
     assert.equal(packageJson.scripts['lint:css'], 'stylelint "styles.css" "src/styles/**/*.css"');
     assert.match(packageJson.scripts['test:readiness'], /lint:css/);
     assert.equal(packageJson.scripts['test:visual'], 'playwright test --config=playwright.visual.config.js');
