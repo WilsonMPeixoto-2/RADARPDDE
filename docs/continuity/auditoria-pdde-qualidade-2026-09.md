@@ -122,3 +122,7 @@ A auditoria deve ser crítica, contextual, interpretativa e baseada no conjunto 
 ## Rodada Joseph Bloch — 28/11/2026, 20h53
 
 [Relatório individualizado](../auditoria-operacional/relatorios/QUALIDADE_SETEMBRO_2026_JOSEPH_BLOCH_2026-11-28.md). Dois débitos conciliados documentalmente, recomposição de encargos R$ 5,15 comprovada, NF-e 32 mista (capital R$ 548,32, custeio R$ 400). Uma pendência patrimonial aberta e avaliação técnica atualizada, verificadas; bonificação intacta. Vínculos ainda bloqueados pela ausência de sessão autenticada. Próxima Cardeal Câmara.
+
+## Prioridade superveniente — 28/11/2026, após 21h05
+
+[Regularização dos dez vínculos ainda abertos](../auditoria-operacional/handoffs/REGULARIZACAO_LANCAMENTOS_SETEMBRO_2026-11-28.md). Proprietário exige gravação efetiva no RADAR como resultado primário. Priorizar acesso e lançamento antes de acumular novos bloqueios. NFS-e 222 e 12 Lafayette: observações, sem pendência pelos achados de datas e soma; NF 156 original não localizado. Três registros em histórico institucional confirmados, mas vínculo definitivo não concluído.

@@ -22,3 +22,8 @@ Por solicitação do proprietário, incorporados protocolo integral v2.2 public�
 A tentativa de criação de subpasta de trabalho recebeu 403; nenhuma pasta foi criada. Não repetir sem confirmação.
 
 **Memória individualizada:** preservar por escola, programa/ação, competência, despesa e ocorrência a evidência, a análise, a decisão, a intervenção, a verificação e o próximo ato. Publicar no GitHub os registros individualizados aptos à divulgação, não somente totais. Não publicar credenciais, dados pessoais/bancários sensíveis, documentos originais de acesso restrito ou informações cuja divulgação não seja autorizada. Manter evidências integrais em destino autorizado, com referência e acesso comprovado; consultar o proprietário se houver dúvida de publicidade. Não confundir individualização com exposição de dados sensíveis.
+
+## Decisões supervenientes — 28/11/2026
+
+1. RADAR é o resultado primário: relatório, GitHub e histórico não substituem registros operacionais. Informar com destaque qualquer bloqueio; priorizar sua solução e não acumular lançamentos apenas documentais. Verificar no banco e, quando possível, na interface. Manter mecanismo de acesso persistente e seguro, sem salvar senha/token/cookie em texto ou memória. Não simular identidade ou contornar as regras do sistema; autorização para operar não implica alterar contas, permissões ou engenharia.
+2. Lafayette, setembro, NFS-e 222: divergência de datas/atesto; NFS-e 12: totalização das oficinas. Por orientação do proprietário, não criar pendência por esses achados. Registrar como observações. NF-e 156: documento original não localizado, distinguir de erro no conteúdo ou omissão comprovada. [Fila e evidências](handoffs/REGULARIZACAO_LANCAMENTOS_SETEMBRO_2026-11-28.md).

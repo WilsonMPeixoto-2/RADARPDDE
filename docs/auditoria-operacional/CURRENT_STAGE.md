@@ -30,3 +30,7 @@ Frente Plus: [rodada Armando Fajardo e Lafayette](relatorios/QUALIDADE_SETEMBRO_
 ## Atualização Qualidade setembro — 28/11/2026, 20h53
 
 Frente Plus: [Joseph Bloch](relatorios/QUALIDADE_SETEMBRO_2026_JOSEPH_BLOCH_2026-11-28.md). Dois débitos (R$ 1.203,46) identificados documentalmente; recomposição de encargos comprovada. Uma nova pendência patrimonial e uma atualização técnica confirmadas; nenhuma alteração da bonificação. Agora 64 abertas no módulo, 8 resolvidas, 7 canceladas, 20 A identificar (R$ 19.895,32). Próxima da fila: 04.31.017 Cardeal Câmara (grupo 3, posição 15), cinco movimentos. Revalidar fila; não repetir intervenções confirmadas. Vínculos canônicos de Armando/Lafayette/Joseph ainda dependem de sessão autenticada.
+
+## Prioridade superveniente — 28/11/2026, após 21h05
+
+**Frente Plus: regularização dos lançamentos impedidos antes de avançar a fila.** [Handoff de identificação](handoffs/REGULARIZACAO_LANCAMENTOS_SETEMBRO_2026-11-28.md): dez movimentos de Armando, Lafayette e Joseph, R$ 8.638,43, nove com originais localizados e um NF 156 ainda sem original. Proprietário orientou não criar pendência pelos achados formais das NFS-e 222/12 Lafayette. Três observações já persistidas no histórico institucional; não equivalem à identificação. Retomar Cardeal Câmara após solução operacional, ou somente tarefas independentes que possam ser integralmente gravadas sem ampliar o passivo de identificação. Não apresentar bloqueio como conclusão. Nenhuma alteração de bonificação.
