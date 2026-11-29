@@ -1,5 +1,7 @@
 # E.M. Joseph Bloch — 04.31.015 — Qualidade setembro/2026
 
+**Rodada:** `qualidade-2026-09-plus-01` · **Executor documental:** ChatGPT pessoal (Plus) · **Primeira conferência, complementação de 28/11/2026, 20h53 (Brasília).** Fotografia histórica; consultar a [regularização posterior](../handoffs/REGULARIZACAO_LANCAMENTOS_SETEMBRO_2026-11-28.md) para os vínculos e a pendência fiscal posteriormente confirmados.
+
 Rodada Plus, 28/11/2026, 20h53 (Brasília). [Rodada anterior](QUALIDADE_SETEMBRO_2026_RODADA_2026-11-28_1915.md). Uma ação vigente no recorte: CONECTADA. Auditoria parcial, com intervenção patrimonial confirmada, identificação de dois débitos documentalmente fundamentada e vínculo no sistema ainda bloqueado por ausência de sessão de operador. Não declarar conclusão integral.
 
 ## Conciliação financeira e evidências

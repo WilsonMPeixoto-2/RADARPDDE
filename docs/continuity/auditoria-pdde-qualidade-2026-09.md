@@ -1,5 +1,7 @@
 # PDDE Qualidade — setembro de 2026
 
+**Continuidade histórica de setembro; rodada atual pessoal/Plus `qualidade-2026-09-plus-01`.** As etapas anteriores preservam as autorizações e limitações da época; atribua autoria histórica somente quando comprovada. A [posição vigente da rodada](../auditoria-operacional/CURRENT_STAGE.md) e a [regularização](../auditoria-operacional/handoffs/REGULARIZACAO_LANCAMENTOS_SETEMBRO_2026-11-28.md) prevalecem quanto ao próximo ato e à situação dos vínculos. Não reativar limitações superadas de somente leitura.
+
 ## Continuidade operacional · 27/11/2026
 
 Escopo: as mesmas 27 unidades da lista do relatório de setembro do PDDE Básico. Concluir setembro antes de outubro. Entregáveis finais: dois arquivos Word DOCX convencionais, individualizados por unidade e ação integrada. Trabalhar em grupos de cinco e conferir a persistência dos lançamentos antes de fechar cada grupo.

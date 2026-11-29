@@ -1,5 +1,7 @@
 # Prioridade operacional — regularizar identificação e registro no RADAR
 
+**Rodada:** `qualidade-2026-09-plus-01` · **Executor documental:** ChatGPT pessoal (Plus) · **Escopo:** Qualidade de setembro, 27 unidades; fila de Armando, Lafayette e Joseph. **Natureza:** complementação/regularização da primeira rodada, 28/11/2026, Brasília. A seção final registra a solução efetivamente executada e prevalece sobre a fila e o impedimento históricos abaixo. A proposta histórica de identidade própria não foi aprovada; não criar perfil, mudar autenticação ou alterar o fluxo habitual. [Registro de rodadas](../missoes/REGISTRO_DE_RODADAS.md).
+
 Decisão do proprietário em 28/11/2026: o RADAR é o produto oficial. Relatórios, GitHub, memória e histórico administrativo não substituem lançamento e situação técnica no módulo operacional. Evidenciar separadamente análise documental, gravação persistida, vinculação definitiva e verificação visual. Não avançar acumulando identificações bloqueadas como se estivessem concluídas. Priorizar recuperação do acesso e execução dos vínculos pendentes.
 
 ## Fila confirmada no Supabase após 21h05 (Brasília)

@@ -1,5 +1,7 @@
 # Auditoria PDDE Qualidade outubro 2026 — rodada de 28/11/2026
 
+**Rodada de referência:** `qualidade-2026-10-business-01` · **Executor documental:** ChatGPT Business (atribuição registrada no índice de rodadas) · **Data:** 28/11/2026. Fotografia dos primeiros grupos e intervenções; consultar o [checkpoint atual próprio de outubro](auditoria-pdde-qualidade-2026-10-por-unidade.md). Não usar como fila da conta Plus.
+
 Escopo do lote em andamento: 27 unidades, em seis grupos (5+5+5+5+5+2). Word convencional como apoio e memória. A restrição inicial de escrita foi expressamente revogada pelo proprietário nesta conversa: estão autorizados lançamentos e correções institucionais comprovados. Não foram autorizadas mudanças de código ou regras. Consultar `auditoria-agentica-diretrizes-2026-11-28.md` para a decisão superveniente. Esta rodada sucede o relatório cadastral de 27/11; não pressupõe sua correção documental.
 
 ## Objetivo operacional atualizado

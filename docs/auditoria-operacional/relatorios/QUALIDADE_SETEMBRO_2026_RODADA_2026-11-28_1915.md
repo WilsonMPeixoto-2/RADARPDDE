@@ -1,5 +1,7 @@
 # Qualidade setembro/2026 — rodada de 28/11/2026, 19h07–19h15 (Brasília)
 
+**Rodada:** `qualidade-2026-09-plus-01` · **Executor documental:** ChatGPT pessoal (Plus) · **Primeira conferência, complementação de 28/11/2026, 19h07–19h15 (Brasília).** Fotografia de análise/intervenções daquela hora; a [regularização posterior](../handoffs/REGULARIZACAO_LANCAMENTOS_SETEMBRO_2026-11-28.md) atualiza o estado dos vínculos, sem apagar esta evidência.
+
 Frente Plus. Escopo preservado: 27 unidades da XXXI RA, somente setembro/2026. Este é um checkpoint cumulativo de progresso, não conclusão das 27 auditorias. Consultar [protocolo](../PROMPT_MESTRE_INTEGRAL.md), [matriz de cobertura](../missoes/MATRIZ_MODELO.md) e [estado atual](../CURRENT_STAGE.md). Nenhuma intervenção na engenharia, SharePoint ou bonificação.
 
 ## E.M. Armando Fajardo — 04.31.010

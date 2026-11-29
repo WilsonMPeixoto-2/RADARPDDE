@@ -46,3 +46,7 @@ Consolide por ação e escola, revise as fichas contra os dados estruturados e a
 ## Controles complementares
 
 Use o [protocolo integral](PROMPT_MESTRE_INTEGRAL.md) para pesquisa de preços, tributos, documentos comuns, patrimônio e encerramento. Registre cobertura no [modelo de matriz](missoes/MATRIZ_MODELO.md). Não confundir cadastro com evidência documental, nem somar débito a identificar à despesa correspondente sem conciliação. O [caderno histórico](aprendizados/CADERNO_2026-11-28.md) reúne lições e fontes. A memória deve preservar a análise individualizada, e a autorização de armazenamento em ambiente compartilhado deve observar as [decisões vigentes](DECISION_LOG.md).
+
+## Revisão crítica das contribuições anteriores
+
+Antes de aproveitar uma ficha, confira se as fontes sustentam a conclusão e se a decisão ainda é vigente. Compare com o RADAR, considere regularizações posteriores e diferencie erro do auditor, divergência da escola e limitação da ferramenta. Documente a avaliação, inclusive quando confirmar a conclusão anterior. Uma segunda conferência autorizada usa originais e a cobertura própria, registra concordâncias e divergências por ocorrência e não apaga a conclusão inicial. Para o roteiro de autoria e datas, consulte o [controle de rodadas](missoes/REGISTRO_DE_RODADAS.md).

@@ -23,4 +23,4 @@ Guia de continuidade do RADAR PDDE. Complementa a decisão [D024](prontuario-t0-
 
 ## Checkpoint e aprendizado
 
-A ficha individual mantém as evidências, as alterações confirmadas e a etapa necessária para a retomada. Atualize o [checkpoint da rodada](auditoria-pdde-qualidade-2026-10-por-unidade.md) ao fechar cada grupo. A memória de trabalho tem o nome `RADAR_PDDE2_Memoria_da_Auditoria_Documental.md` e acompanha as fichas de trabalho. Ali estão as dificuldades técnicas e os aprendizados das conferências realizadas.
+A ficha individual mantém as evidências, as alterações confirmadas e a etapa necessária para a retomada. Atualize o [checkpoint da rodada atribuída](../auditoria-operacional/CURRENT_STAGE.md) ao fechar cada grupo. A memória original está neste repositório em [metodologia-auditoria-documental-radar-pdde.md](metodologia-auditoria-documental-radar-pdde.md), com continuidade nos [aprendizados](../auditoria-operacional/aprendizados/README.md). Ali estão as dificuldades técnicas e os aprendizados das conferências realizadas.

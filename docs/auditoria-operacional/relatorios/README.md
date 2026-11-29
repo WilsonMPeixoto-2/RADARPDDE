@@ -36,3 +36,7 @@ Os dois DOCX de origem continuam na Biblioteca. Estas edições Markdown preserv
 ## Joseph Bloch — 28/11/2026, 20h53
 
 [Relatório individualizado de setembro](QUALIDADE_SETEMBRO_2026_JOSEPH_BLOCH_2026-11-28.md). Conciliação, recomposição comprovada, nota mista, pesquisa de preços, intervenção patrimonial e próximos atos.
+
+## Identificação da versão e qualidade
+
+O índice deve relacionar cada ficha/relatório à rodada, ao executor documental, ao escopo e à data real de cobertura. Em segunda conferência, manter relatório distinto e referência fixa à versão anterior; não trocar o Word inicial pela revisão. Releitura cadastral e análise da memória não contam como segunda auditoria documental. O resumo publicável Business de 17h18 é fotografia histórica e não contém automaticamente os avanços posteriores. A disponibilidade do relatório integral deve ser comprovada, não presumida pelo nome. A [regularização de setembro](../handoffs/REGULARIZACAO_LANCAMENTOS_SETEMBRO_2026-11-28.md) prevalece quanto à situação dos nove vínculos sobre os relatórios anteriores; estes preservam a análise e evidência da sua data.

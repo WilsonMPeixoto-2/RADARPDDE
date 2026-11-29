@@ -1,5 +1,7 @@
 # Checkpoint individualizado — Qualidade setembro/2026
 
+**Rodada de referência:** `qualidade-2026-09-plus-01` · **Executor documental:** ChatGPT pessoal (Plus) · **Data:** 28/11/2026 (horário inicial não confirmado neste arquivo). Fotografia anterior às rodadas de 19h07, 20h53 e à [regularização dos nove vínculos](../handoffs/REGULARIZACAO_LANCAMENTOS_SETEMBRO_2026-11-28.md). Não usar como fila vigente.
+
 Memória derivada de `PDDE_Qualidade_Setembro_2026_Checkpoint_20261128.docx`, 2 páginas, Biblioteca da frente Plus, e do checkpoint remoto. Edição Markdown para continuidade autorizada pelo proprietário. Não substitui o DOCX original nem constitui relatório integral das 27 auditorias.
 
 ## Ponto de partida verificado
