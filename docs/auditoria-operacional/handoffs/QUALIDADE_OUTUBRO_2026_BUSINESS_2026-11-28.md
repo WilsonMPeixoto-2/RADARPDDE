@@ -44,6 +44,12 @@ A ChatGPT Business confrontou a versão 8 do Word com os registros do RADAR. A c
 
 A situação técnica das despesas foi conferida nos registros individuais. Na ficha examinada, o campo mensal de inventário permanecia como **Não analisado**, com uma pendência aberta pela ausência do PDF assinado. A ficha direciona a reanálise para o envio do documento na pendência existente. Use o item já registrado ao conferir a entrega.
 
+## Resultado técnico de documento faltante ou incompleto em 29/11/2026
+
+O proprietário esclareceu que a falta comprovada de um documento exigido recebe **Incorreto**, com a pendência correspondente. **Não analisado** indica conferência ainda por realizar. O [Prompt Mestre](../PROMPT_MESTRE.md#pendências-e-julgamento-da-evidência) registra o critério.
+
+A releitura da rodada encontrou dois resultados mensais divergentes, ambos com pendência ativa. O inventário com assinatura faltante constava como **Não analisado**. O extrato incompleto constava como **Correto**. Nos dois casos, a ficha confirmou a inconsistência e a pendência aberta. Em **Corrigir análise técnica**, a confirmação de **Incorreto** ficou indisponível. A opção de continuidade abriu o formulário de criação de pendência. Os dois ajustes de resultado técnico ficaram pendentes. A conferência após a tentativa confirmou os registros e a bonificação.
+
 [Resumo Word atualizado em 29/11](../relatorios/PDDE_Qualidade_Outubro_2026_Resumo_Publicavel.docx).
 
 [Registro de rodadas](../missoes/REGISTRO_DE_RODADAS.md) · [Escopo](../missoes/ESCOPO_XXXI_RA.md) · [Resolução CD/FNDE nº 15/2021](https://www.gov.br/fnde/pt-br/acesso-a-informacao/legislacao/resolucoes/2021/resolucao-no-15-de-16-de-setembro-de-2021).
