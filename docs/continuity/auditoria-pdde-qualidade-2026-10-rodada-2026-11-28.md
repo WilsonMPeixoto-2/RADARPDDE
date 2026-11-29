@@ -49,6 +49,8 @@ Retomada pela interface autenticada de Pendências, Despesas, Movimentos provis�
 
 ## Retomada das quatro pendências de identificação · 28/11/2026
 
+> **Retificação posterior do proprietário.** O relato desta rodada preserva as consultas e tentativas então realizadas. A interpretação de que faltava uma funcionalidade de vínculo foi retirada. Para retomar os quatro casos, aplique a [orientação vigente sobre os provisórios indevidos](../auditoria-operacional/runbooks/RADAR.md#saída-sem-ação-definida).
+
 Conferidos visualmente os extratos de outubro e os comprovantes das duas unidades, com confronto das linhas pertinentes dos demonstrativos e dos registros do Supabase. Confirmadas quatro correspondências com despesas já cadastradas, no total de R$ 4.010,58. Em uma operação, o nome do favorecido no Pix difere da razão social do documento fiscal, mas o CNPJ coincide. A diferença entre a data do Pix e a data informada na documentação dessa despesa é tratada na pendência fiscal existente.
 
 A sessão institucional Rioeduca abriu a pasta compartilhada no navegador. O login do RADAR foi concluído, com perfil de Controlador. No painel, o botão “Identificar despesa” abre formulário de cadastro, sem seletor de despesa existente. A operação correspondente no banco exige documento fiscal novo. Os quatro registros ficaram abertos para vinculação futura, preservando os cadastros existentes.
