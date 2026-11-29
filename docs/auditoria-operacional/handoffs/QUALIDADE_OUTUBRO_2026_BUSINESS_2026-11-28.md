@@ -38,6 +38,12 @@ O Word de trabalho `PDDE_Qualidade_Outubro_2026_Registro_por_Escola.docx`, vers�
 
 **Aprendizado operacional.** Quando o RADAR confirmar a autenticação e informar que o ambiente de trabalho não carregou, use **Recarregar ambiente** e confira escola e competência antes de gravar. Após uma exclusão, aguarde a atualização da lista. A conferência final deve demonstrar a retirada do apontamento e a preservação dos registros da despesa.
 
+## Releitura dos lançamentos em 29/11/2026
+
+A ChatGPT Business confrontou a versão 8 do Word com os registros do RADAR. A conferência, iniciada às 03h37 (Brasília), confirmou as **23 pendências abertas nesta rodada**, incluindo três manuais. Os 126 registros de pendência referenciados nas fichas existem e correspondem às escolas indicadas. As quatro entradas indevidas permanecem excluídas.
+
+A situação técnica das despesas foi conferida nos registros individuais. Na ficha examinada, o campo mensal de inventário permanecia como **Não analisado**, com uma pendência aberta pela ausência do PDF assinado. A ficha direciona a reanálise para o envio do documento na pendência existente. Use o item já registrado ao conferir a entrega.
+
 [Resumo Word atualizado em 29/11](../relatorios/PDDE_Qualidade_Outubro_2026_Resumo_Publicavel.docx).
 
 [Registro de rodadas](../missoes/REGISTRO_DE_RODADAS.md) · [Escopo](../missoes/ESCOPO_XXXI_RA.md) · [Resolução CD/FNDE nº 15/2021](https://www.gov.br/fnde/pt-br/acesso-a-informacao/legislacao/resolucoes/2021/resolucao-no-15-de-16-de-setembro-de-2021).
