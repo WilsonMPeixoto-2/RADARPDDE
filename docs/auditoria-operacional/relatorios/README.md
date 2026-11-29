@@ -45,3 +45,7 @@ O índice deve relacionar cada ficha/relatório à rodada, ao executor documenta
 ## Rodada Plus — 28/11/2026, 22h42
 
 [Análises fiscais Armando/Lafayette e Cardeal Câmara](QUALIDADE_SETEMBRO_2026_RODADA_2026-11-28_2242.md) — evidências, julgamentos, operações e verificação. Continuação de setembro, sem segunda conferência.
+
+## República do Líbano — 28/11/2026, 23h01
+
+[Ficha individualizada de setembro](QUALIDADE_SETEMBRO_2026_REPUBLICA_LIBANO_2026-11-28.md) — conciliação, desconto de pontualidade, pesquisa posterior à aquisição, demonstrativo não preenchido e intervenções confirmadas.

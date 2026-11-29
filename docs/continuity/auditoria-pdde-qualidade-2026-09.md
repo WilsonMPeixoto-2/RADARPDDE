@@ -133,3 +133,7 @@ A auditoria deve ser crítica, contextual, interpretativa e baseada no conjunto 
 ## Rodada operacional Plus — 28/11/2026, 22h42
 
 [Registro detalhado](../auditoria-operacional/relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-28_2242.md). Cinco análises fiscais anteriores concluídas e Cardeal Câmara com quatro vínculos, quatro análises fiscais, quatro novas pendências e patrimônio de R$ 880,00. Releitura confirmou gravações e bonificação inalterada. Sete movimentos abertos (R$ 6.916,89). Retomar República do Líbano, Grupo 4 posição 16; completar demais movimentos, legado e cobertura patrimonial/documental. Não assumir outubro nem declarar encerramento.
+
+## Rodada Plus — 28/11/2026, 23h01
+
+[Ficha República do Líbano](../auditoria-operacional/relatorios/QUALIDADE_SETEMBRO_2026_REPUBLICA_LIBANO_2026-11-28.md): três vínculos R$ 4.189,90, três pendências fiscais, três avaliações técnicas confirmadas. Desconto de pontualidade não é irregularidade. Bonificação intacta. Quatro movimentos R$ 2.726,99 abertos; próxima Andrade Neves setembro, não outubro. Completar cobertura documental/patrimonial.

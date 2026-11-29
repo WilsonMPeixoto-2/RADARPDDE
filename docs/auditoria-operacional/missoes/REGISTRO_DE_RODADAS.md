@@ -27,6 +27,8 @@ Horários de Brasília. O horário de cada linha é o do ato descrito. O commit 
 
 | 28/11/2026, 22h26–22h42 | ChatGPT pessoal (Plus) | Setembro. Cinco análises fiscais anteriores concluídas; Cardeal Câmara: quatro vínculos, quatro análises fiscais, quatro pendências novas e patrimônio, confirmados por releitura. Sete movimentos em aberto. | [Registro da rodada](../relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-28_2242.md) |
 
+| 28/11/2026, até 23h01 | ChatGPT pessoal (Plus) | Setembro. República do Líbano: três vínculos, três análises fiscais, três pendências, três avaliações técnicas confirmadas. Quatro movimentos em aberto. | [Ficha individualizada](../relatorios/QUALIDADE_SETEMBRO_2026_REPUBLICA_LIBANO_2026-11-28.md) |
+
 ## O que registrar a cada avanço
 
 - Rodada, escopo efetivamente conferido e executor da análise. Quando outra conta gravar ou verificar, registre o executor de cada ato.

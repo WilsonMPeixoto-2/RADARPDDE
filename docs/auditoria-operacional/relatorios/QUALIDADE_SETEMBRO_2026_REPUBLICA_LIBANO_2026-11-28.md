@@ -1,0 +1,27 @@
+# E.M. República do Líbano — 04.31.018 — PDDE Qualidade setembro/2026
+
+**Rodada:** qualidade-2026-09-plus-01. **Executor documental:** ChatGPT pessoal (Plus). Continuação da primeira conferência, Grupo 4, posição 16, 28/11/2026 (Brasília). Gravações por sessão Controlador recuperada e intervenções administrativas compatíveis; releitura em 23h01min24s. Sem alterações da bonificação, código, SharePoint ou missão outubro/Business.
+
+## Conciliação
+Extratos de setembro, CC e investimento, p. 1 de cada. CC inicia e termina com saldo zero; três Pix e resgates correspondentes, total R$ 4.189,90. Aplicação: R$ 20.895,74 + rendimento bruto R$ 151,55 - IR R$ 24,85 - resgates R$ 4.189,90 = R$ 16.832,54. Rendimento líquido R$ 126,70. Não lançar resgates como despesas nem confundir IR do fundo com retenção de fornecedores. Extratos já corretos, preservados.
+
+| Data | Ação | Documento | Valor | Despesa vinculada | Pendência |
+| --- | --- | --- | ---: | --- | --- |
+| 03/09 | PROEC | NF-e 30 | 2.500,00 | nota-555a0697-9165-4cec-a8af-f3f25510604a | pend-41ee00a6-b71e-4061-bb88-08599632ab19 |
+| 10/09 | CONECTADA | Fatura 9106853 | 149,90 | nota-7d9e96ba-6c39-4256-9c15-1d73ae765dcb | pend-f82e5b60-7e3f-472c-b2bf-d70c42f98377 |
+| 24/09 | ADOLESCENCIAS | NF-e 17282 | 1.540,00 | nota-a2643ddb-705f-45e5-a512-6d5b58906bf9 | pend-eb7f9976-f389-412c-a7f4-8efda2f00654 |
+
+Todos os movimentos originais passaram a identified, sem duplicidades. Valores e competência preservados. Fiscal Incorreto, versão 2, em cada despesa; três novas pendências abertas, vinculadas à respectiva despesa. Avaliações mensais notaFiscal Incorreto; encampInventario Correto (não houve aquisição permanente no mês); consAssessoria, extratos e BB Ágil corretos preexistentes, preservados. Hash protegido antes/depois: 9bc5f22ad85e7e034d38c8e2d9a28113.
+
+## Fundamentação individualizada
+
+**NF-e 30 — PROEC.** NOTA FISCAL EDUCAÇÃO E FAMÍLIA 2026 PROEC.pdf, pp. 1–2: papelaria de consumo, 12 linhas que somam R$ 2.500,00, emissão 03/09, UEx correta, protocolo informado. Comprovante_08-09-2026_133435.pdf, p. 1: Pix 03/09, mesmo fornecedor e valor. Pasta PROEC, comprovante descreve papelaria PDDE Qualidade. Não localizado atesto datado e assinado nem consulta de autenticidade anexada; o protocolo impresso não equivale à consulta independente. PESQUISA_04.31.018.xlsx da pasta PROEC (18/04): Consolidação 1–10 sem fornecedores/itens. Demonstrativo, PROEC linhas 27–45 sem pagamentos. Pendência: apresentar atesto, consulta de autenticidade, pesquisa e consolidação datada/assinada; registrar despesa no Demonstrativo. Nota e Pix já localizados.
+
+**Fatura 9106853 — Educação Conectada.** internet agosto venicmento setembro 2026.pdf, p. 1: período de agosto, vencimento 10/09; nominal R$ 159,90, desconto contratual de R$ 10,00 até vencimento; pagamento de R$ 149,90 em 10/09, confirmado no extrato. Competência do pagamento setembro. Não abrir pendência por diferença de valor; não há juros ou recomposição a exigir. Documento não apresenta atesto, comprovante Pix separado não localizado, pasta interna de boletos vazia. Demonstrativo Conectada sem pagamentos em todas as linhas numeradas. Pendência: atesto, comprovante e preenchimento do demonstrativo. A fatura discrimina internet e antivírus no pacote; nesta passagem não se conclui autonomamente sobre elegibilidade de parcela específica, sem exame do contrato/plano, nem se presume irregularidade.
+
+**NF-e 17282 — Adolescências.** DANFE 017282 COLOR MIDIA PDDE QUALIDADE .pdf, pp. 1–7: refis de tinta de consumo, emissão 24/09, total R$ 1.540,00; Pix, CNPJ, duas propostas concorrentes (01/10 e 02/10). Não localizada pesquisa anterior à compra nem consolidação assinada; a cronologia impressa das duas propostas é posterior, não é prova de que nenhuma pesquisa anterior ocorreu. Não localizada comprovação de atesto nem consulta de autenticidade anexada. PESQUISA_04.31.018.xlsx da pasta Adolescências (18/04): Consolidação 1–10 sem itens/fornecedores. Demonstrativo Adolescências sem pagamentos nas linhas numeradas. Pendência: atesto, consulta, pesquisa anterior e consolidação datada/assinada, preencher demonstrativo. Nota e Pix encontrados. Não presumir sobrepreço, exigir devolução ou abrir pendência patrimonial.
+
+**Demonstrativo:** arquivo de 29/10, abas Conectada, PROEC, Adolescências e Educação e Família sem conteúdo nos campos de pagamento nas 40, 10, 22 e 20 linhas numeradas, respectivamente; as três primeiras são pertinentes aos débitos de setembro. Não declarar ausência do arquivo: existe, mas está sem preenchimento das despesas. Requerer uma versão preenchida, não três arquivos separados. Conferência de PAF/contrato e eventual elegibilidade específica não exaurida. BB Ágil preexistente correto não foi revalidado visualmente nesta rodada. A conclusão fiscal é por documentação incompleta, não certificação anual ou de todos os requisitos materiais.
+
+## Continuidade
+Confirmados três novos vínculos, três análises fiscais, três pendências e três avaliações técnicas, sem alteração de bonificação. Restam quatro movimentos abertos nas 27 unidades, R$ 2.726,99: São João Batista R$ 400,00; Lafayette R$ 2.000,00; Cardeal R$ 159,99; Andrade Neves R$ 167,00. Próximo ato: Andrade Neves 04.31.024 (movimento de setembro), revalidar documentos e vínculos; complementar demais três pendências se surgirem originais, tratar legado Eneyda e cobertura documental/patrimonial restante. Não declarar auditoria integral encerrada. Sem interferência na rodada Business de outubro.
