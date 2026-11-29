@@ -43,3 +43,7 @@ Esclarecimento expresso do proprietário: verificar criticamente a qualidade e v
 **29/11/2026 · Esclarecimento do proprietário na revisão dos quatro provisórios de outubro.** O critério de abertura é a insuficiência de elementos para identificar a despesa no momento da análise. Uma dúvida restrita à ação financiadora deve ser apurada como classificação. No Qualidade, o campo fica fora das ações para evitar atribuição prematura. No Básico, o mesmo critério se aplica dentro do programa. No Qualidade, a identificação posterior encaminha a despesa à ação escolhida para análise fiscal.
 
 Aplica-se às rodadas das duas contas. A decisão corrige a orientação anterior de outubro. [Diretriz para os agentes](PROMPT_MESTRE.md) · [Procedimento no RADAR](runbooks/RADAR.md#saída-sem-ação-definida) · [Retomada Business](handoffs/QUALIDADE_OUTUBRO_2026_BUSINESS_2026-11-28.md).
+
+## Leitura do acervo na abertura e na retomada
+
+**29/11/2026 · Orientação expressa do proprietário às contas Plus e Business.** A leitura dos documentos aplicáveis decorre do escopo e da etapa da missão, independentemente de o agente perceber dúvida. O [roteiro de leitura e aplicação](README.md#roteiro-de-leitura-e-aplicação) conduz da atribuição da rodada ao critério documental, à operação correspondente no RADAR e à conferência de seu efeito. Use a ficha e o checkpoint da rodada para demonstrar como o critério fundamentou a providência.

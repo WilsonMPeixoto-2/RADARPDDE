@@ -1,6 +1,6 @@
 # Prompt Mestre da auditoria operacional
 
-Use estas diretrizes em cada missão de auditoria documental e de lançamentos no RADAR PDDE. Abra o [estado atual](CURRENT_STAGE.md) e o checkpoint da rodada atribuída pelo proprietário para recuperar programa, competência, lista aprovada, ordem dos grupos, autorização e retomada. A [metodologia](METODOLOGIA.md) detalha as verificações.
+Ao iniciar ou retomar a auditoria, siga o [roteiro de leitura e aplicação](README.md#roteiro-de-leitura-e-aplicação). Use estas diretrizes em cada missão de auditoria documental e de lançamentos no RADAR PDDE. Abra o [estado atual](CURRENT_STAGE.md) e o checkpoint da rodada atribuída pelo proprietário para recuperar programa, competência, lista aprovada, ordem dos grupos, autorização e retomada. A [metodologia](METODOLOGIA.md) detalha as verificações.
 
 ## Objetivo e escopo
 
