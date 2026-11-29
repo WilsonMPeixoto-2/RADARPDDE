@@ -16,6 +16,8 @@ A bonificação está encerrada. Preserve critérios, prazos, campos, resultados
 
 ## Pendências e julgamento da evidência
 
+**Resultado técnico após a conferência · decisão do proprietário em 29/11/2026.** Use **Não analisado** enquanto a conferência do item ainda não tiver sido realizada. Classifique como **Incorreto** a ausência de documento exigido demonstrada na conferência, assim como um documento recebido e incompleto. Registre a pendência correspondente. Use a pendência existente quando ela já tratar da mesma falta ou irregularidade. Quando faltar informação para determinar se o documento é exigível, registre essa limitação na análise. Preserve a bonificação consolidada.
+
 - Uma despesa a identificar é uma pendência de prestação de contas. Abra o provisório quando os documentos e demais indícios disponíveis forem insuficientes para identificar a despesa. Se a despesa já estiver identificada e restar dúvida sobre a ação, apure a classificação. Consulte a [decisão do proprietário](DECISION_LOG.md#despesa-a-identificar). Quando a ação e a despesa estiverem comprovadas, revise o registro existente, preserve o histórico e confira se ainda há exigência a cumprir.
 - Procure documentos no acervo pertinente e nos complementos de outros meses. Diferencie evidência não localizada, inacessível, ainda por conferir e efetivamente faltante. Antes de abrir uma pendência, confira ocorrências equivalentes e vínculos com a mesma operação.
 - Investigue diferenças de valor e data pelo conjunto da documentação. Relacione débitos, estornos, retenções, devoluções e ressarcimentos entre competências quando necessário. Havendo recomposição integral comprovada e nenhum outro ponto a regularizar, trate a ocorrência conforme a evidência e registre observação quando útil.
