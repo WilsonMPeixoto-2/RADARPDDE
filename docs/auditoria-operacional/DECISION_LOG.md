@@ -37,3 +37,9 @@ O GitHub identifica autoria, data, programa, competência, cobertura e etapas da
 ## Revisão crítica e continuidade independente — 28/11/2026
 
 Esclarecimento expresso do proprietário: verificar criticamente a qualidade e validade do conteúdo, não apenas existência/atualização dos arquivos. Autoria, data, rodada e cronologia são identificadores **exclusivos da memória documental do GitHub**; não introduzir mudanças nos campos, textos, fluxos ou autoria operacional do RADAR. Preservar escopos próprios de cada conta; futura revisão cruzada depende de designação e tem evidência e conclusão próprias. Aplicar o [controle de qualidade e identidade da rodada](missoes/REGISTRO_DE_RODADAS.md#controle-de-qualidade-da-memória-e-identidade-da-rodada--orientação-do-proprietário-de-28112026). As propostas históricas de criar identidade operacional própria não foram autorizadas e não constituem etapa obrigatória. Continuar com acesso habitual autorizado e operações compatíveis; não alterar o produto nesta frente.
+
+## Despesa a identificar
+
+**29/11/2026 · Esclarecimento do proprietário na revisão dos quatro provisórios de outubro.** O critério de abertura é a insuficiência de elementos para identificar a despesa no momento da análise. Uma dúvida restrita à ação financiadora deve ser apurada como classificação. No Qualidade, o campo fica fora das ações para evitar atribuição prematura. No Básico, o mesmo critério se aplica dentro do programa. No Qualidade, a identificação posterior encaminha a despesa à ação escolhida para análise fiscal.
+
+Aplica-se às rodadas das duas contas. A decisão corrige a orientação anterior de outubro. [Diretriz para os agentes](PROMPT_MESTRE.md) · [Procedimento no RADAR](runbooks/RADAR.md#saída-sem-ação-definida) · [Retomada Business](handoffs/QUALIDADE_OUTUBRO_2026_BUSINESS_2026-11-28.md).

@@ -14,11 +14,13 @@ Proteja a bonificação pela comparação antes e depois. Um método já usado c
 
 ## Saída sem ação definida
 
-No Qualidade, o campo de saídas sem ação definida guarda pendências de identificação. Conte o débito uma vez, inclusive se houver uma despesa já cadastrada com os mesmos dados. Para identificar ou vincular uma saída, confirme a conta, a ação, a despesa, a data, o valor e a operação usada pelo sistema.
+Use **Despesa a identificar** quando houver um débito no extrato e a documentação disponível naquele momento for insuficiente para identificar a despesa. Examine a nota, o boleto, o comprovante e os demais indícios que permitam reconhecer o bem, o serviço ou o fornecedor. Se a despesa já estiver identificada e faltar apenas determinar a ação integrada, registre a dúvida de classificação na análise e apure a ação.
 
-Em 28/11/2026, a conferência no RADAR e no Supabase de produção confirmou que **Identificar despesa** abre um formulário de cadastro. O comando `identify_quality_provisional_movement` recusa o identificador de uma despesa já cadastrada e exige um novo documento fiscal para dar baixa. A mensagem do formulário promete um vínculo sem esclarecer essa exigência. [Regra do comando](../../../supabase/migrations/20261024120000_quality_provisional_movements.sql#L152-L157).
+No **PDDE Qualidade**, várias ações compartilham a conta. Por isso, **Despesa a identificar** fica fora das ações. Enquanto a despesa é desconhecida, falta fundamento para atribuí-la, por exemplo, à Educação Conectada. A indefinição da ação é consequência da falta de identificação da despesa. No **PDDE Básico**, o campo pode ficar dentro do próprio programa porque ele não tem essa subdivisão. O critério para usar o campo é o mesmo nos dois programas.
 
-Para uma saída com despesa já cadastrada, a baixa depende de um fluxo que vincule o cadastro existente. As pendências de correção fiscal têm tramitação própria, conforme os documentos examinados. Registre quais vínculos ainda precisam ser concluídos e preserve o histórico dos dois registros.
+Quando a escola apresentar os documentos de uma saída provisória do Qualidade, selecione a ação correspondente na própria saída, use **Identificar despesa**, confira os dados e confirme. A confirmação encerra a pendência de identificação e encaminha a despesa para análise na ação escolhida. A análise fiscal ocorre nessa etapa posterior. Conte o débito uma única vez.
+
+**Retificação da rodada de outubro.** O proprietário esclareceu que já havia documentação identificadora e que a dúvida era a ação específica. Os quatro provisórios foram classificados indevidamente. Na retomada, trate o erro de cadastro preservando as despesas válidas e as pendências fiscais independentes. Fica superado o pedido anterior de uma função para vincular esses provisórios a despesas existentes.
 
 ## Autoria e integridade
 
@@ -28,4 +30,4 @@ Acesso administrativo não equivale a identidade de operador. Não simular sess�
 
 O perfil persistente de navegador Firecrawl `radar-pdde-operacional` conservou a sessão do Controlador após encerramento e reabertura. Verificar a sessão e o perfil efetivos antes de qualquer gravação; navegação direta para /escolas/{código} e seleção explícita da competência, pois reload pode restaurar outubro. Quando o modal permanecer aberto após salvar, consultar Supabase antes de reenviar; a persistência pode ter ocorrido mesmo sem fechamento do modal. Usar identificação canônica autenticada; preservar integralmente o estado consolidado, inclusive projeções automáticas de assessoria e patrimônio. Não guardar credenciais ou links de controle. [Resultados reais](../handoffs/REGULARIZACAO_LANCAMENTOS_SETEMBRO_2026-11-28.md).
 
-A recuperação foi comprovada pela conta pessoal (Plus) na rodada de setembro. Em outro contexto, confirme a sessão e o fluxo da operação específica. Para as saídas de outubro com despesa já cadastrada, confira o vínculo suportado com o registro existente antes de confirmar qualquer gravação. [Registro de rodadas](../missoes/REGISTRO_DE_RODADAS.md).
+A recuperação foi comprovada pela conta pessoal (Plus) na rodada de setembro. Em outro contexto, confirme a sessão e o fluxo da operação específica. Para os quatro registros de outubro, aplique a retificação acima. [Registro de rodadas](../missoes/REGISTRO_DE_RODADAS.md).

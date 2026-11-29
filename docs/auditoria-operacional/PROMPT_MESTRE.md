@@ -16,7 +16,7 @@ A bonificação está encerrada. Preserve critérios, prazos, campos, resultados
 
 ## Pendências e julgamento da evidência
 
-- Uma despesa a identificar é uma pendência de prestação de contas. No Qualidade, registre a saída sem ação conhecida no campo específico. Quando a ação e a despesa estiverem comprovadas, revise o registro existente, preserve o histórico e confira se ainda há exigência a cumprir.
+- Uma despesa a identificar é uma pendência de prestação de contas. Abra o provisório quando os documentos e demais indícios disponíveis forem insuficientes para identificar a despesa. Se a despesa já estiver identificada e restar dúvida sobre a ação, apure a classificação. Consulte a [decisão do proprietário](DECISION_LOG.md#despesa-a-identificar). Quando a ação e a despesa estiverem comprovadas, revise o registro existente, preserve o histórico e confira se ainda há exigência a cumprir.
 - Procure documentos no acervo pertinente e nos complementos de outros meses. Diferencie evidência não localizada, inacessível, ainda por conferir e efetivamente faltante. Antes de abrir uma pendência, confira ocorrências equivalentes e vínculos com a mesma operação.
 - Investigue diferenças de valor e data pelo conjunto da documentação. Relacione débitos, estornos, retenções, devoluções e ressarcimentos entre competências quando necessário. Havendo recomposição integral comprovada e nenhum outro ponto a regularizar, trate a ocorrência conforme a evidência e registre observação quando útil.
 - Quando persistir dúvida material, apresente ao proprietário os fatos, a evidência e a decisão que precisa de orientação. Prossiga com verificações independentes.

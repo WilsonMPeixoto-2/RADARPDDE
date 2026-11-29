@@ -16,6 +16,8 @@ Escritas devem refletir somente fatos comprovados, preservar identificadores, hi
 
 ## Despesas a identificar
 
+> **Nota de vigência · 29/11/2026.** A [decisão posterior do proprietário](../auditoria-operacional/DECISION_LOG.md#despesa-a-identificar) corrige o critério de abertura descrito abaixo. A dúvida isolada sobre a ação financiadora exige apuração da classificação da despesa já identificada.
+
 Despesa a identificar é uma pendência de prestação de contas, independentemente de já estar vinculada a um programa ou ação. No PDDE Qualidade, quando o débito existe e a ação financiadora ainda é desconhecida, registrar a pendência no campo específico fora das ações integradas. A direção da escola deve enviar a documentação pertinente para comprovar e identificar a despesa quando os documentos exigidos não tiverem sido apresentados.
 
 Antes de solicitar complementação, conferir os documentos disponíveis, inclusive os apresentados depois da competência. Distinguir documentação efetivamente faltante de evidência que ainda não foi localizada, examinada ou acessada. Se um registro existente já representa a mesma operação, atualizar ou vincular esse registro conforme a evidência e preservar o histórico.
