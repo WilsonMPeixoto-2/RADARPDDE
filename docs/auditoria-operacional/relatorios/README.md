@@ -70,3 +70,5 @@ O índice deve relacionar cada ficha/relatório à rodada, ao executor documenta
 ## Básico novembro — rodada Plus de 29/11/2026
 
 [Fechamento do grupo 1](BASICO_NOVEMBRO_2026_GRUPO_1_2026-11-29.md) — oito escolas, oito avaliações técnicas e 24 pendências confirmadas; evidências e IDs individualizados, preservação da bonificação e retomada após novos documentos. A fotografia inicial de cinco escolas permanece no histórico do checkpoint. Relatório atualizado de trabalho: `PDDE_Basico_Novembro_2026_Grupo_1_8_escolas.docx` (entrega na conversa, sem publicação do original no GitHub).
+
+[Fechamento do grupo 3](BASICO_NOVEMBRO_2026_GRUPO_3_2026-11-29.md) — posições 17–24; oito escolas, 13 novas despesas e uma preservada, R$ 27.510,42, 42 pendências e cinco vínculos patrimoniais. Relatório de trabalho: `PDDE_Basico_Novembro_2026_Grupo_3_8_escolas.docx` (entrega na conversa). O grupo 2 permanece com o segundo chat.
