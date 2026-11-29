@@ -16,7 +16,7 @@ Em 28/11/2026, o Grupo 5 avançou na conferência de extratos, notas, pesquisas 
 
 A análise e a gravação foram executadas pela ChatGPT Business. A partir das 22h34, dois novos registros manuais foram gravados e relidos. O total desta retomada é de **três pendências abertas no RADAR**. A releitura do Supabase confirmou a persistência e as versões, as datas de atualização e os resultados das 12 avaliações das seis unidades conferidas.
 
-As **27 escolas têm ficha de trabalho**. A análise técnica de outubro foi concluída em **12 escolas**. A conferência das outras **15** depende de extratos completos, comprovação de pagamentos ou documentação complementar. As pendências já abertas foram revisadas nos casos desta retomada, com abertura apenas para ocorrências distintas.
+A releitura de 28/11/2026 confrontou as **27 fichas** com o RADAR. A análise documental está concluída nas **27 escolas**. A busca e a conferência do material disponível foram realizadas, e as faltas verificadas têm pendência registrada. Em **25 escolas**, a situação apurada já está registrada. Nas outras **duas**, os documentos foram analisados e restam quatro vínculos com despesas já cadastradas. A escola regulariza a pendência quando apresentar ou corrigir a documentação.
 
 Quatro saídas já conciliadas ainda exigem vínculo com despesas existentes. A sessão do RADAR abriu um formulário de cadastro sem opção de selecionar uma despesa existente. A fila permanece aberta. Antes de confirmar uma identificação, verifique se a operação reutiliza o cadastro e preserva o histórico.
 
@@ -28,7 +28,7 @@ Quatro saídas já conciliadas ainda exigem vínculo com despesas existentes. A 
 - Quando o valor debitado divergir da fatura, compare o identificador da cobrança, o beneficiário e a data. Documente o valor efetivamente pago e espere evidência para atribuir o abatimento a desconto.
 - Na listagem do SharePoint, aguarde o comando Baixar aparecer após abrir Mais. Confirmar pelo teclado com Enter funcionou quando o menu recolhia antes do clique.
 
-O Word detalhado está atualizado para a versão 5. Na retomada, use as linhas pendentes do Grupo 1 ao Grupo 6 e confirme o que foi apresentado depois da última consulta. Verifique também o fluxo que vincula saídas às despesas já cadastradas.
+O Word detalhado está atualizado para a versão 6. Para retomar esta rodada, consultar as novas entregas das escolas e reanalisar as pendências correspondentes. Concluir os quatro vínculos em aberto quando estiver disponível uma operação que use as despesas já cadastradas.
 
 [Resumo Word público atualizado](../relatorios/PDDE_Qualidade_Outubro_2026_Resumo_Publicavel.docx).
 

@@ -39,7 +39,9 @@ Abra nova pendência quando existir uma exigência comprovada e sem registro equ
 
 ## 7. Feche a ficha e o grupo
 
-Revise a escola diante das fontes. Confira cobertura, fórmulas e totais, pagamentos conciliados, pendências por situação e origem, obstáculos e patrimônio. Valide as gravações e anote o que a próxima pessoa deve buscar. Quando a análise parar por falta de documento, indique a verificação que ficou pendente e avance na sequência apenas depois de documentar o ponto.
+Revise a escola diante das fontes. Confira cobertura, fórmulas e totais, pagamentos conciliados, pendências por situação e origem, obstáculos e patrimônio. Valide as gravações e anote a providência de cada responsável.
+
+Conclua a análise documental da escola quando a busca e a conferência do material disponível estiverem encerradas e a falta confirmada de documento estiver registrada no RADAR. A regularização cabe à escola. Reanalise a pendência quando houver documento novo. Se houver uma fonte inacessível ou material disponível ainda sem conferência, registre a etapa de análise que falta. Indique também os lançamentos e vínculos cadastrais ainda a executar.
 
 Consolide por ação e escola, revise as fichas contra os dados estruturados e atualize o relatório em Word e o checkpoint. Confirme a persistência remota. Registre o aprendizado novo quando ele mudar uma decisão ou evitar retrabalho. Use o [guia de passagem](handoffs/README.md).
 
