@@ -1,12 +1,12 @@
 # PDDE Qualidade — outubro de 2026
 
-**ChatGPT Business** · rodada `qualidade-2026-10-business-01` · 27 unidades em seis grupos. Conferência documental concluída nas 27 escolas. Diagnóstico da fila relido em 29/11/2026 (Brasília). [Estado atual](../auditoria-operacional/CURRENT_STAGE.md) · [Registro de rodadas](../auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md).
+**ChatGPT Business** · rodada `qualidade-2026-10-business-01` · 27 unidades em seis grupos. Conferência documental concluída nas 27 escolas. Registros da rodada concluídos e relidos em 29/11/2026 (Brasília). [Estado atual](../auditoria-operacional/CURRENT_STAGE.md) · [Registro de rodadas](../auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md).
 
 ## Ponto de retomada em 29/11/2026
 
 A conferência do material disponível foi concluída nos seis grupos. As faltas verificadas têm pendência registrada no RADAR. A última retomada dos Grupos 5 e 6 teve três novas pendências gravadas e relidas em 28/11.
 
-A ChatGPT Business confirmou quatro entradas **Despesa a identificar** que repetem despesas já cadastradas em duas unidades. A correção é retirar os apontamentos indevidos e preservar as despesas e as pendências próprias. Os quatro registros continuam abertos após a revisão de leitura. As pendências documentais serão reanalisadas quando houver complementos. [Registro de outubro atualizado](../auditoria-operacional/handoffs/QUALIDADE_OUTUBRO_2026_BUSINESS_2026-11-28.md).
+Em 29/11, a ChatGPT Business excluiu no RADAR quatro entradas **Despesa a identificar** que repetiam despesas já cadastradas em duas unidades. Às 02h50, a releitura confirmou as exclusões e a preservação das despesas, das pendências documentais, das avaliações, da bonificação e do patrimônio. As pendências documentais serão reanalisadas quando houver complementos. [Registro da correção](../auditoria-operacional/handoffs/QUALIDADE_OUTUBRO_2026_BUSINESS_2026-11-28.md#exclusão-dos-quatro-apontamentos-indevidos-em-29112026).
 
 ## Posição histórica de retomada em 28/11/2026, após 17h40
 
@@ -32,4 +32,4 @@ Os Grupos 1 a 4 têm fichas das 20 unidades. Dez concluíram a análise de outub
 
 Às 17h18, a leitura do RADAR no recorte das 27 unidades encontrou 5 ações com vínculo vigente, 58 avaliações e 49 despesas cadastradas. O módulo registrava 111 pendências abertas, 0 aguardando reanálise, 6 resolvidas e 6 canceladas de outubro. Havia ainda 81 pendências ativas de competências anteriores e 4 pendências abertas no campo específico de identificação de outubro. A consulta posterior registrada na [matriz cadastral](../auditoria-operacional/missoes/MATRIZ_CADASTRAL_2026-11-28.md) encontrou 112 pendências ativas no módulo, incluindo a abertura da Andrade.
 
-O Word de trabalho `PDDE_Qualidade_Outubro_2026_Registro_por_Escola.docx` e o [Word publicável](../auditoria-operacional/relatorios/PDDE_Qualidade_Outubro_2026_Resumo_Publicavel.docx) preservam a cobertura das 23 fichas na fotografia das 17h18. Os lançamentos posteriores da Andrade foram relidos em 28/11 às 21h56 para confirmar o ponto de retomada registrado neste checkpoint.
+A posição de 17h18 está preservada na [versão histórica do Word](https://github.com/WilsonMPeixoto-2/RADARPDDE/blob/358753f86ba8dcd1a11782d7926484b3461e29a3/docs/auditoria-operacional/relatorios/PDDE_Qualidade_Outubro_2026_Resumo_Publicavel.docx). Os lançamentos posteriores da Andrade foram relidos em 28/11 às 21h56. A versão atual do Word de trabalho `PDDE_Qualidade_Outubro_2026_Registro_por_Escola.docx` e o [resumo publicável](../auditoria-operacional/relatorios/PDDE_Qualidade_Outubro_2026_Resumo_Publicavel.docx) incluem a operação de 29/11.
