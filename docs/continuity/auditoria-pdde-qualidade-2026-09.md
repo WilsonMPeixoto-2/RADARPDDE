@@ -143,3 +143,7 @@ A auditoria deve ser crítica, contextual, interpretativa e baseada no conjunto 
 ## Rodada Plus — 28/11/2026, 23h16
 
 [Registro individualizado](../auditoria-operacional/relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-28_2316.md). Andrade Neves: boleto R$ 167,00 identificado/correto. Eneyda: pendência existente confirmada e patrimonial correto. São João: atualização da pendência de possível devolução, sem duplicar NF 127 Básico. Três movimentos atuais abertos R$ 2.559,99 e um legado R$ 160,00. Retomar cobertura na ordem de setembro, Jorge de Gouveia e demais unidades. Sem mudança de bonificação ou escopo.
+
+## Rodada Plus — 29/11/2026, 00h22
+
+[Registro individualizado](../auditoria-operacional/relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-29_0022.md). Quatro despesas R$ 6.788,34, duas saídas novas R$ 960,00, cinco pendências, um bem e nove avaliações mensais confirmadas. Bonificação preservada. Cinco saídas abertas R$ 3.519,99; 19 avaliações com campos Não analisado. Retomar lacunas de cobertura, primeiro David Perez. Não declarar auditoria encerrada nem assumir outubro.

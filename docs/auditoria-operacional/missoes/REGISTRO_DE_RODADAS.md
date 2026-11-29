@@ -31,6 +31,8 @@ Horários de Brasília. O horário de cada linha é o do ato descrito. O commit 
 
 | 28/11/2026, 23h11–23h16 | ChatGPT pessoal (Plus) | Setembro: Andrade Neves, Eneyda e São João. Um vínculo correto, uma conferência patrimonial e uma observação atualizada, confirmados no RADAR. Três movimentos atuais abertos, um legado separado. | [Registro da rodada](../relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-28_2316.md) |
 
+| 29/11/2026, 00h09–00h22 | ChatGPT pessoal (Plus) | Setembro: complemento grupos 4–6; quatro despesas, duas novas saídas abertas, cinco pendências, um bem e nove avaliações confirmadas; cinco saídas abertas no total. | [Registro da rodada](../relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-29_0022.md) |
+
 ## O que registrar a cada avanço
 
 - Rodada, escopo efetivamente conferido e executor da análise. Quando outra conta gravar ou verificar, registre o executor de cada ato.

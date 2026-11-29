@@ -53,3 +53,7 @@ O índice deve relacionar cada ficha/relatório à rodada, ao executor documenta
 ## Rodada Plus — 28/11/2026, 23h16
 
 [Andrade Neves, Eneyda e São João Batista](QUALIDADE_SETEMBRO_2026_RODADA_2026-11-28_2316.md) — fatura regular, documento de mês errado, devolução provável e gravações confirmadas.
+
+## Rodada Plus — 29/11/2026, 00h22
+
+[Complemento dos grupos 4–6](QUALIDADE_SETEMBRO_2026_RODADA_2026-11-29_0022.md) — conciliação, seis débitos antes ausentes do cadastro, documentos por despesa, patrimônio e gravações confirmadas.
