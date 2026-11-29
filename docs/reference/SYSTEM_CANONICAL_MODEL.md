@@ -61,6 +61,8 @@ Ele organiza um mesmo universo de fatos em superfícies diferentes para que o us
 - como a decisão foi auditada;
 - como a informação chega a relatórios e exportações.
 
+**Direção estratégica (29/11/2026, [ADR-057](../DECISION_LOG.md#adr-057--gestão-analítica-e-inteligência-operacional-do-radar)):** o registro é início do trabalho, não seu fim. Priorizar consultas cruzadas, gestão operacional em escala, pendências, prazos, comunicação preparada para revisão, relatórios e estudo de gestão financeira baseada em evidências. Avaliar tecnologia por benefício concreto ao usuário, consistência e segurança. Capacidades futuras, incluindo agregações e saldos conciliados, dependem de plano, modelo, autorização e prova; não são funcionalidades declaradas implementadas.
+
 Nenhuma tela cria uma fonte de verdade própria. Dashboard, Carteira, Competências, Prontuário, Pendências, Inventário, Timeline, Registros Internos, alertas, busca e exportações são **projeções do mesmo domínio**.
 
 ## 3. Precedência de autoridade

@@ -47,6 +47,8 @@ Antes de avaliar uma tela, perguntar **qual pergunta humana ela responde**. Duas
 | Configurações SME | **Qual configuração institucional governa o exercício?** | administração de parâmetros autorizados |
 | Busca/Alertas | **Como chego rapidamente ao registro que exige atenção?** | encontrabilidade e transporte de contexto |
 
+**Direção gerencial (ADR-057):** para futuras evoluções, partir das perguntas de trabalho do Controlador, não da quantidade de telas: o que falta, de quem depende, onde agir, como acompanhar e o que os dados permitem concluir? Consultas, visualizações, filtros, detalhamento e relatórios devem compartilhar semântica e conduzir a ações reais. Preservar contexto, autoria, capacidade, distinção entre pendência escolar e reanálise e entre antiguidade e prazo. Esta é orientação para planejamento, não declaração de novas superfícies publicadas. [Decisão](../DECISION_LOG.md#adr-057--gestão-analítica-e-inteligência-operacional-do-radar).
+
 ### 2.2 Eixo cognitivo do produto
 
 O usuário deve conseguir manter na cabeça, sem reconstruir o contexto a cada clique:
