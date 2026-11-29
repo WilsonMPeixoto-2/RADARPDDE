@@ -25,6 +25,8 @@ Horários de Brasília. O horário de cada linha é o do ato descrito. O commit 
 | 28/11/2026, até 21h49 | ChatGPT pessoal (Plus) | Setembro. Nove vínculos gravados e confirmados. Um movimento segue em aberto por falta de comprovação fiscal. Há cinco documentos vinculados com análise fiscal pendente. | [Regularização executada](../handoffs/REGULARIZACAO_LANCAMENTOS_SETEMBRO_2026-11-28.md#regularização-executada--28112026-brasília-sessão-autenticada-recuperada) |
 | 28/11/2026, 21h56 | ChatGPT Business | Verificação da memória. A consulta confirmou os vínculos de setembro e as alterações da Andrade em outubro. A inspeção foi cadastral, em apoio à organização do GitHub. | Consulta de leitura ao Supabase e confronto com os dois checkpoints. |
 
+| 28/11/2026, 22h26–22h42 | ChatGPT pessoal (Plus) | Setembro. Cinco análises fiscais anteriores concluídas; Cardeal Câmara: quatro vínculos, quatro análises fiscais, quatro pendências novas e patrimônio, confirmados por releitura. Sete movimentos em aberto. | [Registro da rodada](../relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-28_2242.md) |
+
 ## O que registrar a cada avanço
 
 - Rodada, escopo efetivamente conferido e executor da análise. Quando outra conta gravar ou verificar, registre o executor de cada ato.

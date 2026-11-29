@@ -128,3 +128,8 @@ A auditoria deve ser crítica, contextual, interpretativa e baseada no conjunto 
 ## Prioridade superveniente — 28/11/2026, após 21h05
 
 [Regularização dos dez vínculos ainda abertos](../auditoria-operacional/handoffs/REGULARIZACAO_LANCAMENTOS_SETEMBRO_2026-11-28.md). Proprietário exige gravação efetiva no RADAR como resultado primário. Priorizar acesso e lançamento antes de acumular novos bloqueios. NFS-e 222 e 12 Lafayette: observações, sem pendência pelos achados de datas e soma; NF 156 original não localizado. Três registros em histórico institucional confirmados, mas vínculo definitivo não concluído.
+
+
+## Rodada operacional Plus — 28/11/2026, 22h42
+
+[Registro detalhado](../auditoria-operacional/relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-28_2242.md). Cinco análises fiscais anteriores concluídas e Cardeal Câmara com quatro vínculos, quatro análises fiscais, quatro novas pendências e patrimônio de R$ 880,00. Releitura confirmou gravações e bonificação inalterada. Sete movimentos abertos (R$ 6.916,89). Retomar República do Líbano, Grupo 4 posição 16; completar demais movimentos, legado e cobertura patrimonial/documental. Não assumir outubro nem declarar encerramento.
