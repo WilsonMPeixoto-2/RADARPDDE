@@ -32,3 +32,7 @@ Use estes casos para decidir o que verificar. A conclusão de cada escola depend
 ## Caso real de recomposição e nota mista — 28/11/2026
 
 [Joseph Bloch, setembro](../relatorios/QUALIDADE_SETEMBRO_2026_JOSEPH_BLOCH_2026-11-28.md): boleto 249,99, débito 255,14, depósito 5,15 com justificativa assinada, extrato e reaplicação comprovados. Encargos integralmente recompostos: não criar pendência remanescente pelo atraso. Registrar principal líquido sem perder a trilha do débito e recomposição. Nota mista de 948,32: 548,32 capital, 400 custeio; um único pagamento, dois componentes contábeis, patrimônio só dos bens. Propostas originais anteriores à compra e consolidação posterior não permitem presumir pesquisa tardia; diferenciar data de formalização e data das propostas. Conferir total das propostas, CNPJ e assinatura real; nome digitado não basta. Data impossível de formulário deve ser corrigida, sem imputar irregularidade da aquisição.
+
+## Padrão de qualidade validado nas rodadas de novembro
+
+[Execução operacional reproduzível — 29/11/2026](PADRAO_QUALIDADE_EXECUCAO_2026-11-29.md). Registro solicitado pelo proprietário: preparação, cobertura, conciliação, gravação, proteção da bonificação, recuperação de bloqueios, validação independente e critérios de encerramento; lições concretas e limites. Ler no início/retomada juntamente com os critérios vigentes, não como substituto deles.
