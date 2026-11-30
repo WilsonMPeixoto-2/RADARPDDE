@@ -53,3 +53,39 @@ Foram lidos os demonstrativos originais de novembro disponíveis das oito escola
 As gravações foram efetuadas com sessão autenticada de controlador, pelas operações oficiais de avaliação, despesa com efeitos, abertura de pendência e análise fiscal com pendência vinculada. Releitura independente em produção confirmou 14 despesas, 42 pendências abertas, 14 análises fiscais Incorreto, zero desvios de vínculo, zero duplicidades e cinco vínculos patrimoniais. As respostas de todas as operações confirmaram a preservação da bonificação.
 
 **Próximo ato:** reavaliar as 42 pendências com os extratos integrais, declarações e demais documentos recebidos; confirmar desembolso da NF 991, corrigir demonstrativos e avaliar serviços/patrimônio conforme documentação. Não repetir os registros efetuados. Word de trabalho: `PDDE_Basico_Novembro_2026_Grupo_3_8_escolas.docx`, entregue na conversa. O grupo 4 (posições 25–27) permanece fora desta rodada.
+
+
+## Complemento de rastreabilidade — 30/11/2026
+
+Na conferência de encerramento das 25 unidades, os 42 registros deste grupo foram confirmados em produção. A tabela fiscal acima já identificava 14 pendências; esta tabela acrescenta os identificadores das 24 pendências mensais e quatro patrimoniais já gravadas na rodada original. Trata-se exclusivamente de complementação documental, sem nova gravação operacional, alteração de status ou reanálise.
+
+| Escola | Documento | Identificador | Estado na releitura |
+|---|---|---|---|
+| 04.31.019 | declBBAgil | `pend-43a4fb75-470c-4ad0-ade9-ad9f93a04bb6` | Aberta |
+| 04.31.019 | encampInventario | `pend-2deda648-d58b-4fb6-b57f-ce81d73cd246` | Aberta |
+| 04.31.019 | extCC | `pend-3a13e76e-405f-48f1-bf74-d479678d3988` | Aberta |
+| 04.31.019 | extINV | `pend-cf895ca5-5487-41d6-bf8d-0d803b04bc85` | Aberta |
+| 04.31.021 | declBBAgil | `pend-0d374687-1484-46aa-a106-38c65e7cc833` | Aberta |
+| 04.31.021 | encampInventario | `pend-116dcbe9-2a05-4650-91c0-d8658d23c16f` | Aberta |
+| 04.31.021 | extCC | `pend-53c5afc9-7a4b-4801-a0a5-9d785bb673c6` | Aberta |
+| 04.31.021 | extINV | `pend-9d407f8f-e35e-419c-9ffd-68d3456577bd` | Aberta |
+| 04.31.022 | declBBAgil | `pend-9a03da57-8f1e-47ff-998b-7fe100f4374b` | Aberta |
+| 04.31.022 | extCC | `pend-7b92e560-13d0-4578-a245-3bb28a7cba7c` | Aberta |
+| 04.31.022 | extINV | `pend-dcad1fb9-b922-4e7f-9258-69914e0f7d20` | Aberta |
+| 04.31.023 | declBBAgil | `pend-89c91c31-8b03-48b5-9545-7fcd5be0794d` | Aberta |
+| 04.31.023 | extCC | `pend-f2430279-2523-4e35-a86f-cc209b23e53f` | Aberta |
+| 04.31.023 | extINV | `pend-6a36710f-1de0-481f-88df-e9e437ab628c` | Aberta |
+| 04.31.024 | declBBAgil | `pend-b834f1d1-832d-4445-9b7f-aeb46045cdc5` | Aberta |
+| 04.31.024 | encampInventario | `pend-70aa37b3-a352-482c-8bf2-b45f2de69ebd` | Aberta |
+| 04.31.024 | extCC | `pend-07a5e4aa-1a42-4463-876b-bbf9061e099b` | Aberta |
+| 04.31.024 | extINV | `pend-73f5a2f3-119f-4e73-83e6-da0aeaf25427` | Aberta |
+| 04.31.026 | declBBAgil | `pend-0d55cf3b-880a-44a1-ab5f-dced1898660f` | Aberta |
+| 04.31.026 | extCC | `pend-897cf1cb-8108-4d05-8d94-284be59c6455` | Aberta |
+| 04.31.026 | extINV | `pend-3c15db9e-e017-480d-9d6e-7ec25b0319d9` | Aberta |
+| 04.31.027 | declBBAgil | `pend-1c834031-9b06-404f-b39a-d4c4fbb86b2e` | Aberta |
+| 04.31.027 | extCC | `pend-f5322f34-faa1-49f5-8e55-43ad0a3f667c` | Aberta |
+| 04.31.027 | extINV | `pend-384022ce-3ba0-4e3d-ba46-d77759affd18` | Aberta |
+| 04.31.501 | declBBAgil | `pend-e9157dbd-8ef3-4da0-bb85-ebcbc96f7686` | Aberta |
+| 04.31.501 | encampInventario | `pend-12f7d79d-6cc7-4903-8747-9b9d74784331` | Aberta |
+| 04.31.501 | extCC | `pend-3879243e-c272-4141-91ea-3e141397c5f3` | Aberta |
+| 04.31.501 | extINV | `pend-101cf588-520b-49c6-a5cd-96c221fc46b7` | Aberta |
