@@ -12,6 +12,7 @@ Use o [estado atual](../CURRENT_STAGE.md) para retomar sua missão e este regist
 | `basico-2026-11-plus-02` | PDDE Básico · novembro · posições 9–16 da XXXI RA | ChatGPT pessoal (Plus), segundo chat na abertura; primeiro chat na retomada expressamente autorizada | Conferência do acervo disponível concluída; três despesas novas, duas preservadas, 30 pendências e um vínculo patrimonial | [Fechamento grupo 2](../relatorios/BASICO_NOVEMBRO_2026_GRUPO_2_2026-11-29.md) |
 | `basico-2026-11-plus-01` | PDDE Básico · novembro de 2026 · Grupo 1 (posições 1–8) | ChatGPT pessoal (Plus), primeiro chat | Primeira conferência documental concluída sobre o acervo disponível; oito avaliações e 24 pendências confirmadas | [Fechamento](../relatorios/BASICO_NOVEMBRO_2026_GRUPO_1_2026-11-29.md#fechamento-da-retomada--29112026-brasília) |
 | `basico-2026-11-plus-03` | PDDE Básico · novembro de 2026 · posições 17–24 | ChatGPT pessoal (Plus), primeiro chat | Primeira conferência documental concluída sobre o acervo disponível; 13 despesas novas, uma preservada, 42 pendências abertas e quatro vínculos patrimoniais novos | [Fechamento](../relatorios/BASICO_NOVEMBRO_2026_GRUPO_3_2026-11-29.md) |
+| `basico-2026-11-plus-04` | PDDE Básico · novembro · posição 25, CIEP Graciliano Ramos | ChatGPT pessoal (Plus), primeiro chat | Conferência disponível concluída; uma avaliação e três pendências; duas creches fora da atribuição | [Ficha e consolidação](../relatorios/BASICO_NOVEMBRO_2026_GRACILIANO_RAMOS_2026-11-29.md) |
 
 Escopos confirmados pelo proprietário em 28 e 29/11/2026. A sequência numérica distingue rodadas do mesmo executor, programa e competência. Nas referências anteriores, atribua autoria somente quando ela estiver identificada na conversa ou na documentação da execução. Use **autoria não confirmada** quando a única indicação for a conta que publicou o commit.
 
@@ -50,6 +51,8 @@ Horários de Brasília. O horário de cada linha é o do ato descrito. O commit 
 | 29/11/2026, rodada iniciada após 18h54 | ChatGPT pessoal (Plus), primeiro chat | Básico novembro, posições 17–24: oito originais de demonstrativos e documentos pertinentes conferidos; 13 despesas novas, uma existente preservada, 42 pendências, quatro vínculos patrimoniais novos e releitura em produção. Bonificação preservada. | [Grupo 3](../relatorios/BASICO_NOVEMBRO_2026_GRUPO_3_2026-11-29.md) |
 
 | 29/11/2026, retomada à noite | ChatGPT pessoal (Plus), primeiro chat | Transferência expressa do grupo 2 (segundo chat sem cota). Oito escolas conferidas; preservados dois registros anteriores, três despesas novas, cinco avaliações fiscais vinculadas, 30 pendências abertas, um bem; persistência relida, bonificação preservada. | [Grupo 2](../relatorios/BASICO_NOVEMBRO_2026_GRUPO_2_2026-11-29.md) |
+
+| 29–30/11/2026, virada de dia | ChatGPT pessoal (Plus), primeiro chat | Graciliano Ramos conferido, três pendências mensais e uma avaliação gravadas e relidas; 25 unidades designadas concluídas. Proprietário excluiu as duas creches e solicitou memória do padrão de qualidade. | [Ficha](../relatorios/BASICO_NOVEMBRO_2026_GRACILIANO_RAMOS_2026-11-29.md) · [Aprendizado](../aprendizados/PADRAO_QUALIDADE_EXECUCAO_2026-11-29.md) |
 
 ## O que registrar a cada avanço
 
