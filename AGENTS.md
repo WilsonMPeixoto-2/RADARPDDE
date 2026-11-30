@@ -62,6 +62,8 @@ Antes de editar, conferir os commits remotos e o lote em andamento. Não executa
 
 **Diretriz de produto — ADR-057:** o valor da informação começa após o registro. Orientar decisões técnicas pelo uso real do Controlador: investigação, consultas e cruzamentos, gestão de pendências em escala, comunicação, prazos, relatórios e evolução da gestão financeira. Consultar [ADR-057](docs/DECISION_LOG.md#adr-057--gestão-analítica-e-inteligência-operacional-do-radar) e o estado vigente antes de propor melhorias. Preferir reaproveitar dados, serviços e tecnologias existentes, com benefício humano comprovável; não transformar a diretriz em autorização automática para novos módulos, alterações institucionais, envios a terceiros ou deploy.
 
+**Consultas gerenciais imediatas (ADR-057, complemento de 29/11):** quando o proprietário pedir informações, cruzamentos, gráficos, relatórios ou preparação de comunicação, executar a análise solicitada nesta conversa com as fontes autorizadas existentes, sem aguardar desenvolvimento de telas. Aplicar o [runbook de consultas analíticas](docs/auditoria-operacional/runbooks/CONSULTAS_ANALITICAS.md), consultar a fonte vigente, conferir cobertura e entregar resultado utilizável. Não transformar pedido analítico em autorização de alterar o banco, registrar contato, enviar mensagens, publicar dados sensíveis ou desenvolver produto.
+
 ## 1. Leitura obrigatória
 
 Antes de analisar funcionalmente ou alterar o repositório, leia **nesta ordem**:

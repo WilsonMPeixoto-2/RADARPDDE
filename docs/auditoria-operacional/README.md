@@ -2,6 +2,8 @@
 
 Esta é a entrada para a conferência de prestações de contas e os lançamentos institucionais no RADAR PDDE 2.0. A equipe pode retomar trabalhos de contas e chats diferentes a partir dos mesmos arquivos na `main`.
 
+**Para consultas gerenciais no ChatGPT (sem nova auditoria ou lançamentos):** seguir o [procedimento de inteligência analítica imediata](runbooks/CONSULTAS_ANALITICAS.md). Essa frente é independente da entrega de funcionalidades no site. Consulte primeiro fontes atualizadas e memória autorizada; devolva a informação, análise, visualização ou relatório pedido, sem reabrir missões concluídas.
+
 ## Roteiro de leitura e aplicação
 
 **Ao iniciar ou retomar uma missão**, percorra as etapas 1 e 2 antes do próximo ato. A atribuição da rodada e o tipo de trabalho determinam a leitura, inclusive quando o caso parecer familiar.
