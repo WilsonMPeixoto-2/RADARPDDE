@@ -4,6 +4,7 @@ Este registro liga as diretrizes atuais à origem das decisões. Consulte o [Pro
 
 | Data | Decisão | Origem |
 | --- | --- | --- |
+| 03/12/2026 | Registrar no GitHub métodos, obstáculos, soluções e continuidade. Preservar no Supabase institucional os detalhes das comunicações, da conferência e das posições das pendências para consultas e comparações futuras. | Solicitação do proprietário na conversa de continuidade. [Procedimento e fechamento](runbooks/OUTLOOK_DRIVE_E_MEMORIA.md). |
 | 25/11/2026 | Profissionalizar o fluxo de análise documental e registros autorizados como frente institucional própria. | [D024](../continuity/prontuario-t0-t6/D024_ESCOPO_AUDITORIA_AGENTICA.md) |
 | 28/11/2026 | Lançar e corrigir no RADAR os achados comprovados. Parametrizar programa, competência e escolas. Tratar o Word como memória verificável do trabalho. Usar o repositório atual para continuidade. | [Registro original do alinhamento](../continuity/auditoria-agentica-diretrizes-2026-11-28.md) |
 | 28/11/2026 | Preservar integralmente a bonificação fechada. Usar textos humanos, curtos e objetivos para as ocorrências e providências. | [Aprovação final do método](../continuity/auditoria-pdde-qualidade-2026-09.md#aprovação-final-do-método--28112026) |
