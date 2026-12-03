@@ -16,7 +16,7 @@ Um avanço em outra rodada é referência para conciliar evidências e evitar du
 
 ## Outras missões registradas
 
-**03/12/2026 · Comunicações Outlook, conferência do Qualidade e posição das pendências.** As rodadas foram encerradas e relidas no Supabase institucional. O [fechamento e procedimento de retomada](runbooks/OUTLOOK_DRIVE_E_MEMORIA.md#fechamento-de-03122026) registra a cobertura e orienta consultas por escola e atualização com fontes vigentes.
+**03/12/2026 · Comunicações Outlook, conferência do Qualidade e posição das pendências.** As rodadas foram encerradas e relidas no Supabase institucional. O [fechamento datado](relatorios/2026/2026-12-03-outlook-drive-radar.md) registra a cobertura. A retomada passa pelo [registro de rodadas](missoes/REGISTRO_DE_RODADAS.md#rodadas-encerradas) e pelo [procedimento de consulta](runbooks/OUTLOOK_DRIVE_E_MEMORIA.md).
 
 Os checkpoints do [Básico de setembro](../continuity/auditoria-pdde-basico-2026-09.md) e do [Básico de outubro](../continuity/auditoria-pdde-basico-2026-10.md) conservam suas filas. O alinhamento de 28/11 identifica os executores das duas frentes do Qualidade.
 

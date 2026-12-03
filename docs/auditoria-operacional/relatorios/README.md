@@ -2,6 +2,8 @@
 
 O Word publicável contém escopo, cobertura, resultados agregados, limitações e o próximo ato. As fichas com documentos, dados bancários e identificadores são localizadas pelo nome registrado no checkpoint, nos destinos autorizados do trabalho.
 
+As entregas datadas de consulta e conferência começam pelo [registro de rodadas encerradas](../missoes/REGISTRO_DE_RODADAS.md#rodadas-encerradas). Consulte o [fechamento de 2026-12-03](2026/2026-12-03-outlook-drive-radar.md) para Outlook, Qualidade e RADAR.
+
 | Missão | Word no GitHub | Relatório de trabalho identificado |
 | --- | --- | --- |
 | Qualidade · novembro de 2026 · grupo 1 | [Resumo publicável de 29/11/2026](PDDE_Qualidade_Novembro_2026_Grupo_1_Resumo_Publicavel.docx) · [Checkpoint](../handoffs/QUALIDADE_NOVEMBRO_2026_BUSINESS_2026-11-29.md) | `PDDE_Qualidade_Novembro_2026_Grupo_1_Relatorio.docx` |

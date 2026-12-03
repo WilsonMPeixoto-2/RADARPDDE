@@ -40,6 +40,26 @@ No GitHub ficam procedimento, checkpoint e lições aptas à divulgação. O Sup
 
 Cada rodada informa escopo, data, identidade validada, versões, lacunas, método, validação, obstáculos, soluções e autorização específica. Preserve a execução anterior ao registrar uma rodada nova. Para o histórico, use o operador JSONB `@>` e selecione rodadas cujo `source_refs` contenha `[{"role":"fechamento"}]`. O marcador registra a releitura da carga. Um pedido de consulta usual usa o banco já disponível. Um pedido de atualização confronta as fontes ao vivo. A autoridade sobre contato, situação de pendência, conteúdo da planilha e envio permanece nas respectivas fontes.
 
+### Datas e versões
+
+Use `AAAA-MM-DD` nos diretórios e nos nomes dos registros datados. Informe o horário de Brasília quando a captura tiver hora confirmada. Preserve datas, versões e identificadores da fonte ao mover uma entrega ou revisar a documentação.
+
+| Qual data procurar | Onde identificar | O que representa |
+| --- | --- | --- |
+| Período analisado | `scope_start`, `scope_end` e competência de origem | Exercício ou meses cobertos |
+| Data de corte | `observed_on` e horário de captura, quando disponível no fechamento | Momento a que a posição se refere |
+| Versão do documento | `document_version_at`, identificação do arquivo e SHA-256 | Versão exata do demonstrativo ou do anexo lido |
+| Data do fato | `sent_at` no Outlook ou `source_updated_at` e `source_version` do RADAR | Envio da mensagem ou última alteração daquela pendência na origem |
+| Data de gravação e revisão | `recorded_at`, histórico do arquivo e commit no GitHub | Quando a evidência foi registrada e quando a documentação foi revista |
+
+### Como continuar sem perder o histórico
+
+1. Abra o [registro de rodadas](../missoes/REGISTRO_DE_RODADAS.md#rodadas-encerradas) e confirme o tipo de consulta, o código escolar, a ação quando aplicável e o período. A cada retomada, valide o conjunto de fontes que cobre a pergunta.
+2. Para um histórico, selecione as rodadas fechadas pelo tipo, data de corte e cobertura pedida. Se houver mais de uma do mesmo dia, confira a hora de observação ou o vínculo de revisão registrado. Use `recorded_at` como data de gravação. Para situação atual, leia a fonte vigente e indique quando foi consultada.
+3. Se a tarefa conferir uma versão nova da fonte, registre outra rodada datada e inclua em `source_refs` a referência ao `run_id` comparado com o papel `comparacao_com`. Se corrigir uma conclusão da mesma observação, preserve o corte original e registre a nova rodada com `revisao_de`, o ID anterior, o motivo e a cobertura corrigida. Se precisar de novo ID no mesmo dia e recorte, acrescente um sufixo sequencial, como `-02`.
+4. Use a revisão para as escolas, ações e campos que ela efetivamente cobre. Mantenha a posição anterior como evidência do que havia sido observado. Uma versão atualizada para parte das escolas deve identificar a cobertura, inclusive os códigos, antes de ser comparada com toda a 4ª CRE.
+5. Releia o resultado e confira as referências no destino. Registre a rodada no índice existente e o detalhe em `relatorios/AAAA/AAAA-MM-DD-assunto.md`. Na memória operacional do projeto, reúna as entregas no dia de corte e mantenha os links persistentes para os originais.
+
 | Tabela privada | Grão de consulta |
 | --- | --- |
 | `pdde_evidence_runs` | Uma rodada, com data, recorte e referências privadas às fontes |
@@ -94,10 +114,4 @@ Para comparar pendências, filtre a posição de `pdde_pendency_snapshots` pelo 
 
 ## Fechamento de 03/12/2026
 
-| Rodada | Cobertura relida no Supabase |
-| --- | --- |
-| `2026-12-03-outlook-pendencias-set-nov` | 23 envios confirmados nos Itens Enviados. A rodada fez 18, aproveitou cinco anteriores e arquivou uma minuta revisada à parte, com envio não apurado. |
-| `2026-12-03-qualidade-bloco-2` | 163 unidades em 17 lotes. 2.608 campos por ação e 652 totais da escola. O campo 08 coincidiu, e o campo 09 apresentou 38 divergências monetárias em 35 unidades. |
-| `2026-12-03-radar-pendencias` | Posição datada de 1.536 pendências cadastradas de 2026, distribuídas em 124 unidades no cadastro de 163. Preserva situações históricas e ativas e o estado do programa na origem. |
-
-As impressões digitais dos registros persistidos coincidiram com os conjuntos de referência. A carga foi conferida por lote e a posição das pendências foi verificada antes e depois da leitura. O arquivo de consulta das planilhas e os pacotes de minutas permanecem nas referências privadas do catálogo. Os testes do esquema usaram PostgreSQL descartável e dados sintéticos. A verificação de acesso no banco institucional confirmou as tabelas novas protegidas, sem concessão aos papéis da aplicação.
+Consulte a [rodada de 2026-12-03](../relatorios/2026/2026-12-03-outlook-drive-radar.md) para a cobertura, os períodos e os resultados. O [registro de rodadas](../missoes/REGISTRO_DE_RODADAS.md#rodadas-encerradas) reúne os pontos de entrada por data.

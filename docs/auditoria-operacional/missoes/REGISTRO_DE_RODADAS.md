@@ -2,6 +2,16 @@
 
 Use o [estado atual](../CURRENT_STAGE.md) para retomar sua missão e este registro para saber quem produziu cada análise. Uma rodada é o trabalho atribuído pelo proprietário a um executor em um programa, competência e conjunto de escolas. Os avanços por unidade e grupo ficam no checkpoint dessa rodada.
 
+## Rodadas encerradas
+
+| Data de referência | Operação | Período analisado | Rodada no Supabase |
+| --- | --- | --- | --- |
+| 2026-12-03 | [Conferência de envios no Outlook](../relatorios/2026/2026-12-03-outlook-drive-radar.md) | Pendências de setembro a novembro de 2026 | `2026-12-03-outlook-pendencias-set-nov` |
+| 2026-12-03 | [Conferência do Bloco 2 do PDDE Qualidade](../relatorios/2026/2026-12-03-outlook-drive-radar.md) | Exercício de 2026 | `2026-12-03-qualidade-bloco-2` |
+| 2026-12-03 | [Posição histórica das pendências do RADAR](../relatorios/2026/2026-12-03-outlook-drive-radar.md) | Competências de 2026, 4ª CRE | `2026-12-03-radar-pendencias` |
+
+Para consultar ou revisar uma rodada, valide a [data de corte, a versão da fonte e o recorte](../runbooks/OUTLOOK_DRIVE_E_MEMORIA.md#datas-e-versões). As rodadas posteriores podem tratar de uma nova data ou de uma revisão sobre o mesmo período.
+
 ## Rodadas em execução
 
 | Rodada | Escopo atribuído | Executor da análise | Natureza | Registro de trabalho |

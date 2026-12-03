@@ -4,6 +4,8 @@ Esta é a entrada para a conferência de prestações de contas e os lançamento
 
 **Para consultas gerenciais no ChatGPT (sem nova auditoria ou lançamentos):** seguir o [procedimento de inteligência analítica imediata](runbooks/CONSULTAS_ANALITICAS.md). Essa frente é independente da entrega de funcionalidades no site. Consulte primeiro fontes atualizadas e memória autorizada; devolva a informação, análise, visualização ou relatório pedido, sem reabrir missões concluídas.
 
+**Para localizar uma comunicação, uma conferência de planilha ou uma posição anterior do RADAR**, abra o [registro de rodadas encerradas](missoes/REGISTRO_DE_RODADAS.md#rodadas-encerradas). O índice liga a data e o período à evidência e orienta a retomada antes de consultar novamente as fontes.
+
 ## Roteiro de leitura e aplicação
 
 **Ao iniciar ou retomar uma missão**, percorra as etapas 1 e 2 antes do próximo ato. A atribuição da rodada e o tipo de trabalho determinam a leitura, inclusive quando o caso parecer familiar.

@@ -8,7 +8,7 @@ A pergunta de trabalho deve ser respondida agora, no alcance das fontes acessív
 
 ## 2. Fontes e recortes
 
-A [memória de trabalho do Outlook, Drive e RADAR](OUTLOOK_DRIVE_E_MEMORIA.md) orienta consultas históricas em `radar_private`, conferências arquivadas do Bloco 2 e comprovação de envios. Para uma consulta atual de pendências, use `public.pendencies`; para comparar posições, confronte esse cadastro com o recorte datado. Para atualizar a conferência das planilhas, confira a versão do Drive e da referência.
+Para localizar a cobertura e a data de uma posição anterior, abra o [registro de rodadas encerradas](../missoes/REGISTRO_DE_RODADAS.md#rodadas-encerradas). O [procedimento de consulta](OUTLOOK_DRIVE_E_MEMORIA.md) orienta a leitura das evidências do Outlook e do Bloco 2. Para pendências atuais, use `public.pendencies` e a hora da consulta. Para comparar posições ou atualizar a conferência das planilhas, confirme a data de corte e as versões de origem.
 
 | Pergunta | Fonte primária | Complemento |
 | --- | --- | --- |
