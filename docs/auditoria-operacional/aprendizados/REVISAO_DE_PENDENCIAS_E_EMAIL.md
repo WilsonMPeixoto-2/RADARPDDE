@@ -1,0 +1,42 @@
+# Revisão de pendências e e-mail à unidade escolar
+
+Orientação do proprietário registrada em 03/12/2026, a partir da revisão de comunicados individuais do PDDE Básico e do PDDE Qualidade. Aplica-se à preparação de e-mails quando já existe um relatório ou uma lista de pendências. A conclusão de cada unidade depende dos seus documentos.
+
+## Antes de escrever
+
+1. Identifique a escola, o programa ou ação, a competência e a data da consulta. Use o anexo para levantar as solicitações. O histórico do RADAR ajuda a localizar o lançamento e a entender o pedido original. Para decidir se a escola ainda precisa agir, confira os documentos atuais no Drive institucional do PDDE.
+2. Para cada pedido, abra o arquivo pertinente. Procure também nas pastas comuns, nos meses seguintes e nos PDFs com várias peças quando houver indício de complemento. Confira a escola, a conta, o período, as páginas, as assinaturas e, nas planilhas, a aba e a célula. O nome do arquivo e a data de upload, isoladamente, não demonstram o que foi corrigido nem quando a escola tomou a providência.
+3. Verifique o que cada peça comprova. Uma justificativa pode explicar uma diferença e ainda faltar a escrituração do ajuste. Um extrato parcial pode identificar um pagamento e continuar insuficiente para fechar o mês. Havendo prova bancária equivalente, verifique se o procedimento aplicável exige a peça específica antes de solicitá-la novamente.
+4. Registre na ficha interna, por item, o pedido original, a evidência (arquivo e página ou aba e célula), a conclusão e a providência que ainda cabe à escola. Distinga informação presente na consulta atual de correção posterior comprovada. Se uma pasta estiver inacessível, registre a limitação e retome a conferência antes de atribuir uma falta à unidade.
+
+| Resultado da conferência | Tratamento no e-mail |
+| --- | --- |
+| Pedido atendido ou indevido | Retire a solicitação. Se ajudar a escola, reconheça em uma frase o que foi localizado. |
+| Justificativa responde ao esclarecimento | Retire a pergunta respondida. Se restar ajuste, identifique o campo e a divergência. |
+| Atendimento parcial | Reconheça a parte apresentada e peça apenas o complemento. |
+| Divergência ou documento exigível ainda pendente | Identifique a despesa, os elementos que divergem e a ação concreta. Quando a exigibilidade depender de orientação, confira o critério antes de pedir. |
+| Evidência insuficiente para concluir | Indique na ficha o que faltou verificar. Se a escola puder resolver a dúvida, faça uma pergunta específica, sem atribuir irregularidade. |
+
+## O que os casos ensinaram
+
+| Situação encontrada nas revisões | Como aplicar em outra escola |
+| --- | --- |
+| Termos de vários meses estavam na pasta comum, em PDFs assinados. | Leia o período e a assinatura em cada termo. Reconheça o documento que atende aos dois programas e retire a solicitação repetida. |
+| A segunda via de um Pix foi emitida no vencimento, dias depois do pagamento. Em outra competência havia um agendamento. | Separe emissão da cobrança, vencimento, agendamento, pagamento efetivo e emissão da segunda via. Confira no comprovante o campo da transação e, para o agendamento, localize o débito efetivado. |
+| Um extrato parcial mostrava dois pagamentos individualizados. Outro número de nota aparecia em lançamentos de fornecedores diferentes. | Para cada débito, confronte favorecido, referência, data e valor. Um número fiscal repetido justifica conferir o documento original. Para afirmar que houve dois débitos, identifique as duas operações no extrato. |
+| A consolidação de preços já estava preenchida, mas faltavam as propostas ou a formalização. O inventário já relacionava os bens. | Identifique a peça existente e peça somente o que falta. Quando um bem já está relacionado, indique a linha ou o campo a corrigir. |
+| O programa indicado na nota divergia da conta debitada. | Procure justificativa, movimentação posterior e registro da regularização. Diferencie resgate automático de recomposição. Preserve uma única despesa e consulte a orientação aplicável antes de indicar movimentação entre contas. |
+
+## Redação para a direção
+
+- Use assunto com unidade, período e finalidade. Organize por programa e mês quando isso facilitar a localização. Agrupe um documento comum uma vez.
+- Em cada item, identifique a despesa pelo documento, objeto e valor quando necessário. Diga o que foi encontrado, o que precisa ser feito e onde. Escreva **“na aba [nome], célula M15 (data do pagamento)”**. Se houver duas células, identifique o campo de cada uma.
+- Quando houver contato prévio confirmado, agradeça e explique brevemente que a equipe estava concluindo a conferência dos lançamentos mais recentes. Adapte a pessoa verbal ao remetente. Para outra escola, confirme esse contexto antes de mencioná-lo.
+- Use linguagem cordial e direta. Evite “cobrança”, atribuição de culpa, discussão sobre quem informou primeiro e jargão do controle interno. Se o documento já tiver sido incluído após a conferência, peça só o nome do arquivo e a pasta.
+- Na leitura final, verifique se a direção consegue identificar qual documento abrir, qual campo ajustar e como responder. Guarde a fundamentação extensa na ficha interna. Um pedido de revisão do texto autoriza preparar o e-mail. Envio, edição do Drive e alteração do RADAR dependem do escopo autorizado.
+
+Exemplo de abertura quando houve contato da direção e o remetente conduziu a análise:
+
+> Agradeço seu contato. Eu estava concluindo a conferência dos documentos e dos lançamentos mais recentes no Drive do PDDE. Seguem os pontos que ainda precisam da atenção da unidade.
+
+[Metodologia por escola](../METODOLOGIA.md) · [Decisões do proprietário](../DECISION_LOG.md)

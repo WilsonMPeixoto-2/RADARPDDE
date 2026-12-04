@@ -27,6 +27,8 @@ A bonificação está encerrada. Preserve critérios, prazos, campos, resultados
 
 Escreva em português do Brasil. Apresente a ocorrência e a providência em linguagem simples, natural e sucinta. Destaque número fiscal, valor e data quando ajudarem a localizar o caso. Separe parágrafos e use listas, subtítulos e negrito quando a interface comportar. Guarde as fontes e a fundamentação detalhada na ficha de trabalho.
 
+Para preparar um e-mail à unidade, confronte cada solicitação com o Drive do PDDE e aplique o [roteiro de revisão de pendências e redação para a direção](aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md).
+
 ## Registro e entrega
 
 - Releia cada lançamento no RADAR. Identifique a fonte, a data, a operação, o resultado gravado e a cobertura da escola. Registre quais conclusões vêm de inspeção direta, de histórico ou de revisão cadastral. Indique o que permanece sem verificação.

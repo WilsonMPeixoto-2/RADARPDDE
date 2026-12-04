@@ -47,3 +47,7 @@ Aplica-se às rodadas das duas contas. A decisão corrige a orientação anterio
 ## Leitura do acervo na abertura e na retomada
 
 **29/11/2026 · Orientação expressa do proprietário às contas Plus e Business.** A leitura dos documentos aplicáveis decorre do escopo e da etapa da missão, independentemente de o agente perceber dúvida. O [roteiro de leitura e aplicação](README.md#roteiro-de-leitura-e-aplicação) conduz da atribuição da rodada ao critério documental, à operação correspondente no RADAR e à conferência de seu efeito. Use a ficha e o checkpoint da rodada para demonstrar como o critério fundamentou a providência.
+
+## Revisão de pendências antes do e-mail à escola — 03/12/2026
+
+O proprietário pediu que o confronto com os documentos atuais do Drive institucional e as melhorias de redação passassem a orientar os próximos comunicados. O RADAR conserva o histórico do lançamento. A ação que ainda cabe à escola depende dos originais consultados, das justificativas e dos ajustes já comprovados. O [roteiro reutilizável](aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md) registra o procedimento, os exemplos anonimizados e o padrão de indicação de aba, célula e campo. Esta decisão orienta a análise e a redação e preserva as autorizações próprias para envio e alterações institucionais.
