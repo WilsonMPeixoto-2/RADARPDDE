@@ -10,6 +10,7 @@ Este registro liga as diretrizes atuais à origem das decisões. Consulte o [Pro
 | 28/11/2026 | Tratar despesa a identificar como pendência. Investigar situações atípicas com documentos, extratos e justificativas antes de decidir. | [Esclarecimentos do proprietário](../continuity/auditoria-pdde-qualidade-2026-09.md) |
 | 28/11/2026 | Concluir cada escola no próprio grupo, registrar a etapa efetivamente alcançada e manter a memória de problemas, soluções e técnicas aplicadas. | [Instrução de trabalho por escola](../continuity/metodo-de-auditoria-por-escola.md) e [memória original](../continuity/metodologia-auditoria-documental-radar-pdde.md) |
 | 28/11/2026 | Adotar um ponto único de entrada e um checkpoint por missão, com relatório publicável e registro da divisão proposta entre setembro e outubro. | Auditoria da memória operacional apresentada pelo proprietário. [Estado atual](CURRENT_STAGE.md) |
+| 04/12/2026 | Dispensar o comprovante de encaminhamento do inventário nesta etapa, verificar a exigibilidade de toda cobrança e orientar a escola com instruções concretas. | [Orientação do proprietário no projeto RADAR PDDE 2.0](#cobrança-documental-e-redação-para-as-escolas) |
 
 Ao registrar decisão futura, indique data, origem, efeito, documento atualizado e as etapas afetadas. Atualize a diretriz vigente ou o método no mesmo commit.
 
@@ -51,3 +52,13 @@ Aplica-se às rodadas das duas contas. A decisão corrige a orientação anterio
 ## Revisão de pendências antes do e-mail à escola — 03/12/2026
 
 O proprietário pediu que o confronto com os documentos atuais do Drive institucional e as melhorias de redação passassem a orientar os próximos comunicados. O RADAR conserva o histórico do lançamento. A ação que ainda cabe à escola depende dos originais consultados, das justificativas e dos ajustes já comprovados. O [roteiro reutilizável](aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md) registra o procedimento, os exemplos anonimizados e o padrão de indicação de aba, célula e campo. Esta decisão orienta a análise e a redação e preserva as autorizações próprias para envio e alterações institucionais.
+
+## Cobrança documental e redação para as escolas
+
+**04/12/2026 · Orientação expressa do proprietário no projeto RADAR PDDE 2.0.** Aplica-se às próximas análises, pendências e comunicações do PDDE Básico e do PDDE Qualidade, inclusive das ações integradas.
+
+- **Comprovante de encaminhamento do inventário dispensado nesta etapa.** Retire dos pedidos à escola a comprovação de envio da documentação de inventário, inclusive quando o pedido vier como número de protocolo ou de processo com essa finalidade. Um registro de encaminhamento já disponível pode ajudar a identificar a etapa do patrimônio. Para cobrar esse comprovante em outra etapa, confirme a exigência vigente e se a providência cabe à escola.
+- **Cobrança documental exige fundamento prévio.** Para lançar uma pendência ou pedir documento à escola, identifique a norma, orientação institucional vigente ou critério de auditoria já aprovado que exige a peça no caso. Confirme programa ou ação, competência, etapa e responsabilidade da escola. Registre a referência na ficha interna. Se a exigibilidade ou a responsabilidade estiver em dúvida, leve o ponto à validação interna e retire a cobrança da comunicação à escola.
+- **Redação para quem executa a providência.** Use português brasileiro direto e cordial. Em correções de planilha, indique o nome do arquivo, a aba, o nome do campo e a célula ou linha pertinente, seguidos da ação e do dado correto quando comprovado. Em pedidos de documento, identifique a peça, o que falta e onde incluí-la quando o local estiver definido. Separe instruções de arquivos distintos e organize por programa e mês quando facilitar a localização.
+
+As orientações foram incorporadas ao [Prompt Mestre](PROMPT_MESTRE.md), às etapas de inventário, pendências e redação do [protocolo integral](PROMPT_MESTRE_INTEGRAL.md), à [metodologia por escola](METODOLOGIA.md) e ao [roteiro de comunicação com a direção](aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md).

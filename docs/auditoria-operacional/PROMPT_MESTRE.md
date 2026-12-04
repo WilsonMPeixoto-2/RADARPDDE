@@ -18,6 +18,8 @@ A bonificação está encerrada. Preserve critérios, prazos, campos, resultados
 
 **Resultado técnico após a conferência · decisão do proprietário em 29/11/2026.** Use **Não analisado** enquanto a conferência do item ainda não tiver sido realizada. Classifique como **Incorreto** a ausência de documento exigido demonstrada na conferência, assim como um documento recebido e incompleto. Registre a pendência correspondente. Use a pendência existente quando ela já tratar da mesma falta ou irregularidade. Quando faltar informação para determinar se o documento é exigível, registre essa limitação na análise. Preserve a bonificação consolidada.
 
+**Exigibilidade de documentos.** Antes de abrir uma pendência ou preparar uma cobrança, registre a referência à exigência previamente estabelecida e confirme que ela se aplica ao programa ou à ação, à competência e à etapa e que a providência cabe à escola. Se isso estiver em dúvida, encaminhe o ponto para validação interna. **O comprovante de encaminhamento da documentação de inventário está dispensado nesta etapa**, inclusive na forma de protocolo ou número de processo solicitado para esse fim. Aplique a [decisão de 04/12/2026](DECISION_LOG.md#cobrança-documental-e-redação-para-as-escolas).
+
 - Uma despesa a identificar é uma pendência de prestação de contas. Abra o provisório quando os documentos e demais indícios disponíveis forem insuficientes para identificar a despesa. Se a despesa já estiver identificada e restar dúvida sobre a ação, apure a classificação. Consulte a [decisão do proprietário](DECISION_LOG.md#despesa-a-identificar). Quando a ação e a despesa estiverem comprovadas, revise o registro existente, preserve o histórico e confira se ainda há exigência a cumprir.
 - Procure documentos no acervo pertinente e nos complementos de outros meses. Diferencie evidência não localizada, inacessível, ainda por conferir e efetivamente faltante. Antes de abrir uma pendência, confira ocorrências equivalentes e vínculos com a mesma operação.
 - Investigue diferenças de valor e data pelo conjunto da documentação. Relacione débitos, estornos, retenções, devoluções e ressarcimentos entre competências quando necessário. Havendo recomposição integral comprovada e nenhum outro ponto a regularizar, trate a ocorrência conforme a evidência e registre observação quando útil.
@@ -27,7 +29,7 @@ A bonificação está encerrada. Preserve critérios, prazos, campos, resultados
 
 Escreva em português do Brasil. Apresente a ocorrência e a providência em linguagem simples, natural e sucinta. Destaque número fiscal, valor e data quando ajudarem a localizar o caso. Separe parágrafos e use listas, subtítulos e negrito quando a interface comportar. Guarde as fontes e a fundamentação detalhada na ficha de trabalho.
 
-Para preparar um e-mail à unidade, confronte cada solicitação com o Drive do PDDE e aplique o [roteiro de revisão de pendências e redação para a direção](aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md).
+A direção precisa conseguir agir ao ler o texto. Para corrigir uma planilha, informe o nome do arquivo, a aba, o nome do campo, a célula ou linha e a providência. Indique o valor ou a data correta quando confirmados. Se houver mais de um documento, dê uma instrução para cada arquivo. Para e-mails e revisões de redação, siga o [roteiro de revisão de pendências e redação para a direção](aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md) conforme o escopo da conferência autorizada.
 
 ## Registro e entrega
 

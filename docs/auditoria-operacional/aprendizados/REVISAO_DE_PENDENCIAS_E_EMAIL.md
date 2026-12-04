@@ -1,20 +1,22 @@
 # Revisão de pendências e e-mail à unidade escolar
 
-Orientação do proprietário registrada em 03/12/2026, a partir da revisão de comunicados individuais do PDDE Básico e do PDDE Qualidade. Aplica-se à preparação de e-mails quando já existe um relatório ou uma lista de pendências. A conclusão de cada unidade depende dos seus documentos.
+Orientação do proprietário registrada em 03/12/2026, a partir da revisão de comunicados individuais do PDDE Básico e do PDDE Qualidade. Aplica-se à preparação de e-mails quando já existe um relatório ou uma lista de pendências. A conclusão de cada unidade depende dos seus documentos. A [orientação de 04/12/2026](../DECISION_LOG.md#cobrança-documental-e-redação-para-as-escolas) define o que pode ser cobrado nesta etapa e como escrever a providência.
 
 ## Antes de escrever
 
-1. Identifique a escola, o programa ou ação, a competência e a data da consulta. Use o anexo para levantar as solicitações. O histórico do RADAR ajuda a localizar o lançamento e a entender o pedido original. Para decidir se a escola ainda precisa agir, confira os documentos atuais no Drive institucional do PDDE.
+1. Identifique a escola, o programa ou ação, a competência e a data da consulta. Use o anexo e o histórico do RADAR para localizar o pedido original. Em revisão documental, confira os originais atuais no Drive institucional do PDDE. Em revisão apenas do texto, aproveite a conferência já feita e respeite o escopo pedido.
 2. Para cada pedido, abra o arquivo pertinente. Procure também nas pastas comuns, nos meses seguintes e nos PDFs com várias peças quando houver indício de complemento. Confira a escola, a conta, o período, as páginas, as assinaturas e, nas planilhas, a aba e a célula. O nome do arquivo e a data de upload, isoladamente, não demonstram o que foi corrigido nem quando a escola tomou a providência.
 3. Verifique o que cada peça comprova. Uma justificativa pode explicar uma diferença e ainda faltar a escrituração do ajuste. Um extrato parcial pode identificar um pagamento e continuar insuficiente para fechar o mês. Havendo prova bancária equivalente, verifique se o procedimento aplicável exige a peça específica antes de solicitá-la novamente.
-4. Registre na ficha interna, por item, o pedido original, a evidência (arquivo e página ou aba e célula), a conclusão e a providência que ainda cabe à escola. Distinga informação presente na consulta atual de correção posterior comprovada. Se uma pasta estiver inacessível, registre a limitação e retome a conferência antes de atribuir uma falta à unidade.
+4. Antes de pedir uma peça, confirme qual norma, orientação institucional vigente ou critério de auditoria já aprovado a exige para o programa ou ação, a competência e a etapa. Verifique se a providência cabe à escola. Registre essa base na ficha interna junto do pedido original, da evidência (arquivo e página ou aba e célula), da conclusão e da providência. Distinga informação presente na consulta atual de correção posterior comprovada. Se uma pasta estiver inacessível, registre a limitação e retome a conferência antes de atribuir uma falta à unidade.
 
 | Resultado da conferência | Tratamento no e-mail |
 | --- | --- |
 | Pedido atendido ou indevido | Retire a solicitação. Se ajudar a escola, reconheça em uma frase o que foi localizado. |
 | Justificativa responde ao esclarecimento | Retire a pergunta respondida. Se restar ajuste, identifique o campo e a divergência. |
 | Atendimento parcial | Reconheça a parte apresentada e peça apenas o complemento. |
-| Divergência ou documento exigível ainda pendente | Identifique a despesa, os elementos que divergem e a ação concreta. Quando a exigibilidade depender de orientação, confira o critério antes de pedir. |
+| Divergência ou documento exigível ainda pendente | Identifique a despesa, os elementos que divergem e a providência concreta que cabe à escola. |
+| Exigibilidade ou responsabilidade da escola em dúvida | Registre o ponto para validação interna e retire a cobrança do e-mail. |
+| Comprovante de encaminhamento dos documentos de inventário | Retire o pedido nesta etapa, inclusive quando redigido como pedido de protocolo ou número de processo para comprovar o envio. |
 | Evidência insuficiente para concluir | Indique na ficha o que faltou verificar. Se a escola puder resolver a dúvida, faça uma pergunta específica, sem atribuir irregularidade. |
 
 ## O que os casos ensinaram
@@ -30,12 +32,17 @@ Orientação do proprietário registrada em 03/12/2026, a partir da revisão de 
 ## Redação para a direção
 
 - Use assunto com unidade, período e finalidade. Organize por programa e mês quando isso facilitar a localização. Agrupe um documento comum uma vez.
-- Em cada item, identifique a despesa pelo documento, objeto e valor quando necessário. Diga o que foi encontrado, o que precisa ser feito e onde. Escreva **“na aba [nome], célula M15 (data do pagamento)”**. Se houver duas células, identifique o campo de cada uma.
+- Em cada item, use o número da nota, o objeto ou o valor que ajude a escola a localizar o caso. Diga o que precisa ser feito e onde. Para planilhas, comece pelo nome do arquivo, indique a aba e diga o nome do campo como aparece na tela. Ponha a célula ou linha ao lado do campo e informe o dado correto quando confirmado. Quando a providência for incluir um documento, diga qual peça está pendente e em qual pasta incluí-la, se a pasta estiver definida.
+- Escreva uma instrução para cada arquivo. Use verbos do dia a dia, como “abra”, “confira”, “preencha” e “inclua”. Quando for preciso esclarecer um fato, faça uma pergunta concreta.
 - Quando houver contato prévio confirmado, agradeça e explique brevemente que a equipe estava concluindo a conferência dos lançamentos mais recentes. Adapte a pessoa verbal ao remetente. Para outra escola, confirme esse contexto antes de mencioná-lo.
 - Use linguagem cordial e direta. Evite “cobrança”, atribuição de culpa, discussão sobre quem informou primeiro e jargão do controle interno. Se o documento já tiver sido incluído após a conferência, peça só o nome do arquivo e a pasta.
-- Na leitura final, verifique se a direção consegue identificar qual documento abrir, qual campo ajustar e como responder. Guarde a fundamentação extensa na ficha interna. Um pedido de revisão do texto autoriza preparar o e-mail. Envio, edição do Drive e alteração do RADAR dependem do escopo autorizado.
+- Na leitura final, use duas perguntas. O fundamento já estabelecido confirma que essa providência cabe à escola nesta etapa? A direção consegue identificar o arquivo, localizar o campo e executar a ação com o texto recebido? Guarde a fundamentação extensa na ficha interna. Um pedido de revisão do texto autoriza preparar o e-mail. Envio, edição do Drive e alteração do RADAR dependem do escopo autorizado.
 
-Exemplo de abertura quando houve contato da direção e o remetente conduziu a análise:
+Exemplo ilustrativo de correção em planilha
+
+> No arquivo **Demonstrativo Qualidade.xlsx**, abra a aba **Escola das Adolescências**. No campo **Data do pagamento** (célula **P30**), informe **08/10/2026**, data do pagamento confirmada no comprovante.
+
+Exemplo de abertura para quando a direção já entrou em contato e o remetente conduziu a análise
 
 > Agradeço seu contato. Eu estava concluindo a conferência dos documentos e dos lançamentos mais recentes no Drive do PDDE. Seguem os pontos que ainda precisam da atenção da unidade.
 

@@ -649,7 +649,7 @@ Confrontar:
 - Relação de Bens.
 - Termo de Doação.
 - Documentos assinados.
-- Processo de encaminhamento.
+- Registros de encaminhamento ou tombamento que já estejam disponíveis e ajudem a identificar a etapa.
 - Registro patrimonial no RADAR.
 
 Distinguir:
@@ -663,7 +663,7 @@ Distinguir:
 - Inventário efetivamente concluído.
 - Tombamento comprovado.
 
-A existência de número de processo não comprova necessariamente a conclusão do inventário.
+**Etapa atual da prestação de contas.** O comprovante de encaminhamento da documentação de inventário está dispensado. Protocolo, número de processo ou outra prova solicitada com essa finalidade ficam fora das pendências e comunicações à escola nesta etapa. Ao consultar um número de processo já registrado, verifique a qual etapa ele corresponde. Consulte a [decisão de 04/12/2026](DECISION_LOG.md#cobrança-documental-e-redação-para-as-escolas).
 
 Verificar se a nota contém conjuntamente itens de consumo e bens permanentes.
 
@@ -678,6 +678,8 @@ Identifique bens ainda não cadastrados, bens cadastrados incorretamente e regis
 ## 18. DÉCIMA SEGUNDA ETAPA — REVISÃO DAS PENDÊNCIAS EXISTENTES
 
 Esta é uma etapa obrigatória e prioritária.
+
+Antes de manter uma cobrança ou abrir uma nova pendência documental, confira a exigência previamente estabelecida, sua aplicação ao caso e a responsabilidade da escola. Registre o fundamento na ficha. Em caso de incerteza sobre a exigibilidade, registre a necessidade de orientação interna. Consulte a [decisão vigente](DECISION_LOG.md#cobrança-documental-e-redação-para-as-escolas).
 
 Para cada pendência já cadastrada:
 
@@ -801,6 +803,8 @@ Não utilizar expressões redundantes como:
 - “No contexto supramencionado”.
 
 Ir diretamente à ocorrência e à providência necessária. Eliminar introduções, repetições e explicações dispensáveis. Redigir como um controlador humano, com precisão e naturalidade. Informar somente o fato relevante, a correção ou documento necessário e, quando indispensável, a referência que permite localizar a evidência. Não solicitar novamente itens já comprovados. Conservar referências detalhadas e fundamentação extensa no registro de evidência ou relatório, sem poluir o texto operacional.
+
+Escreva para quem vai executar a providência. Em planilhas, indique o nome do arquivo, a aba e o nome do campo. Use a célula ou linha para ajudar a localizar o campo e dê a ação exata, com o dado correto quando confirmado. Para documentos distintos, escreva instruções separadas. Ao pedir um documento exigível, especifique a peça e o complemento necessário. Use o [roteiro de comunicação com a escola](aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md).
 
 Formatação
 
@@ -1136,7 +1140,8 @@ Pendências
 - [ ] Vínculos entre escola, ação, nota e pendência conferidos.
 - [ ] Observações não confundidas com irregularidades.
 - [ ] Saneamentos executados ou propostos em caso de bloqueio, sustentados por evidências.
-- [ ] Nenhuma exigência indevida criada.
+- [ ] Cada cobrança documental tem fundamento previamente estabelecido e aplicável à etapa e à escola.
+- [ ] O comprovante de encaminhamento do inventário está fora das cobranças desta etapa.
 
 Redação
 

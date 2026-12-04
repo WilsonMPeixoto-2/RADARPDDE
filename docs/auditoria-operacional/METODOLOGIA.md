@@ -16,7 +16,7 @@ Use a conta institucional, a pasta PDDE 2026 e as áreas compartilhada e interna
 - Compare cada pagamento externo com a linha do Demonstrativo, o documento fiscal ou cobrança, o comprovante e a despesa no RADAR. Use o favorecido, o documento, as datas, o valor, a ação e a natureza. Aplique a competência financeira pertinente e conserve as datas fiscal, de pagamento e de contabilização bancária em campos próprios.
 - Trate a conta Qualidade de forma consolidada e atribua cada despesa à ação comprovada. Se os documentos ainda não identificarem a despesa, use o campo específico. Se faltar apenas determinar a ação, apure a classificação da despesa já identificada. Confira a sobreposição com lançamentos existentes. Débito, despesa cadastrada e pagamento conciliado devem ter totais próprios.
 - Verifique cobranças agrupadas, parcelas, pagamentos complementares, valores bruto e líquido, retenções, descontos, tarifas, juros, estornos, devoluções e ressarcimentos. Em retenções, confira a orientação, as guias, os recolhimentos e as datas. Relacione o pagamento ao fornecedor e o recolhimento de tributos à mesma despesa. Use os documentos do caso para explicar diferenças.
-- Na planilha, confira número, data, fornecedor, identificação fiscal, objeto, natureza e valores. Verifique lançamentos em zero, duplicatas e fórmulas. Indique a aba, a linha ou a célula a corrigir.
+- Na planilha, confira número, data, fornecedor, identificação fiscal, objeto, natureza e valores. Verifique lançamentos em zero, duplicatas e fórmulas. Indique o nome do arquivo, a aba, o nome do campo, a célula ou linha e a correção a fazer. Informe o dado correto quando confirmado.
 
 ## 4. Examine documentos fiscais, compras e declarações
 
@@ -29,13 +29,13 @@ Para as técnicas de leitura de PDF e planilhas, consulte o [procedimento do Sha
 
 ## 5. Confira o patrimônio
 
-Classifique cada item conforme sua natureza e as regras patrimoniais. Separe custeio e capital numa nota mista. Compare nota, demonstrativo, quantidade, valores, Solicitação, Relação de Bens e Termo de Doação. Identifique o que está adquirido, lançado, assinado, encaminhado e tombado. Um número de processo exige conferência da etapa. Use o vínculo patrimonial existente e corrija seus dados quando a evidência justificar.
+Classifique cada item conforme sua natureza e as regras patrimoniais. Separe custeio e capital numa nota mista. Compare nota, demonstrativo, quantidade, valores, Solicitação, Relação de Bens e Termo de Doação. Use os registros disponíveis para identificar o que está adquirido, lançado, assinado, encaminhado e tombado. Confira a etapa a que se refere um número de processo encontrado. Nesta etapa, o comprovante de encaminhamento do inventário está dispensado de cobrança à escola. Consulte a [decisão de 04/12/2026](DECISION_LOG.md#cobrança-documental-e-redação-para-as-escolas). Use o vínculo patrimonial existente e corrija seus dados quando a evidência justificar.
 
 ## 6. Decida e grave
 
 Faça a busca de equivalentes por escola, competência, ação, documento, favorecido, data, valor, vínculo e motivo. Em pendência existente, mantenha, saneie, atualize, cancele ou encaminhe para reanálise conforme a evidência e a operação disponível. Em caso de regra incerta ou fonte inacessível, registre orientação necessária ou ocorrência ainda não verificável. Mantenha resoluções e cancelamentos anteriores rastreáveis. Registre falhas cadastrais do RADAR com a sua origem.
 
-Abra nova pendência quando existir uma exigência comprovada e sem registro equivalente. Atualize despesas, bens e observações na unidade e na ação corretas. Confira a gravação, histórico, vínculo e bonificação com o [procedimento do RADAR](runbooks/RADAR.md). Se a ação depender de documento, autorização ou capacidade técnica específica, registre exatamente o que falta para retomar.
+Abra nova pendência quando existir uma exigência comprovada e sem registro equivalente. Nas cobranças de documentos, confirme se a exigência já estabelecida se aplica à etapa e à escola e anote o fundamento na ficha interna. Atualize despesas, bens e observações na unidade e na ação corretas. Confira a gravação, histórico, vínculo e bonificação com o [procedimento do RADAR](runbooks/RADAR.md). Se a ação depender de documento, autorização ou capacidade técnica específica, registre exatamente o que falta para retomar.
 
 ## 7. Feche a ficha e o grupo
 
