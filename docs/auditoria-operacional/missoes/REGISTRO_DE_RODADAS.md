@@ -12,6 +12,12 @@ Use o [estado atual](../CURRENT_STAGE.md) para retomar sua missão e este regist
 
 Para consultar ou revisar uma rodada, valide a [data de corte, a versão da fonte e o recorte](../runbooks/OUTLOOK_DRIVE_E_MEMORIA.md#datas-e-versões). As rodadas posteriores podem tratar de uma nova data ou de uma revisão sobre o mesmo período.
 
+### 04/12/2026 · Correção do custeio recebido em 2026 no PROEC
+
+Na conferência da planilha atualizada da SME, o proprietário autorizou preencher o custeio do PROEC em 13 demonstrativos de 2026 da 4ª CRE. Em cada arquivo, o valor foi lançado em `MemóriaQ!C38`, na linha *recebido no exercício*. O campo 09 conservou a fórmula `=MemóriaQ!C38` em `PROEC!D20`.
+
+Depois do salvamento, os 13 arquivos foram baixados novamente do SharePoint. A célula da SME, a entrada da memória e o valor calculado do demonstrativo coincidiram nas 13 unidades. Seis lançamentos de R$ 2.500,00 e sete de R$ 3.000,00 somaram R$ 36.000,00. Os outros 195 campos de ação e categoria da conferência dessas escolas conservaram os valores anteriores. A correção sucede a conferência de 03/12 e usa a referência da SME atualizada em 04/12. As cinco divergências de outras ações identificadas antes da correção ficam fora deste fechamento.
+
 ## Rodadas em execução
 
 | Rodada | Escopo atribuído | Executor da análise | Natureza | Registro de trabalho |
