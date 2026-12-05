@@ -6,6 +6,8 @@
 
 **Auditoria operacional das prestações de contas.** Para analisar documentos ou lançar, retificar e conferir registros escolares, começar pelo [índice da auditoria operacional](docs/auditoria-operacional/README.md) e abrir a missão no [estado atual da auditoria](docs/auditoria-operacional/CURRENT_STAGE.md).
 
+**Memória operacional.** Para consultar ou retomar comunicações, conferências de planilhas e posições históricas de pendências, comece pelo [registro de rodadas encerradas](docs/auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md#rodadas-encerradas). Identifique a data de corte, o recorte e a versão antes de aproveitar resultados.
+
 **DECISÕES COM EFEITO EM FASES FUTURAS (D020):** antes de qualquer alteração no Prontuário, Inventário, Pendências, relatórios, banco, testes ou layout derivado da frente T0–T6, ler [protocolo transversal](docs/continuity/prontuario-t0-t6/DECISION_IMPACT_PROTOCOL.md) e [mapa de obrigações](docs/continuity/prontuario-t0-t6/decision-impact.json). Executar `npm run decisions:impact -- --query --phase=T5 --surface=ui` ou filtros adequados à tarefa. Uma decisão anterior pode estar implementada em backend e **ainda ser obrigatória para uma UI futura**, mesmo se aprovada em outro chat. Toda decisão recebida em chat exige registro no GitHub com origem e desdobramentos; memória do assistente e conversas não sincronizam automaticamente. Não marcar a decisão inteira como concluída só por CI/SQL de uma fase.
 
 

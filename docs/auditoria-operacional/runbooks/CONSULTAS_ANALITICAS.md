@@ -8,6 +8,8 @@ A pergunta de trabalho deve ser respondida agora, no alcance das fontes acessív
 
 ## 2. Fontes e recortes
 
+Para localizar a cobertura e a data de uma posição anterior, abra o [registro de rodadas encerradas](../missoes/REGISTRO_DE_RODADAS.md#rodadas-encerradas). O [procedimento de consulta](OUTLOOK_DRIVE_E_MEMORIA.md) orienta a leitura das evidências do Outlook e do Bloco 2. Para pendências atuais, use `public.pendencies` e a hora da consulta. Para comparar posições ou atualizar a conferência das planilhas, confirme a data de corte e as versões de origem.
+
 | Pergunta | Fonte primária | Complemento |
 | --- | --- | --- |
 | Pendências atuais, reanálise, histórico e contatos | Supabase/RADAR atual, leitura autorizada | Decisões, relatórios e checkpoints para contexto |
@@ -68,6 +70,23 @@ Quantidade e soma de despesas **cadastradas** não representam pagamento comprov
 Levantar as fontes de evidência por escola, programa/conta, mês e data de corte. Exemplos documentais existentes: [rodada Qualidade setembro](../relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-29_0022.md) registra saldos de aplicação, rendimentos e débitos conciliados em parte das escolas; [consolidação novembro](../handoffs/QUALIDADE_NOVEMBRO_2026_GRUPO_4_BUSINESS_2026-11-29.md) distingue total fiscal registrado de pagamento comprovado e explicita acervo incompleto antes do fechamento. Reutilizar o que estiver efetivamente documentado; não projetar valores faltantes nem repetir a auditoria completa para cada pergunta.
 
 Matriz de análise sugerida: escola | programa/conta | período/corte | saldo inicial confirmado | créditos FNDE | outros créditos/rendimentos | pagamentos conciliados | estornos/recomposições | saldo CC final | saldo investimento final | saldo total confirmado | fonte/página | cobertura | observações. Valores desconhecidos = não confirmados, não zero. Saldos de conta compartilhada de Qualidade não devem ser atribuídos a cada ação sem evidência; aplicações/resgates internos não contam como nova entrada/saída do recurso consolidado. Distinguir saldo bancário de disponibilidade normativa/compromissos e saldo inicial de repasse do período. Para percentual de execução definir denominador, período, tratamento de rendimentos/estornos e cobertura; não inferir execução só pela soma fiscal. Quando apenas alguns extratos forem comprovados, mostrar cobertura e resultado parcial, não ranking completo.
+
+### Memória financeira para consultas
+
+Comece por uma escola e uma competência com extratos completos de conta corrente e aplicação. Reaproveite a conciliação e o julgamento técnico anteriores, e consulte a evidência indispensável à pergunta. A resposta pode reunir documentos fiscais, pagamentos, saldos, conciliação, retificações e pendências já analisados.
+
+| Pergunta | Evidência e critério |
+| --- | --- |
+| Onde consta o pagamento? | Localize a despesa pelo ID, documento e escola. Ligue a linha do extrato e o comprovante à página do fiscal e à linha do demonstrativo. Exiba emissão, débito e competência quando forem diferentes. |
+| Qual era o saldo no período? | Confronte conta corrente e aplicação, com as duas datas de posição, e reconcilie entradas, saídas externas e rendimento líquido. Preserve a cobertura de cada extrato. |
+| Por que entrou esse crédito? | Use a linha do extrato para valor, data e pagador. Ligue a fonte que fundamenta a classificação, como referência do repasse, justificativa de recomposição ou comprovante de estorno. Mostre classificação em aberto quando a origem permitir apenas confirmar o crédito. |
+| O que mudou e quando? | Compare o registro e a conclusão técnica entre cortes. Preserve ID, versão, data do fato, data da observação e data da retificação. Para um vínculo novo, cite as evidências que o sustentam. |
+
+Registre as referências com identificador de fonte, período, versão e página ou célula. Uma despesa pode ter parcelas e um débito pode quitar mais de um documento. Uma nota mista pode ter componentes de custeio e capital. Mantenha as duas pontas do resgate ou da aplicação como uma transferência interna. Atribua despesas à ação com evidência, especialmente quando a conta do Qualidade for compartilhada. Garanta que cada saída entre uma vez no total.
+
+Para uma consulta anterior, use a conclusão do corte pedido. Para situação atual, confronte os registros vigentes e confira a fonte necessária. A relação entre o pagamento e o documento fiscal permite localizar o que foi pago. A decisão técnica e o estado da pendência indicam o que ainda precisa de providência.
+
+Para testar o método, use um caso com extratos integrais e outro com lacuna documental. Inclua perguntas sobre valores iguais em datas diferentes, um crédito com identificação parcial, uma alteração cadastral e uma despesa com mais de uma categoria. Compare as respostas com os originais e as decisões anteriores. Registre cobertura, referências válidas, documentos reabertos, tempo e pontos que exigiram análise humana. Guarde os dados da amostra e as evidências nos destinos privados autorizados.
 
 ## 7. Produtos e evolução
 
