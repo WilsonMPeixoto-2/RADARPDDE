@@ -36,6 +36,8 @@ Na rodada de referência, o preparo foi feito em três lotes de oito, incluindo 
 
 ## Como registrar e retomar
 
+Se o pedido se refere a uma posição já fechada, use o Supabase como primeira consulta. Em nova versão da planilha de referência, confronte os demonstrativos por ID e versão na origem antes de repetir a leitura de cada arquivo. Valide os originais vigentes quando houver edição ou pedido de posição atual. A [releitura do PROEC de 04/12 e a matriz de fontes](../aprendizados/REUTILIZACAO_E_HISTORICO_PDDE_2026-12-04.md#onde-começar-cada-consulta) mostram a aplicação prática e a cobertura histórica disponível.
+
 No GitHub ficam procedimento, checkpoint e lições aptas à divulgação. O Supabase institucional **RADAR PDDE 2026** contém a evidência detalhada em `radar_private`, com acesso pelo conector já autorizado. O acervo original segue no SharePoint e no Outlook. As entregas originais e minutas ficam em seus destinos privados identificados no catálogo de execuções. Consulte `pdde_evidence_runs.source_refs` para localizar a versão original e reutilizá-la numa nova conferência quando ela estiver acessível.
 
 Cada rodada informa escopo, data, identidade validada, versões, lacunas, método, validação, obstáculos, soluções e autorização específica. Preserve a execução anterior ao registrar uma rodada nova. Para o histórico, use o operador JSONB `@>` e selecione rodadas cujo `source_refs` contenha `[{"role":"fechamento"}]`. O marcador registra a releitura da carga. Um pedido de consulta usual usa o banco já disponível. Um pedido de atualização confronta as fontes ao vivo. A autoridade sobre contato, situação de pendência, conteúdo da planilha e envio permanece nas respectivas fontes.
