@@ -18,6 +18,8 @@ Na conferência da planilha atualizada da SME, o proprietário autorizou preench
 
 Depois do salvamento, os 13 arquivos foram baixados novamente do SharePoint. A célula da SME, a entrada da memória e o valor calculado do demonstrativo coincidiram nas 13 unidades. Seis lançamentos de R$ 2.500,00 e sete de R$ 3.000,00 somaram R$ 36.000,00. Os outros 195 campos de ação e categoria da conferência dessas escolas conservaram os valores anteriores. A correção sucede a conferência de 03/12 e usa a referência da SME atualizada em 04/12. As cinco divergências de outras ações identificadas antes da correção ficam fora deste fechamento.
 
+A [revisão de memória e continuidade](../aprendizados/REUTILIZACAO_E_HISTORICO_PDDE_2026-12-04.md) documenta a cobertura da reconferência, a prova pós-correção e o inventário do que pode ser consultado no Supabase e no acervo. O ID de documentação é `2026-12-04-qualidade-proec-correcao`. Na inspeção de 04/12, a reconferência completa e a releitura pós-correção ainda estavam fora do catálogo de rodadas do Supabase.
+
 ## Rodadas em execução
 
 | Rodada | Escopo atribuído | Executor da análise | Natureza | Registro de trabalho |
