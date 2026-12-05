@@ -4,6 +4,8 @@
 
 Use estes casos para decidir o que verificar. A conclusão de cada escola depende dos seus próprios documentos. Ao incluir um novo aprendizado, informe a data, a rodada e a evidência da solução ou do impedimento. [Registro de rodadas](../missoes/REGISTRO_DE_RODADAS.md).
 
+Para transformar o relatório de uma escola em e-mail, consulte o [roteiro de revisão de pendências e redação para a direção](REVISAO_DE_PENDENCIAS_E_EMAIL.md), com exemplos das conferências de dezembro de 2026.
+
 | Situação | O que a conferência mostrou |
 | --- | --- |
 | Boleto de internet com juros e multa | O boleto, o comprovante, a justificativa assinada e o crédito posterior vincularam o ressarcimento à despesa. A recomposição integral permitiu encerrar a identificação e registrar o valor líquido. |
