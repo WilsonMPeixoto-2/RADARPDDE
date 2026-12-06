@@ -27,13 +27,13 @@ test('mantém o renderer institucional interno e fixa ExcelJS somente para o pro
     assert.doesNotMatch(initialLoader, /vendor\/exceljs\.min\.js/);
     assert.match(runtimeLoader, /\/vendor\/exceljs\.min\.js/);
     assert.doesNotMatch(lockfile, /"node_modules\/@lhci\/cli"/);
-    assert.equal(packageJson.devDependencies.prettier, '3.10.1');
+    assert.equal(packageJson.devDependencies.prettier, '3.10.2');
     assert.equal(packageJson.scripts.format, 'prettier . --write --ignore-unknown');
     assert.equal(packageJson.scripts['format:check'], 'prettier . --check --ignore-unknown');
     const prettierIgnore = read('.prettierignore');
     assert.match(prettierIgnore, /^vendor\/$/m);
-    assert.equal(packageJson.devDependencies.eslint, '10.15.0');
-    assert.equal(packageJson.devDependencies.knip, '6.45.1');
+    assert.equal(packageJson.devDependencies.eslint, '10.16.0');
+    assert.equal(packageJson.devDependencies.knip, '6.52.0');
     assert.equal(packageJson.devDependencies['dependency-cruiser'], '18.9.0');
     assert.equal(packageJson.devDependencies['eslint-plugin-no-unsanitized'], '4.1.5');
     assert.equal(packageJson.devDependencies['eslint-plugin-playwright'], '2.12.2');
@@ -44,6 +44,12 @@ test('mantém o renderer institucional interno e fixa ExcelJS somente para o pro
     assert.equal(packageJson.overrides['brace-expansion@^5.0.0'], '5.0.12');
     assert.equal(packageJson.overrides['fast-uri'], '3.1.9');
     assert.equal(packageJson.overrides.qs, undefined);
+    assert.equal(packageJson.overrides['cross-spawn@^7.0.0'], '7.1.2');
+    const crossSpawn = Object.entries(readJson('package-lock.json').packages)
+        .filter(([key]) => key.endsWith('/node_modules/cross-spawn') || key === 'node_modules/cross-spawn');
+    assert.ok(crossSpawn.length > 0, 'a cadeia do ESLint deve estar inventariada');
+    assert.ok(crossSpawn.every(([, pkg]) => pkg.version === '7.1.2' && pkg.dev === true),
+        'cross-spawn deve manter a linha 7 corrigida, somente no desenvolvimento');
     assert.match(lockfile, /"node_modules\/fast-uri": \{\s+"version": "3\.1\.9"/);
     assert.doesNotMatch(lockfile, /"node_modules\/qs"/);
     assert.doesNotMatch(lockfile, /"node_modules\/fast-uri": \{\s+"version": "4\.1\.2"/);
@@ -263,7 +269,7 @@ test('tooling A/B fixa ambiente, qualidade CSS, revisão de dependências e regr
     const visualConfig = read('playwright.visual.config.js');
 
     assert.equal(packageJson.devDependencies['@supabase/supabase-js'], '2.119.0');
-    assert.equal(packageJson.devDependencies.stylelint, '18.1.0');
+    assert.equal(packageJson.devDependencies.stylelint, '18.2.0');
     assert.equal(packageJson.devDependencies['stylelint-config-recommended'], '19.1.0');
     assert.equal(packageJson.scripts['lint:css'], 'stylelint "styles.css" "src/styles/**/*.css"');
     assert.match(packageJson.scripts['test:readiness'], /lint:css/);
