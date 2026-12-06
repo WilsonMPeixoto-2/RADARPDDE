@@ -397,3 +397,186 @@ test('não admite vulnerabilidade crítica ou advisory novo na exceção', async
   assert.equal(extra.passed, false);
   assert.ok(extra.violations.some(v => v.code === 'NEW_ADVISORY'));
 });
+
+
+function globBaselineReport() {
+    const m = { severity: 'moderate' };
+    const report = {
+        auditReportVersion: 2,
+        vulnerabilities: {
+            archiver: entry('archiver', ['archiver-utils', 'zip-stream'], ['exceljs'], m),
+            'archiver-utils': entry('archiver-utils', ['glob'], ['archiver', 'zip-stream'], m),
+            exceljs: entry('exceljs', ['archiver'], [], { ...m, isDirect: true }),
+            glob: entry('glob', [{ name: 'glob', url: 'https://github.com/advisories/GHSA-c6wh-w8c3-cv3g', severity: 'moderate' }], ['archiver-utils', 'rimraf'], m),
+            rimraf: entry('rimraf', ['glob'], [], m),
+            'zip-stream': entry('zip-stream', ['archiver-utils'], ['archiver'], m)
+        },
+        metadata: { vulnerabilities: { info: 0, low: 0, moderate: 6, high: 0, critical: 0, total: 6 } }
+    };
+    report.vulnerabilities['archiver-utils'].nodes.push('node_modules/zip-stream/node_modules/archiver-utils');
+    return report;
+}
+function globBaselineLockfile() {
+    return { packages: {
+        "node_modules/archiver": {
+            "version": "5.3.2",
+            "integrity": "sha512-+25nxyyznAXF7Nef3y0EbBeqmGZgeN/BxHX29Rs39djAfaFalmQ89SE6CWyDCHzGL0yt/ycBtNOmGTW0FyGWNw==",
+            "dependencies": {
+                "archiver-utils": "^2.1.0",
+                "async": "^3.2.4",
+                "buffer-crc32": "^0.2.1",
+                "readable-stream": "^3.6.0",
+                "readdir-glob": "^1.1.2",
+                "tar-stream": "^2.2.0",
+                "zip-stream": "^4.1.0"
+            }
+        },
+        "node_modules/archiver-utils": {
+            "version": "2.1.0",
+            "integrity": "sha512-bEL/yUb/fNNiNTuUz979Z0Yg5L+LzLxGJz8x79lYmR54fmTIb6ob/hNQgkQnIUDWIFjZVQwl9Xs356I6BAMHfw==",
+            "dependencies": {
+                "glob": "^7.1.4",
+                "graceful-fs": "^4.2.0",
+                "lazystream": "^1.0.0",
+                "lodash.defaults": "^4.2.0",
+                "lodash.difference": "^4.5.0",
+                "lodash.flatten": "^4.4.0",
+                "lodash.isplainobject": "^4.0.6",
+                "lodash.union": "^4.6.0",
+                "normalize-path": "^3.0.0",
+                "readable-stream": "^2.0.0"
+            }
+        },
+        "node_modules/zip-stream/node_modules/archiver-utils": {
+            "version": "3.0.4",
+            "integrity": "sha512-KVgf4XQVrTjhyWmx6cte4RxonPLR9onExufI1jhvw/MQ4BB6IsZD5gT8Lq+u/+pRkWna/6JoHpiQioaqFP5Rzw==",
+            "dependencies": {
+                "glob": "^7.2.3",
+                "graceful-fs": "^4.2.0",
+                "lazystream": "^1.0.0",
+                "lodash.defaults": "^4.2.0",
+                "lodash.difference": "^4.5.0",
+                "lodash.flatten": "^4.4.0",
+                "lodash.isplainobject": "^4.0.6",
+                "lodash.union": "^4.6.0",
+                "normalize-path": "^3.0.0",
+                "readable-stream": "^3.6.0"
+            }
+        },
+        "node_modules/exceljs": {
+            "version": "4.4.0",
+            "integrity": "sha512-XctvKaEMaj1Ii9oDOqbW/6e1gXknSY4g/aLCDicOXqBE4M0nRWkUu0PTp++UPNzoFY12BNHMfs/VadKIS6llvg==",
+            "dependencies": {
+                "archiver": "^5.0.0",
+                "dayjs": "^1.8.34",
+                "fast-csv": "^4.3.1",
+                "jszip": "^3.10.1",
+                "readable-stream": "^3.6.0",
+                "saxes": "^5.0.1",
+                "tmp": "^0.2.0",
+                "unzipper": "^0.10.11",
+                "uuid": "^8.3.0"
+            }
+        },
+        "node_modules/glob": {
+            "version": "7.2.3",
+            "integrity": "sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==",
+            "dependencies": {
+                "fs.realpath": "^1.0.0",
+                "inflight": "^1.0.4",
+                "inherits": "2",
+                "minimatch": "^3.1.1",
+                "once": "^1.3.0",
+                "path-is-absolute": "^1.0.0"
+            }
+        },
+        "node_modules/rimraf": {
+            "version": "2.7.1",
+            "integrity": "sha512-uWjbaKIK3T1OSVptzX7Nl6PvQ3qAGtKEtVRjRuazjfL3Bx5eI409VZSqgND+4UNnmzLVdPj9FqFJNPqBZFve4w==",
+            "dependencies": {
+                "glob": "^7.1.3"
+            }
+        },
+        "node_modules/zip-stream": {
+            "version": "4.1.1",
+            "integrity": "sha512-9qv4rlDiopXg4E69k+vMHjNN63YFMe9sZMrdlvKnCjlCRWeCBswPPMPUfx+ipsAWq1LXHe70RcbaHdJJpS6hyQ==",
+            "dependencies": {
+                "archiver-utils": "^3.0.4",
+                "compress-commons": "^4.1.2",
+                "readable-stream": "^3.6.0"
+            }
+        },
+        "node_modules/unzipper": {
+            "dependencies": {
+                "big-integer": "^1.6.17",
+                "binary": "~0.3.0",
+                "bluebird": "~3.4.1",
+                "buffer-indexof-polyfill": "~1.0.0",
+                "duplexer2": "~0.1.4",
+                "fstream": "^1.0.12",
+                "graceful-fs": "^4.2.2",
+                "listenercount": "~1.0.1",
+                "readable-stream": "~2.3.6",
+                "setimmediate": "~1.0.4"
+            }
+        },
+        "node_modules/fstream": {
+            "dependencies": {
+                "graceful-fs": "^4.1.2",
+                "inherits": "~2.0.0",
+                "mkdirp": ">=0.5 0",
+                "rimraf": "2"
+            }
+        }
+    } };
+}
+const GLOB_BASELINE_DATE = new Date('2026-12-06T22:00:00Z');
+
+test('aceita somente o advisory moderado Glob na cadeia preexistente de sete nós', async () => {
+    const policy = await import(POLICY_URL);
+    const result = policy.evaluateAuditReport(globBaselineReport(), globBaselineLockfile(), GLOB_BASELINE_DATE);
+    assert.equal(result.passed, true, JSON.stringify(result.violations));
+    assert.equal(result.accepted.length, 6);
+    assert.ok(result.accepted.every(v => v.advisory === 'GHSA-C6WH-W8C3-CV3G'));
+});
+
+test('rejeita baseline Glob ausente, versão, integridade, alcance ou caminho alterado', async () => {
+    const policy = await import(POLICY_URL);
+    const missing = policy.evaluateAuditReport(globBaselineReport(), null, GLOB_BASELINE_DATE);
+    assert.ok(!missing.passed && missing.violations.some(v => v.code === 'BASELINE_NODE_CHANGED'));
+    for (const field of ['version', 'integrity', 'dev']) {
+        const lock = globBaselineLockfile();
+        lock.packages['node_modules/glob'][field] = field === 'dev' ? true : 'changed';
+        const result = policy.evaluateAuditReport(globBaselineReport(), lock, GLOB_BASELINE_DATE);
+        assert.ok(!result.passed && result.violations.some(v => v.code === 'BASELINE_NODE_CHANGED'), field);
+    }
+    const report = globBaselineReport();
+    const lock = globBaselineLockfile();
+    const added = 'node_modules/another-consumer/node_modules/glob';
+    report.vulnerabilities.glob.nodes.push(added);
+    lock.packages[added] = { ...lock.packages['node_modules/glob'] };
+    const result = policy.evaluateAuditReport(report, lock, GLOB_BASELINE_DATE);
+    assert.ok(!result.passed && result.violations.some(v => v.code === 'BASELINE_NODE_CHANGED'));
+});
+
+test('rejeita escalada, novo consumidor, novo advisory e vencimento do Glob', async () => {
+    const policy = await import(POLICY_URL);
+    for (const severity of ['high', 'critical']) {
+        const report = globBaselineReport();
+        report.vulnerabilities.glob.severity = severity;
+        report.metadata.vulnerabilities.moderate -= 1;
+        report.metadata.vulnerabilities[severity] += 1;
+        const result = policy.evaluateAuditReport(report, globBaselineLockfile(), GLOB_BASELINE_DATE);
+        assert.ok(!result.passed && result.violations.some(v => v.code === (severity === 'high' ? 'ADVISORY_SEVERITY_CHANGED' : 'CRITICAL_VULNERABILITY')));
+    }
+    const report = globBaselineReport();
+    report.vulnerabilities.glob.effects.push('unexpected-consumer');
+    const expanded = policy.evaluateAuditReport(report, globBaselineLockfile(), GLOB_BASELINE_DATE);
+    assert.ok(!expanded.passed && expanded.violations.some(v => v.code === 'PACKAGE_OUTSIDE_ALLOWED_PATH'));
+    const expired = policy.evaluateAuditReport(globBaselineReport(), globBaselineLockfile(), new Date('2026-12-19T00:00:00Z'));
+    assert.ok(!expired.passed && expired.violations.some(v => v.code === 'RISK_ACCEPTANCE_EXPIRED'));
+    const unrelated = globBaselineReport();
+    unrelated.vulnerabilities.glob.via.push(advisory('GHSA-aaaa-bbbb-cccc', 'moderate'));
+    const extra = policy.evaluateAuditReport(unrelated, globBaselineLockfile(), GLOB_BASELINE_DATE);
+    assert.ok(!extra.passed && extra.violations.some(v => v.code === 'NEW_ADVISORY'));
+});
