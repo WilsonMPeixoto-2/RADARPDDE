@@ -1,0 +1,57 @@
+[
+  {
+    "school_id": "0001",
+    "school_name": "Escola Sintética A",
+    "competence": "2026-11",
+    "program": "BASE",
+    "expense_count": 2,
+    "total_amount": "100.30",
+    "document_count": 3,
+    "open_pendency_count": 2,
+    "missing_school_count": 0
+  },
+  {
+    "school_id": "0001",
+    "school_name": "Escola Sintética A",
+    "competence": "2026-12",
+    "program": "CONEX",
+    "expense_count": 1,
+    "total_amount": "45.67",
+    "document_count": 0,
+    "open_pendency_count": 1,
+    "missing_school_count": 0
+  },
+  {
+    "school_id": "0002",
+    "school_name": "Escola Sintética B",
+    "competence": "2026-11",
+    "program": "BASE",
+    "expense_count": 1,
+    "total_amount": "99999999.99",
+    "document_count": 1,
+    "open_pendency_count": 0,
+    "missing_school_count": 0
+  },
+  {
+    "school_id": "0002",
+    "school_name": "Escola Sintética B",
+    "competence": "2026-12",
+    "program": "CONEX",
+    "expense_count": 1,
+    "total_amount": "12.34",
+    "document_count": 0,
+    "open_pendency_count": 0,
+    "missing_school_count": 0
+  },
+  {
+    "school_id": "9999",
+    "school_name": null,
+    "competence": "2026-12",
+    "program": "BASE",
+    "expense_count": 1,
+    "total_amount": "1.23",
+    "document_count": 0,
+    "open_pendency_count": 0,
+    "missing_school_count": 1
+  }
+]

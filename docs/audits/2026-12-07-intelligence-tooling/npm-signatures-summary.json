@@ -1,0 +1,939 @@
+{
+  "scope": "npm audit signatures --json --include-attestations; current candidate; Node24.23/npm11.21.3",
+  "rawReportSha256": "ae10b33a68d26b3529ebdb1b656649cd0b668b67b9c7a47c009de5b472a2be67",
+  "rawReportBytes": 2059549,
+  "rawAttestationPayloadsIncluded": false,
+  "verifiedCount": 116,
+  "invalid": [],
+  "missing": [],
+  "verified": [
+    {
+      "name": "dependency-cruiser",
+      "version": "18.9.0",
+      "location": "node_modules/dependency-cruiser",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "1a82dd5d19580364b14ad20f2e37dcda69d0bb7e3f7e4fbd4d44d534725454a2",
+      "attestationBundlesSha256": "2da9e61dc10a32503dcae15037844eb25611f23cc73a302a15e1fffbeca084a6"
+    },
+    {
+      "name": "esbuild",
+      "version": "0.28.2",
+      "location": "node_modules/esbuild",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "2c2959881b6df02df74119327c07f8c63bb61c98c112b77e021dd57ff00e6619",
+      "attestationBundlesSha256": "5d0d4cdb2756730734640547d2fd6367cde28da7f691ebed30e2b48fed63e525"
+    },
+    {
+      "name": "@floating-ui/dom",
+      "version": "1.8.0",
+      "location": "node_modules/@floating-ui/dom",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "bba4b94740a47aecd3dcf436be11d51438b1221a637d6300a097378ec3e2bb42",
+      "attestationBundlesSha256": "534918995363701f0a444bacf01afa506b6fad21919caf926f40c3f19cfb4767"
+    },
+    {
+      "name": "@supabase/supabase-js",
+      "version": "2.120.0",
+      "location": "node_modules/@supabase/supabase-js",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "10a313cf9551abaaea6ae7478436dc129b7ea44f39f1527109c8fab25fdd9d74",
+      "attestationBundlesSha256": "321dc43ed34d8210eec5c3e7627921cf3486d587a520fa92b0924e921456398c"
+    },
+    {
+      "name": "msw",
+      "version": "3.0.9",
+      "location": "node_modules/msw",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "f6f649c6c024b7292c2197f3829c1f49d5c25b1e1a6a0885e198ebf9b2734f49",
+      "attestationBundlesSha256": "b296683e46f50d6fbf6c5fca31fb4d660bc3909f1eb63f5cd505990949176962"
+    },
+    {
+      "name": "fast-check",
+      "version": "4.11.0",
+      "location": "node_modules/fast-check",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "b725ce14ffdf5f9a860db8cbc82702206a870655dabd791c0c652fcf0695b87c",
+      "attestationBundlesSha256": "d4de829a69946e3862f43f12fd78155b709030df333ab444b61a601dc491cdb8"
+    },
+    {
+      "name": "@axe-core/playwright",
+      "version": "4.14.1",
+      "location": "node_modules/@axe-core/playwright",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "196d62b7068df54bfbf632e72c14b396385274237d85a3e7d70d8c5bf5e0c5c6",
+      "attestationBundlesSha256": "5cef8743ac9b8c40b5423e6380d8d18521c6c71866d7906fb770c56e3fd021aa"
+    },
+    {
+      "name": "@playwright/test",
+      "version": "1.65.2",
+      "location": "node_modules/@playwright/test",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "5fc28622cf8a32e4df3be419f6eb2d3313652f0910ded207eb7ca67c043cd47f",
+      "attestationBundlesSha256": "1a9f432f9aca4387d9cf09f923d21c30f43e9d4fd5f0eed67ae1be393e20461e"
+    },
+    {
+      "name": "eslint-plugin-playwright",
+      "version": "2.12.2",
+      "location": "node_modules/eslint-plugin-playwright",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "524c7362aca26b82341ad4b389bc5dbce8e9e5e496c153a67e3e83552bd2d85b",
+      "attestationBundlesSha256": "22be32dc78e02bb1ba3b9376c2aaea70d0fa32f95b3eead534b06cbc9cfbdeb0"
+    },
+    {
+      "name": "lighthouse",
+      "version": "13.7.0",
+      "location": "node_modules/lighthouse",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "a1050bff5f4d6c8eaafd49dea247e700694090d8526033cbd04b40f2f9be3d2f",
+      "attestationBundlesSha256": "2a7c1d127fb28bbb278b3ebe5ef71467e1b2dc7eec8aa2210117871194f8224e"
+    },
+    {
+      "name": "stylelint",
+      "version": "18.2.0",
+      "location": "node_modules/stylelint",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "e34ef290b7b5d67000850d0e7ca87b35d955cd8a88760336ad215fd0eae4b13f",
+      "attestationBundlesSha256": "666a1065926214a4201c3d6c1d239c4385e6c1195dd0c083b6969bbcf44b4078"
+    },
+    {
+      "name": "supabase",
+      "version": "3.5.0",
+      "location": "node_modules/supabase",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "7d0b280d7f48cf0e6fde7a979cc45552c5fff1079ed6ed6bb30cbf39473c0ddf",
+      "attestationBundlesSha256": "4a1a5e5e1c24a9715c8ec0d6177703ce3ecce2e31214bc42f2720e43ef9e778e"
+    },
+    {
+      "name": "puppeteer-core",
+      "version": "26.0.0",
+      "location": "node_modules/puppeteer-core",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "a0713454194904144f23deca60c7c5679f060cffc2bd21d5d1d12daa676ff919",
+      "attestationBundlesSha256": "f77ea314b7be70fa756f971e44aa1ebe02b48350f3504a8082efff76dc9d8ae8"
+    },
+    {
+      "name": "playwright-core",
+      "version": "1.65.2",
+      "location": "node_modules/playwright-core",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "2baa53cf8d9c1cbb80bd5aa01bdb36ef9db5278f1a885236e656746d2c744bbb",
+      "attestationBundlesSha256": "9fcfb909eeec030d7a27123aad7cb5a49aafda243d645f0a64452b9b547be292"
+    },
+    {
+      "name": "@cacheable/utils",
+      "version": "2.5.0",
+      "location": "node_modules/@cacheable/utils",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "236e2c7f0f660a88b9801dbb0380f7ad66402b3b35693eada40b274bd386f9d7",
+      "attestationBundlesSha256": "2ef82664afe0ef02a2d34cb16b32e2a906123e129c9790af667d40be20af71d7"
+    },
+    {
+      "name": "axe-core",
+      "version": "4.14.1",
+      "location": "node_modules/axe-core",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "ad8ced70e96a00ea58d55db2fa592d539c24c669f6ad6a70ea5607dc528d6528",
+      "attestationBundlesSha256": "0a296fcff70d5151f3109a8c58b546c17b47c1a5a4729de5b5d774b6442e975d"
+    },
+    {
+      "name": "stylelint-config-recommended",
+      "version": "19.1.0",
+      "location": "node_modules/stylelint-config-recommended",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "05ed6b7a03f70773d447e36a2494ee2898e0a84948a77409c1ef7af89ae79c78",
+      "attestationBundlesSha256": "f8f282afadff61f877471297e72944f935747607281695dc0e3d8b9b5b3dfb4d"
+    },
+    {
+      "name": "@eslint/object-schema",
+      "version": "3.0.5",
+      "location": "node_modules/@eslint/object-schema",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "d61b9dddd089b0cda5becfcecce0cfa91350d4c63d96dad027095ead49173a59",
+      "attestationBundlesSha256": "f45df9713035c29e831e07d2c7e6cefb009feff6716652a9f4341979fcb8f40f"
+    },
+    {
+      "name": "eslint-visitor-keys",
+      "version": "3.4.3",
+      "location": "node_modules/@eslint-community/eslint-utils/node_modules/eslint-visitor-keys",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "4ff05614424b038e8d5540e90276a78ce64a32f995cb637f2bf89683d5f7d007",
+      "attestationBundlesSha256": "78adb9d2d8c18a319d41e9fdd765cd4e487f8b20f4aece0c2f861e37e427a800"
+    },
+    {
+      "name": "@noble/ciphers",
+      "version": "1.3.0",
+      "location": "node_modules/@noble/ciphers",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "deb41a24981d9169065fb20029fc94266bf73e30ff3c34d75ca597201d0dd6e5",
+      "attestationBundlesSha256": "527998308cec07509973ab9d8961e24540fed17c1a9d4a0403c9648f40da8fa0"
+    },
+    {
+      "name": "@eslint/core",
+      "version": "1.2.1",
+      "location": "node_modules/@eslint/core",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "5dbe5670b7221f2dafe041d89e6052fd5dc7490f34874ffd0a52f7bc25ec0e62",
+      "attestationBundlesSha256": "084d3feb6c16ad3e6d6152a9ea9cc6fd7903c6339666c627d9088562b6acd16e"
+    },
+    {
+      "name": "minimatch",
+      "version": "11.0.10",
+      "location": "node_modules/minimatch",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "217f702706d6c9d5645fd529922629c8df1ce88060ae7cd32b9563b29ab0d918",
+      "attestationBundlesSha256": "1dbad5539ae07484d83a472bc791f50feeaa1ebb7a72b108ae459b9bccad175a"
+    },
+    {
+      "name": "@floating-ui/utils",
+      "version": "0.2.12",
+      "location": "node_modules/@floating-ui/utils",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "2ee847350f5918f3f246647f091ba6fbcc5742f745dce54531a4b27af25429ad",
+      "attestationBundlesSha256": "b0554f0f6ce22a14bf7a593f914a52b2e50917aed95f423cdcf574cbefaa24d0"
+    },
+    {
+      "name": "@floating-ui/core",
+      "version": "1.8.0",
+      "location": "node_modules/@floating-ui/core",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "e03df97894e824568bbfec2a272ea919fb1c5aed02ffe9b51038d275ac3e4fd6",
+      "attestationBundlesSha256": "07dc87da6083097665a06cd5fd2daef4e7f74d2dcd0ccf22d9aabca10c1a9818"
+    },
+    {
+      "name": "@formatjs/icu-skeleton-parser",
+      "version": "2.1.13",
+      "location": "node_modules/@formatjs/icu-skeleton-parser",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "5fe3afe59b88beb20b2769792cc408fb22f155dd4b4fc0de8d3699b3b8786e7a",
+      "attestationBundlesSha256": "d7703d0de6b816848c7324c50dabec3943722a41ff7bf8df12b64cb2c5b3de5e"
+    },
+    {
+      "name": "@inquirer/ansi",
+      "version": "2.1.2",
+      "location": "node_modules/@inquirer/ansi",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "54f26a6c9492beba57cbfbf795776f42690687021b84fffd888b054563d3b031",
+      "attestationBundlesSha256": "845acc4ef72ffa898c3132af4ed3eeca372b57e72189609878decff3a9e68719"
+    },
+    {
+      "name": "@inquirer/core",
+      "version": "12.1.2",
+      "location": "node_modules/@inquirer/core",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "9a51746eab393326ca7ba9e93e2e270fd9979d48a5e36049a42356320c04bd8f",
+      "attestationBundlesSha256": "1ba192cdea4ac9890cf533ab88232609fb7f37321b2f4e47ecce100f7a858806"
+    },
+    {
+      "name": "@inquirer/type",
+      "version": "4.3.2",
+      "location": "node_modules/@inquirer/type",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "ab2e0588b7959bf354f13c289f13ba81febbf13a3e7c3964433726de9bee68d5",
+      "attestationBundlesSha256": "c4e261d580640c27338ea98ca68b18214b10b82270cfbf98037b982e768f440e"
+    },
+    {
+      "name": "@inquirer/figures",
+      "version": "2.1.1",
+      "location": "node_modules/@inquirer/figures",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "9dce2c1a77c52d15ec906496870cd14c1930b0328a021485b5c66d1d19374be4",
+      "attestationBundlesSha256": "49a9a8be423f5f365ee1b99cd46847fe9c81916a573cbc3e3bc9b0f81b475a8c"
+    },
+    {
+      "name": "fast-wrap-ansi",
+      "version": "0.2.4",
+      "location": "node_modules/fast-wrap-ansi",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "88f39af1148ee0c5d57669414b718d7ee64bfc050f89b6027e9f5b3eefdfa732",
+      "attestationBundlesSha256": "c9ca7e8920a684c723dac9250a37080cb079c817422f54c1f68b6f02e724560f"
+    },
+    {
+      "name": "mute-stream",
+      "version": "3.0.0",
+      "location": "node_modules/mute-stream",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "71417690d6ae4a8abffa0be7ec370b2fd0c72fe072569cf0d9e97c1f47038052",
+      "attestationBundlesSha256": "f5ebd4266ea83ab5d465c25770ff0d6d7588b4c8fb476a404dcb6101e3784d57"
+    },
+    {
+      "name": "@noble/hashes",
+      "version": "1.8.0",
+      "location": "node_modules/@noble/hashes",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "96f9fbc3f31f7fc9d11ffd9e47ca9cfba4f027bd4c525989bc96308b24a0d279",
+      "attestationBundlesSha256": "f9ef8b0fe5c10be5ba0dbccb4bb91dd0e81d2e9666bbe4b78155487dc6e85dc3"
+    },
+    {
+      "name": "rettime",
+      "version": "0.11.13",
+      "location": "node_modules/rettime",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "a35082f49b1ada72cdb2d86bf8729ad55d7dd1a58ed5fafe0275d3ba46f4ae61",
+      "attestationBundlesSha256": "161a3b30b50185837165035b7f9f1d6e37b88e7c776dbd21cc0f1e2587d46cb5"
+    },
+    {
+      "name": "third-party-web",
+      "version": "0.30.0",
+      "location": "node_modules/third-party-web",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "a81f05b0f47d4c5fa06eb39bd7b291685baff2fa0bf005d31fa485d144a07773",
+      "attestationBundlesSha256": "fa0a0bf449c23c1baf82dd87c6c02d756616df8b6923e4928cf18c0986b16fea"
+    },
+    {
+      "name": "playwright",
+      "version": "1.65.2",
+      "location": "node_modules/playwright",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "3e5faa922daae987aff2b2004d65383e170f9b051aab5bcaf636e221e9089d7c",
+      "attestationBundlesSha256": "adcaf26c8733a8e031ca7e71ee57a06f0cab117bc114a934a395654b5a3aafb5"
+    },
+    {
+      "name": "yargs",
+      "version": "18.2.0",
+      "location": "node_modules/yargs",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "977986d23a873f4f57371440c515d94d3eff1ed70dc09da68de006c366e4b37f",
+      "attestationBundlesSha256": "22e387ae1848cbb72455ae0c46ff2cf051b48e1c7912fee1d93565f9278c6bcb"
+    },
+    {
+      "name": "iceberg-js",
+      "version": "0.8.1",
+      "location": "node_modules/iceberg-js",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "ec7aa52fbbec6676ffdeb3710f6cc9a3bb9892122650f54d651e3cafebbe6601",
+      "attestationBundlesSha256": "97c79110c55ba4db0145d71f3cefb09656f1b7428fd62ce1898a6df0cee9a148"
+    },
+    {
+      "name": "modern-tar",
+      "version": "0.8.7",
+      "location": "node_modules/modern-tar",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "9387e807d8af6cdb50082fb117b5acdfac2093893be4a45c95477bbc12ee5f07",
+      "attestationBundlesSha256": "e6a0387cfecbca8b326972d671c102b738b0b07a1d3b7e312985eae9f92a31bf"
+    },
+    {
+      "name": "@supabase/functions-js",
+      "version": "2.120.0",
+      "location": "node_modules/@supabase/functions-js",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "468c68ed6dff107810928cbf375343b1e975395c9e6e6f7351dc17b9c7e20922",
+      "attestationBundlesSha256": "c9044f1c8b8ffdc94d06e7118e302705816d2842265b52cc889ae0de7b3fac4e"
+    },
+    {
+      "name": "@supabase/phoenix",
+      "version": "0.4.5",
+      "location": "node_modules/@supabase/phoenix",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "596dc7cdf2690e4f02fc687571a22d5d1413459266ea1d675b3c4482c8cdeb0b",
+      "attestationBundlesSha256": "05974d2f9801184be52601af1d6d638b6d7776a6b9cd13e4ce52555a5a1766d8"
+    },
+    {
+      "name": "@supabase/postgrest-js",
+      "version": "2.120.0",
+      "location": "node_modules/@supabase/postgrest-js",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "4c2bd7b97cfb33b501ba2af561d465f7abcacc6fa9e831d2baf6e7959bf44f57",
+      "attestationBundlesSha256": "b3b90115cdd036ac437ba216f0ef2813d91589196131839fc2b8c4d3e0232861"
+    },
+    {
+      "name": "@supabase/auth-js",
+      "version": "2.120.0",
+      "location": "node_modules/@supabase/auth-js",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "b0e68b8b89440c239e194206ec2d3bb02a36f672ed838aae21effb3d6915f91d",
+      "attestationBundlesSha256": "e16183b4be4aac9783adc571b5d64f5f66845db2134dcfad17933b5437413bfb"
+    },
+    {
+      "name": "@supabase/realtime-js",
+      "version": "2.120.0",
+      "location": "node_modules/@supabase/realtime-js",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "4f05ea749f352df07e0344cfa07a17ef7c8ccf67a0696e34477f2eef2f3994e8",
+      "attestationBundlesSha256": "2984aaed65174cc2790b40d0cecdc6a6a30097a220bac2f82db517d271a109e5"
+    },
+    {
+      "name": "undici-types",
+      "version": "7.24.6",
+      "location": "node_modules/undici-types",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "fa4592eb5384eaa78c4572ba4a90217086b79a13d7ebd0c91ce0f28ecf4e95f1",
+      "attestationBundlesSha256": "5115b5f6c7235b3cef3f99dc3fa701697148a4b33510c1f3dc3d0dd665085a7c"
+    },
+    {
+      "name": "fast-uri",
+      "version": "3.1.9",
+      "location": "node_modules/fast-uri",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "34035a2b16231be23db2111c07d2f40f36646adfa6aaf410cb6ba62e077bbc55",
+      "attestationBundlesSha256": "e3924144a12ec1612715f4f4e3e79fd1c7b7adf6ffe2ae6c446ac729a9042543"
+    },
+    {
+      "name": "@supabase/storage-js",
+      "version": "2.120.0",
+      "location": "node_modules/@supabase/storage-js",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "62c55975f4284b9d1da2de7160196b6c1c62f105e985bc6284bcd2e223af3097",
+      "attestationBundlesSha256": "d82805babb4bc30d25fe8059def112592e133fea8643f5e0ac230058b6cdf2ea"
+    },
+    {
+      "name": "glob",
+      "version": "14.0.6",
+      "location": "node_modules/glob",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "b232784c51759125edde0b3e83326c0ddaaa3476bc136bfb363bb6583a01401a",
+      "attestationBundlesSha256": "34c3ab194af2f27128dd292def7450b9bb709aa853c549f371fa67ed4f452d33"
+    },
+    {
+      "name": "@cacheable/memory",
+      "version": "2.2.0",
+      "location": "node_modules/@cacheable/memory",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "3fa0872c1a6c0f354ea1ecbe3f123833ddda111e6c94bc19686e629b8c8482a2",
+      "attestationBundlesSha256": "932804406948a186b94118276afe90018edcb6f53b0db9d4102d21db4bcaada2"
+    },
+    {
+      "name": "devtools-protocol",
+      "version": "0.0.1759784",
+      "location": "node_modules/devtools-protocol",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "a6315218d6379b7f06642ddb89ab581eb9d886f31805708f55c21c9bf1b94371",
+      "attestationBundlesSha256": "f9dc26203d997fa6a3e43f054141582cafe03987f129841163ad798993a1ed5c"
+    },
+    {
+      "name": "zod",
+      "version": "4.6.7",
+      "location": "node_modules/zod",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "6af9fdc06b00f2a402db1b202786e8a5a6d7175753a673ccf1673014d9fbdc09",
+      "attestationBundlesSha256": "91444206fd2fd8e5c3c8b17f6769aade9d11f127999f12045296cae1684868eb"
+    },
+    {
+      "name": "emoji-regex",
+      "version": "10.6.0",
+      "location": "node_modules/emoji-regex",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "6ff6e659b8ced1ca0a3e00a2c76591a850aa341f210670a3d0f7900d55cc20d8",
+      "attestationBundlesSha256": "2eaa3309ee18d3b591d3cd6091ebd484fbd28f043da3394594f970e19fb6b6ef"
+    },
+    {
+      "name": "mdn-data",
+      "version": "2.27.1",
+      "location": "node_modules/mdn-data",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "3457e319651718fae8f9ad8edaae48d8912d2d10455e9a18948ffed5b89281ce",
+      "attestationBundlesSha256": "2f111a75422612c803aec75f21486f79ec4cc1b1fb59d83d48283f047e2d3c71"
+    },
+    {
+      "name": "enhanced-resolve",
+      "version": "5.27.0",
+      "location": "node_modules/enhanced-resolve",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "265413e3e39c0e6ffd7ab132200561daa5e4bd8d9ad7cf38a6bf0f597892c089",
+      "attestationBundlesSha256": "b04cb26919b47b4867c50a15dfaa9abecdde21e99429a004d9241034032ea0c9"
+    },
+    {
+      "name": "semver",
+      "version": "7.8.6",
+      "location": "node_modules/semver",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "395526e75fbe9227f8bf28ab4f2eb97066cb812c8e1e68f1366e061390c0cd9e",
+      "attestationBundlesSha256": "eef6266aae1ae7edd1fa671dd8357374db07ad11141df3cfe603bad602a5123d"
+    },
+    {
+      "name": "tapable",
+      "version": "2.3.3",
+      "location": "node_modules/tapable",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "0bd3addca5d7e3c9eafc05b01d913e2e62baea9b1b62da64c7469827d09150c5",
+      "attestationBundlesSha256": "a1c32468378926e6981a198c6b1d2efc52ede4d4b89088026373a828f0fb9eba"
+    },
+    {
+      "name": "@noble/curves",
+      "version": "1.9.7",
+      "location": "node_modules/@noble/curves",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "ac09207b8bf20b34225e275f5be7239474f5329270b380f2b88fa891ee2b2801",
+      "attestationBundlesSha256": "4c7ec000a3de46fdeaa73221c984376ebdc704eed1742cb1b9db61e22b350aa2"
+    },
+    {
+      "name": "@ecies/ciphers",
+      "version": "0.2.6",
+      "location": "node_modules/@ecies/ciphers",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "15094598e3be2e96d0e725e5e9bde782ff1286a998848002c79014956fdcd219",
+      "attestationBundlesSha256": "f6efc2052da72692f835bbdd0b783867c87f4bc315eb22cb9e0dcc0222d02340"
+    },
+    {
+      "name": "@esbuild/linux-x64",
+      "version": "0.28.2",
+      "location": "node_modules/@esbuild/linux-x64",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "b4d936fa10eec4190e3611f7a01c15802086d0aa9c9013ac23c2805c038a8f4a",
+      "attestationBundlesSha256": "0d58e9d5fb08a5dc5da336760ec8ab88358c97660aa685542cc248171c1803a1"
+    },
+    {
+      "name": "@eslint-community/eslint-utils",
+      "version": "4.9.1",
+      "location": "node_modules/@eslint-community/eslint-utils",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "8a64ec8c896172a31d273d9cf0505d7d59744de696bae72a1d8d9d7297c5ebd7",
+      "attestationBundlesSha256": "1d7e00a05a73bab196edb653ac49b651df6315d62e24633f2fae3d6b3574b198"
+    },
+    {
+      "name": "@eslint-community/regexpp",
+      "version": "4.12.2",
+      "location": "node_modules/@eslint-community/regexpp",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "7941146ac70fb9734a0434f14221cce7c3c85ad4b49683e52c00870812ffae36",
+      "attestationBundlesSha256": "742f8fb14332fc79559439a575789e89d26080200b9b9e41b1be46aed0d12ba2"
+    },
+    {
+      "name": "@eslint/config-array",
+      "version": "0.23.7",
+      "location": "node_modules/@eslint/config-array",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "f51f43a179003bcb918e8a5bdaf79418f079c4fdf828251e719fa9edf7b51185",
+      "attestationBundlesSha256": "f6ccc8069ace074c461d00f1dcf1a51b00c5628415cbbc2034559b0c8a0479d7"
+    },
+    {
+      "name": "@eslint/plugin-kit",
+      "version": "0.7.3",
+      "location": "node_modules/@eslint/plugin-kit",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "6afa1482b6cf257e66233bf96ff104e0b97b34df2f05c5662625be467a75517d",
+      "attestationBundlesSha256": "ca983f0687d9f69ba83c0fd89c640469ed88c12b110e25b239c25856498d0f3b"
+    },
+    {
+      "name": "eslint-visitor-keys",
+      "version": "5.0.1",
+      "location": "node_modules/eslint-visitor-keys",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "861ad06b36f4dc17df4e2bb9bef9075260745967517115fb4999b0fa7c436f1c",
+      "attestationBundlesSha256": "2a13fb447d395618f4c12617babe73783e30d5a605b52cb9f9a517f26af27b33"
+    },
+    {
+      "name": "@eslint/config-helpers",
+      "version": "0.7.0",
+      "location": "node_modules/@eslint/config-helpers",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "d1cb2f5103f1e1d69a730f2f126209ffafd7d1d7bba554da72123e1dd720ded9",
+      "attestationBundlesSha256": "090f35688af2dcd334103b3a7ea286df09c41b29631016342a43243e6325b646"
+    },
+    {
+      "name": "eslint-scope",
+      "version": "9.1.2",
+      "location": "node_modules/eslint-scope",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "3000f66144e6e042a946fde29f021ef0399b6afdec972c108507bb7e172063d3",
+      "attestationBundlesSha256": "1109abe6e636eba5e4b679e3ab1920d8c07340aaa516a2dc6c0914b2146a2928"
+    },
+    {
+      "name": "espree",
+      "version": "11.2.0",
+      "location": "node_modules/espree",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "74c0c2cf6740f3c0f8e27aff8465ced7bc4a7eae7685c8ad8e85b58c1c647fb9",
+      "attestationBundlesSha256": "c6936b8e003215ae99b100f9ef05c49d04e240140f9116ccf4c1d724bce9752f"
+    },
+    {
+      "name": "watskeburt",
+      "version": "6.0.0",
+      "location": "node_modules/watskeburt",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "1c3abab822dbc574c12ce6bae461ead3bdf7f63562d6ea322cc7ebc51ec07d01",
+      "attestationBundlesSha256": "75b7f9badb6b72cffeae3bf5ccf628246e039a84075c2c7eb333302e53e84030"
+    },
+    {
+      "name": "file-entry-cache",
+      "version": "11.1.5",
+      "location": "node_modules/file-entry-cache",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "31e43932ff44b7d99148bdb9710ca1c055b1e39242671b86f14c749890016a9d",
+      "attestationBundlesSha256": "1985de56060eabcc83ac89ac3ff8e5b5be839974f1db8a49f5940dcdd42d417d"
+    },
+    {
+      "name": "dayjs",
+      "version": "1.11.21",
+      "location": "node_modules/dayjs",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "031842f772bf5694a7da6bc115f6b83030c023ae74ab40883ca0dea46a3ff4c2",
+      "attestationBundlesSha256": "4ed1d58bf03e64216e15255ea44c2de9456af68f6721a944267b37d397ca9da4"
+    },
+    {
+      "name": "unzipper",
+      "version": "0.12.5",
+      "location": "node_modules/unzipper",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "66454cefbaf30b328b8e371673491da2c4b17caac19a951721b91852a6221af2",
+      "attestationBundlesSha256": "ed1dcf6aa6c900bfc71ff43cb83f255dc6636dbdb793c5fbca5043c08e2e1c76"
+    },
+    {
+      "name": "uuid",
+      "version": "11.1.1",
+      "location": "node_modules/uuid",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "f27f65d3c3ecd75cad62cd890a0e6f7cf999ddeddd4599a035c0844a69da4b4d",
+      "attestationBundlesSha256": "3ce487a3282a0a98e2bac87b6f28a6265806b7354c90b7ddf6bf61a515ae66e5"
+    },
+    {
+      "name": "pure-rand",
+      "version": "8.4.2",
+      "location": "node_modules/pure-rand",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "943f587ebfb552f115c7d7779c4de2b41c77faa21e9822b8dd52a6552cd37f90",
+      "attestationBundlesSha256": "a6830b0a669e6f6e096da6dff4898ac5d9613730bbc8d18e14af8082a038047f"
+    },
+    {
+      "name": "flat-cache",
+      "version": "6.1.23",
+      "location": "node_modules/flat-cache",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "30b0f3a9c6fef1c0fa4334713982004f2ca08dd1631599552b39d7fff32db4be",
+      "attestationBundlesSha256": "e74ce43d7475ccac7c723f95f60fe4f66073292d0d99a8906f11d6e377040e2c"
+    },
+    {
+      "name": "cacheable",
+      "version": "2.5.0",
+      "location": "node_modules/cacheable",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "1303c59bdcb78da30eb12e912258ec130d2293d2ee465567ba92b629a11ecb8e",
+      "attestationBundlesSha256": "b4cc419c8b64400b05941814e9f5d623b8ce6ec0c27fd39b5ec715303fd05e54"
+    },
+    {
+      "name": "fd-package-json",
+      "version": "2.0.0",
+      "location": "node_modules/fd-package-json",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "e9e2a2ba170c197becc22482ae7cfd72542e96db09ab93844f1ed6d5b0b71808",
+      "attestationBundlesSha256": "52745bc4be304165bca00906b929fea52dc72d02629c7ea6d9f46e4ef04cc7f1"
+    },
+    {
+      "name": "package-manager-detector",
+      "version": "1.10.0",
+      "location": "node_modules/package-manager-detector",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "1296b4dcb9bb6c7e2dc27d65367ae9407877d44c2fd2e9449c3bd737c88bba21",
+      "attestationBundlesSha256": "cb805b945d46e551a14037e16cff3bc2b1a4202272ef3682c33c896ff5f73ad7"
+    },
+    {
+      "name": "parse-standard-args",
+      "version": "0.3.0",
+      "location": "node_modules/parse-standard-args",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "79c18e5ff818f3f2c7666d8354b95b920279c456611304ff05e6a0cfa26a206d",
+      "attestationBundlesSha256": "eeb5da6440ebafc22ef0d2af422e972c8a521d7d2398f6bf65ff8b28840c5b87"
+    },
+    {
+      "name": "tinyexec",
+      "version": "1.5.0",
+      "location": "node_modules/tinyexec",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "e76e6c3e864bcc5c2df19eec8a72b6de34841c7a322702306f600f1c1ce5e566",
+      "attestationBundlesSha256": "19ca59fa0998bfc7e08dd97a95f945e152b63043cc14c33b9c9e4e23e36c8e6b"
+    },
+    {
+      "name": "ini",
+      "version": "4.1.1",
+      "location": "node_modules/ini",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "39af0d51ddd3a1b9a5d572cae3f99bc9390c175b1001b55588e4230446d2f270",
+      "attestationBundlesSha256": "314d1d5e5ab2127d1c374aa84f4f37fedaa3a367a0cbb6ae1454a9ab1e8952b2"
+    },
+    {
+      "name": "set-cookie-parser",
+      "version": "3.1.2",
+      "location": "node_modules/set-cookie-parser",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "93bcf387d355ad5898eb79862ba4bd16e3ba3a721baffa76b3ac15f115d1aa84",
+      "attestationBundlesSha256": "e753fa00115245bbf2a357e932bae245131013260a5ce1a4a75c5cd9c7a61946"
+    },
+    {
+      "name": "@formatjs/fast-memoize",
+      "version": "3.1.8",
+      "location": "node_modules/@formatjs/fast-memoize",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "6763ed8187a3e7281cf1dc38a2e5b63e5272019e629f1cf13e3b17189391b14d",
+      "attestationBundlesSha256": "97cb23ca81d1817d70344f28fede871168ba03851e1d1b654926dc068d814e1f"
+    },
+    {
+      "name": "@formatjs/icu-messageformat-parser",
+      "version": "3.5.23",
+      "location": "node_modules/@formatjs/icu-messageformat-parser",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "9362b77641bdad4ccae2c100ff39d7ff09c94c217865967d432004dd2b4e2769",
+      "attestationBundlesSha256": "1cb1a747e99041c1ed0b6622b125fdda386eecc1d1c7357810733edf576837db"
+    },
+    {
+      "name": "formatly",
+      "version": "0.12.3",
+      "location": "node_modules/formatly",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "a09f65cd2a5561d9aa891acbbc944507dc0f579d525899dd7f316c6caaf743c6",
+      "attestationBundlesSha256": "951f58e7dd27bdf4dd9c70c5e02aebcce3966cc3d032866357184e1efaec62d0"
+    },
+    {
+      "name": "smol-toml",
+      "version": "1.9.1",
+      "location": "node_modules/smol-toml",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "066e4359a32be09ef638de8af03d219471f29afd5123711431c69a07de87943e",
+      "attestationBundlesSha256": "bc267d6f53de6425366770267c42597cf3ab9641c104d78359ecd46760d47f38"
+    },
+    {
+      "name": "get-tsconfig",
+      "version": "4.14.3",
+      "location": "node_modules/get-tsconfig",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "0bba780bd7d26fb768e9cf8625016989738f615330381ce462b1f2bdeb50fb76",
+      "attestationBundlesSha256": "aa09c9c3c298ac78dada3b7d695fa92ab9466277ec2c01975ccd862a6c7ef70a"
+    },
+    {
+      "name": "oxc-parser",
+      "version": "0.161.0",
+      "location": "node_modules/oxc-parser",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "c4b598129cf7e1b5086ccdfa7c3ac8e93f7bf0878622081e5a68dc65ce6e3491",
+      "attestationBundlesSha256": "12ee5a623cceedc887a8402f086391ab23af0c7357f2d1524dbe759adfb834c9"
+    },
+    {
+      "name": "chrome-launcher",
+      "version": "1.2.3",
+      "location": "node_modules/chrome-launcher",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "4008be584d6b5babb3b4c91c9d9c26261eac324e70d62db17f9fa4e64e4600ae",
+      "attestationBundlesSha256": "42c1611392a9f23e72b62493ca1252d94839ca32f941a86f75b1f7e0a51233f7"
+    },
+    {
+      "name": "oxc-resolver",
+      "version": "11.25.0",
+      "location": "node_modules/oxc-resolver",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "56ea6d607ff768940255e9a1003ecfe75e9dda1fe620c870fdf9dbd597f95b72",
+      "attestationBundlesSha256": "8e9fa0a70ed195666e9bc6c784197ef9c47b283c6540d6b01a31f83a6a7c312a"
+    },
+    {
+      "name": "intl-messageformat",
+      "version": "12.2.1",
+      "location": "node_modules/intl-messageformat",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "7df9ade07dba843f3d6c0515b4e64c935a798957cb405ab77992680c3c40c4f2",
+      "attestationBundlesSha256": "1e9f0c337a7e14333607c4f5a016dd4d330d773c91329f17c0998f584861a722"
+    },
+    {
+      "name": "@inquirer/confirm",
+      "version": "6.4.2",
+      "location": "node_modules/@inquirer/confirm",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "b42542f0048f281d1314ff284023b8b6ff64678878e6fac690cc6132d5a69b0e",
+      "attestationBundlesSha256": "a267438eb60c62acdea67028b8010ff0bf7004d8b9b25cbfb599125a39829536"
+    },
+    {
+      "name": "tough-cookie",
+      "version": "6.1.0",
+      "location": "node_modules/tough-cookie",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "e8431404aed1b64a52578765675787599cb6d02b126a406fb27f548da7e159d0",
+      "attestationBundlesSha256": "8733c1f83e30a19bc88d9cee2efc33f3d94b36236619b5a937ee5d9e8c7de7d7"
+    },
+    {
+      "name": "cookie",
+      "version": "2.0.2",
+      "location": "node_modules/cookie",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "5d68222808ac54925d3ab6486680fcb342a1da4c29843aa923c70f27f7eca3aa",
+      "attestationBundlesSha256": "9dbdaca946d3b5e12ce12ac8166a35ee2c444d8564fbb6bce9cb197c65e252e8"
+    },
+    {
+      "name": "headers-polyfill",
+      "version": "5.0.1",
+      "location": "node_modules/headers-polyfill",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "071c1ceaf4d8f30c005a10d9de29d3b9848829844fa52ac07504d06082c5f89d",
+      "attestationBundlesSha256": "9104a217bf482070a8c624d3ab3985628c1b5b6c4a0f00d8a91c23324537f3fc"
+    },
+    {
+      "name": "until-async",
+      "version": "3.0.3",
+      "location": "node_modules/until-async",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "2c95ffbe5b0da0141fe20b554b7ba44284d5e32ee1b7b402594f1175f7517c27",
+      "attestationBundlesSha256": "6e83fbb4c1f7606d35d0670b20e6027dcff5a5883750dc3488ef72ce9b80b312"
+    },
+    {
+      "name": "@mswjs/interceptors",
+      "version": "0.45.15",
+      "location": "node_modules/@mswjs/interceptors",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "1198828a651405a27dca7356a5c57d0cee9fd824c83c9d2ee7c4ec4ce5ec63df",
+      "attestationBundlesSha256": "7404ddb36e2b4016178ea901058156fa6be4845a4e7293463126aa4625a6991f"
+    },
+    {
+      "name": "tldts-icann",
+      "version": "7.6.6",
+      "location": "node_modules/tldts-icann",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "41b6d18afda1daed2b4918e3acf2c65d206c3e6fbc1c4a16ca805a3eb73a5455",
+      "attestationBundlesSha256": "7fa07a4424cdf72aaf5578dd188308cef524f90e8acbe6618b407d2fe53ed7fc"
+    },
+    {
+      "name": "@oxc-parser/binding-linux-x64-gnu",
+      "version": "0.161.0",
+      "location": "node_modules/@oxc-parser/binding-linux-x64-gnu",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "9b67d4c152b0230c0414c4587d5e1784f1d7a9ce71224cd1561922483525c2cc",
+      "attestationBundlesSha256": "719c8f6620566f621ed062782669aa023ba15e06a0bc8aad4b36444cd624e0db"
+    },
+    {
+      "name": "@oxc-project/types",
+      "version": "0.161.0",
+      "location": "node_modules/@oxc-project/types",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "6404d444c6a1219447772ae35b6340c441bd8e92ae1ca87904d2232d13738ae9",
+      "attestationBundlesSha256": "34d9b92ff533c26aa797161b208cfbd8a2ba146ae3e46fad92af3959e9ba71e7"
+    },
+    {
+      "name": "@msw/url",
+      "version": "0.1.3",
+      "location": "node_modules/@msw/url",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "9d7be10a4b4b89ba9de24353efc6318e294416b0348f9cafbb547c7b9be81b9d",
+      "attestationBundlesSha256": "c87575c59218a116e29917718733d7a16a3bfb264d92b1518ccd2042e240bd5f"
+    },
+    {
+      "name": "@standard-schema/spec",
+      "version": "1.1.0",
+      "location": "node_modules/@standard-schema/spec",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "e5090d2c7566b855aa9e11e9f36427df0028a5fa15f92c82977dc5a837e2a6f3",
+      "attestationBundlesSha256": "4374bd0aa2287432eb72d7ed596d162072f3955c1d9842d143e9935e98b7a7c7"
+    },
+    {
+      "name": "nanoid",
+      "version": "3.3.20",
+      "location": "node_modules/nanoid",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "ac15dc0ba68ef33f2099be84146da25678b41227f65007eccd28cdead8d7cbcd",
+      "attestationBundlesSha256": "4f59dd541cf78c7e88a099120955a3bd0273b9f028d17e91644064b1ac4018ea"
+    },
+    {
+      "name": "postcss",
+      "version": "8.5.34",
+      "location": "node_modules/postcss",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "df08cb09f2d8afbb109e7350dd18a5de5f32b3b1b4c0fd69c27f2325df9ada92",
+      "attestationBundlesSha256": "303a66c8b93d363ddb62e4c7c834e59032e2440733069714b5dd3525f377f6d9"
+    },
+    {
+      "name": "@puppeteer/browsers",
+      "version": "3.3.1",
+      "location": "node_modules/@puppeteer/browsers",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "1fa6a1cfa395210c44d50dcbafed0861fd4a2c9dbc40d527f158af2686a04a54",
+      "attestationBundlesSha256": "363982019efeec6c23fd2c929d547ffae28bd1b2c56aa4951b47f1fa03e7af57"
+    },
+    {
+      "name": "devtools-protocol",
+      "version": "0.0.1724436",
+      "location": "node_modules/puppeteer-core/node_modules/devtools-protocol",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "03fe4ac68699cad68f23361eccd3b5e49a9a60334fda891bde19a35540b101d1",
+      "attestationBundlesSha256": "75c5c8756c869528c7f11bc8ab584ce627cd524d86eaa782e53579f49b298f6d"
+    },
+    {
+      "name": "typed-query-selector",
+      "version": "2.12.4",
+      "location": "node_modules/typed-query-selector",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "89a6a722f2a9f033e0206c0a33ed02d8324e03fd66164abd674c639e08ea8696",
+      "attestationBundlesSha256": "2898a5b6a89044cf763f806eccc87289ef832fd459476d8693c420ae92a4fa1b"
+    },
+    {
+      "name": "webdriver-bidi-protocol",
+      "version": "1.0.2",
+      "location": "node_modules/webdriver-bidi-protocol",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "77ef0ed78810f3c9febaeb4ebddbafa85e51ca3553e2631f73a83e11b3379413",
+      "attestationBundlesSha256": "7c8b000736803cca1c727688978e4833fa15a1211dea868d231aad1f2aa05959"
+    },
+    {
+      "name": "colord",
+      "version": "2.14.1",
+      "location": "node_modules/colord",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "42c02a7f43086810eb328645614e40b5e4c8a6f2167322fadd312694aaa961f5",
+      "attestationBundlesSha256": "55b8e847edcfde3461e9be75c3c8bb52c2a4992eded60afe0d5a97166297b0fc"
+    },
+    {
+      "name": "postcss-safe-parser",
+      "version": "7.1.0",
+      "location": "node_modules/postcss-safe-parser",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "50cebe84328210a3d495baddd32cf63e998f6be4de0f8ba99999845cbd274bdb",
+      "attestationBundlesSha256": "4c6bab3b51d8d0f4b52d91c16a24b3f79e1dbe28f8cf7765bf1522147995e293"
+    },
+    {
+      "name": "eciesjs",
+      "version": "0.5.0",
+      "location": "node_modules/eciesjs",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "0f752fa9eeddaf153a9d6df05a9eb0f3bc1ab0bd3e4a458a00d866b1557c6093",
+      "attestationBundlesSha256": "a35da6e60ea817b8248d7d87b9071440d4dc42023d6111444c334ea739998219"
+    },
+    {
+      "name": "tinyglobby",
+      "version": "0.2.17",
+      "location": "node_modules/tinyglobby",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "aeb8357bbb209efc76ed3b3d85f4f2e8f25914285b41a0871ce4a777f9cf808f",
+      "attestationBundlesSha256": "6a0bf079c73cccb011dfc2a85795bdff2af5e12cd175e46547ee05f60f6b011d"
+    },
+    {
+      "name": "jose",
+      "version": "6.2.12",
+      "location": "node_modules/jose",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "6e31b24f7b696e4920e9594ed2a3c5e466253872d68e9e6acd9ac8b0979d0792",
+      "attestationBundlesSha256": "5c12b36da37b03df9e8e09e1f682629efd4dbf76f3c78917f08edcc4770ca7df"
+    },
+    {
+      "name": "write-file-atomic",
+      "version": "8.0.0",
+      "location": "node_modules/write-file-atomic",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "92ea0813e1a653bd01a5eb962fe16fce829e0eb6616ab010d33b7c40b4f060ee",
+      "attestationBundlesSha256": "fa95d86f5484ee322a19f15b066f318ac838d77b2a771f5610c490aab9b1eb70"
+    },
+    {
+      "name": "@supabase/cli-linux-x64",
+      "version": "3.5.0",
+      "location": "node_modules/@supabase/cli-linux-x64",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "c8154ecccd5723cd6bd7e1f066837882f1d73d46bb785bfab930b17d039e8ff7",
+      "attestationBundlesSha256": "a212874686ff44726d43f02391d34d01fe12e628293d2d7311343e8720cb10ba"
+    },
+    {
+      "name": "@oxc-resolver/binding-linux-x64-gnu",
+      "version": "11.25.0",
+      "location": "node_modules/@oxc-resolver/binding-linux-x64-gnu",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "a2f1a71b61ff146588e1586ae1d8b51e36d57428ac89f5b50bc7861b078ff7e9",
+      "attestationBundlesSha256": "4650b7e2e21194bc21ac828d48a1fd33218f7cfaebeb4d536902fd8c67b07f29"
+    },
+    {
+      "name": "tldts-core",
+      "version": "7.6.6",
+      "location": "node_modules/tldts-core",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "f825129a21a142e44b2c648f17b6aee151c657ed4799964c9f0d865fa9ea9cb8",
+      "attestationBundlesSha256": "336046072c922fcd87ba78df5ed3f83cf3341cebe8e5710d65ebe908276705fe"
+    },
+    {
+      "name": "tldts",
+      "version": "7.6.6",
+      "location": "node_modules/tldts",
+      "registry": "https://registry.npmjs.org/",
+      "attestationsSha256": "b29576dbeff9f7ff2085f1cfe3c7cf258554a2a12930ac85bf1784aba11133b7",
+      "attestationBundlesSha256": "7aad88d966b7f55afb08545c6e62fb983480a9cd4b21edc86440ebe2c53c49fe"
+    }
+  ]
+}

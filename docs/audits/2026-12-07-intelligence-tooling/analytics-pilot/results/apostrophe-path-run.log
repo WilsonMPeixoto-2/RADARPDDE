@@ -1,0 +1,1 @@
+{"status": "passed", "python": "3.12.16", "duckdb": "2.0.1", "checks_passed": 17, "amount_total": "100000159.53", "result_groups": 5, "parquet_schema_matches": true}

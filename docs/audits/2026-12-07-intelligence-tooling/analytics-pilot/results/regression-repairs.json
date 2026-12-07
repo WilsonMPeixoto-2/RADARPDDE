@@ -1,0 +1,38 @@
+{
+  "date_utc": "2026-12-07T22:27:23.549251+00:00",
+  "scope": "Two concrete independent-review defects repaired; no dependency or main repository changes.",
+  "repairs": [
+    {
+      "name": "Persisted SQL provenance hash",
+      "before": {
+        "recorded_query_sha256": "25e64b48a7e7daf2a4141de494a7d7433522995ffe8eeb309c8945a0129a30cd",
+        "actual_file_sha256": "08d5cf393f74d63e7c2c8c65ef2d761f29b371be700d5faf319d93f49c9860cb",
+        "matched": false
+      },
+      "after": {
+        "query_file": "results/query.sql",
+        "recorded_query_sha256": "08d5cf393f74d63e7c2c8c65ef2d761f29b371be700d5faf319d93f49c9860cb",
+        "actual_file_sha256": "08d5cf393f74d63e7c2c8c65ef2d761f29b371be700d5faf319d93f49c9860cb",
+        "matched": true
+      },
+      "implementation": "Execute the canonical SQL read from the persisted file and hash the file bytes."
+    },
+    {
+      "name": "Apostrophe-safe file literals",
+      "implementation": "Double apostrophes in standard SQL string literals for COPY FROM, COPY TO and read_parquet; table names remain internal constants.",
+      "test_copy_path": "/tmp/radar-analytics-pilot-quote's-9a2fwaqm",
+      "test_tmpdir": "/tmp/radar-analytics-pilot-quote's-9a2fwaqm",
+      "csv_input_path_contains_apostrophe": true,
+      "parquet_temporary_root_contains_apostrophe": true,
+      "exit_code": 0,
+      "checks_passed": 17,
+      "query_hash_matches_persisted_bytes": true,
+      "outputs_equal_normal_path_run": true,
+      "schemas_equal_normal_path_run": true
+    }
+  ],
+  "dependencies_added": [],
+  "main_repository_modified": false,
+  "normal_run_checks_passed": 17,
+  "apostrophe_path_run_checks_passed": 17
+}

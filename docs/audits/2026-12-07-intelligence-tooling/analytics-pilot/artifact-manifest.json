@@ -1,0 +1,125 @@
+{
+  "purpose": "Public synthetic tooling proof, no institutional data",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6787,
+      "sha256": "bbe44416d0dc1fc86cf5f2f1e3094f61c9afafdcbc761c2e0fb4a5b8e445016b"
+    },
+    {
+      "path": "install.log",
+      "bytes": 424,
+      "sha256": "10076776e7973639e4214fd34ef0c9832952ac222c02c0baf9352057d1bdfc4c"
+    },
+    {
+      "path": "installed.txt",
+      "bytes": 14,
+      "sha256": "3018ebd7cee329a3e91e81d8cc5dc80200abace549dd2468e29c838d62fc4450"
+    },
+    {
+      "path": "opportunities.md",
+      "bytes": 14228,
+      "sha256": "2d9c1eca6491a4b03b75e3ae28ab48c10049f8462e1350c2b1fe52a44cb6d45c"
+    },
+    {
+      "path": "pip-check.log",
+      "bytes": 30,
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "path": "proof.log",
+      "bytes": 166,
+      "sha256": "8f07fc2f5e34f287440170c5b4716fd8befb4dd21f6339bc9e8d4c96dbeea802"
+    },
+    {
+      "path": "prove_analytics.py",
+      "bytes": 12456,
+      "sha256": "f2d8cf831fdd37f323c7e4477d8bdee28748387b585bd0d516682e2213127e21"
+    },
+    {
+      "path": "radar-analytics-package-metadata.json",
+      "bytes": 4922,
+      "sha256": "66b9f7731698538832b62b07ec9d60a15ec157d05fde6f0c7d5f15f5bf7e4c62"
+    },
+    {
+      "path": "requirements.lock",
+      "bytes": 243,
+      "sha256": "41543a5572808f91838612556d3597c312647502c14f70ca8677fd36a62eb0ca"
+    },
+    {
+      "path": "results/apostrophe-path-run.log",
+      "bytes": 166,
+      "sha256": "8f07fc2f5e34f287440170c5b4716fd8befb4dd21f6339bc9e8d4c96dbeea802"
+    },
+    {
+      "path": "results/proof.json",
+      "bytes": 5363,
+      "sha256": "46667026b4b42a81610c107317e3648d3c812f621f341d87f651ab0d4b41e74c"
+    },
+    {
+      "path": "results/query-results.json",
+      "bytes": 1324,
+      "sha256": "0e773dac44270cbd1a9fa1ffe89da15f713eb6f6b1aa8e39d49d1a337b00952f"
+    },
+    {
+      "path": "results/query.sql",
+      "bytes": 1135,
+      "sha256": "08d5cf393f74d63e7c2c8c65ef2d761f29b371be700d5faf319d93f49c9860cb"
+    },
+    {
+      "path": "results/regression-repairs.json",
+      "bytes": 1682,
+      "sha256": "e2eedb3ef5ddbcba25593463c864889f7995a7a49b50078bfd360cb03cda36bd"
+    },
+    {
+      "path": "synthetic-data/document-manifest.json",
+      "bytes": 2283,
+      "sha256": "9a25944849480cbb655509f1625dd9b128b8a9d0fe9c1c1011c98586f8595cbc"
+    },
+    {
+      "path": "synthetic-data/document_versions.csv",
+      "bytes": 628,
+      "sha256": "c93f9910490604aff2fe7e7dcd079a87dc24090c8c7dcdb4320fedb6e9dad623"
+    },
+    {
+      "path": "synthetic-data/expenses.csv",
+      "bytes": 228,
+      "sha256": "8b8effadf116e7b6112db9515efb71ad33f527e03a06f3afa72a855bebf58441"
+    },
+    {
+      "path": "synthetic-data/item-synthetic-001-v1.txt",
+      "bytes": 38,
+      "sha256": "ad3fce364f1f143a0fe12a9226217c5f4d5a4be9528b38f4900c2c23e7ba498e"
+    },
+    {
+      "path": "synthetic-data/item-synthetic-001-v2.txt",
+      "bytes": 42,
+      "sha256": "20db5cbac4444ea89bb65a83913de471714064d789686a920316351cb1ad6372"
+    },
+    {
+      "path": "synthetic-data/item-synthetic-002-v1.txt",
+      "bytes": 42,
+      "sha256": "20db5cbac4444ea89bb65a83913de471714064d789686a920316351cb1ad6372"
+    },
+    {
+      "path": "synthetic-data/item-synthetic-003-v1.txt",
+      "bytes": 22,
+      "sha256": "1684fcf4e1df05ba94ff57807a4cbe60e7d637f3dcbe4188778a0b4ced95c2e6"
+    },
+    {
+      "path": "synthetic-data/item-synthetic-004-v1.txt",
+      "bytes": 22,
+      "sha256": "95d5a05c373d0f918076b0f797817423741bb639e07834dece6090c327e61beb"
+    },
+    {
+      "path": "synthetic-data/pendencies.csv",
+      "bytes": 94,
+      "sha256": "d7e0a2c78d3dba6af95d946a24654e5f8c55a13836dd526815208344a30b9e13"
+    },
+    {
+      "path": "synthetic-data/schools.csv",
+      "bytes": 65,
+      "sha256": "8d6ad14528a9a5a2328a52a36352840eef4b78d21f807a5e1e4651bbb678f69c"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "recordedAt": "2026-12-07T22:22:01.958Z",
+  "codeCommit": "3e5273fb8189b3f60a3fa23828ab8fb1ba3391b8",
+  "node": "v24.23.0",
+  "npm": "11.21.3",
+  "lockfileSha256": "08d33b2967d70f63941a7c12a38c1df25c574dacc2d956ba58c9fef43c257c4f",
+  "readiness": {
+    "exitCode": 0,
+    "unit": {
+      "tests": 1617,
+      "pass": 1617,
+      "fail": 0
+    },
+    "integration": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0
+    },
+    "checks": [
+      "continuity",
+      "syntax",
+      "functional-matrix",
+      "workflow-references",
+      "architecture",
+      "search-ui-vendors",
+      "css-lint",
+      "security-lint",
+      "e2e-lint",
+      "excel-fixture",
+      "supabase-artifact-readiness",
+      "supabase-alignment",
+      "runtime-config",
+      "generated-artifacts",
+      "database-types",
+      "functional-audit"
+    ]
+  },
+  "build": {
+    "exitCode": 0,
+    "environment": "local",
+    "supabaseRepositoryEnabled": false
+  },
+  "audit": {
+    "vulnerabilities": 0
+  },
+  "signatures": {
+    "verified": 116,
+    "invalid": 0,
+    "missing": 0
+  },
+  "browserCompatibility": {
+    "status": "passed-in-GitHub-Actions",
+    "codeCommit": "3e5273fb8189b3f60a3fa23828ab8fb1ba3391b8",
+    "workflowRun": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47933063457",
+    "jobId": 147026338270,
+    "chromium": "159.0.8154.6",
+    "playwright": "1.65.2",
+    "puppeteer": "26.0.0",
+    "lighthouse": "13.7.0",
+    "sharedPage": true,
+    "modes": [
+      "timespan",
+      "snapshot"
+    ],
+    "desktopLighthouseFloor": "passed",
+    "localDownloadStatus": 403
+  },
+  "scope": "Local code contracts plus synthetic canonical-browser CI; no hosted database changes"
+}

@@ -1,0 +1,205 @@
+{
+  "status": "passed",
+  "executed_at_utc": "2026-12-07T22:26:58.495755+00:00",
+  "python": "3.12.16",
+  "python_executable": "/tmp/radar-analytics-duckdb-venv/bin/python",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "duckdb": "2.0.1",
+  "duckdb_engine": "v2.0.1",
+  "data_scope": "entirely synthetic, publicly shareable fixtures",
+  "checks_passed": 17,
+  "checks": [
+    {
+      "name": "Python 3.12 runtime",
+      "status": "passed"
+    },
+    {
+      "name": "DuckDB exact version 2.0.1",
+      "status": "passed"
+    },
+    {
+      "name": "CTE, joins, latest-version window and grouped DECIMAL match reference",
+      "status": "passed"
+    },
+    {
+      "name": "Exact monetary total without join multiplication",
+      "status": "passed"
+    },
+    {
+      "name": "Orphan school remains visible",
+      "status": "passed"
+    },
+    {
+      "name": "Leading-zero identifiers preserved",
+      "status": "passed"
+    },
+    {
+      "name": "One current synthetic version per stable document identity",
+      "status": "passed"
+    },
+    {
+      "name": "CSV and Parquet schemas retain VARCHAR IDs and DECIMAL amounts",
+      "status": "passed"
+    },
+    {
+      "name": "Parquet query equals independent reference and CSV query",
+      "status": "passed"
+    },
+    {
+      "name": "Manifest bytes verified: item-synthetic-001 version 1.0",
+      "status": "passed"
+    },
+    {
+      "name": "Manifest bytes verified: item-synthetic-001 version 2.0",
+      "status": "passed"
+    },
+    {
+      "name": "Manifest bytes verified: item-synthetic-002 version 1.0",
+      "status": "passed"
+    },
+    {
+      "name": "Manifest bytes verified: item-synthetic-003 version 1.0",
+      "status": "passed"
+    },
+    {
+      "name": "Manifest bytes verified: item-synthetic-004 version 1.0",
+      "status": "passed"
+    },
+    {
+      "name": "Changed revision keeps identity and changes content hash",
+      "status": "passed"
+    },
+    {
+      "name": "Identical content across distinct IDs remains distinguishable",
+      "status": "passed"
+    },
+    {
+      "name": "Content changed after manifest is detected",
+      "status": "passed"
+    }
+  ],
+  "rows": {
+    "schools": 2,
+    "expenses": 6,
+    "pendencies": 4,
+    "document_versions": 5,
+    "latest_documents": 4
+  },
+  "amount_total": "100000159.53",
+  "schema": {
+    "csv_typed_table": [
+      [
+        "expense_id",
+        "VARCHAR"
+      ],
+      [
+        "school_id",
+        "VARCHAR"
+      ],
+      [
+        "competence",
+        "VARCHAR"
+      ],
+      [
+        "program",
+        "VARCHAR"
+      ],
+      [
+        "amount",
+        "DECIMAL(18,2)"
+      ]
+    ],
+    "parquet": [
+      [
+        "expense_id",
+        "VARCHAR"
+      ],
+      [
+        "school_id",
+        "VARCHAR"
+      ],
+      [
+        "competence",
+        "VARCHAR"
+      ],
+      [
+        "program",
+        "VARCHAR"
+      ],
+      [
+        "amount",
+        "DECIMAL(18,2)"
+      ]
+    ]
+  },
+  "parquet_bytes": 855,
+  "parquet_sha256": "255401274f1711ed306e6bff27fc666e08a13cb991d5ea39cad7b9cae1bbddfc",
+  "query_file": "results/query.sql",
+  "query_sha256": "08d5cf393f74d63e7c2c8c65ef2d761f29b371be700d5faf319d93f49c9860cb",
+  "source_manifest_sha256": "9a25944849480cbb655509f1625dd9b128b8a9d0fe9c1c1011c98586f8595cbc",
+  "outputs": [
+    {
+      "school_id": "0001",
+      "school_name": "Escola Sintética A",
+      "competence": "2026-11",
+      "program": "BASE",
+      "expense_count": 2,
+      "total_amount": "100.30",
+      "document_count": 3,
+      "open_pendency_count": 2,
+      "missing_school_count": 0
+    },
+    {
+      "school_id": "0001",
+      "school_name": "Escola Sintética A",
+      "competence": "2026-12",
+      "program": "CONEX",
+      "expense_count": 1,
+      "total_amount": "45.67",
+      "document_count": 0,
+      "open_pendency_count": 1,
+      "missing_school_count": 0
+    },
+    {
+      "school_id": "0002",
+      "school_name": "Escola Sintética B",
+      "competence": "2026-11",
+      "program": "BASE",
+      "expense_count": 1,
+      "total_amount": "99999999.99",
+      "document_count": 1,
+      "open_pendency_count": 0,
+      "missing_school_count": 0
+    },
+    {
+      "school_id": "0002",
+      "school_name": "Escola Sintética B",
+      "competence": "2026-12",
+      "program": "CONEX",
+      "expense_count": 1,
+      "total_amount": "12.34",
+      "document_count": 0,
+      "open_pendency_count": 0,
+      "missing_school_count": 0
+    },
+    {
+      "school_id": "9999",
+      "school_name": null,
+      "competence": "2026-12",
+      "program": "BASE",
+      "expense_count": 1,
+      "total_amount": "1.23",
+      "document_count": 0,
+      "open_pendency_count": 0,
+      "missing_school_count": 1
+    }
+  ],
+  "limits": [
+    "No Radar Intelligence source repository or actual runtime has been identified by this pilot.",
+    "No actual SharePoint, OneDrive, Supabase or institutional documents were accessed.",
+    "Version sequences and provenance IDs are synthetic; no Microsoft Graph behavior was certified.",
+    "No PDF extraction, product module, deployment, database write, or production integration.",
+    "No performance or large-data benchmark; this is a bounded correctness and packaging proof.",
+    "Only DuckDB was installed in an isolated venv; no pandas, Polars, PyArrow or SQLGlot was added."
+  ]
+}

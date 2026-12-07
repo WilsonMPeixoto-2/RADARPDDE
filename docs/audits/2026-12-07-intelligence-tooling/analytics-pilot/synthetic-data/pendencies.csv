@@ -1,0 +1,5 @@
+pendency_id,expense_id,status
+p001,e001,open
+p002,e001,open
+p003,e002,resolved
+p004,e004,open

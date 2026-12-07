@@ -1,0 +1,94 @@
+{
+  "verifiedAt": "2026-12-07T22:26:22.183Z",
+  "baseCodeCommit": "3e5273fb8189b3f60a3fa23828ab8fb1ba3391b8",
+  "method": "Live official GitHub releases and tag refs, peeling annotated tags to commits. CodeQL stable action releases filtered by /^v4\\./; bundle releases are a different artifact.",
+  "setupNodePR": "https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/594",
+  "actions": [
+    {
+      "repository": "actions/checkout",
+      "tag": "v7.0.1",
+      "publishedAt": "2026-07-20T15:10:05Z",
+      "url": "https://github.com/actions/checkout/releases/tag/v7.0.1",
+      "prerelease": false,
+      "object": {
+        "sha": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "type": "commit",
+        "url": "https://api.github.com/repos/actions/checkout/git/commits/3d3c42e5aac5ba805825da76410c181273ba90b1"
+      },
+      "currentSha": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "latestCommit": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "decision": "already current"
+    },
+    {
+      "repository": "actions/dependency-review-action",
+      "tag": "v5.0.1",
+      "publishedAt": "2026-11-17T22:04:02Z",
+      "url": "https://github.com/actions/dependency-review-action/releases/tag/v5.0.1",
+      "prerelease": false,
+      "object": {
+        "sha": "bbc44d14a204704ccc493733616cd1e93a0321ec",
+        "type": "commit",
+        "url": "https://api.github.com/repos/actions/dependency-review-action/git/commits/bbc44d14a204704ccc493733616cd1e93a0321ec"
+      },
+      "currentSha": "bbc44d14a204704ccc493733616cd1e93a0321ec",
+      "latestCommit": "bbc44d14a204704ccc493733616cd1e93a0321ec",
+      "decision": "already current"
+    },
+    {
+      "repository": "actions/download-artifact",
+      "tag": "v8.0.2",
+      "publishedAt": "2026-10-07T10:09:51Z",
+      "url": "https://github.com/actions/download-artifact/releases/tag/v8.0.2",
+      "prerelease": false,
+      "object": {
+        "sha": "9000827ccba6bdab643e8b6fd33ac0654aef8333",
+        "type": "commit",
+        "url": "https://api.github.com/repos/actions/download-artifact/git/commits/9000827ccba6bdab643e8b6fd33ac0654aef8333"
+      },
+      "currentSha": "9000827ccba6bdab643e8b6fd33ac0654aef8333",
+      "latestCommit": "9000827ccba6bdab643e8b6fd33ac0654aef8333",
+      "decision": "already current"
+    },
+    {
+      "repository": "actions/setup-node",
+      "tag": "v7.2.0",
+      "publishedAt": "2026-12-02T02:48:31Z",
+      "url": "https://github.com/actions/setup-node/releases/tag/v7.2.0",
+      "prerelease": false,
+      "object": {
+        "sha": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+        "type": "commit",
+        "url": "https://api.github.com/repos/actions/setup-node/git/commits/8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce"
+      },
+      "currentSha": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+      "latestCommit": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+      "decision": "update already prepared independently in PR #594"
+    },
+    {
+      "repository": "actions/upload-artifact",
+      "tag": "v7.0.2",
+      "publishedAt": "2026-10-07T10:08:14Z",
+      "url": "https://github.com/actions/upload-artifact/releases/tag/v7.0.2",
+      "prerelease": false,
+      "object": {
+        "sha": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+        "type": "commit",
+        "url": "https://api.github.com/repos/actions/upload-artifact/git/commits/cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+      },
+      "currentSha": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "latestCommit": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "decision": "already current"
+    },
+    {
+      "repository": "github/codeql-action",
+      "tag": "v4.39.5",
+      "publishedAt": "2026-11-24T14:58:24Z",
+      "url": "https://github.com/github/codeql-action/releases/tag/v4.39.5",
+      "prerelease": false,
+      "tagObjectSha": "e274593ecfcbcdc39c8f034978d84614cebcb71d",
+      "latestCommit": "915412ff23e8b7659517e607487dbeae018f2934",
+      "currentSha": "915412ff23e8b7659517e607487dbeae018f2934",
+      "decision": "already current"
+    }
+  ]
+}

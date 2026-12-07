@@ -12,10 +12,21 @@ GitHub remoto. Branch `chore/intelligence-tooling-refresh-20261207` sobre
 `main@272ffbbd`; [checkpoint único desta manutenção](audits/2026-12-07-intelligence-tooling-refresh.md).
 Knip 6.53.0, Lighthouse 13.7.0 e Puppeteer Core 26.0.0 instalados na candidata,
 lockfile gerado por npm 11 real, contratos reconciliados e auditoria sem
-vulnerabilidades. MCPs e Node/npm em avaliação complementar. Testes de
-readiness/navegador e CI final ainda pendentes; não confundir preparação com
-homologação, integração ou publicação. Nenhuma operação institucional decorre
-desta atualização de ferramentas.
+vulnerabilidades. MCPs Playwright 0.0.86/Chrome DevTools 1.15.0 e guias oficiais
+incorporados; Node 24.23.0/npm 11.21.3 fixados. No código consolidado
+`3e5273fb`, readiness local aprovado com 1.617 unitários e oito integrações;
+116 assinaturas verificadas, nenhuma inválida/ausente. Protocolo dos quatro
+MCPs aprovado. Smoke Chromium/Puppeteer/Lighthouse e piso Lighthouse desktop
+aprovados no CI; demais gates do [PR #595](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/595)
+acompanhados por SHA no checkpoint. Piloto isolado DuckDB 2.0.1 acrescenta prova
+reproduzível de consultas cruzadas, precisão decimal, CSV/Parquet e manifesto
+de versões e hashes com dados sintéticos. Releases atuais de Actions também
+conferidas; setup-node 7.2.0 permanece no PR #594 independente, com 30/30
+workflows aprovados no HEAD `35d9f66b`. A identificação do ambiente específico
+e dos artefatos recentes de Radar Intelligence continua pendente de fonte.
+Não confundir piloto com atualização desse ambiente, nem validação com
+integração ou publicação. Nenhuma operação institucional decorre desta
+atualização de ferramentas.
 
 ## Direção de evolução — gestão analítica e inteligência operacional (29/11/2026)
 

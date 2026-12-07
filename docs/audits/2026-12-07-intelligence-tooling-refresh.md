@@ -2,9 +2,11 @@
 
 **Classe:** auditoria e checkpoint de manutenção; não cria regra funcional.
 **Data:** 07/12/2026, horário de Brasília.
-**Estado deste checkpoint:** implementação e validação em andamento; não integrado nem publicado.
+**Estado deste checkpoint:** implementação e provas locais concluídas; gates remotos finais em acompanhamento; ainda não integrado em `main` nem publicado em Production.
 **Base:** `main@272ffbbd3db302ac608dad960bb6b63b5c8191ab`.
 **Branch:** `chore/intelligence-tooling-refresh-20261207`.
+**PR:** [#595](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/595), draft.
+**Código consolidado deste corte:** `3e5273fb8189b3f60a3fa23828ab8fb1ba3391b8`.
 
 ## Origem e escopo vigente
 
@@ -32,18 +34,27 @@ o registro e a release oficial.
 | Componente | Base | Estável atual verificada | Decisão / estado |
 |---|---:|---:|---|
 | Knip | 6.52.0 | 6.53.0 | Instalado na candidata; diagnóstico executado |
-| Lighthouse | 13.6.0 | 13.7.0 | Instalado; validação de navegador pendente |
-| Puppeteer Core | 25.17.0 | 26.0.0 | Instalado junto ao Lighthouse; validação de navegador pendente |
-| Playwright MCP | 0.0.82 | 0.0.86 | Atualização e guias em frente auxiliar isolada |
-| Chrome DevTools MCP | 1.12.0 | 1.15.0 | Atualização e guias em frente auxiliar isolada |
-| Node, linha 24 | ambiente 24.22.3 | 24.23.0 | Release e npm embutido em verificação; contrato permanece Node 24 |
-| npm, linha 11 | ambiente 11.19.1 | 11.21.3 | Acompanha Node 24.23.0; adoção em avaliação |
+| Lighthouse | 13.6.0 | 13.7.0 | Instalado; smoke conjunto e piso Lighthouse aprovados no CI |
+| Puppeteer Core | 25.17.0 | 26.0.0 | Instalado junto ao Lighthouse; mesma página CDP comprovada no CI |
+| Playwright MCP | 0.0.82 | 0.0.86 | Incorporado; configuração, protocolo e contratos aprovados |
+| Chrome DevTools MCP | 1.12.0 | 1.15.0 | Incorporado; sete guias oficiais sincronizados e protocolo aprovado |
+| Node, linha 24 | ambiente 24.22.3 | 24.23.0 | 55 pins em 37 workflows, `.nvmrc` e `.node-version` alinhados |
+| npm, linha 11 | ambiente 11.19.1 | 11.21.3 | Incluído no Node 24.23.0; instalação limpa e readiness aprovados |
 | npm, última major | contrato ^11 | 12.2.3 | Piloto isolado; não adotado implicitamente |
 
 Os demais pacotes diretos já correspondem à tag estável atual, com a exceção
 deliberada de `@types/node`: a tag global 26.6.11 descreve Node 26; a linha 24
 permanece em 24.19.4. Prereleases de TypeScript, Playwright, Fuse.js, Supabase e
 fast-check não foram promovidas automaticamente.
+
+As seis Actions externas em uso também foram consultadas novamente em releases
+e refs oficiais, com resolução de tags anotadas para o commit real. Checkout
+7.0.1, dependency-review 5.0.1, download-artifact 8.0.2, upload-artifact 7.0.2 e
+CodeQL Action 4.39.5 já estão atuais. Setup-node 7.2.0 é tratado no PR #594
+independente; esta candidata ainda parte do pin 7.1.0 de `main`. O inventário
+[preserva versões, SHAs e fontes](2026-12-07-intelligence-tooling/github-actions.json).
+Para CodeQL, a última release de bundle foi distinguida da última Action;
+`releases/latest` sozinho retornava o artefato diferente.
 
 ### Coerência e correções
 
@@ -67,33 +78,118 @@ removida, nenhum piso de qualidade foi reduzido.
 
 | Verificação | Resultado deste checkpoint |
 |---|---|
-| Runtime local | Node 24.22.3 / npm 11.19.1 |
+| Runtime local inicial → final | Node 24.22.3/npm 11.19.1 → Node 24.23.0/npm 11.21.3 |
 | Instalação limpa da base | `npm ci` aprovado, 417 pacotes |
 | Atualização das três dependências | npm aprovado; manifesto e lockfile atualizados |
 | Contratos de tooling após reconciliação | 15/15 aprovados |
 | Knip 6.53.0 | aprovado; três dicas de padrões redundantes, sem dependência ausente |
 | `npm audit --json` | zero vulnerabilidades; [relatório](2026-12-07-intelligence-tooling/npm-audit.json) |
 | `npm run build:vercel` | aprovado localmente |
-| `npm run test:readiness` | iniciado; não aprovado neste checkpoint, execução interrompida pela revisão automática |
+| `npm run test:readiness` | aprovado integralmente nos dois runtimes; 1.617/1.617 unitários e 8/8 integrações |
+| Assinaturas/proveniência na candidata | 116 entradas verificadas; zero inválidas e zero ausentes |
+| MCPs, quatro perfis | inicialização + `tools/list` aprovados; 25/25 ferramentas Playwright, 50/46 Chrome |
+| Guias MCP | 17 arquivos e licença idênticos ao pacote oficial 1.15.0; oito skills estruturalmente válidas |
+| Contratos Node/MCP/extrator de insights | aprovados; expectativas estritas preservadas |
 | Chromium local do Playwright | download recebeu HTTP 403 do ambiente; navegador não instalado |
-| Gates remotos desta candidata | ainda não executados |
+| Navegador no CI | smoke conjunto 1/1 e piso Lighthouse desktop aprovados no SHA `3e5273fb` |
+| Piloto DuckDB 2.0.1 | 17/17 verificações sintéticas; 17/17 também em caminho e diretório temporário com apóstrofo |
+| Gates remotos desta candidata | resultados por SHA no [snapshot de CI](2026-12-07-intelligence-tooling/remote-ci.json); acompanhar os workflows restantes |
 
-A revisão automática interrompeu `test:readiness` citando o destino de teste
-`https://radar.test` e possível transmissão de credenciais/dados. Próximo ato:
-inspecionar os mocks e destinos dos testes, demonstrar o isolamento ou corrigir
-um acesso externo real antes de repetir. O bloqueio não foi contornado.
+A revisão automática interrompeu a primeira execução de `test:readiness`
+citando `https://radar.test` e possível transmissão de credenciais/dados. A
+inspeção comprovou que a chamada é interceptada pelo MSW, sem cabeçalhos de
+autorização ou corpo privado; os checks Supabase citados são inspeções locais de
+arquivos. O teste focal passou **5/5**, incluindo contraprova em transporte de
+loopback de que requisições sem handler são bloqueadas. Só após essa prova o
+readiness foi retomado, com sucesso, sem modificar ou desabilitar o isolamento.
 
-O HTTP 403 do download de Chromium é limitação deste ambiente. Não é evidência
-de incompatibilidade entre Puppeteer e Lighthouse. A prova pendente deve usar
-um ambiente que consiga instalar o navegador oficial; não reduzir o gate.
+O HTTP 403 do download local de Chromium é limitação deste ambiente. A prova
+foi executada no GitHub Actions com o navegador oficial, sem reduzir o gate.
+
+Foi acrescentado ao workflow Lighthouse um smoke sintético que reproduz as
+interfaces do coletor A9: Puppeteer abre o Chromium do Playwright, Playwright
+conecta por CDP e atua numa página de loopback, Puppeteer observa a mesma ação,
+e Lighthouse produz timespan, snapshot e HTML. A prova não usa banco, sessão ou
+dado institucional. O [run Lighthouse 47933063457](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47933063457)
+passou no SHA `3e5273fb`, com Node 24.23.0, npm 11.21.3, Chromium 159.0.8154.6,
+Playwright 1.65.2, Puppeteer 26.0.0 e Lighthouse 13.7.0. O smoke confirmou
+`sharedPage=true`, ação observada pelos dois drivers e modos `timespan` e
+`snapshot`. O baseline e o piso Lighthouse desktop também passaram. Os limites
+de pontuação e métricas existentes não foram alterados.
+
+[Resultados locais estruturados](2026-12-07-intelligence-tooling/local-validation.json),
+[assinaturas resumidas e digests](2026-12-07-intelligence-tooling/npm-signatures-summary.json),
+[MCPs e guias](2026-12-07-intelligence-tooling-refresh/mcp-validation.md) e
+[piloto npm 12/Node 24](../evidence/2026-12-07-npm12-pilot/README.md) preservam o
+alcance de cada prova. O resumo das assinaturas não contém os payloads extensos
+das atestações; conserva as 116 identidades verificadas e seus digests.
+
+## Atividades analíticas e identificação da fonte
+
+A [nota de contexto](2026-12-07-intelligence-tooling/intelligence-context.md)
+registra o fluxo agêntico comprovado e a lacuna atual: as fontes públicas
+disponíveis descrevem SharePoint/OneDrive, consultas de leitura, cobertura e
+cruzamentos por IDs, mas não identificam um repositório/ambiente separado com o
+nome Radar Intelligence. O proprietário recebeu uma pergunta não bloqueante
+solicitando essa localização. Não apresentar os checkpoints de novembro como
+levantamento completo das atividades recentes mencionadas.
+
+O novo Playwright MCP evita sobrescrever downloads homônimos; isso ajuda a
+coleta, mas não equivale a versionamento documental. Identidade da origem,
+versão, data de corte e hash de conteúdo continuam necessários. Ferramentas
+analíticas novas são avaliadas isoladamente, com dados sintéticos, antes de
+serem propostas para o ambiente efetivo.
+
+### Piloto novo para consultas cruzadas e versões documentais
+
+[Pacote reproduzível DuckDB](2026-12-07-intelligence-tooling/analytics-pilot/README.md),
+[pesquisa de oportunidades](2026-12-07-intelligence-tooling/analytics-pilot/opportunities.md)
+e [prova estruturada](2026-12-07-intelligence-tooling/analytics-pilot/results/proof.json).
+
+DuckDB **2.0.1** foi instalado em venv isolado com Python 3.12.16, wheel do PyPI
+fixado por SHA-256 e `pip check` aprovado. A amostra artificial cruza escolas,
+despesas, Pendências e revisões documentais com CTEs, joins e `ROW_NUMBER`.
+Agrega as relações por despesa antes do cruzamento, evitando multiplicar o
+valor monetário por quantidade de Pendências ou versões. O total decimal exato
+é `100000159.53`, conferido contra referência explícita.
+
+A prova preserva IDs como `0001`, sinaliza escola órfã, mantém tipos e resultados
+entre CSV e Parquet, escolhe a última versão por identidade e distingue nova
+revisão de cópia com os mesmos bytes. O manifesto registra origem, identidade,
+versão e SHA-256 calculado sobre o conteúdo. Os dados e documentos são
+inteiramente sintéticos, adequados ao registro público.
+
+A revisão independente identificou e motivou duas correções de
+reprodutibilidade: calcular o hash da consulta sobre o SQL efetivamente salvo,
+e escapar apóstrofos nos caminhos usados nos literais SQL de arquivos. Os
+resultados finais e a verificação do caminho especial ficam junto ao piloto.
+Isso não certifica uma integração Graph nem o ambiente real de Intelligence.
+
+| Ferramenta pesquisada agora | Versão estável | Decisão |
+|---|---:|---|
+| DuckDB | 2.0.1 | Instalado e provado no piloto mínimo isolado |
+| PyArrow | 26.0.1 | Candidato quando houver necessidade concreta de intercâmbio Arrow ou esquemas entre ferramentas |
+| Polars | 2.2.0 | Candidato para gargalo medido de transformação ou memória |
+| SQLGlot | 30.38.0 | Candidato para inspeção de AST ou tradução explícita de dialetos |
+
+Somente DuckDB foi acrescentado ao venv. Os três motores/complementos restantes
+não foram instalados. Python 3.10 não atende aos requisitos atuais de DuckDB,
+Polars e PyArrow; a identificação do runtime real continua necessária.
+
+A documentação primária do Microsoft Graph confirmou dois cuidados concretos:
+`file.hashes.sha256Hash` não é suportado, portanto o hash proposto deve vir dos
+bytes lidos; a versão corrente usa a rota de conteúdo corrente, enquanto a
+rota de versão serve ao histórico. IDs, versão, `eTag`/`cTag` e retenção têm
+papéis distintos. As fontes e os casos ainda não executados estão no relatório
+do piloto. Não houve benchmark grande, extração PDF nem acesso institucional.
 
 ## Relação com os lotes anteriores
 
 O #593 já integra a correção Glob/ExcelJS em `272ffbbd`. Não repetir essa
 remediação. O #594 é a candidata independente de setup-node 7.2.0 e contratos
-de SHA; seu estado deve ser consultado no GitHub. Nesta rodada foram confirmados
-checks principais favoráveis, mas o acompanhamento integral ainda estava em
-curso. Não reutilizar sucesso de outro HEAD como homologação desta candidata.
+de SHA. Foram confirmados **30/30 workflows aprovados** no HEAD
+`35d9f66bafa5978c2a1eabdc655ffcaf5cb556ba`, incluindo pré-production. Esse
+resultado pertence ao #594; não é reutilizado como homologação do #595.
 
 As três falhas históricas de startup de Actions no merge #593 mostraram na UI
 do GitHub erro interno inesperado, antes da criação de jobs. Não foi encontrada
@@ -102,16 +198,15 @@ Preview Supabase é ocorrência separada e não foi alterada por esta manutenç�
 
 ## Próximos atos e limites
 
-1. Concluir o levantamento das atividades recentes de Radar Intelligence e
-   registrar as fontes concretas antes de escolher novos pacotes analíticos.
-2. Incorporar a atualização dos MCPs com guias oficiais, configuração equivalente
-   nos dois clientes e validação do protocolo.
-3. Decidir Node 24.23.0/npm 11.21.3 com provas; conservar npm 12 como piloto até
-   reconciliar conscientemente contrato e CI.
-4. Resolver ou demonstrar o isolamento dos testes sinalizados pela revisão
-   automática; executar os gates proporcionais, incluindo Chromium/Lighthouse.
-5. Registrar no mesmo documento o SHA final, resultados favoráveis e
-   desfavoráveis, PR e estado de integração. Não declarar instalação na máquina
+1. Identificar a localização do ambiente e dos artefatos recentes de Radar
+   Intelligence para confrontar o piloto com uma consulta representativa real.
+2. Acompanhar os gates restantes do SHA consolidado, sem repetir checks
+   favoráveis por ritual; preservar o SHA associado a cada resultado.
+3. Conservar npm 12 como piloto; a atualização adotada usa Node 24.23.0 e npm
+   11.21.3. A troca de major exige reconciliação própria, sem `--force`.
+4. Persistir relatório, código, dados sintéticos e provas no mesmo PR; os commits
+   documentais posteriores não alteram retrospectivamente o SHA homologado.
+5. Manter explícito o estado de integração. Não declarar instalação na máquina
    pessoal, publicação em Production ou acesso a sessão autenticada sem prova.
 
 ## Fontes primárias
