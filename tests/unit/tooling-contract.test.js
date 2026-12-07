@@ -268,7 +268,7 @@ test('tooling A/B fixa ambiente, qualidade CSS, revisão de dependências e regr
     const dependencyReview = read('.github/workflows/dependency-review.yml');
     const visualConfig = read('playwright.visual.config.js');
 
-    assert.equal(packageJson.devDependencies['@supabase/supabase-js'], '2.119.0');
+    assert.equal(packageJson.devDependencies['@supabase/supabase-js'], '2.120.0');
     assert.equal(packageJson.devDependencies.stylelint, '18.2.0');
     assert.equal(packageJson.devDependencies['stylelint-config-recommended'], '19.1.0');
     assert.equal(packageJson.scripts['lint:css'], 'stylelint "styles.css" "src/styles/**/*.css"');

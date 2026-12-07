@@ -1,0 +1,113 @@
+name: Preparar prioridades segurança e Supabase 2026-12-07
+on:
+  push:
+    branches: [chore/supabase-security-priorities-20261207]
+    paths: ['.github/workflows/deps-priorities-20261207.yml']
+permissions:
+  contents: read
+jobs:
+  prepare:
+    name: Preparar e testar ${{ matrix.variant }}
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [standard, glob]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+      - name: Gerar árvore npm e bundle real
+        env:
+          VARIANT: ${{ matrix.variant }}
+          SUPABASE_TELEMETRY_DISABLED: '1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          npm --version
+          if [ "$VARIANT" = glob ]; then
+            node -e 'const fs=require("node:fs");const p=JSON.parse(fs.readFileSync("package.json"));Object.assign(p.overrides.exceljs,{archiver:"7.0.1",unzipper:"0.12.5","archiver-utils":{"glob":"14.0.6"}});fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n")'
+          fi
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          node <<'NODE'
+          const fs=require('node:fs'), assert=require('node:assert/strict');
+          const p=JSON.parse(fs.readFileSync('package.json')), l=JSON.parse(fs.readFileSync('package-lock.json'));
+          assert.deepEqual(l.packages[''].dependencies,p.dependencies);
+          assert.deepEqual(l.packages[''].devDependencies,p.devDependencies);
+          for (const [n,v] of Object.entries({...p.dependencies,...p.devDependencies})) assert.equal(l.packages['node_modules/'+n].version,v,n);
+          const mm=Object.entries(l.packages).filter(([k,v])=>k.endsWith('/minimatch')&&v.version.startsWith('11.'));
+          assert.ok(mm.length && mm.every(([,v])=>v.version==='11.0.10'));
+          const glob=Object.entries(l.packages).filter(([k])=>k.endsWith('/glob'));
+          console.log('RADAR_GLOB_TREE', JSON.stringify(glob.map(([k,v])=>[k,v.version,v.dev])));
+          if(process.env.VARIANT==='glob') assert.ok(glob.every(([,v])=>v.version==='14.0.6'),'glob legado permanece');
+          NODE
+          npm ci
+          npm run build:supabase-client
+          npx --no-install supabase --version
+          test "$(npx --no-install supabase --version)" = '3.5.0'
+          npx --no-install supabase config validate
+      - name: Preservar blobs gerados
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs=require('node:fs'), cp=require('node:child_process');
+          for(const [id,path] of [['PACKAGE','package.json'],['LOCK','package-lock.json'],['BUNDLE','vendor/supabase-client.js']]){
+            const bytes=fs.readFileSync(path), s=bytes.toString('base64');
+            console.log('RADAR_'+id+'_SHA:'+cp.execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim());
+            let n=0;for(let i=0;i<s.length;i+=2048)console.log('RADAR_'+id+'_CHUNK:'+(n++)+':'+s.slice(i,i+2048));
+            console.log('RADAR_'+id+'_COUNT:'+n);
+          }
+          NODE
+      - name: Contratos de SDK e CLI e segurança npm
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dependency-health
+          set +e
+          npm audit --json > dependency-health/npm-audit.json
+          audit_exit=$?
+          set -e
+          printf 'RADAR_AUDIT_EXIT:%s\n' "$audit_exit"
+          node -e 'let a=require("./dependency-health/npm-audit.json");console.log("RADAR_AUDIT",JSON.stringify(a.metadata));console.log("RADAR_ADVISORIES",JSON.stringify(Object.keys(a.vulnerabilities)))'
+          npm run audit:exceljs-policy
+          node --test tests/unit/supabase-modernization.test.js tests/unit/supabase-cli-v3-operational-contract.test.js tests/unit/tooling-contract.test.js tests/unit/exceljs-audit-policy.test.js
+      - name: Validar Excel documental e streaming
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run certify:excel:fixture
+          node --test tests/unit/excel-sme-assets-runtime.test.js tests/unit/excel-sme-layout-regression.test.js tests/unit/excel-sme-office-compatibility.test.js tests/unit/excel-sme-template-renderer.test.js tests/unit/pendency-excel-export.test.js
+          node <<'NODE'
+          const assert=require('node:assert/strict'), fs=require('node:fs'), os=require('node:os'), path=require('node:path');
+          const ExcelJS=require('exceljs');
+          (async()=>{
+            const dir=fs.mkdtempSync(path.join(os.tmpdir(),'radar-xlsx-priorities-'));
+            try {
+              const wb=new ExcelJS.Workbook();const ws=wb.addWorksheet('Teste');ws.getCell('A1').value='RADAR';ws.getCell('B1').value=123.45;
+              const bytes=await wb.xlsx.writeBuffer();const copy=new ExcelJS.Workbook();await copy.xlsx.load(bytes);
+              assert.equal(copy.getWorksheet('Teste').getCell('B1').value,123.45);
+              const filename=path.join(dir,'stream.xlsx');const writer=new ExcelJS.stream.xlsx.WorkbookWriter({filename,useStyles:true});const sheet=writer.addWorksheet('Teste');sheet.addRow(['RADAR',123.45]).commit();sheet.commit();await writer.commit();
+              const reader=new ExcelJS.stream.xlsx.WorkbookReader(filename,{});let seen=false;for await(const s of reader) for await(const row of s){assert.equal(row.getCell(2).value,123.45);seen=true;}assert.ok(seen);
+              console.log('RADAR_EXCEL_ROUNDTRIP:PASS');
+            }finally{fs.rmSync(dir,{recursive:true,force:true});}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          NODE
+      - name: Preservar evidências e artefatos
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: radar-deps-priorities-${{ matrix.variant }}
+          path: |
+            package.json
+            package-lock.json
+            vendor/supabase-client.js
+            dependency-health/npm-audit.json
+          if-no-files-found: error
+          retention-days: 7
