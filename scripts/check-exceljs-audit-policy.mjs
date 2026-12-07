@@ -11,22 +11,6 @@ const DEFAULT_REPORT = path.join(ROOT, 'dependency-health/npm-audit.json');
 const AUDIT_SEVERITIES = Object.freeze(new Set(['info', 'low', 'moderate', 'high', 'critical']));
 
 const ALLOWED_ADVISORIES = Object.freeze(new Map([
-  ['GHSA-C6WH-W8C3-CV3G', Object.freeze({
-    packages: Object.freeze(new Set(['archiver', 'archiver-utils', 'exceljs', 'glob', 'rimraf', 'zip-stream'])),
-    directPackages: Object.freeze(new Set(['exceljs'])),
-    exactSeverity: 'moderate',
-    expiresAt: '2026-12-18T23:59:59Z',
-    baselineNodes: Object.freeze(new Map([
-      ['node_modules/archiver', Object.freeze({ version: '5.3.2', integrity: 'sha512-+25nxyyznAXF7Nef3y0EbBeqmGZgeN/BxHX29Rs39djAfaFalmQ89SE6CWyDCHzGL0yt/ycBtNOmGTW0FyGWNw==' })],
-      ['node_modules/archiver-utils', Object.freeze({ version: '2.1.0', integrity: 'sha512-bEL/yUb/fNNiNTuUz979Z0Yg5L+LzLxGJz8x79lYmR54fmTIb6ob/hNQgkQnIUDWIFjZVQwl9Xs356I6BAMHfw==' })],
-      ['node_modules/zip-stream/node_modules/archiver-utils', Object.freeze({ version: '3.0.4', integrity: 'sha512-KVgf4XQVrTjhyWmx6cte4RxonPLR9onExufI1jhvw/MQ4BB6IsZD5gT8Lq+u/+pRkWna/6JoHpiQioaqFP5Rzw==' })],
-      ['node_modules/exceljs', Object.freeze({ version: '4.4.0', integrity: 'sha512-XctvKaEMaj1Ii9oDOqbW/6e1gXknSY4g/aLCDicOXqBE4M0nRWkUu0PTp++UPNzoFY12BNHMfs/VadKIS6llvg==' })],
-      ['node_modules/glob', Object.freeze({ version: '7.2.3', integrity: 'sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==' })],
-      ['node_modules/rimraf', Object.freeze({ version: '2.7.1', integrity: 'sha512-uWjbaKIK3T1OSVptzX7Nl6PvQ3qAGtKEtVRjRuazjfL3Bx5eI409VZSqgND+4UNnmzLVdPj9FqFJNPqBZFve4w==' })],
-      ['node_modules/zip-stream', Object.freeze({ version: '4.1.1', integrity: 'sha512-9qv4rlDiopXg4E69k+vMHjNN63YFMe9sZMrdlvKnCjlCRWeCBswPPMPUfx+ipsAWq1LXHe70RcbaHdJJpS6hyQ==' })]
-    ])),
-    reason: 'Aceitação temporária do advisory preexistente de Glob na cadeia ExcelJS, somente nas versões e integridades verificadas; revisão até 18/12/2026. docs/audits/2026-12-06-security-low-risk-dependency-refresh.md.'
-  })],
   ['GHSA-FC5Q-39XC-VJPF', Object.freeze({
     packages: Object.freeze(new Set([
       'dependency-cruiser',
