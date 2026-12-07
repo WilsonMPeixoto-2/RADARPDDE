@@ -9,6 +9,10 @@ test.describe('Prontuário — integridade temporal', () => {
   test('mantém competência futura visível e navegável, mas somente leitura', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop-chromium', 'Cenário exclusivo do projeto desktop.');
 
+    // O exercício do fixture é 2026. Fixar novembro garante a presença de uma
+    // competência futura (dezembro) também em execuções de dezembro ou anos seguintes.
+    // setFixedTime altera Date sem congelar timers, rede ou renderização do produto.
+    await page.clock.setFixedTime(new Date('2026-11-15T15:00:00Z'));
     await page.goto('/');
     await waitForProductExtensions(page);
 
@@ -21,6 +25,7 @@ test.describe('Prontuário — integridade temporal', () => {
       const currentKey = window.RadarCompetencia.competenceKeyFromDate(referenceDate);
       const future = COMPETENCIAS.find(item => window.RadarCompetencia.isFutureCompetence(item.key, referenceDate));
       const current = COMPETENCIAS.find(item => item.key === currentKey);
+      if (!future || !current) throw new Error('Fixture deve conter novembro e dezembro de 2026.');
       const escola = escolas.find(candidate => (
         Array.isArray(candidate.programasIds)
         && candidate.programasIds.length > 0
@@ -31,6 +36,8 @@ test.describe('Prontuário — integridade temporal', () => {
       return { escolaId: escola.id, futureKey: future.key, currentKey: current.key };
     });
 
+    expect(context.currentKey).toBe('2026-11');
+    expect(context.futureKey).toBe('2026-12');
     const futureTab = page.locator(`.comp-sub-tab[data-competence="${context.futureKey}"]`);
     await expect(futureTab).toBeVisible();
     await expect(futureTab).toBeEnabled();
