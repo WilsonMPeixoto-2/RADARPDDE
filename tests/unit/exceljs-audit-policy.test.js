@@ -532,34 +532,36 @@ function globBaselineLockfile() {
 }
 const GLOB_BASELINE_DATE = new Date('2026-12-06T22:00:00Z');
 
-test('aceita somente o advisory moderado Glob na cadeia preexistente de sete nós', async () => {
+function assertGlobBlocked(result) {
+    assert.equal(result.passed, false, JSON.stringify(result));
+    assert.ok(result.violations.some(v => v.code === 'NEW_ADVISORY' && v.advisory === 'GHSA-C6WH-W8C3-CV3G'));
+    assert.equal(result.accepted.filter(v => v.advisory === 'GHSA-C6WH-W8C3-CV3G').length, 0);
+}
+
+test('bloqueia novamente as seis ocorrências do Glob mesmo durante a antiga exceção', async () => {
     const policy = await import(POLICY_URL);
     const result = policy.evaluateAuditReport(globBaselineReport(), globBaselineLockfile(), GLOB_BASELINE_DATE);
-    assert.equal(result.passed, true, JSON.stringify(result.violations));
-    assert.equal(result.accepted.length, 6);
-    assert.ok(result.accepted.every(v => v.advisory === 'GHSA-C6WH-W8C3-CV3G'));
+    assertGlobBlocked(result);
+    assert.equal(result.violations.filter(v => v.code === 'NEW_ADVISORY' && v.advisory === 'GHSA-C6WH-W8C3-CV3G').length, 6);
 });
 
-test('rejeita baseline Glob ausente, versão, integridade, alcance ou caminho alterado', async () => {
+test('não reabre a exceção Glob com lock ausente, versão, integridade ou caminho alterado', async () => {
     const policy = await import(POLICY_URL);
-    const missing = policy.evaluateAuditReport(globBaselineReport(), null, GLOB_BASELINE_DATE);
-    assert.ok(!missing.passed && missing.violations.some(v => v.code === 'BASELINE_NODE_CHANGED'));
+    assertGlobBlocked(policy.evaluateAuditReport(globBaselineReport(), null, GLOB_BASELINE_DATE));
     for (const field of ['version', 'integrity', 'dev']) {
         const lock = globBaselineLockfile();
         lock.packages['node_modules/glob'][field] = field === 'dev' ? true : 'changed';
-        const result = policy.evaluateAuditReport(globBaselineReport(), lock, GLOB_BASELINE_DATE);
-        assert.ok(!result.passed && result.violations.some(v => v.code === 'BASELINE_NODE_CHANGED'), field);
+        assertGlobBlocked(policy.evaluateAuditReport(globBaselineReport(), lock, GLOB_BASELINE_DATE));
     }
     const report = globBaselineReport();
     const lock = globBaselineLockfile();
     const added = 'node_modules/another-consumer/node_modules/glob';
     report.vulnerabilities.glob.nodes.push(added);
     lock.packages[added] = { ...lock.packages['node_modules/glob'] };
-    const result = policy.evaluateAuditReport(report, lock, GLOB_BASELINE_DATE);
-    assert.ok(!result.passed && result.violations.some(v => v.code === 'BASELINE_NODE_CHANGED'));
+    assertGlobBlocked(policy.evaluateAuditReport(report, lock, GLOB_BASELINE_DATE));
 });
 
-test('rejeita escalada, novo consumidor, novo advisory e vencimento do Glob', async () => {
+test('bloqueia escalada, consumidor adicional, advisory novo e reaparecimento após a antiga data-limite', async () => {
     const policy = await import(POLICY_URL);
     for (const severity of ['high', 'critical']) {
         const report = globBaselineReport();
@@ -567,16 +569,16 @@ test('rejeita escalada, novo consumidor, novo advisory e vencimento do Glob', as
         report.metadata.vulnerabilities.moderate -= 1;
         report.metadata.vulnerabilities[severity] += 1;
         const result = policy.evaluateAuditReport(report, globBaselineLockfile(), GLOB_BASELINE_DATE);
-        assert.ok(!result.passed && result.violations.some(v => v.code === (severity === 'high' ? 'ADVISORY_SEVERITY_CHANGED' : 'CRITICAL_VULNERABILITY')));
+        assertGlobBlocked(result);
+        assert.ok(result.violations.some(v => v.packageName === 'glob' && v.code === (severity === 'high' ? 'NEW_ADVISORY' : 'CRITICAL_VULNERABILITY')));
     }
     const report = globBaselineReport();
     report.vulnerabilities.glob.effects.push('unexpected-consumer');
-    const expanded = policy.evaluateAuditReport(report, globBaselineLockfile(), GLOB_BASELINE_DATE);
-    assert.ok(!expanded.passed && expanded.violations.some(v => v.code === 'PACKAGE_OUTSIDE_ALLOWED_PATH'));
-    const expired = policy.evaluateAuditReport(globBaselineReport(), globBaselineLockfile(), new Date('2026-12-19T00:00:00Z'));
-    assert.ok(!expired.passed && expired.violations.some(v => v.code === 'RISK_ACCEPTANCE_EXPIRED'));
+    assertGlobBlocked(policy.evaluateAuditReport(report, globBaselineLockfile(), GLOB_BASELINE_DATE));
+    assertGlobBlocked(policy.evaluateAuditReport(globBaselineReport(), globBaselineLockfile(), new Date('2026-12-19T00:00:00Z')));
     const unrelated = globBaselineReport();
     unrelated.vulnerabilities.glob.via.push(advisory('GHSA-aaaa-bbbb-cccc', 'moderate'));
     const extra = policy.evaluateAuditReport(unrelated, globBaselineLockfile(), GLOB_BASELINE_DATE);
-    assert.ok(!extra.passed && extra.violations.some(v => v.code === 'NEW_ADVISORY'));
+    assertGlobBlocked(extra);
+    assert.ok(extra.violations.some(v => v.code === 'NEW_ADVISORY' && v.advisory === 'GHSA-AAAA-BBBB-CCCC'));
 });
