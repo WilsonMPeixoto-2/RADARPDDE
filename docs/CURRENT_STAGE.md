@@ -2,6 +2,21 @@
 
 # RADAR PDDE — estado atual e continuidade verificável
 
+## Manutenção atual orientada ao Radar Intelligence — 07/12/2026
+
+**Em andamento, ainda não integrada.** O proprietário pediu consulta nova às
+versões disponíveis, correções proativas e avaliação de novas ferramentas com
+base nas atividades recentes de análise de dados, documentos versionados e
+cruzamentos complexos do Radar Intelligence. Pediu também salvar o trabalho no
+GitHub remoto. Branch `chore/intelligence-tooling-refresh-20261207` sobre
+`main@272ffbbd`; [checkpoint único desta manutenção](audits/2026-12-07-intelligence-tooling-refresh.md).
+Knip 6.53.0, Lighthouse 13.7.0 e Puppeteer Core 26.0.0 instalados na candidata,
+lockfile gerado por npm 11 real, contratos reconciliados e auditoria sem
+vulnerabilidades. MCPs e Node/npm em avaliação complementar. Testes de
+readiness/navegador e CI final ainda pendentes; não confundir preparação com
+homologação, integração ou publicação. Nenhuma operação institucional decorre
+desta atualização de ferramentas.
+
 ## Direção de evolução — gestão analítica e inteligência operacional (29/11/2026)
 
 O proprietário definiu expressamente o uso dos dados após o lançamento como foco estratégico: consultas cruzadas, gestão em escala de pendências, comunicação, prazos, relatórios e análise de execução financeira. [ADR-057](DECISION_LOG.md#adr-057--gestão-analítica-e-inteligência-operacional-do-radar) registra origem, evidência atual e obrigações G01–G08 planejadas. Próximo ato: elaborar plano específico de aproveitamento do que já existe, priorizar gestão de pendências/consultas e estudar a completude da base financeira. A direção está aprovada; funcionalidades, modelo financeiro, layout, implementação e publicação ainda dependem de planejamento e aprovação específicos. Preservar D024/D025, ADR-054/055/056 e as operações institucionais independentes. Nenhum novo desenvolvimento ou mudança no banco foi realizado nesta etapa.
