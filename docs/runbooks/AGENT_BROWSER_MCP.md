@@ -1,7 +1,7 @@
 # Navegadores MCP para agentes
 
 **Classe:** Runbook técnico  
-**Versões fixadas:** `@playwright/mcp@0.0.82` e `chrome-devtools-mcp@1.12.0`
+**Versões fixadas:** `@playwright/mcp@0.0.86` e `chrome-devtools-mcp@1.15.0`
 
 ## Objetivo
 
@@ -28,7 +28,7 @@ login; o modo sessão depende do acesso efetivo ao navegador autenticado.
 - Google Chrome estável ou Chrome for Testing para `chrome-devtools`;
 - Chrome 144+ aberto no mesmo computador do servidor MCP para
   `chrome-devtools-session`, com depuração remota habilitada e conexão aceita;
-- para `playwright-session`, extensão oficial Playwright MCP instalada no Chrome/Edge e perfil autenticado apropriado.
+- para `playwright-session`, extensão oficial Playwright MCP atualizada no Chrome/Edge, compatível com o servidor 0.0.86, e perfil autenticado apropriado. A retomada de grupos de abas exige a versão correspondente da extensão.
 
 Iniciar o cliente na raiz deste checkout. `--workspace=.` delimita os arquivos
 que o Chrome DevTools pode ler/gravar ao diretório de trabalho do processo; não
@@ -43,10 +43,10 @@ confiável. Os comandos abaixo são alternativa para clientes que não carreguem
 esse arquivo, não uma etapa adicional obrigatória:
 
 ```bash
-codex mcp add playwright -- npx -y @playwright/mcp@0.0.82
-codex mcp add playwright-session -- npx -y @playwright/mcp@0.0.82 --extension
-codex mcp add chrome-devtools -- npx -y chrome-devtools-mcp@1.12.0 --headless --isolated --memory-debugging --category-pwa --no-usage-statistics --no-performance-crux --redact-network-headers --workspace=.
-codex mcp add chrome-devtools-session -- npx -y chrome-devtools-mcp@1.12.0 --auto-connect --memory-debugging --no-usage-statistics --no-performance-crux --redact-network-headers --workspace=.
+codex mcp add playwright -- npx -y @playwright/mcp@0.0.86
+codex mcp add playwright-session -- npx -y @playwright/mcp@0.0.86 --extension
+codex mcp add chrome-devtools -- npx -y chrome-devtools-mcp@1.15.0 --headless --isolated --memory-debugging --category-pwa --no-usage-statistics --no-performance-crux --redact-network-headers --workspace=.
+codex mcp add chrome-devtools-session -- npx -y chrome-devtools-mcp@1.15.0 --auto-connect --memory-debugging --no-usage-statistics --no-performance-crux --redact-network-headers --workspace=.
 codex mcp list
 ```
 
@@ -69,6 +69,27 @@ máquina nem injeta ferramentas retroativamente no turno aberto. Quando a missã
 exigir observar a sessão real, aguardar esse acesso; fixtures são preparação
 auxiliar e não substituem a jornada solicitada.
 
+### Atualização dos servidores e coleta documental
+
+O Playwright MCP 0.0.86 preserva downloads de mesmo nome com sufixos numéricos,
+permite retomar grupos de abas da extensão e mantém nomes de tabelas nos
+snapshots. Nomes distintos de arquivos não comprovam versões distintas: na
+coleta documental, registrar origem, identificador/versão, data e hash conforme
+o fluxo autorizado. Não inferir que um download novo substitui uma evidência.
+
+O pacote MCP estável 0.0.86 declara internamente Playwright
+`1.66.0-alpha-2026-11-18`; sua identificação no protocolo reflete essa versão.
+Isso não altera o `@playwright/test` estável da aplicação. Desde 0.0.84,
+`browser_wait_for` com texto e `time` usa o tempo como timeout; com `text` e
+`textGone`, conclui quando a primeira condição ocorre. Para exigir ambas,
+verificá-las separadamente. Não habilitar `--background` para medições de
+desempenho sem considerar a limitação de timers em abas em segundo plano.
+
+O Chrome DevTools MCP 1.15.0 mantém os argumentos abaixo e inclui `set_logpoints`
+no catálogo. O guia local de compatibilidade delimita seu uso e as categorias
+opcionais. Provas da atualização e seus limites estão na
+[validação de MCPs](../audits/2026-12-07-intelligence-tooling-refresh/mcp-validation.md).
+
 ## Regra de uso
 
 1. escolher o navegador conforme a prova: isolado para reprodução determinística;
@@ -79,7 +100,7 @@ auxiliar e não substituem a jornada solicitada.
 
 ## Configuração do Chrome DevTools
 
-- Versão fixada em `1.12.0`, sem `@latest` e sem dependência nova no bundle.
+- Versão fixada em `1.15.0`, sem `@latest` e sem dependência nova no bundle.
 - `--headless --isolated`: perfil temporário, separado do navegador pessoal e
   das sessões Playwright. Não presumir autenticação compartilhada.
 - `--memory-debugging --category-pwa`: expõem os recursos opcionais usados pelos
@@ -223,7 +244,7 @@ carrega sob demanda os sete guias oficiais: `chrome-devtools`,
 `cookie-debugging`, `memory-leak-debugging` e `troubleshooting`.
 
 Os arquivos oficiais e suas referências foram copiados sem alterações do pacote
-`chrome-devtools-mcp@1.12.0`. Origem e licença estão em
+`chrome-devtools-mcp@1.15.0`. Origem e licença estão em
 [UPSTREAM.md](../../.agents/skills/chrome-devtools/UPSTREAM.md).
 A [referência local de compatibilidade](../../.agents/skills/radar-browser-diagnostics/references/compatibility.md)
 especializa critérios de acessibilidade, cookies, logs e interpretação de métricas.
@@ -252,8 +273,8 @@ funcional são evidências distintas.
 O pacote também fornece a CLI; ela pode ser usada sem instalação global:
 
 ```bash
-npx -y --package=chrome-devtools-mcp@1.12.0 chrome-devtools start --headless --isolated --memory-debugging --category-pwa --no-usage-statistics --no-performance-crux --redact-network-headers --workspace=.
-npx -y --package=chrome-devtools-mcp@1.12.0 chrome-devtools list_pages
+npx -y --package=chrome-devtools-mcp@1.15.0 chrome-devtools start --headless --isolated --memory-debugging --category-pwa --no-usage-statistics --no-performance-crux --redact-network-headers --workspace=.
+npx -y --package=chrome-devtools-mcp@1.15.0 chrome-devtools list_pages
 ```
 
 `start` é preparação inicial ou reconfiguração, não etapa anterior a cada comando.
@@ -263,6 +284,7 @@ investigação em andamento sem preservar o contexto que ainda é necessário.
 
 ## Fontes oficiais
 
-- [Chrome DevTools MCP 1.12.0](https://github.com/ChromeDevTools/chrome-devtools-mcp/tree/af2834411a564d366f9cab63efb046d9084f4dba).
+- [Chrome DevTools MCP 1.15.0](https://github.com/ChromeDevTools/chrome-devtools-mcp/tree/73a2583e5c78860e73e3ec23f30a75463643a307).
 - [Configuração MCP no Codex](https://developers.openai.com/codex/mcp/).
-- [Playwright MCP](https://github.com/microsoft/playwright-mcp).
+- [Playwright MCP 0.0.86](https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.86).
+- [Mudanças de espera no Playwright MCP 0.0.84](https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.84).
