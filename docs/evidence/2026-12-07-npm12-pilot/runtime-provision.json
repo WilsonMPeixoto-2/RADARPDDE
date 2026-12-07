@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-07",
+  "scope": "Temporary isolated runtime provisioning only; no global install or repository runtime changes.",
+  "nodeVersionObserved": "v24.23.0",
+  "npmVersionObserved": "11.21.3",
+  "nodeBinarySha256": "20cde0b1c49e2e26eb1807a4db216f18b015dd4c94e7a04fcab6b1bbaed35ec7",
+  "distribution": {
+    "package": "node-linux-x64",
+    "version": "24.23.0",
+    "registry": "https://registry.npmjs.org/",
+    "packageRepository": "https://github.com/aredridel/node-bin-gen",
+    "integrity": "sha512-BNunewhA+DHFQc/rmP+ZPwut5kK7Pqq+z7j/TOA9jaWQSC6IKsI0UTlHQ7IQd6pPPaV0yM7GktjlU+SQ2R3dLg=="
+  },
+  "npmPackage": "npm@11.21.3",
+  "installCommand": "npm install --prefix /tmp/radar-node24-lts-pilot --no-save --package-lock=false --ignore-scripts node-linux-x64@24.23.0 npm@11.21.3",
+  "officialVersionSource": "https://github.com/nodejs/node/releases/tag/v24.23.0",
+  "officialBundledNpmSource": "https://github.com/nodejs/node/blob/v24.23.0/deps/npm/package.json",
+  "note": "The npm wrapper package node@24.23.0 initially did not provide a binary because its preinstall was not approved. The native package was then installed directly with scripts ignored; no allowScripts policy was widened.",
+  "fullProductGatesRunWithThisRuntime": false,
+  "followupContractProof": "node24-pin-proof.json"
+}

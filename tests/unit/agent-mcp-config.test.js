@@ -11,17 +11,17 @@ function read(relativePath) {
     return fs.readFileSync(path.join(ROOT, relativePath), 'utf8');
 }
 
-test('Playwright MCP 0.0.82 está fixado fora do runtime da aplicação', () => {
+test('Playwright MCP 0.0.86 está fixado fora do runtime da aplicação', () => {
     const config = JSON.parse(read('.mcp.json'));
     const pkg = JSON.parse(read('package.json'));
 
     assert.deepEqual(config.mcpServers.playwright, {
         command: 'npx',
-        args: ['-y', '@playwright/mcp@0.0.82']
+        args: ['-y', '@playwright/mcp@0.0.86']
     });
     assert.deepEqual(config.mcpServers['playwright-session'], {
         command: 'npx',
-        args: ['-y', '@playwright/mcp@0.0.82', '--extension']
+        args: ['-y', '@playwright/mcp@0.0.86', '--extension']
     });
     assert.equal(pkg.dependencies?.['@playwright/mcp'], undefined);
     assert.equal(pkg.devDependencies?.['@playwright/mcp'], undefined);
@@ -33,7 +33,7 @@ test('runbook e AGENTS distinguem navegador isolado de sessão autenticada', () 
 
     assert.match(runbook, /playwright-session/);
     assert.match(runbook, /SSO|2FA/);
-    assert.match(runbook, /0\.0\.82/);
+    assert.match(runbook, /0\.0\.86/);
     assert.match(agents, /Navegador MCP para agentes/);
     assert.match(agents, /playwright-session/);
 });

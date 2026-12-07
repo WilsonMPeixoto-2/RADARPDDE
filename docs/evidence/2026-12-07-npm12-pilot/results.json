@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "scope": "Isolated npm 12 pilot; no application, remote database, deployment or root-branch changes.",
+  "baselineCommit": "272ffbbd3db302ac608dad960bb6b63b5c8191ab",
+  "node": "24.22.3",
+  "npmInitial": "11.19.1",
+  "npmPilot": "12.2.3",
+  "experimentalChange": {
+    "file": "package.json",
+    "path": "devEngines.packageManager.version",
+    "before": "^11.0.0",
+    "after": "^11.0.0 || ^12.0.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  },
+  "lockfileVersion": 3,
+  "lockfileSha256Before": "f153eb3f771ca2089f29bb0f05d7b4d37ac20e2d88898e97d3cf55268e215185",
+  "lockfileSha256AfterCi": "f153eb3f771ca2089f29bb0f05d7b4d37ac20e2d88898e97d3cf55268e215185",
+  "lockfileSha256AfterInstallPackageLockOnly": "f153eb3f771ca2089f29bb0f05d7b4d37ac20e2d88898e97d3cf55268e215185",
+  "checks": [
+    {
+      "command": "npm@12.2.3 ci (original devEngines)",
+      "exitCode": 1,
+      "outcome": "EBADDEVENGINES: required ^11.0.0; current 12.2.3"
+    },
+    {
+      "command": "npm@12.2.3 ci --foreground-scripts (experimental devEngines)",
+      "exitCode": 0,
+      "installedPackages": 417,
+      "observedDependencyScripts": [
+        "esbuild@0.28.2 postinstall: node install.js"
+      ]
+    },
+    {
+      "command": "./node_modules/.bin/supabase --version",
+      "exitCode": 0,
+      "output": "3.5.0"
+    },
+    {
+      "command": "./node_modules/.bin/esbuild --version",
+      "exitCode": 0,
+      "output": "0.28.2"
+    },
+    {
+      "command": "npm@12.2.3 run build:vercel",
+      "exitCode": 0,
+      "runtime": "local; Supabase repository disabled"
+    },
+    {
+      "command": "node --test tests/unit/tooling-contract.test.js",
+      "exitCode": 1,
+      "tests": 15,
+      "pass": 14,
+      "fail": 1,
+      "failure": "strict expected packageManager version ^11.0.0; experimental actual ^11.0.0 || ^12.0.0"
+    },
+    {
+      "command": "npm@12.2.3 audit --json",
+      "exitCode": 0,
+      "vulnerabilities": 0
+    },
+    {
+      "command": "npm@12.2.3 audit signatures --json --include-attestations",
+      "exitCode": 0,
+      "verifiedEntries": 118,
+      "invalid": 0,
+      "missing": 0
+    },
+    {
+      "command": "npm@12.2.3 sbom --sbom-format cyclonedx --sbom-type application",
+      "exitCode": 0,
+      "bomFormat": "CycloneDX",
+      "specVersion": "1.5",
+      "components": 405
+    },
+    {
+      "command": "npm@12.2.3 install --package-lock-only --ignore-scripts",
+      "exitCode": 0,
+      "lockfileChanged": false
+    }
+  ]
+}

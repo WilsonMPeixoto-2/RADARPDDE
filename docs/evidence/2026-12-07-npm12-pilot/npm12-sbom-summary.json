@@ -1,0 +1,25 @@
+{
+  "kind": "summary-of-npm-sbom-cyclonedx",
+  "rawSha256": "ccb441a6c884e3db708421fa6e3adf2d56870ab8fc70f1038dc8cff210a829e6",
+  "rawBytes": 500991,
+  "exitCode": 0,
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "component": {
+    "bom-ref": "radar-pdde@1.0.0",
+    "type": "application",
+    "name": "radar-pdde",
+    "version": "1.0.0",
+    "scope": "required",
+    "description": "Sistema RADAR PDDE para controle, análise e acompanhamento do programa.",
+    "purl": "pkg:npm/radar-pdde@1.0.0",
+    "properties": [
+      {
+        "name": "cdx:npm:package:private",
+        "value": "true"
+      }
+    ],
+    "externalReferences": []
+  },
+  "componentCount": 405
+}

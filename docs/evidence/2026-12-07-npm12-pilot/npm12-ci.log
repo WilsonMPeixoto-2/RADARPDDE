@@ -1,0 +1,6 @@
+npm warn Unknown env config "http-proxy". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+npm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.
+npm notice run esbuild@0.28.2 postinstall
+npm notice run node install.js
+
+added 417 packages in 5s

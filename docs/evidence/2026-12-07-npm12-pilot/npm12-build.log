@@ -1,0 +1,4 @@
+npm warn Unknown env config "http-proxy". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+npm notice run radar-pdde@1.0.0 build:vercel
+npm notice run node scripts/build-vercel.mjs
+Artefato Vercel gerado em dist: local / repositório Supabase desabilitado; Excel SME 46c9c023bbd6; otimização pública economizou 875 KiB.

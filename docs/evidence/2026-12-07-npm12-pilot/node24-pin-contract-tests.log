@@ -1,0 +1,13 @@
+✔ todos os runners Ubuntu do RADAR usam explicitamente 26.04 (3.622498ms)
+✔ compatibilidade Ubuntu 26 é testada isoladamente sem operações remotas (0.217812ms)
+✔ Node 24.23.0 fica fixado no desenvolvimento e CI, preservando a linha 24 do projeto (13.010731ms)
+✔ gate remoto cobre papéis institucionais e três viewports no código do PR (0.475615ms)
+✔ cabeçalho móvel reserva posições distintas para perfil técnico e logout (0.509485ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 120.901328

@@ -1,0 +1,10 @@
+npm warn Unknown env config "http-proxy". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+npm error code EBADDEVENGINES
+npm error EBADDEVENGINES The developer of this package has specified the following through devEngines
+npm error EBADDEVENGINES Invalid devEngines.packageManager
+npm error EBADDEVENGINES Invalid semver version "^11.0.0" does not match "12.2.3" for "packageManager"
+npm error EBADDEVENGINES {
+npm error EBADDEVENGINES   current: { name: 'npm', version: '12.2.3' },
+npm error EBADDEVENGINES   required: { name: 'npm', version: '^11.0.0', onFail: 'error' }
+npm error EBADDEVENGINES }
+npm error A complete log of this run can be found in: /home/agent/.npm/_logs/2026-12-07T22_10_09_336Z-debug-0.log

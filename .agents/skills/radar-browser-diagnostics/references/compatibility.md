@@ -1,6 +1,6 @@
 # Compatibilidade e interpretação da evidência
 
-Base: `chrome-devtools-mcp@1.12.0`. Os sete guias oficiais permanecem sem
+Base: `chrome-devtools-mcp@1.15.0`. Os sete guias oficiais permanecem sem
 alteração; estas notas especializam seu uso no RADAR.
 
 ## Ferramentas e sessão
@@ -10,8 +10,13 @@ alteração; estas notas especializam seu uso no RADAR.
   `chrome-devtools-session` usa `autoConnect`, com memória habilitada e sem PWA.
   Confirmar o catálogo ativo; ter uma ferramenta listada não prova sua execução
   funcional.
-- `set_logpoints` não pertence ao catálogo 1.12.0 verificado. Não copiá-lo de
-  documentação posterior como se estivesse disponível nesta versão.
+- `set_logpoints` integra o catálogo 1.15.0 com avaliação JavaScript habilitada.
+  Expressões podem executar código na página; presença no catálogo não autoriza
+  escrita institucional. `mock_network` e `remove_network_mock` dependem de
+  `categoryNetworkMocks`, que os servidores MCP do RADAR não habilitam.
+- A CLI pode habilitar categorias diferentes do servidor MCP e permitir caminhos
+  amplos por padrão. Usar os argumentos explícitos do runbook, incluindo
+  `--workspace=.`, e conferir o catálogo do modo realmente utilizado.
 - `list_network_requests.resourceTypes` usa nomes minúsculos, como `image` e
   `font`; não usar `Image` ou `Font`.
 - `emulate` substitui a configuração anterior, exceto `extraHttpHeaders`.
@@ -80,6 +85,8 @@ alteração; estas notas especializam seu uso no RADAR.
   acessível; `startup_timeout_sec` é medido em segundos nesta configuração.
 - Logs verbosos usam `NODE_DEBUG`, não `DEBUG`. Gerar logs só quando necessários
   e revisar seu conteúdo antes de compartilhar.
+- `--idle-timeout` permanece desativado. Ativá-lo pode fechar um navegador
+  isolado ou desconectar uma sessão; não usá-lo para encerrar investigação ativa.
 - As issues upstream [#3006](https://github.com/ChromeDevTools/chrome-devtools-mcp/issues/3006),
   [#2910](https://github.com/ChromeDevTools/chrome-devtools-mcp/issues/2910) e
   [#2911](https://github.com/ChromeDevTools/chrome-devtools-mcp/issues/2911)
@@ -90,4 +97,4 @@ Fontes dos critérios:
 [WCAG 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html),
 [WCAG 2.5.5](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html),
 [LCP](https://web.dev/articles/lcp) e
-[guias oficiais da versão](https://github.com/ChromeDevTools/chrome-devtools-mcp/tree/af2834411a564d366f9cab63efb046d9084f4dba/skills).
+[guias oficiais da versão](https://github.com/ChromeDevTools/chrome-devtools-mcp/tree/73a2583e5c78860e73e3ec23f30a75463643a307/skills).

@@ -1,0 +1,57 @@
+✔ mantém o renderer institucional interno e fixa ExcelJS somente para o produto SME (7.497046ms)
+✔ mantém scripts de segurança, dependências e desempenho como gates úteis (2.392594ms)
+✔ alinha a Edge Function à versão estável fixada do Supabase JS (0.402727ms)
+✔ configura Knip para analisar o projeto híbrido sem falsos positivos de runtime (1.889469ms)
+✔ Lighthouse desktop mede métricas, oportunidades e bloqueia regressões graves (0.347234ms)
+✔ CI homologado permanece restrito ao desktop (0.356058ms)
+✔ Fase C3 usa um único servidor Node canônico e remove http-server da árvore ativa (3.646693ms)
+✔ não mantém workflows temporários de diagnóstico (0.365411ms)
+✔ Vercel limita deploy automático à main e preserva filtro do Dependabot (0.488363ms)
+✔ Dependabot não reabre versões do Supabase CLI já rejeitadas por RLS (0.989756ms)
+✔ Supabase readiness e pré-production toleram apenas falha transitória conhecida do registry (0.644966ms)
+✖ tooling A/B fixa ambiente, qualidade CSS, revisão de dependências e regressão visual (1.842139ms)
+✔ checker de workflows exige SHA imutável para Actions externas (26.767814ms)
+✔ relatórios temporários do Knip profundo são ignorados sem esconder evidências versionadas (1.87659ms)
+✔ inventário das dependências modernas acompanha o manifesto e mantém decisões rastreáveis (1.66037ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 222.081067
+
+✖ failing tests:
+
+test at tests/unit/tooling-contract.test.js:264:1
+✖ tooling A/B fixa ambiente, qualidade CSS, revisão de dependências e regressão visual (1.842139ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    {
+      packageManager: {
+        name: 'npm',
+        onFail: 'error',
+  +     version: '^11.0.0 || ^12.0.0'
+  -     version: '^11.0.0'
+      },
+      runtime: {
+        name: 'node',
+        onFail: 'error',
+        version: '^24.0.0'
+
+      at TestContext.<anonymous> (/tmp/radar-npm12-pilot/tests/unit/tooling-contract.test.js:277:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { runtime: { name: 'node', version: '^24.0.0', onFail: 'error' }, packageManager: { name: 'npm', version: '^11.0.0 || ^12.0.0', onFail: 'error' } },
+    expected: { runtime: { name: 'node', version: '^24.0.0', onFail: 'error' }, packageManager: { name: 'npm', version: '^11.0.0', onFail: 'error' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
