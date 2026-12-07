@@ -130,6 +130,9 @@ test('seis sessões reais medem escrita, observação, edição e falha durante 
     viewport: { width: 1440, height: 900 }, recordVideo: { dir: testInfo.outputPath('session-videos') }
   })));
   const pages = await Promise.all(contexts.map(context => context.newPage()));
+  const startup = { mode: 'sequential-visible-v1', sessions: pages.map((_page, index) => ({
+    session: index + 1, outcome: 'not-started', elapsedMs: null
+  })) };
   const observations = [];
   const gestures = [0, 0, 0, 0, 0, 0];
   const fiscalTimings = [];
@@ -150,8 +153,47 @@ test('seis sessões reais medem escrita, observação, edição e falha durante 
   let report;
   let failure;
   try {
-    await Promise.all(pages.map((page, i) => signIn(page,
-      `operational-${i >= 4 ? 1 : i + 1}@radar.local`, `OPS-SESSION-${i < 3 ? i + 1 : 1}`)));
+    // Preparação idêntica nas duas variantes, anterior aos observers e à carga.
+    // As seis sessões permanecem abertas para a atividade concorrente abaixo.
+    for (const [i, page] of pages.entries()) {
+      const session = startup.sessions[i];
+      const startedAt = performance.now();
+      try {
+        await page.bringToFront();
+        await signIn(page, `operational-${i >= 4 ? 1 : i + 1}@radar.local`,
+          `OPS-SESSION-${i < 3 ? i + 1 : 1}`);
+        session.outcome = 'passed';
+        session.elapsedMs = performance.now() - startedAt;
+      } catch (error) {
+        session.outcome = 'failed';
+        session.elapsedMs = performance.now() - startedAt;
+        // Somente prontidão visual; falha desta coleta preserva o erro original.
+        session.failureReadiness = await page.evaluate(() => {
+          const panel = document.getElementById('tab-verificacoes');
+          const style = panel ? getComputedStyle(panel) : null;
+          return {
+            visibilityState: document.visibilityState,
+            hidden: document.hidden,
+            hasFocus: document.hasFocus(),
+            panel: {
+              present: Boolean(panel),
+              className: panel?.className ?? null,
+              opacity: style?.opacity ?? null,
+              display: style?.display ?? null,
+              animationName: style?.animationName ?? null,
+              animationDuration: style?.animationDuration ?? null,
+              animations: panel ? panel.getAnimations().map(animation => ({
+                playState: animation.playState,
+                currentTime: animation.currentTime,
+                startTime: animation.startTime,
+                pending: animation.pending
+              })) : []
+            }
+          };
+        }).catch(() => null);
+        throw error;
+      }
+    }
     await pages[5].locator('#nav-dashboard').click();
     await expect(pages[5].locator('#nav-dashboard')).toHaveClass(/active/);
     for (const page of pages) observations.push(await observeOperationalSession(page));
@@ -386,8 +428,9 @@ test('seis sessões reais medem escrita, observação, edição e falha durante 
     if (!report) report = { samples: await Promise.all(observations.map(observer => observer.snapshot().catch(() => null))), gestures, fiscalTimings, sustainedFreshness, faults };
     const serialized = JSON.stringify({ schemaVersion: 1, generatedAt: new Date().toISOString(),
       variant: process.env.RADAR_OPERATIONAL_VARIANT || 'candidate', stage, outcome, failure,
-      rounds, ...report, limits: ['Massa sintética calibrada; não clone de Production.',
+      rounds, startup, ...report, limits: ['Massa sintética calibrada; não clone de Production.',
         'Seis sessões/quatro Controladores: três escritores, dois observadores escolares e um Dashboard; inclui abas da mesma identidade.',
+        'A preparação sequential-visible-v1 antecede os observers e a carga; o delta SQL inclui esse preparo. A comparação entre variantes exige o mesmo harness, inclusive a preparação.',
         'Esta jornada mede avaliações e CRUD fiscal; não certifica patrimônio, Pendências, horas de uso ou staging.',
         'Tempos fiscais incluem auto-wait do Playwright, clique, RPC, settle e confirmação visual; excluem leitura remota diagnóstica posterior. Não medem paint, edição do formulário ou confirmação humana real.',
         'Tempos de funções síncronas são inclusivos e podem se sobrepor; guidanceSchoolEntry observa somente a entrada pública renderSchool, não todo trabalho interno de orientação.',

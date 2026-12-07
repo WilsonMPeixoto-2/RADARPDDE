@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-07T22:38:29.774505+00:00",
+  "scope": "Inventário do runtime disponível ao assistente; NÃO comprovado como stack real do Radar Intelligence.",
+  "method": "Metadados locais importlib.metadata e JSON oficial PyPI; maior versão estável com arquivos não yanked, excluindo prereleases/dev releases; notas primárias dos mantenedores.",
+  "python_version_observed": "3.12.16",
+  "python_executable_observed": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+  "changes_performed": [],
+  "packages_installed_or_updated": [],
+  "application_repository_modified": false,
+  "dependency_resolution_or_runtime_tests_performed": false,
+  "summary": {
+    "packages_checked": 7,
+    "already_latest_stable": [
+      "openpyxl",
+      "python-docx"
+    ],
+    "updates_available": [
+      "pandas",
+      "pypdf",
+      "PyMuPDF",
+      "pdfplumber",
+      "XlsxWriter"
+    ]
+  },
+  "packages": [
+    {
+      "package": "pandas",
+      "local_version": "2.2.3",
+      "local_requires_python": ">=3.9",
+      "latest_stable": "3.1.2",
+      "latest_requires_python_declared": ">=3.11",
+      "published_at_utc": "2026-11-30T17:12:33.275630Z",
+      "update_available": true,
+      "declared_python_accepts_observed_runtime": true,
+      "latest_base_requirements": [
+        "numpy>=2.0.2; python_version < \"3.14\"",
+        "numpy>=2.3.3; python_version >= \"3.14\"",
+        "python-dateutil >=2.9.0",
+        "tzdata; sys_platform == \"win32\"",
+        "tzdata; sys_platform == \"emscripten\""
+      ],
+      "relevant_optional_requirements": [
+        "openpyxl>=3.1.5; extra == \"excel\"",
+        "xlsxwriter>=3.2.5; extra == \"excel\""
+      ],
+      "source": "https://pypi.org/pypi/pandas/3.1.2/json",
+      "compatibility_notes": [
+        "3.x torna Copy-on-Write o comportamento obrigatório; atribuição encadeada deixa de modificar o dataframe original.",
+        "Strings passam a ser inferidas como dtype str em vez de object; consumidores que comparam dtype ou misturam valores precisam ser revisados.",
+        "Datas construídas de texto normalmente passam a microssegundos; conversão direta para int64 pode mudar a escala.",
+        "3.1.2 exige NumPy >=2.0.2 em Python <3.14 e python-dateutil >=2.9.0; as versões locais 2.3.5 e 4.0.0 satisfazem esses limites declarados."
+      ],
+      "conditional_recommendation": "Homologar em ambiente isolado com uma consulta real representativa, conferindo dtypes, nulos, datas, joins e somas. A orientação oficial recomenda passar primeiro por pandas 2.3 e resolver avisos antes de 3.x. Não atualizar o runtime compartilhado sem conhecer seus consumidores.",
+      "source_ids": [
+        "pandas_migration",
+        "pandas_latest"
+      ]
+    },
+    {
+      "package": "openpyxl",
+      "local_version": "3.1.5",
+      "local_requires_python": ">=3.8",
+      "latest_stable": "3.1.5",
+      "latest_requires_python_declared": ">=3.8",
+      "published_at_utc": "2024-06-28T14:03:41.161372Z",
+      "update_available": false,
+      "declared_python_accepts_observed_runtime": true,
+      "latest_base_requirements": [
+        "et-xmlfile"
+      ],
+      "relevant_optional_requirements": [],
+      "source": "https://pypi.org/pypi/openpyxl/3.1.5/json",
+      "compatibility_notes": [
+        "A versão local já coincide com a estável atual do PyPI."
+      ],
+      "conditional_recommendation": "Manter 3.1.5; não há atualização estável nova a aplicar. Revalidar leitura e preservação do XLSX somente quando uma tarefa concreta alterar o fluxo.",
+      "source_ids": []
+    },
+    {
+      "package": "python-docx",
+      "local_version": "1.2.0",
+      "local_requires_python": ">=3.9",
+      "latest_stable": "1.2.0",
+      "latest_requires_python_declared": ">=3.9",
+      "published_at_utc": "2025-06-16T20:46:22.506016Z",
+      "update_available": false,
+      "declared_python_accepts_observed_runtime": true,
+      "latest_base_requirements": [
+        "lxml >=3.1.0",
+        "typing_extensions >=4.9.0"
+      ],
+      "relevant_optional_requirements": [],
+      "source": "https://pypi.org/pypi/python-docx/1.2.0/json",
+      "compatibility_notes": [
+        "A versão local já coincide com a estável atual do PyPI; requisitos lxml >=3.1.0 e typing_extensions >=4.9.0."
+      ],
+      "conditional_recommendation": "Manter 1.2.0; avaliar modelos, estilos e tabelas no contexto do documento solicitado, sem instalar outra biblioteca por antecipação.",
+      "source_ids": []
+    },
+    {
+      "package": "pypdf",
+      "local_version": "6.21.4",
+      "local_requires_python": ">=3.9",
+      "latest_stable": "7.3.0",
+      "latest_requires_python_declared": ">=3.10",
+      "published_at_utc": "2026-12-06T14:43:18.492122Z",
+      "update_available": true,
+      "declared_python_accepts_observed_runtime": true,
+      "latest_base_requirements": [
+        "typing_extensions>=4.0; python_version < \"3.11\""
+      ],
+      "relevant_optional_requirements": [
+        "cryptography >=43; extra == \"crypto\"",
+        "cryptography >=43; extra == \"full\""
+      ],
+      "source": "https://pypi.org/pypi/pypdf/7.3.0/json",
+      "compatibility_notes": [
+        "A linha 7 remove suporte a Python 3.9 e exige cryptography >=43 quando o extra crypto é utilizado; Python 3.12.16 e cryptography 50.0.0 locais satisfazem esses mínimos.",
+        "7.0 remove deprecações e endurece limites de streams, imagens e XFA. Identificadores de arquivo gerados passam a ser não determinísticos; PDFs regravados não devem ser comparados supondo bytes idênticos entre execuções."
+      ],
+      "conditional_recommendation": "Candidata para fluxo ativo de leitura/reescrita PDF, com amostra sintética de anexos, formulários, arquivos protegidos e validação dos consumidores de APIs depreciadas. Preservar hashes dos bytes originais na proveniência.",
+      "source_ids": [
+        "pypdf_major",
+        "pypdf_latest"
+      ]
+    },
+    {
+      "package": "PyMuPDF",
+      "local_version": "1.26.6",
+      "local_requires_python": ">=3.10",
+      "latest_stable": "2.2",
+      "latest_requires_python_declared": ">=3.11",
+      "published_at_utc": "2026-11-25T23:19:42.585985Z",
+      "update_available": true,
+      "declared_python_accepts_observed_runtime": true,
+      "latest_base_requirements": [
+        "networkx",
+        "numpy",
+        "onnxruntime",
+        "pyyaml",
+        "pymupdf-layout==2.2",
+        "pymupdf_layout==2.2",
+        "psutil",
+        "tabulate",
+        "pymupdf4llm==2.2"
+      ],
+      "relevant_optional_requirements": [],
+      "source": "https://pypi.org/pypi/PyMuPDF/2.2/json",
+      "compatibility_notes": [
+        "A linha 2 integra Layout e PyMuPDF4LLM por padrão e declara ONNX Runtime e outras dependências; a mudança amplia a instalação e altera a análise de layout.",
+        "2.2 corrige extração que deslocava casas decimais em tabelas e mutação de nomes de cabeçalho em Table.to_pandas; essas correções precisam ser conferidas na tarefa documental concreta."
+      ],
+      "conditional_recommendation": "Tratar como migração major de processamento documental em ambiente isolado. Verificar wheels de ONNX, custo de inicialização, ordem de leitura, limites de tabelas e números monetários antes de incorporar a um fluxo real.",
+      "source_ids": [
+        "pymupdf_major_and_latest",
+        "pymupdf_release"
+      ]
+    },
+    {
+      "package": "pdfplumber",
+      "local_version": "0.11.9",
+      "local_requires_python": ">=3.8",
+      "latest_stable": "0.11.11",
+      "latest_requires_python_declared": ">=3.8",
+      "published_at_utc": "2026-11-21T02:21:59.498839Z",
+      "update_available": true,
+      "declared_python_accepts_observed_runtime": true,
+      "latest_base_requirements": [
+        "pdfminer.six==20260107",
+        "Pillow>=13.0.0",
+        "pypdfium2>=5.15.2"
+      ],
+      "relevant_optional_requirements": [],
+      "source": "https://pypi.org/pypi/pdfplumber/0.11.11/json",
+      "compatibility_notes": [
+        "0.11.11 fixa pdfminer.six==20260107, exige Pillow>=13.0.0 e pypdfium2>=5.15.2.",
+        "O runtime tem pdfminer.six 20251230 e pypdfium2 5.13.0; uma atualização coerente precisa atualizá-los em conjunto. Pillow 13.0.0 já satisfaz o novo mínimo.",
+        "O wrapper declara Python>=3.8, mas Pillow 13.0.0 requer>=3.11 e o pdfminer fixado requer>=3.10. O piso mínimo efetivo dos requisitos consultados é Python 3.11, por inferência da cadeia."
+      ],
+      "conditional_recommendation": "Homologar pdfplumber e a cadeia fixada como um lote, com extração de texto/tabelas, PDFs protegidos e renderização de formulários. Não atualizar pdfminer.six sozinho contra o pin do wrapper.",
+      "source_ids": [
+        "pdfplumber_pin_change",
+        "pdfplumber_latest"
+      ],
+      "derived_effective_python_floor_from_examined_chain": ">=3.11"
+    },
+    {
+      "package": "XlsxWriter",
+      "local_version": "3.2.9",
+      "local_requires_python": ">=3.8",
+      "latest_stable": "3.3.5",
+      "latest_requires_python_declared": ">=3.8",
+      "published_at_utc": "2026-11-29T23:54:53.393145Z",
+      "update_available": true,
+      "declared_python_accepts_observed_runtime": true,
+      "latest_base_requirements": [],
+      "relevant_optional_requirements": [],
+      "source": "https://pypi.org/pypi/XlsxWriter/3.3.5/json",
+      "compatibility_notes": [
+        "3.3.5 corrige strings com aparência de XML que podiam gerar XLSX inválido. A série 3.3 acrescenta tabelas dinâmicas e mantém Python>=3.8.",
+        "As tabelas dinâmicas novas dependem da aplicação abrir/reconstruir o conteúdo; leitores sem atualização automática podem mostrar tabela vazia. Tipos de exceção para entradas inválidas em Image/use_custom_theme mudaram de ValueError para TypeError na 3.3.0.",
+        "O changelog main contém 3.3.6 ainda com data provisória; não foi tratada como release estável publicada."
+      ],
+      "conditional_recommendation": "Boa candidata condicionada a uma tarefa de geração XLSX, com validação no leitor realmente utilizado e conferência de fórmulas, imagens e formatação. Não prometer suporte de tabela dinâmica idêntico em todos os leitores.",
+      "source_ids": [
+        "xlsxwriter_changes"
+      ]
+    }
+  ],
+  "relevant_local_transitives": {
+    "numpy": "2.3.5",
+    "python-dateutil": "4.0.0",
+    "lxml": "6.1.1",
+    "typing_extensions": "4.16.0",
+    "cryptography": "50.0.0"
+  },
+  "pdfplumber_dependency_chain": [
+    {
+      "package": "pdfminer.six",
+      "required_version_floor_or_pin": "20260107",
+      "local_version": "20251230",
+      "requires_python_at_required_version": ">=3.10",
+      "source": "https://pypi.org/pypi/pdfminer.six/20260107/json"
+    },
+    {
+      "package": "Pillow",
+      "required_version_floor_or_pin": "13.0.0",
+      "local_version": "13.0.0",
+      "requires_python_at_required_version": ">=3.11",
+      "source": "https://pypi.org/pypi/Pillow/13.0.0/json"
+    },
+    {
+      "package": "pypdfium2",
+      "required_version_floor_or_pin": "5.15.2",
+      "local_version": "5.13.0",
+      "requires_python_at_required_version": ">=3.6",
+      "source": "https://pypi.org/pypi/pypdfium2/5.15.2/json"
+    }
+  ],
+  "sources": {
+    "pandas_migration": "https://pandas.pydata.org/docs/whatsnew/v3.0.0.html",
+    "pandas_latest": "https://pandas.pydata.org/docs/whatsnew/v3.1.2.html",
+    "pypdf_major": "https://github.com/py-pdf/pypdf/releases/tag/7.0.0",
+    "pypdf_latest": "https://github.com/py-pdf/pypdf/releases/tag/7.3.0",
+    "pymupdf_major_and_latest": "https://pymupdf.io/changelog",
+    "pymupdf_release": "https://github.com/pymupdf/PyMuPDF/releases/tag/2.2",
+    "pdfplumber_pin_change": "https://github.com/jsvine/pdfplumber/releases/tag/v0.11.10",
+    "pdfplumber_latest": "https://github.com/jsvine/pdfplumber/releases/tag/v0.11.11",
+    "xlsxwriter_changes": "https://raw.githubusercontent.com/jmcnamara/XlsxWriter/main/Changes"
+  },
+  "decision": "Preservar inventário e recomendações condicionais. Escolher e homologar atualizações por tarefa real; nenhum novo pacote, CI ou alteração de runtime foi executado nesta pesquisa."
+}

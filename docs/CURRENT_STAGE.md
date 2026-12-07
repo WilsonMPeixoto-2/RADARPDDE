@@ -28,6 +28,15 @@ Não confundir piloto com atualização desse ambiente, nem validação com
 integração ou publicação. Nenhuma operação institucional decorre desta
 atualização de ferramentas.
 
+Na continuação do CI em `a1bf4778`, o baseline do comparativo de volume falhou
+na opacidade do painel durante login, antes dos gestos medidos. Correção
+delimitada da preparação do harness e diagnóstico por sessão registrados no
+checkpoint; não altera produto, baseline histórico, carga nem pisos. Nova
+prova comparativa requerida no HEAD corrigido. O inventário foi ampliado com
+sete bibliotecas Python de planilhas/PDF, versões atuais e requisitos de
+migração, sem alterar o runtime compartilhado ou presumir a stack de
+Intelligence.
+
 ## Direção de evolução — gestão analítica e inteligência operacional (29/11/2026)
 
 O proprietário definiu expressamente o uso dos dados após o lançamento como foco estratégico: consultas cruzadas, gestão em escala de pendências, comunicação, prazos, relatórios e análise de execução financeira. [ADR-057](DECISION_LOG.md#adr-057--gestão-analítica-e-inteligência-operacional-do-radar) registra origem, evidência atual e obrigações G01–G08 planejadas. Próximo ato: elaborar plano específico de aproveitamento do que já existe, priorizar gestão de pendências/consultas e estudar a completude da base financeira. A direção está aprovada; funcionalidades, modelo financeiro, layout, implementação e publicação ainda dependem de planejamento e aprovação específicos. Preservar D024/D025, ADR-054/055/056 e as operações institucionais independentes. Nenhum novo desenvolvimento ou mudança no banco foi realizado nesta etapa.

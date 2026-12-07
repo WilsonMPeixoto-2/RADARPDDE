@@ -95,6 +95,15 @@ removida, nenhum piso de qualidade foi reduzido.
 | Piloto DuckDB 2.0.1 | 17/17 verificações sintéticas; 17/17 também em caminho e diretório temporário com apóstrofo |
 | Gates remotos desta candidata | resultados por SHA no [snapshot de CI](2026-12-07-intelligence-tooling/remote-ci.json); acompanhar os workflows restantes |
 
+**Ocorrência posterior no HEAD documental `a1bf4778`:** o smoke conjunto e o
+piso Lighthouse passaram novamente, mas o comparativo de volume encontrou
+falha de opacidade no login do baseline, antes de qualquer gesto medido.
+[Investigação, evidência desfavorável e correção delimitada do harness](2026-12-07-intelligence-tooling/baseline-startup-investigation.md).
+A preparação das sessões passa a ser sequencial e diagnosticável, conservando
+as seis sessões, toda a carga concorrente e a asserção de opacidade. Não usar os
+sucessos parciais para declarar esse HEAD integralmente aprovado. O novo
+comparativo precisa executar ambas as variantes com o mesmo harness.
+
 A revisão automática interrompeu a primeira execução de `test:readiness`
 citando `https://radar.test` e possível transmissão de credenciais/dados. A
 inspeção comprovou que a chamada é interceptada pelo MSW, sem cabeçalhos de
@@ -182,6 +191,36 @@ bytes lidos; a versão corrente usa a rota de conteúdo corrente, enquanto a
 rota de versão serve ao histórico. IDs, versão, `eTag`/`cTag` e retenção têm
 papéis distintos. As fontes e os casos ainda não executados estão no relatório
 do piloto. Não houve benchmark grande, extração PDF nem acesso institucional.
+
+### Atualizações da camada Python de planilhas e documentos
+
+Além das instalações novas propostas, foram consultados os metadados locais de
+sete bibliotecas do runtime disponível e as releases estáveis atuais do PyPI.
+Esse ambiente é o do assistente; não foi identificado como a stack real do
+Radar Intelligence. O [inventário com fontes, datas e requisitos](2026-12-07-intelligence-tooling/python-document-inventory.json)
+preserva essa distinção e informa que não houve instalação nem teste de
+resolução desses upgrades.
+
+| Biblioteca | Disponível localmente | Estável atual verificada | Decisão desta investigação |
+|---|---:|---:|---|
+| pandas | 2.2.3 | 3.1.2 | Migração major a homologar sobre consultas representativas |
+| openpyxl | 3.1.5 | 3.1.5 | Já atual |
+| python-docx | 1.2.0 | 1.2.0 | Já atual |
+| pypdf | 6.21.4 | 7.3.0 | Candidato para fluxo ativo de leitura/reescrita PDF |
+| PyMuPDF | 1.26.6 | 2.2 | Migração major com alteração da cadeia de layout |
+| pdfplumber | 0.11.9 | 0.11.11 | Atualizar junto à cadeia de versões exigida, após prova documental |
+| XlsxWriter | 3.2.9 | 3.3.5 | Candidato para geração XLSX e validação no leitor efetivo |
+
+Há incompatibilidades concretas a considerar: pandas 3 muda Copy-on-Write,
+inferência de strings e resolução temporal; pdfplumber 0.11.11 fixa
+`pdfminer.six==20260107` e exige `pypdfium2>=5.15.2`, ambos acima das versões
+locais. Seu requisito `Pillow>=13` implica piso efetivo Python 3.11 na cadeia
+consultada, apesar de o wrapper declarar 3.8. PyMuPDF 2 acrescenta layout e ONNX
+por padrão. Pypdf 7 altera APIs e geração de identificadores; hashes de
+proveniência devem identificar os bytes originais, sem pressupor que duas
+reescritas produzam o mesmo PDF binário. Essas condições foram registradas para
+evitar upgrades isolados incoerentes; nenhuma foi tratada como migração já
+concluída. As notas oficiais e os mínimos declarados estão no inventário.
 
 ## Relação com os lotes anteriores
 
