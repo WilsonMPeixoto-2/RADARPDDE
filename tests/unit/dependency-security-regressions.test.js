@@ -11,7 +11,7 @@ const { spawnSync } = require('node:child_process');
 const ROOT = path.resolve(__dirname, '../..');
 const rootRequire = createRequire(path.join(ROOT, 'package.json'));
 const consumers = [
-    { name: 'ESLint/minimatch 10', load: rootRequire },
+    { name: 'ESLint/minimatch 11', load: createRequire(rootRequire.resolve('eslint')) },
     { name: 'glob/minimatch 3', load: createRequire(rootRequire.resolve('glob')) },
     { name: 'readdir-glob/minimatch 5', load: createRequire(rootRequire.resolve('readdir-glob')) }
 ];
