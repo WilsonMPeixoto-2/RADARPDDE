@@ -12,7 +12,7 @@ O proprietário explicitou que os agentes devem produzir consultas inteligentes,
 
 ## Manutenção de segurança e Supabase — 07/12/2026
 
-**Candidata em preparação, não integrada.** Autorização expressa do proprietário: “Atualize os que estavam na lista de prioridades 1,2 e 3”. Minimatch 11.0.10, Supabase JS 2.120.0 e CLI 3.5.0; tentativa isolada de remover Glob vulnerável da cadeia ExcelJS, sem alterar o bundle ExcelJS nem substituir indiscriminadamente APIs. [Checkpoint](audits/2026-12-07-supabase-security-priorities.md). Sem alterações no banco hospedado, dados reais, migrations ou novas permissões. Gate de produção somente após validação. Próximo ato: gerar artefatos pelo npm, comparar a variante de segurança e validar contratos.
+**Candidata com artefatos verificados e 76/76 testes focais aprovados, não integrada.** Autorização expressa do proprietário: “Atualize os que estavam na lista de prioridades 1,2 e 3”. Minimatch 11.0.10, Supabase JS 2.120.0 e CLI 3.5.0; tentativa isolada de remover Glob vulnerável da cadeia ExcelJS, sem alterar o bundle ExcelJS nem substituir indiscriminadamente APIs. [Checkpoint](audits/2026-12-07-supabase-security-priorities.md). Sem alterações no banco hospedado, dados reais, migrations ou novas permissões. Gate de produção somente após validação. Próximo ato: gerar artefatos pelo npm, comparar a variante de segurança e validar contratos.
 
 ## Manutenção independente de dependências — 06/12/2026
 
@@ -888,3 +888,7 @@ Esse documento é uma avaliação técnica datada, portanto suas versões de pac
 Essa retomada deve combinar o estudo de tooling com o método permanente instituído pelo PR #389: qualquer proposta visual precisa ser avaliada como sistema integrado e passar pela aceitação humana outside-in. Não iniciar migração de framework ou instalar bibliotecas apenas por modernidade; primeiro comparar benefício observável, custo, risco e compatibilidade com a arquitetura vigente.
 
 Ao encerrar a fila corretiva remanescente, `CURRENT_STAGE.md` deve apontar explicitamente para um novo handoff de evolução visual que cite `DESIGN_TOOLING.md`; não saltar diretamente para Fase D ou outra frente sem decidir conscientemente esse próximo passo.
+
+## Resultado comprovado — 07/12/2026
+
+Autorização permanente neste chat para GitHub, Supabase e Vercel, limitada ao escopo da manutenção. Execução 47759581693: variante padrão aprovada, 76/76 testes focais, CLI 3.5.0, config validate e Excel normal/streaming aprovados. Audit: 0 críticas, altas ou baixas; 6 moderadas Glob preexistentes. Variante experimental Glob: audit zero, mas falha Archiver.append INPUTSTEAMBUFFERREQUIRED no WorkbookWriter; rejeitada. Preservada exceção vigente até 18/12. Blobs recuperados dos logs com hashes Git conferidos: [{"path":"package.json","mode":"100644","type":"blob","sha":"b5dbe7ae75930129410a62745b7ce434dca82af6"},{"path":"package-lock.json","mode":"100644","type":"blob","sha":"9d21b0ea8cb463aa4d03fdd3711208b284e70f8f"},{"path":"vendor/supabase-client.js","mode":"100644","type":"blob","sha":"c684e07b4e04c968f3668d4b0966ff837420b7e7"}]. Próximo ato: homologar PR completo. Sem alteração do banco hospedado.
