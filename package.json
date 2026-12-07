@@ -15,7 +15,8 @@
     "exceljs": {
       "uuid": "11.1.1"
     },
-    "cross-spawn@^7.0.0": "7.1.2"
+    "cross-spawn@^7.0.0": "7.1.2",
+    "minimatch@^11.0.0": "11.0.10"
   },
   "allowScripts": {
     "esbuild@0.28.2": true
@@ -103,7 +104,7 @@
     "@eslint/js": "10.0.1",
     "@floating-ui/dom": "1.8.0",
     "@playwright/test": "1.65.2",
-    "@supabase/supabase-js": "2.119.0",
+    "@supabase/supabase-js": "2.120.0",
     "@types/node": "24.19.4",
     "acorn": "8.19.0",
     "acorn-walk": "8.3.5",
@@ -122,7 +123,7 @@
     "puppeteer-core": "25.17.0",
     "stylelint": "18.2.0",
     "stylelint-config-recommended": "19.1.0",
-    "supabase": "3.2.0",
+    "supabase": "3.5.0",
     "typescript": "7.0.2"
   },
   "dependencies": {
