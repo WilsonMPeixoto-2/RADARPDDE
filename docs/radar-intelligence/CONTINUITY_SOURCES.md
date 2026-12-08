@@ -86,7 +86,7 @@ D03:40–54 e D08:45–55 distinguem análise documental, cadastro, operação c
 
 ## Lacunas concretas para memória compartilhada e consulta incremental
 
-Estas lacunas dizem respeito ao acervo inspecionado, não à totalidade de todos os ambientes privados dos agentes. A pasta `docs/auditoria-operacional` contém 41 arquivos Markdown e seis DOCX neste checkout; não há JSON/CSV de catálogo nessa pasta. A inspeção textual não localizou campos `sha256`, `eTag`, `cTag`, `version_id` ou `document-manifest` ali. Isso não demonstra que tais controles não existam fora desse acervo.
+Estas lacunas descrevem o recorte inicial `c146b807`, não a totalidade dos ambientes dos agentes. Naquela árvore, `docs/auditoria-operacional` continha 41 arquivos Markdown e seis DOCX, sem JSON/CSV de catálogo nessa pasta; a busca textual inicial não localizou os campos técnicos de manifesto pesquisados. Após a incorporação documental seletiva do #587, são 44 Markdown e seis DOCX, e os novos métodos descrevem explicitamente SHA-256, versões e o catálogo privado existente. O índice derivado desta preparação fica em `docs/radar-intelligence/`. A ausência no primeiro recorte nunca constituiu prova de ausência desses controles no Supabase ou em outra branch.
 
 | Lacuna observável | Consequência | Preparação mínima coerente com os documentos |
 |---|---|---|

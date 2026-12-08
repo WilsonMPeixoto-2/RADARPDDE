@@ -1,0 +1,303 @@
+{
+  "query": "memória existente",
+  "notice": "Índice derivado de navegação, sem novo cânone ou autorização. Leia as referências de autoridade atuais e a fonte integral antes de aplicar um critério. Papel, tópicos e datas são curados; proximidade lexical e data do arquivo não determinam validade. Datas declaradas descrevem o evento indicado, nunca uma data de análise inferida do Git. Origem pinada contém metadados declarados: o CLI compara o blob informado aos bytes locais, mas não verifica repositório, commit ou vínculo do caminho ao commit. Também não comprova merge do PR nem revalida o banco ou as fontes institucionais hoje.",
+  "ranking": "Lexical; não determina autoridade, validade ou data da análise.",
+  "authority_context": [
+    {
+      "id": "agent-router",
+      "path": "AGENTS.md",
+      "title": "AGENTS.md — RADAR PDDE 2026",
+      "title_line": 5,
+      "role": "roteador de agentes e precedência",
+      "sha256": "5eff06f4e87670d0be1c27513f452dd1f5f0ed19157be6dc8d87b7f19b8da0e1",
+      "git_blob_sha1": "ccf0e02572cc9399b8b526dc90291f7126635567",
+      "authority_refs": [],
+      "declared_dates": []
+    },
+    {
+      "id": "operational-decisions",
+      "path": "docs/auditoria-operacional/DECISION_LOG.md",
+      "title": "Decisões da auditoria operacional",
+      "title_line": 1,
+      "role": "decisões operacionais vigentes",
+      "sha256": "52892b0ffa64124b36115bfcb9533b659c18e1876169c02fd366205afeda4d8b",
+      "git_blob_sha1": "7bf83e5de8653027a060ee462c3ea0fa3157ddeb",
+      "authority_refs": [
+        "agent-router"
+      ],
+      "declared_dates": [
+        {
+          "date": "2026-11-29",
+          "kind": "esclarecimento_do_proprietario",
+          "label": "Critério de despesa a identificar",
+          "line": 44
+        },
+        {
+          "date": "2026-12-03",
+          "kind": "orientacao_do_proprietario",
+          "label": "Revisão de pendências antes da comunicação",
+          "line": 52
+        },
+        {
+          "date": "2026-12-04",
+          "kind": "orientacao_do_proprietario",
+          "label": "Exigibilidade documental e redação",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "id": "operational-entry",
+      "path": "docs/auditoria-operacional/README.md",
+      "title": "Auditoria operacional do RADAR PDDE",
+      "title_line": 1,
+      "role": "entrada da auditoria e das consultas",
+      "sha256": "f591b6bccdd889e5171d4583f6962a9600e68e95df2ea51a90d9b7f997d8501d",
+      "git_blob_sha1": "f89b9761e04908ebbc6b73822dcea38167ad7f1a",
+      "authority_refs": [
+        "operational-decisions",
+        "agent-router"
+      ],
+      "declared_dates": []
+    },
+    {
+      "id": "analytical-queries",
+      "path": "docs/auditoria-operacional/runbooks/CONSULTAS_ANALITICAS.md",
+      "title": "Consultas analíticas imediatas do RADAR — procedimento de execução por agentes",
+      "title_line": 1,
+      "role": "procedimento de consultas imediatas de leitura",
+      "sha256": "6c1a932a3d8a6dec2f197d8d56fcea9ec47ba720dc3218af31791d933d413b4b",
+      "git_blob_sha1": "b616e0634c4b5e64a0cabfdb17c90bc0b547491c",
+      "authority_refs": [
+        "operational-decisions",
+        "operational-entry"
+      ],
+      "declared_dates": [
+        {
+          "date": "2026-11-29",
+          "kind": "direcao_referenciada",
+          "label": "Complementação da direção analítica ADR-057",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "radar-operations",
+      "path": "docs/auditoria-operacional/runbooks/RADAR.md",
+      "title": "RADAR e Supabase na auditoria operacional",
+      "title_line": 1,
+      "role": "contratos operacionais para leitura e confirmação",
+      "sha256": "76b07f4e544ba84d1707f8ca68efbb70f3110e204568af3c0e98519179dd47d8",
+      "git_blob_sha1": "aeda58e03356a8ab50a7cc96731db4033742c196",
+      "authority_refs": [
+        "operational-decisions",
+        "operational-methodology",
+        "operational-entry"
+      ],
+      "declared_dates": [
+        {
+          "date": "2026-11-28",
+          "kind": "recuperacao_historica",
+          "label": "Recuperação de acesso relatada; revalidar no ambiente atual",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "id": "source-reading",
+      "path": "docs/auditoria-operacional/runbooks/SHAREPOINT.md",
+      "title": "SharePoint e leitura dos originais",
+      "title_line": 1,
+      "role": "acesso e leitura verificável dos originais",
+      "sha256": "e93b11206f220c240886d95a1c6728661cdbe76c43bbb25c56fb7261f0685417",
+      "git_blob_sha1": "990decce2d34b083fd7e52a57b15f1b30da8c589",
+      "authority_refs": [
+        "operational-decisions",
+        "operational-methodology",
+        "operational-entry"
+      ],
+      "declared_dates": []
+    },
+    {
+      "id": "outlook-drive-memory",
+      "path": "docs/auditoria-operacional/runbooks/OUTLOOK_DRIVE_E_MEMORIA.md",
+      "title": "Outlook, Drive e memória de trabalho do PDDE",
+      "title_line": 1,
+      "role": "procedimento operacional histórico de fontes, versões e memória existente",
+      "sha256": "3d505daaaefb2b6e0d4ec352224951a9ad0b546c2ad3270551ff76e0bf1ebd7b",
+      "git_blob_sha1": "edd9f930bce88dc24f57ef4df8c8a4c4ba85ad4b",
+      "authority_refs": [
+        "operational-decisions",
+        "analytical-queries",
+        "radar-operations",
+        "source-reading",
+        "operational-entry"
+      ],
+      "declared_dates": [
+        {
+          "date": "2026-12-03",
+          "kind": "registro_historico_do_procedimento",
+          "label": "Registro do procedimento Outlook, Drive e memória",
+          "line": 3
+        }
+      ],
+      "origin": {
+        "repository": "WilsonMPeixoto-2/RADARPDDE",
+        "commit": "4f1b778e182b2d6077740cb5ca0622b589344557",
+        "path": "docs/auditoria-operacional/runbooks/OUTLOOK_DRIVE_E_MEMORIA.md",
+        "git_blob_sha1": "edd9f930bce88dc24f57ef4df8c8a4c4ba85ad4b",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/blob/4f1b778e182b2d6077740cb5ca0622b589344557/docs/auditoria-operacional/runbooks/OUTLOOK_DRIVE_E_MEMORIA.md",
+        "pull_request": 587
+      },
+      "origin_verification": "declared_metadata_only",
+      "declared_origin_blob_matches_current_bytes": true,
+      "origin_verification_notice": "Compara somente o blob declarado aos bytes locais; o CLI não verifica a existência do repositório/commit nem se o caminho pertence ao commit declarado."
+    },
+    {
+      "id": "round-registry",
+      "path": "docs/auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md",
+      "title": "Registro de rodadas da auditoria",
+      "title_line": 1,
+      "role": "protocolo de identidade e revisão das rodadas",
+      "sha256": "751ef91fa9bbbe3453fba6dfe16e56d01e8ec34d2b1d1412eff2db8f87b366b8",
+      "git_blob_sha1": "7d2b548308830caf71e47723fe9cc1954f3ffdb0",
+      "authority_refs": [
+        "operational-decisions",
+        "operational-entry"
+      ],
+      "declared_dates": [
+        {
+          "date": "2026-11-28",
+          "kind": "orientacao_do_proprietario",
+          "label": "Qualidade da memória e identidade da rodada",
+          "line": 91
+        },
+        {
+          "date": "2026-12-04",
+          "kind": "rodada_historica_registrada",
+          "label": "Retomada da rodada de correção do custeio do PROEC",
+          "line": 15
+        }
+      ],
+      "origin": {
+        "repository": "WilsonMPeixoto-2/RADARPDDE",
+        "commit": "4f1b778e182b2d6077740cb5ca0622b589344557",
+        "path": "docs/auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md",
+        "git_blob_sha1": "7d2b548308830caf71e47723fe9cc1954f3ffdb0",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/blob/4f1b778e182b2d6077740cb5ca0622b589344557/docs/auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md",
+        "pull_request": 587
+      },
+      "origin_verification": "declared_metadata_only",
+      "declared_origin_blob_matches_current_bytes": true,
+      "origin_verification_notice": "Compara somente o blob declarado aos bytes locais; o CLI não verifica a existência do repositório/commit nem se o caminho pertence ao commit declarado."
+    },
+    {
+      "id": "operational-methodology",
+      "path": "docs/auditoria-operacional/METODOLOGIA.md",
+      "title": "Metodologia de auditoria por escola",
+      "title_line": 1,
+      "role": "método vigente de auditoria por escola",
+      "sha256": "d788879c021994271f16026eb3ffdd091ff15289d5a15d7b20dc243b3e1fa962",
+      "git_blob_sha1": "781a782e495f01befad732ce683728ab4bcb255d",
+      "authority_refs": [
+        "operational-decisions",
+        "operational-entry"
+      ],
+      "declared_dates": [
+        {
+          "date": "2026-12-04",
+          "kind": "decisao_referenciada",
+          "label": "Exigibilidade do comprovante de encaminhamento",
+          "line": 32
+        }
+      ]
+    }
+  ],
+  "matches": [
+    {
+      "id": "outlook-drive-memory",
+      "path": "docs/auditoria-operacional/runbooks/OUTLOOK_DRIVE_E_MEMORIA.md",
+      "title": "Outlook, Drive e memória de trabalho do PDDE",
+      "title_line": 1,
+      "role": "procedimento operacional histórico de fontes, versões e memória existente",
+      "sha256": "3d505daaaefb2b6e0d4ec352224951a9ad0b546c2ad3270551ff76e0bf1ebd7b",
+      "git_blob_sha1": "edd9f930bce88dc24f57ef4df8c8a4c4ba85ad4b",
+      "authority_refs": [
+        "operational-decisions",
+        "analytical-queries",
+        "radar-operations",
+        "source-reading",
+        "operational-entry"
+      ],
+      "declared_dates": [
+        {
+          "date": "2026-12-03",
+          "kind": "registro_historico_do_procedimento",
+          "label": "Registro do procedimento Outlook, Drive e memória",
+          "line": 3
+        }
+      ],
+      "origin": {
+        "repository": "WilsonMPeixoto-2/RADARPDDE",
+        "commit": "4f1b778e182b2d6077740cb5ca0622b589344557",
+        "path": "docs/auditoria-operacional/runbooks/OUTLOOK_DRIVE_E_MEMORIA.md",
+        "git_blob_sha1": "edd9f930bce88dc24f57ef4df8c8a4c4ba85ad4b",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/blob/4f1b778e182b2d6077740cb5ca0622b589344557/docs/auditoria-operacional/runbooks/OUTLOOK_DRIVE_E_MEMORIA.md",
+        "pull_request": 587
+      },
+      "origin_verification": "declared_metadata_only",
+      "declared_origin_blob_matches_current_bytes": true,
+      "origin_verification_notice": "Compara somente o blob declarado aos bytes locais; o CLI não verifica a existência do repositório/commit nem se o caminho pertence ao commit declarado.",
+      "score": 15,
+      "matched_headings": [
+        {
+          "level": 1,
+          "text": "Outlook, Drive e memória de trabalho do PDDE",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "incremental-reuse-history",
+      "path": "docs/auditoria-operacional/aprendizados/REUTILIZACAO_E_HISTORICO_PDDE_2026-12-04.md",
+      "title": "Reutilização das conferências e histórico do PDDE — 04/12/2026",
+      "title_line": 1,
+      "role": "aprendizado histórico verificável de reuso, cobertura e comparação datada",
+      "sha256": "61a7eb147d123767a06c4f03760e7ee710c9549e23d5ad774bc0574b04bfa002",
+      "git_blob_sha1": "656af40aaa7e707e62e11f37522351b0fe74cc75",
+      "authority_refs": [
+        "operational-decisions",
+        "outlook-drive-memory",
+        "analytical-queries",
+        "round-registry"
+      ],
+      "declared_dates": [
+        {
+          "date": "2026-12-04",
+          "kind": "registro_historico_de_aprendizado",
+          "label": "Registro de reutilização das conferências e histórico",
+          "line": 1
+        },
+        {
+          "date": "2026-12-04",
+          "kind": "inspecao_historica_em_leitura",
+          "label": "Inspeção de cobertura relatada; não revalidada ao gerar o índice",
+          "line": 34
+        }
+      ],
+      "origin": {
+        "repository": "WilsonMPeixoto-2/RADARPDDE",
+        "commit": "4f1b778e182b2d6077740cb5ca0622b589344557",
+        "path": "docs/auditoria-operacional/aprendizados/REUTILIZACAO_E_HISTORICO_PDDE_2026-12-04.md",
+        "git_blob_sha1": "656af40aaa7e707e62e11f37522351b0fe74cc75",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/blob/4f1b778e182b2d6077740cb5ca0622b589344557/docs/auditoria-operacional/aprendizados/REUTILIZACAO_E_HISTORICO_PDDE_2026-12-04.md",
+        "pull_request": 587
+      },
+      "origin_verification": "declared_metadata_only",
+      "declared_origin_blob_matches_current_bytes": true,
+      "origin_verification_notice": "Compara somente o blob declarado aos bytes locais; o CLI não verifica a existência do repositório/commit nem se o caminho pertence ao commit declarado.",
+      "score": 6,
+      "matched_headings": []
+    }
+  ]
+}

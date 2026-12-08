@@ -1,0 +1,5 @@
+# Agent-only environment; no application dependency or database connection.
+duckdb==2.0.1
+openpyxl==3.1.5
+XlsxWriter==3.3.5
+PyMuPDF==2.2

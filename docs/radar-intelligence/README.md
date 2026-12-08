@@ -1,6 +1,6 @@
 # Radar Intelligence — memória analítica e ambiente dos agentes
 
-**Classe:** roteiro técnico derivado, com preparação e plano de evolução. As regras continuam nos documentos canônicos, na ADR-057 e nas decisões operacionais. **Origem:** [esclarecimento do proprietário em 07/12/2026](../DECISION_LOG.md#esclarecimento-da-adr-057--radar-intelligence-e-memória-compartilhada). **Entrega em andamento:** [checkpoint e provas](../audits/2026-12-07-radar-intelligence-foundation.md).
+**Classe:** roteiro técnico derivado, com preparação e plano de evolução. As regras continuam nos documentos canônicos, na ADR-057 e nas decisões operacionais. **Origem:** [esclarecimento do proprietário em 07/12/2026](../DECISION_LOG.md#esclarecimento-da-adr-057--radar-intelligence-e-memória-compartilhada). **Estado da entrega:** [checkpoint e provas](../audits/2026-12-07-radar-intelligence-foundation.md).
 
 ## O que esta frente reúne
 
@@ -64,21 +64,32 @@ Para uma pergunta histórica, conservar o corte e a regra pertinente àquela per
 
 ## Preparação executável
 
+Na raiz do repositório, o catálogo e o comparador usam a biblioteca padrão do Python. O perfil PDF/Excel/SQL tem instalação própria. Instruções completas: [reuso](../../tools/radar-intelligence/REUSE.md) e [ambiente analítico](../../tools/agent-analytics/README.md).
+
+```sh
+python3 tools/radar-intelligence/continuity_catalog.py --check
+python3 tools/radar-intelligence/continuity_catalog.py search "memória existente" --limit 3
+python3 tools/radar-intelligence/reuse_plan.py tools/radar-intelligence/fixtures/manifest.json tools/radar-intelligence/fixtures/observed.json
+python3 tools/agent-analytics/bootstrap.py --smoke
+```
+
+Os manifestos do exemplo são sintéticos. O comparador retorna código zero quando consegue produzir o relatório, inclusive com revisões ou lacunas; zero não significa aprovação. Se uma fonte curada mudar, revisar a mudança, executar `continuity_catalog.py build` e depois `--check`.
+
 ### 1. Catálogo de continuidade
 
 O catálogo derivado localiza documentos metodológicos e suas revisões por SHA-256 e hash de blob Git. A seleção é explícita: títulos, papéis, tópicos e cabeçalhos ajudam a busca; os relatórios individualizados não são copiados para o índice. A busca é lexical e devolve referências, acompanhadas das fontes de autoridade. Não interpreta automaticamente o mérito de uma regra.
 
-Arquivos: `continuity-sources.json`, `continuity-index.json` e `tools/radar-intelligence/continuity_catalog.py`. A verificação deve recusar índice desatualizado, fonte ausente e caminhos fora do repositório. Regerar o índice após uma mudança de fonte não substitui a leitura crítica da mudança.
+Arquivos: `continuity-sources.json`, `continuity-index.json` e `tools/radar-intelligence/continuity_catalog.py`. São 18 fontes; a verificação recusa índice desatualizado, fonte ausente e caminhos fora do repositório. As origens pinadas no catálogo são metadados declarados: a comparação de blob não atesta, sozinha, a relação commit–caminho. As quatro incorporações do #587 tiveram essa relação verificada separadamente e documentada no manifesto de proveniência. Regerar o índice após uma mudança de fonte não substitui a leitura crítica da mudança.
 
 ### 2. Comparação das dependências de uma análise
 
-`tools/radar-intelligence/reuse_plan.py` compara um manifesto com uma observação fornecida pelo agente, sem consultar rede ou banco. Considera identidade/hash de fonte, versões de registros, regras/método, consulta/recorte/cobertura e inventários de fontes/regras. Um inventário desconhecido não comprova que nada novo apareceu.
+`tools/radar-intelligence/reuse_plan.py` compara um manifesto com uma observação fornecida pelo agente, sem consultar rede ou banco. Considera identidade/hash de fonte, versões de registros, regras/método, consulta/recorte/cobertura e inventários de fontes, regras e registros. O conjunto vazio precisa ser declarado: um novo registro pode tornar falsa uma conclusão anterior de ausência. Regras aplicáveis e registros relevantes são comparados mesmo fora das dependências diretas. Um inventário desconhecido não comprova que nada novo apareceu.
 
 O resultado distingue **candidata ao reuso**, **revisão necessária** e **não verificável**, por conclusão e com motivos. Ele verifica a coerência dos metadados fornecidos. Não observa os originais por conta própria, não certifica o mérito da análise e não autoriza operações. As fixtures são inteiramente sintéticas; manifestos institucionais devem permanecer em destino compatível com seu conteúdo.
 
 ### 3. Perfil isolado para PDF, Excel e SQL
 
-`tools/agent-analytics/` concentra um ambiente reproduzível dos agentes, com dependências fixadas e prova sintética. Os usos são os que aparecem na metodologia real: texto e página de PDF, inspeção/renderização, fórmula versus valor armazenado de Excel, cruzamentos por chaves e precisão decimal. A seleção final de versões e os resultados constam do checkpoint e da evidência do perfil.
+`tools/agent-analytics/` concentra um ambiente reproduzível dos agentes: Python 3.12, DuckDB 2.0.1, openpyxl 3.1.5, XlsxWriter 3.3.5 e PyMuPDF 2.2, com 16 distribuições fixadas por versão e hash. Os usos comprovados são os que aparecem na metodologia real: texto e página de PDF, inspeção/renderização, fórmula versus valor armazenado de Excel, cruzamentos por chaves, relações múltiplas entre despesas e pagamentos e precisão decimal. As 31 verificações e a contraprova do XlsxWriter anterior estão na [evidência do perfil](evidence/agent-environment.md).
 
 O perfil não integra o bundle do site. Openpyxl não recalcula Excel: `data_only=True` lê o último valor armazenado. Texto extraído/OCR não comprova assinatura, atesto ou correção da despesa. A presença de `pdfsig` não equivale à validação da cadeia de um documento institucional. A verificação visual continua necessária onde a metodologia a exige.
 
@@ -92,7 +103,7 @@ O perfil não integra o bundle do site. Openpyxl não recalcula Excel: `data_onl
 | Investigação em linguagem natural | Agente recupera trabalho existente, identifica fontes e formula consultas e cruzamentos novos conforme a pergunta | Consultas recorrentes reaproveitadas; investigações novas com chaves, granularidade e resultados verificados; fonte/regra/recorte e lacunas explícitos |
 | Visualizações e painéis | Comparações e acompanhamento com recorte/cobertura visíveis e ligação ao detalhe | Benefício validado em perguntas reais; plano específico para qualquer funcionalidade nativa |
 
-As etapas futuras são um plano técnico derivado da direção aprovada. Consultas reutilizáveis são atalhos e referências de qualidade; não limitam o agente a perguntas antecipadas por um desenvolvedor. A preparação atual não instala um modelo de IA, não fornece execução irrestrita de SQL e não cria schema de produção. Índices semânticos e embeddings podem ser avaliados depois de organizar identidade, versão, cobertura e permissões; sem esses controles, similaridade textual não resolve a confiabilidade da consulta.
+As etapas futuras são um plano técnico derivado da direção aprovada. Consultas reutilizáveis são atalhos e referências de qualidade; não limitam o agente a perguntas antecipadas por um desenvolvedor. A preparação atual não implanta um assistente de linguagem natural no produto, não fornece execução irrestrita de SQL e não cria schema de produção. O PyMuPDF 2.2 inclui modelos de layout/ONNX no perfil analítico; sua inferência não foi validada neste smoke. Índices semânticos e embeddings podem ser avaliados depois de organizar identidade, versão, cobertura e permissões; sem esses controles, similaridade textual não resolve a confiabilidade da consulta.
 
 ### Primeiras perguntas de referência
 

@@ -1,0 +1,46 @@
+{
+  "observed_at": "2026-12-08T00:51:04.428564+00:00",
+  "scope": "Synthetic offline metadata only; no Git, network, hosted database or source document access",
+  "python_version": "3.12.16",
+  "changed_files_sha256": {
+    "tools/radar-intelligence/reuse_plan.py": "8f2e19ad28a62a171016850bc6af42894db61ca372680c2973ad4f1e29b660c1",
+    "tools/radar-intelligence/test_reuse_plan.py": "7c0bbcb043ff794b7aa700423c649b0a9f96704dd996ce3bcb07b89672c742bf",
+    "tools/radar-intelligence/REUSE.md": "f1692c667fc3864bc4860a7d5a32e31ccbd321da190cca8e3c75314a7c99a30b",
+    "tools/radar-intelligence/fixtures/manifest.json": "661d0d5067a132673b6749277b275c84bbafd5a6f1def5879a0b8d510c6b45dc",
+    "tools/radar-intelligence/fixtures/observed.json": "e055125541ac867e6c714f753ce7a21896e0a19637ffc2035f742ea20504e95a"
+  },
+  "red": {
+    "log": "reuse-review-red.txt",
+    "test_count": 27,
+    "failure_count_including_subtests": 10
+  },
+  "green": {
+    "log": "reuse-review-green.txt",
+    "test_count": 27,
+    "exit_code": 0,
+    "result": "OK"
+  },
+  "counterexamples_fixed": [
+    "Applicable rule retained in both inventories changes hash outside direct rule_ids: review_required for its context, another context unchanged.",
+    "Relevant record retained in both inventories changes row_version outside direct record_ids: review_required for its context, another context unchanged.",
+    "Negative record set explicitly empty becomes non-empty: review_required, even with no direct record dependency.",
+    "Indirect relevant record disappears from inventory: review_required.",
+    "record_inventory missing/incomplete, or unread record in inventory: not_verifiable."
+  ],
+  "preserved_behaviour": [
+    "Source metadata rename/move with same origin identity and verified bytes remains a dated candidate.",
+    "Distinct origin identities with equal bytes remain distinct.",
+    "School fact remains candidate when only the comparison reference changes; affected comparison requires review.",
+    "Unknown source/rule inventories still block candidates.",
+    "Result never authorizes writes."
+  ],
+  "cli": {
+    "exit_code": 0,
+    "statuses": [
+      "candidate_for_reuse",
+      "candidate_for_reuse"
+    ],
+    "authorizes_writes": false
+  },
+  "limits": "Input completeness, applicability and hashes remain declarative; the CLI does not collect or certify institutional evidence."
+}

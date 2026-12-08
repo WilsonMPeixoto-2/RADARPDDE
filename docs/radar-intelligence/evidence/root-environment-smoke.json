@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-08T00:49:44.166270+00:00",
+  "environment": "synthetic-local-no-institutional-data",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "isolated_venv": true,
+  "dependencies": {
+    "duckdb": "2.0.1",
+    "PyYAML": "6.0.4",
+    "et_xmlfile": "2.0.0",
+    "openpyxl": "3.1.5",
+    "psutil": "7.2.2",
+    "flatbuffers": "25.12.19",
+    "pymupdf_layout": "2.2",
+    "onnxruntime": "1.32.0",
+    "xlsxwriter": "3.3.5",
+    "tabulate": "0.10.0",
+    "numpy": "2.5.5",
+    "protobuf": "7.36.2",
+    "packaging": "26.4",
+    "networkx": "3.7",
+    "pymupdf4llm": "2.2",
+    "pymupdf": "2.2"
+  },
+  "sections": {
+    "pdf": {
+      "checks": [
+        "pdf_page_count",
+        "pdf_page_one_locator",
+        "pdf_decimal_text_preserved",
+        "pdf_page_two_locator",
+        "pdf_render_contains_content",
+        "pdf_original_bytes_preserved"
+      ],
+      "source_sha256": "53818de0823782ae70f4b23d3560c8e75b40f520445c8fe78ae5debe96798df3",
+      "page_count": 2,
+      "source": "synthetic-source.pdf",
+      "render": "synthetic-page-2.png",
+      "render_sha256": "3665dcff9342fef81716be7c18aa7f11cb0ce82dd857044c678d31c94fc69615",
+      "signature_validation_performed": false,
+      "ocr_performed": false
+    },
+    "xlsx": {
+      "checks": [
+        "xlsx_formula_read_separately",
+        "xlsx_cached_value_and_independent_decimal_control",
+        "xlsx_stale_cache_detected_without_recalculation",
+        "xlsx_xml_looking_text_round_trip",
+        "xlsx_untrusted_formula_like_text_stays_text",
+        "xlsx_long_identifier_and_leading_zeros",
+        "xlsx_unicode_text_round_trip",
+        "xlsx_merged_cell_reference",
+        "xlsx_hidden_memory_sheet_formula_and_cache_read",
+        "xlsx_absent_empty_and_zero_cache_not_coalesced",
+        "xlsx_missing_formula_cache_distinguished_from_blank_cell",
+        "xlsx_ooxml_well_formed",
+        "xlsx_original_bytes_preserved"
+      ],
+      "source": "synthetic-source.xlsx",
+      "source_sha256": "287932357469322c23ef1bb0e0f46fc3f23000006fae32f0bce5906342755d5a",
+      "formula": "=SUM(E2:E3)",
+      "stored_value": "103.83",
+      "independent_control": "103.83",
+      "stale_cache_fixture": "999.00",
+      "hidden_sheet": "Memoria",
+      "cache_states": {
+        "B1": {
+          "ooxml_cache": "absent",
+          "data_only": null,
+          "formula": "=1-1"
+        },
+        "C1": {
+          "ooxml_cache": "empty",
+          "data_only": null,
+          "formula": "=1-1"
+        },
+        "D1": {
+          "ooxml_cache": "numeric_zero",
+          "data_only": 0,
+          "formula": "=1-1"
+        }
+      },
+      "formula_recalculation_performed": false,
+      "original_resaved": false
+    },
+    "ledger": {
+      "checks": [
+        "ledger_duplicate_receipt_join_detected_and_avoided",
+        "ledger_equal_value_distinct_transactions_preserved",
+        "ledger_missing_bank_evidence_is_not_zero_or_unpaid_claim",
+        "ledger_registered_and_bank_confirmed_separated",
+        "ledger_internal_transfer_excluded_and_reversal_paired",
+        "ledger_identified_provisional_not_added_to_invoices",
+        "ledger_decimal_exactness",
+        "ledger_duplicate_transaction_id_rejected",
+        "ledger_external_access_disabled",
+        "ledger_split_payment_1500_equals_1000_plus_500_without_attachment_multiplication",
+        "ledger_shared_payment_allocations_reconcile_to_payment_amount",
+        "ledger_duplicate_expense_payment_edge_rejected"
+      ],
+      "registered_amount": "350.00",
+      "bank_confirmed_amount": "150.00",
+      "unresolved_provisional_amount": "30.00",
+      "naive_join_negative_control": "200.05",
+      "query_sha256": "ee5e75cd50aa7fc978bf612bc5875bbd17d219f1a855668fb90e8078fafeaec6",
+      "many_to_many": {
+        "expense_split": "1500.00 = 1000.00 + 500.00",
+        "payment_split": "600.00 = 250.00 + 350.00",
+        "allocated_total": "2100.00",
+        "naive_attachment_join_total": "4200.00",
+        "query_sha256": "4213f2c901d93702c4c9b526f2919ea73e017e56eb2547e057988b9c17636df6"
+      },
+      "source_sha256": "53818de0823782ae70f4b23d3560c8e75b40f520445c8fe78ae5debe96798df3",
+      "database": "in-memory synthetic only"
+    }
+  },
+  "status": "passed",
+  "command_inventory": {
+    "purpose": "presence-and-version-only",
+    "signature_or_ocr_certification": false,
+    "commands": {
+      "pdftotext": {
+        "present": true,
+        "version_output": [
+          "pdftotext version 25.03.0",
+          "Copyright 2005-2025 The Poppler Developers - http://poppler.freedesktop.org"
+        ],
+        "exit_code": 0
+      },
+      "pdfinfo": {
+        "present": true,
+        "version_output": [
+          "pdfinfo version 26.05.0",
+          "Copyright 2005-2026 The Poppler Developers - http://poppler.freedesktop.org"
+        ],
+        "exit_code": 0
+      },
+      "pdfsig": {
+        "present": true,
+        "version_output": [
+          "pdfsig version 25.03.0",
+          "Copyright 2005-2025 The Poppler Developers - http://poppler.freedesktop.org"
+        ],
+        "exit_code": 0
+      },
+      "pdftoppm": {
+        "present": true,
+        "version_output": [
+          "pdftoppm version 26.05.0",
+          "Copyright 2005-2026 The Poppler Developers - http://poppler.freedesktop.org"
+        ],
+        "exit_code": 0
+      },
+      "tesseract": {
+        "present": true,
+        "version_output": [
+          "tesseract 5.5.0",
+          " leptonica-1.84.1"
+        ],
+        "exit_code": 0
+      },
+      "ocrmypdf": {
+        "present": true,
+        "version_output": [
+          "16.7.0+dfsg1"
+        ],
+        "exit_code": 0
+      }
+    }
+  },
+  "checks_passed": 31,
+  "limits": [
+    "Synthetic fixtures only; no SharePoint, Supabase or product session was opened.",
+    "openpyxl reads formulas and stored values; this run does not recalculate Excel formulas.",
+    "PDF extraction/rendering does not validate signatures, OCR, handwriting or arbitrary tables.",
+    "No institutional write, automatic fiscal decision, full audit coverage or performance claim."
+  ]
+}
