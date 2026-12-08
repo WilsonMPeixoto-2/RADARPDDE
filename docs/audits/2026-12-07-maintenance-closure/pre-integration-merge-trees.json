@@ -1,0 +1,22 @@
+{
+  "union594_595": {
+    "exit": 0,
+    "stdout": "f6d3e6b51118004e0042a00f092c3ea11bfae205\n",
+    "stderr": ""
+  },
+  "union594_596": {
+    "exit": 0,
+    "stdout": "b07b7cb3e7d9ab19f6701509d32d5fbb6d12ef0f\n",
+    "stderr": ""
+  },
+  "595_ancestor_of596": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "596_delta": {
+    "exit": 0,
+    "stdout": "AGENTS.md\ndocs/CURRENT_STAGE.md\ndocs/DECISION_LOG.md\ndocs/README.md\ndocs/auditoria-operacional/README.md\ndocs/auditoria-operacional/aprendizados/REUTILIZACAO_E_HISTORICO_PDDE_2026-12-04.md\ndocs/auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md\ndocs/auditoria-operacional/relatorios/2026/2026-12-03-outlook-drive-radar.md\ndocs/auditoria-operacional/runbooks/OUTLOOK_DRIVE_E_MEMORIA.md\ndocs/audits/2026-12-07-intelligence-tooling-refresh.md\ndocs/audits/2026-12-07-intelligence-tooling/analytics-pilot/README.md\ndocs/audits/2026-12-07-intelligence-tooling/analytics-pilot/artifact-manifest.json\ndocs/audits/2026-12-07-intelligence-tooling/analytics-pilot/opportunities.md\ndocs/audits/2026-12-07-intelligence-tooling/intelligence-context.md\ndocs/audits/2026-12-07-radar-intelligence-foundation.md\ndocs/radar-intelligence/CONTINUITY_SOURCES.md\ndocs/radar-intelligence/DATA_AND_PROVENANCE.md\ndocs/radar-intelligence/README.md\ndocs/radar-intelligence/VISION.md\ndocs/radar-intelligence/continuity-index.json\ndocs/radar-intelligence/continuity-sources.json\ndocs/radar-intelligence/evidence/agent-environment.json\ndocs/radar-intelligence/evidence/agent-environment.md\ndocs/radar-intelligence/evidence/catalog-review-before-fix.json\ndocs/radar-intelligence/evidence/catalog-search-example.json\ndocs/radar-intelligence/evidence/local-verification.json\ndocs/radar-intelligence/evidence/pr587-document-provenance.json\ndocs/radar-intelligence/evidence/reuse-example.json\ndocs/radar-intelligence/evidence/reuse-review-green.txt\ndocs/radar-intelligence/evidence/reuse-review-red.txt\ndocs/radar-intelligence/evidence/reuse-review.json\ndocs/radar-intelligence/evidence/root-environment-smoke.json\ndocs/reference/STATUS_DOCUMENTOS.md\ntools/agent-analytics/.gitignore\ntools/agent-analytics/README.md\ntools/agent-analytics/bootstrap.py\ntools/agent-analytics/requirements.in\ntools/agent-analytics/requirements.lock\ntools/agent-analytics/smoke.py\ntools/radar-intelligence/REUSE.md\ntools/radar-intelligence/continuity_catalog.py\ntools/radar-intelligence/fixtures/manifest.json\ntools/radar-intelligence/fixtures/observed.json\ntools/radar-intelligence/reuse_plan.py\ntools/radar-intelligence/test_continuity_catalog.py\ntools/radar-intelligence/test_reuse_plan.py\n",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "observed_at": "2026-12-08T01:52:21.189788+00:00",
+  "base_pr_head": "c146b80776657c767a59be7258b0da574e5805a7",
+  "merged_main": "f0688f16e17ac508d451b82012dc9631be5aa4f6",
+  "scope": "MSW 3.0.10 and composition with setup-node 7.2.0; synthetic/local checks only",
+  "checks": [
+    {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "v24.23.0\n"
+    },
+    {
+      "command": [
+        "npm",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "11.21.3\n"
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "tests/unit/msw-remote-failures.test.js",
+        "tests/unit/tooling-contract.test.js",
+        "tests/unit/production-data-integrity-workflow.test.js",
+        "tests/unit/production-system-workflow.test.js",
+        "tests/unit/workflow-references.test.js"
+      ],
+      "exit_code": 0,
+      "output": "[MSW] Error: intercepted a request without a matching request handler:\n\n  • GET http://127.0.0.1:35385/unhandled-probe\n\nIf you still wish to intercept this unhandled request, please create a request handler for it.\nRead more: https://mswjs.io/docs/http/intercepting-requests\n✔ requisição sem handler não alcança transporte real disponível (68.983492ms)\n✔ 500 remoto restaura o estado local e não confirma interface falsa (5506.672561ms)\n✔ timeout remoto restaura a mutação otimista (11.184236ms)\n✔ conflito de row_version é tratado como falha e preserva o estado anterior (3.260879ms)\n✔ resposta autoritativa incompleta força reconciliação remota antes de estabilizar o estado (4468.719794ms)\n✔ auditoria executa a cada seis horas e manualmente (1.015945ms)\n✔ pull request executa somente contratos locais sem receber secrets (0.291532ms)\n✔ consulta Production com os secrets administrativos já existentes e permissões mínimas (0.429556ms)\n✔ workflow instala somente a árvore fixada, não persiste credenciais e sempre publica resumo (0.367174ms)\n✔ SQL periódico falha em contrato inválido ou inconsistência sem alterar dados (0.69556ms)\n✔ monitor de Production executa após main, a cada hora e manualmente (1.167829ms)\n✔ monitor usa somente leitura de conteúdo e escrita de incidentes (0.698554ms)\n✔ monitor não instala dependências nem persiste credenciais do checkout (0.406252ms)\n✔ monitor valida sistema inteiro e preflight com ações fixadas por SHA (0.319763ms)\n✔ monitor exige SHA apenas quando o artefato web mudou e evita corrida com deployment automático (0.429056ms)\n✔ monitor gerencia incidentes fora de pull requests sem mascarar o resultado principal (0.46642ms)\n✔ monitor aguarda propagação apenas quando o artefato web mudou e sempre publica resumo (0.369898ms)\n✔ mantém o renderer institucional interno e fixa ExcelJS somente para o produto SME (7.253051ms)\n✔ mantém scripts de segurança, dependências e desempenho como gates úteis (0.494262ms)\n✔ alinha a Edge Function à versão estável fixada do Supabase JS (0.424699ms)\n✔ configura Knip para analisar o projeto híbrido sem falsos positivos de runtime (2.250863ms)\n✔ Lighthouse desktop mede métricas, oportunidades e bloqueia regressões graves (0.26332ms)\n✔ CI homologado permanece restrito ao desktop (0.271883ms)\n✔ Fase C3 usa um único servidor Node canônico e remove http-server da árvore ativa (0.615131ms)\n✔ não mantém workflows temporários de diagnóstico (0.197503ms)\n✔ Vercel limita deploy automático à main e preserva filtro do Dependabot (0.294105ms)\n✔ Dependabot não reabre versões do Supabase CLI já rejeitadas por RLS (0.332121ms)\n✔ Supabase readiness e pré-production toleram apenas falha transitória conhecida do registry (0.408134ms)\n✔ tooling A/B fixa ambiente, qualidade CSS, revisão de dependências e regressão visual (383.756321ms)\n✔ checker de workflows exige SHA imutável para Actions externas (0.258573ms)\n✔ relatórios temporários do Knip profundo são ignorados sem esconder evidências versionadas (0.254096ms)\n✔ inventário das dependências modernas acompanha o manifesto e mantém decisões rastreáveis (1.157004ms)\n✔ aceita scripts, testes, globs, configuração Playwright e ação local existentes (6.515748ms)\n✔ bloqueia arquivo de teste inexistente chamado por node --test (2.604206ms)\n✔ bloqueia npm script inexistente (1.236672ms)\n✔ ignora heredoc, expressões dinâmicas e artefatos gerados em runtime (1.588722ms)\n✔ bloqueia caminhos YAML locais inexistentes ou action sem metadata (1.760457ms)\n✔ bloqueia action externa sem SHA imutável (1.085548ms)\nℹ tests 38\nℹ suites 0\nℹ pass 38\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 26293.990281\n"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "check:workflow-references"
+      ],
+      "exit_code": 0,
+      "output": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> radar-pdde@1.0.0 check:workflow-references\n> node scripts/check-workflow-references.mjs\n\nWorkflows verificados: 40; referências locais: 367.\nTodas as referências locais verificáveis estão válidas.\n"
+    },
+    {
+      "command": [
+        "npm",
+        "audit",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n{\n  \"auditReportVersion\": 2,\n  \"vulnerabilities\": {},\n  \"metadata\": {\n    \"vulnerabilities\": {\n      \"info\": 0,\n      \"low\": 0,\n      \"moderate\": 0,\n      \"high\": 0,\n      \"critical\": 0,\n      \"total\": 0\n    },\n    \"dependencies\": {\n      \"prod\": 87,\n      \"dev\": 391,\n      \"optional\": 97,\n      \"peer\": 0,\n      \"peerOptional\": 0,\n      \"total\": 477\n    }\n  }\n}\n"
+    },
+    {
+      "command": [
+        "npm",
+        "audit",
+        "signatures",
+        "--json"
+      ],
+      "exit_code": 0,
+      "output": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n{\n  \"invalid\": [],\n  \"missing\": []\n}\n"
+    }
+  ],
+  "clean_install_evidence": "msw-before-tracker-reconciliation.json",
+  "reconciliation": "Canonical dependency tracker updated from 3.0.9 to 3.0.10; strict tests unchanged.",
+  "package_sha256": "0fa871f69dd4bb1c2fa8927d44ca3308334fa116356c3a7dcd4836c1e4f961b0",
+  "lock_sha256": "27d019be58d6eed4f5bc23221e68c3523c1eb32806c7467864fd7d3623febf20",
+  "completed_at": "2026-12-08T01:53:10.255668+00:00",
+  "first_install_runtime": {
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "note": "Previous scratch runtime directory no longer existed. The final lock was reconciled and clean installation/tests executed using the explicit runtime reported above."
+  }
+}

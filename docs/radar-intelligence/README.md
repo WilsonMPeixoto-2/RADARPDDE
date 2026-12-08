@@ -1,6 +1,8 @@
 # Radar Intelligence — memória analítica e ambiente dos agentes
 
-**Classe:** roteiro técnico derivado, com preparação e plano de evolução. As regras continuam nos documentos canônicos, na ADR-057 e nas decisões operacionais. **Origem:** [esclarecimento do proprietário em 07/12/2026](../DECISION_LOG.md#esclarecimento-da-adr-057--radar-intelligence-e-memória-compartilhada). **Estado da entrega:** [checkpoint e provas](../audits/2026-12-07-radar-intelligence-foundation.md).
+**Classe:** guia da preparação entregue e registro de possibilidades preliminares. As regras continuam nos documentos canônicos, na ADR-057 e nas decisões operacionais. **Origem:** [esclarecimento do proprietário em 07/12/2026](../DECISION_LOG.md#esclarecimento-da-adr-057--radar-intelligence-e-memória-compartilhada). **Estado da entrega:** [checkpoint e provas](../audits/2026-12-07-radar-intelligence-foundation.md).
+
+A orientação mais recente é **encerrar esta manutenção e a preparação já realizada**. A integração e suas provas estão no [fechamento da etapa](../audits/2026-12-07-maintenance-closure/README.md). As ideias futuras não constituem plano formal nem fila de execução aprovada.
 
 ## O que esta frente reúne
 
@@ -43,7 +45,7 @@ RADAR/Supabase conserva o estado oficial das operações; SharePoint/OneDrive co
 
 Uma despesa pode ter vários pagamentos; uma transferência pode quitar ou agrupar mais de uma obrigação; retenções, estornos, devoluções e recomposições precisam de relações e evidências próprias. Não impor uma relação 1:1 entre nota, pagamento, documento e pendência. A ligação deve permitir percorrer os dados nos dois sentidos: da nota aos débitos e documentos; do débito à despesa e à justificativa; da pendência às versões que fundamentaram a abertura e a revisão.
 
-O futuro modelo precisa preservar montante e natureza de cada vínculo, datas do fato e da observação, contas de origem/destino quando autorizadas e cobertura da conciliação. Na conta compartilhada do Qualidade, atribuir uma ação exige evidência; aplicação e resgate interno não representam novo repasse consolidado. Esses requisitos orientam o plano, sem criar agora uma nova tabela ou contabilidade no produto.
+Um eventual modelo mais amplo precisaria preservar montante e natureza de cada vínculo, datas do fato e da observação, contas de origem/destino quando autorizadas e cobertura da conciliação. Na conta compartilhada do Qualidade, atribuir uma ação exige evidência; aplicação e resgate interno não representam novo repasse consolidado. Esses aspectos registram possibilidades para eventual avaliação; não definem agora uma implementação ou fila de trabalho.
 
 ## Quando reaproveitar e quando revisar
 
@@ -93,19 +95,19 @@ O resultado distingue **candidata ao reuso**, **revisão necessária** e **não 
 
 O perfil não integra o bundle do site. Openpyxl não recalcula Excel: `data_only=True` lê o último valor armazenado. Texto extraído/OCR não comprova assinatura, atesto ou correção da despesa. A presença de `pdfsig` não equivale à validação da cadeia de um documento institucional. A verificação visual continua necessária onde a metodologia a exige.
 
-## Plano de evolução fundamentado no trabalho existente
+## Possibilidades futuras, sem plano aprovado
 
-| Etapa | Entrega e benefício | Condição de conclusão |
+| Entrega ou possibilidade | Conteúdo | Critério de eventual avaliação |
 | --- | --- | --- |
-| Preparação atual | Fontes recuperáveis, comparação de dependências e ambiente isolado comprovado | Ferramentas reproduzíveis, casos sintéticos materiais, limites e checkpoint remoto |
+| Preparação executada nesta entrega | Fontes recuperáveis, comparação de dependências e ambiente isolado comprovado | Ferramentas reproduzíveis, casos sintéticos materiais, limites e checkpoint remoto |
 | Reutilização da memória já iniciada | Conferir o catálogo `pdde_evidence_runs`, fontes, valores, comunicações e snapshots do #587; vincular revisões e novas observações sem repetir a auditoria | Acesso autorizado confirmado; corte, marcador de fechamento, versões e cobertura verificados; lacunas históricas preservadas |
 | Consultas reutilizáveis | Transformar perguntas recorrentes em definições revisáveis de filtros, chaves, métricas e parâmetros | Resumo/detalhe reconciliados; valores registrados separados de pagamentos e saldos comprovados; fontes e data citáveis |
 | Investigação em linguagem natural | Agente recupera trabalho existente, identifica fontes e formula consultas e cruzamentos novos conforme a pergunta | Consultas recorrentes reaproveitadas; investigações novas com chaves, granularidade e resultados verificados; fonte/regra/recorte e lacunas explícitos |
 | Visualizações e painéis | Comparações e acompanhamento com recorte/cobertura visíveis e ligação ao detalhe | Benefício validado em perguntas reais; plano específico para qualquer funcionalidade nativa |
 
-As etapas futuras são um plano técnico derivado da direção aprovada. Consultas reutilizáveis são atalhos e referências de qualidade; não limitam o agente a perguntas antecipadas por um desenvolvedor. A preparação atual não implanta um assistente de linguagem natural no produto, não fornece execução irrestrita de SQL e não cria schema de produção. O PyMuPDF 2.2 inclui modelos de layout/ONNX no perfil analítico; sua inferência não foi validada neste smoke. Índices semânticos e embeddings podem ser avaliados depois de organizar identidade, versão, cobertura e permissões; sem esses controles, similaridade textual não resolve a confiabilidade da consulta.
+As possibilidades aqui registradas preservam pensamentos preliminares do proprietário e referências técnicas dos agentes. Não são plano de execução, fila aprovada ou compromisso de iniciar outra frente. Esta entrega encerra a preparação já realizada e sua integração autorizada. As possibilidades registradas não têm uma ordem de prioridade aprovada. Consultas reutilizáveis são atalhos e referências de qualidade; não limitam o agente a perguntas antecipadas por um desenvolvedor. A preparação atual não implanta um assistente de linguagem natural no produto, não fornece execução irrestrita de SQL e não cria schema de produção. O PyMuPDF 2.2 inclui modelos de layout/ONNX no perfil analítico; sua inferência não foi validada neste smoke. Índices semânticos e embeddings podem ser avaliados depois de organizar identidade, versão, cobertura e permissões; sem esses controles, similaridade textual não resolve a confiabilidade da consulta.
 
-### Primeiras perguntas de referência
+### Exemplos de perguntas possíveis
 
 - “Quais pendências abertas ainda exigem providência das escolas neste programa e mês?” Usar posição atual, responsável e regra vigente; preservar histórico de resolvidas/canceladas.
 - “Quais despesas cadastradas já têm pagamento conciliado e quais só têm evidência fiscal?” Cruzar registros e memória documental por IDs; classificar cobertura sem confundir montante cadastrado com débito pago.

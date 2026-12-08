@@ -1,8 +1,8 @@
 # Radar Intelligence — preparação a partir da continuidade real
 
-**Data:** 07/12/2026, horário de Brasília. **Classe:** checkpoint técnico e evidência de preparação, sem novo contrato funcional. **Estado:** preparação implementada e verificada, candidata em branch própria; ainda sem integração na main ou publicação em Production.
+**Data:** 07/12/2026, horário de Brasília. **Classe:** checkpoint técnico e evidência de preparação, sem novo contrato funcional. **Estado:** preparação concluída e verificada, preservada na entrega de fechamento do PR #596; o proprietário autorizou seu encerramento e integração. O [fechamento da manutenção](2026-12-07-maintenance-closure/README.md) registra os resultados remotos por SHA, sem atribuir às ferramentas analíticas uma implantação no site.
 
-**Base:** `main@272ffbbd3db302ac608dad960bb6b63b5c8191ab`, com as atualizações do PR #595 no HEAD `c146b80776657c767a59be7258b0da574e5805a7`. **Branch própria:** `chore/radar-intelligence-agent-foundation-20261207`. O HEAD homologado do #595 permanece separado; provas anteriores não são atribuídas automaticamente ao novo código.
+**Base histórica da preparação:** `main@272ffbbd3db302ac608dad960bb6b63b5c8191ab`, com as atualizações do PR #595 no HEAD `c146b80776657c767a59be7258b0da574e5805a7`. **Branch própria:** `chore/radar-intelligence-agent-foundation-20261207`. Esse é o corte das provas originais; a composição final com `c4619b69` e a integração são registradas no fechamento. Provas anteriores não são atribuídas automaticamente ao novo código.
 
 ## Origem e identificação corrigida
 
@@ -27,7 +27,7 @@ O caso documentado de 136/163 hashes iguais, com mudança na referência SME, or
 3. Preparar um perfil Python isolado com ferramentas justificadas pelo fluxo real de PDF/Excel/SQL. Consultar versões estáveis e testar compatibilidade, sem trocar o runtime compartilhado por inferência.
 4. Preservar as autoridades e identidades já existentes. Não criar tabela de memória, migration, extrator de produto, novo módulo ou escrita institucional nesta preparação.
 
-O [roteiro técnico e plano](../radar-intelligence/README.md) explica a aplicação de cada peça, as etapas futuras e seus critérios.
+O [guia da preparação e das possibilidades preliminares](../radar-intelligence/README.md) explica a aplicação de cada peça e conserva as ideias futuras sem estabelecer uma fila de desenvolvimento.
 
 ## Entregas e provas
 
@@ -37,7 +37,7 @@ O [roteiro técnico e plano](../radar-intelligence/README.md) explica a aplicaç
 | Comparador de reuso | Fontes, regras e conjunto de registros; inventários completos; mudança seletiva; datas/escopo; estados desconhecidos | 27/27 testes e CLI real nas duas fixtures; resultado nunca autoriza escrita |
 | Perfil analítico | Python 3.12.16; DuckDB 2.0.1, openpyxl 3.1.5, XlsxWriter 3.3.5, PyMuPDF 2.2 | 31 controles: seis PDF, 13 Excel e 12 SQL; bootstrap reproduzido pelo integrador e 16 distribuições compatíveis |
 | Proveniência documental | Relação commit–caminho–blob dos quatro documentos do #587 e SHA-256 dos bytes incorporados | Igualdade comprovada com a origem pinada; nenhuma migration incorporada |
-| Integridade da continuação | Hashes dos artefatos e comparação com `c146b807` | Nenhuma mudança adicional em produto, schema, npm ou workflows |
+| Integridade da preparação original | Hashes dos artefatos de `38c2906a` e comparação com `c146b807` | O delta próprio original do #596 não altera produto, schema, npm ou workflows; a composição posterior incorpora o fechamento de manutenção do #595 |
 
 [Verificação integral do integrador](../radar-intelligence/evidence/local-verification.json), [resultado do ambiente](../radar-intelligence/evidence/agent-environment.md), [manifesto do ambiente](../radar-intelligence/evidence/agent-environment.json), [smoke independente](../radar-intelligence/evidence/root-environment-smoke.json), [busca de exemplo](../radar-intelligence/evidence/catalog-search-example.json) e [comparação sintética](../radar-intelligence/evidence/reuse-example.json). O corte da verificação local é 21h52 de Brasília. As provas usam documentação publicável ou dados sintéticos.
 
@@ -61,6 +61,6 @@ O catálogo é busca lexical de referências; o comparador avalia declarações 
 
 ## Continuidade
 
-O primeiro checkpoint documental foi confirmado no remoto em `cc28da684fc54678d1a129438fca7cd65769cec0`; as ferramentas, as contraprovas e o fechamento seguem na mesma branch. O corpo do #595 foi atualizado com o esclarecimento e a ligação desta continuação, preservando seu HEAD homologado. Revalidar o HEAD remoto para continuar, sem repetir a auditoria institucional nem reinterpretar os testes desta preparação como publicação do site.
+O primeiro checkpoint documental foi confirmado no remoto em `cc28da684fc54678d1a129438fca7cd65769cec0`; as ferramentas, as contraprovas e o fechamento seguem na mesma branch. O corpo do #595 foi atualizado com o esclarecimento e a ligação desta continuação, preservando as provas por SHA. O complemento de fechamento em `dae1d38d` reconcilia a main com #594 e MSW 3.0.10; `c4619b69` completa a reserva de portas dos testes descartáveis após uma falha concreta de CI. Os próprios gates de cada SHA são acompanhados no checkpoint final. Revalidar o HEAD remoto para continuar, sem repetir a auditoria institucional nem reinterpretar os testes desta preparação como publicação do site.
 
-Próximo avanço de desenvolvimento: usar a memória já iniciada do #587 para planejar uma conferência incremental delimitada, com fontes autorizadas, controle de cobertura e medida de leituras/chamadas/tempo, antes de ampliar o modelo financeiro ou uma funcionalidade permanente. As ferramentas e o plano atuais estão preparados para essa etapa; integração, carga institucional e deployment conservam seus próprios escopos.
+O proprietário orientou encerrar esta manutenção e a preparação já executada, com integração das contribuições autorizadas e registro das provas correspondentes. Conferência incremental, expansão da memória financeira e funcionalidades permanentes permanecem ideias preliminares, sem plano de execução ou fila aprovados. Este checkpoint não transfere a outro agente a tarefa de iniciar essas possibilidades.

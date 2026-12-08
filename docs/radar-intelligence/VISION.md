@@ -1,6 +1,6 @@
 # RADAR Intelligence — conceito, propósito e evolução
 
-**Origem:** consolidação conceitual apresentada pelo proprietário na conversa de 07/12/2026, horário de Brasília, em complemento à explicação do trabalho dos agentes. **Classe:** registro de visão e critérios para planejamento; não declaração de infraestrutura integralmente implantada. A direção aprovada está na [ADR-057 e complementos](../DECISION_LOG.md#adr-057--gestão-analítica-e-inteligência-operacional-do-radar). O estado desta preparação está no [checkpoint](../audits/2026-12-07-radar-intelligence-foundation.md).
+**Origem:** consolidação conceitual apresentada pelo proprietário na conversa de 07/12/2026, horário de Brasília, em complemento à explicação do trabalho dos agentes. **Classe:** registro conceitual e de possibilidades preliminares; não constitui plano aprovado ou declaração de infraestrutura integralmente implantada. As decisões vigentes e seus limites estão na [ADR-057 e complementos](../DECISION_LOG.md#adr-057--gestão-analítica-e-inteligência-operacional-do-radar). O estado desta preparação está no [checkpoint](../audits/2026-12-07-radar-intelligence-foundation.md).
 
 ## Propósito
 
@@ -34,7 +34,7 @@ A memória liga essas fontes por identidade, relacionamentos, versões, evidênc
 
 ## Relações financeiras e evolução temporal
 
-O modelo futuro deve admitir **muitos pagamentos para uma despesa e muitos vínculos documentais para cada fato**. Também precisa representar pagamentos que agrupam obrigações, valores alocados, retenções, estornos, devoluções e recomposições. A relação deve ser explicável e percorrível em ambos os sentidos.
+Um eventual modelo mais amplo precisaria admitir **muitos pagamentos para uma despesa e muitos vínculos documentais para cada fato**. Também precisa representar pagamentos que agrupam obrigações, valores alocados, retenções, estornos, devoluções e recomposições. A relação deve ser explicável e percorrível em ambos os sentidos.
 
 Exemplo inteiramente sintético: uma despesa de R$ 1.500,00 está ligada a pagamentos de R$ 1.000,00 e R$ 500,00. Cada pagamento remete ao seu extrato e comprovante; a despesa remete à versão da nota, ao demonstrativo, à pesquisa e à conclusão. Juntar todos os anexos sem respeitar o grão pode multiplicar o valor da despesa. A validação precisa reconciliar relações e montantes, não apenas encontrar texto semelhante.
 
@@ -77,9 +77,9 @@ Esses exemplos não limitam o conjunto de perguntas. O agente deve conseguir rec
 
 **Imediata:** agentes usam as fontes já autorizadas, com cobertura explícita, para consultas, análise documental/financeira, reconstrução histórica, visualização e relatórios. O conhecimento útil e as dependências da conclusão são preservados para outro chat, modelo ou executor. Essa frente já foi exercitada, conforme as rodadas documentadas.
 
-**Permanente:** experiências reais e resultados aceitos orientam funcionalidades futuras, como memória financeira mais ampla, reprocessamento incremental, consultas integradas, sugestões e painéis. Planejar cada capacidade, medir utilidade e preservar autoridades/permissões antes da implementação. Um chat integrado ao site é uma possibilidade futura, não requisito para começar a produzir inteligência.
+**Permanente:** memória financeira mais ampla, reprocessamento incremental, consultas integradas, sugestões, painéis e chat no site são possibilidades futuras. O proprietário não aprovou um plano nem uma fila para essas possibilidades nesta conversa; sua eventual avaliação depende de um pedido próprio. A manutenção e a preparação desta entrega devem ser encerradas. As consultas já exercitadas pelos agentes continuam disponíveis sob demanda, nas condições das fontes e autorizações existentes.
 
-O [roteiro técnico](README.md#plano-de-evolução-fundamentado-no-trabalho-existente) distingue a preparação executada nesta entrega das etapas futuras. A seleção de tecnologias depende do trabalho demonstrado. Python, DuckDB, PostgreSQL, processamento de PDF/Excel, formatos analíticos, Graph, MCPs e ferramentas de visualização são recursos possíveis; não uma lista de instalações automáticas no site.
+O [guia da preparação](README.md#possibilidades-futuras-sem-plano-aprovado) distingue a entrega executada das possibilidades preliminares. A seleção de tecnologias depende do trabalho demonstrado. Python, DuckDB, PostgreSQL, processamento de PDF/Excel, formatos analíticos, Graph, MCPs e ferramentas de visualização são recursos possíveis; não uma lista de instalações automáticas no site.
 
 ## Critérios permanentes de qualidade
 

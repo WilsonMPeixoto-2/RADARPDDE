@@ -1,0 +1,981 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-08T02:09:02.664449+00:00",
+  "repository": "WilsonMPeixoto-2/RADARPDDE",
+  "commit_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+  "event": "pull_request",
+  "pull_request": {
+    "number": 595,
+    "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/595",
+    "current_head_at_observation": "c4619b696770278397e5c31eaddfb1611b8f89c4",
+    "superseded_by": "c4619b696770278397e5c31eaddfb1611b8f89c4"
+  },
+  "scope": "Final metadata snapshot of superseded candidate; no logs or credentials included",
+  "actions": {
+    "total": 30,
+    "completed": 30,
+    "all_success": false,
+    "conclusions": {
+      "success": 28,
+      "failure": 1,
+      "cancelled": 1
+    },
+    "runs": [
+      {
+        "id": 47966457462,
+        "name": "Integridade contínua dos dados de Production",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457462",
+        "run_number": 475
+      },
+      {
+        "id": 47966457622,
+        "name": "Supabase readiness",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457622",
+        "run_number": 4162
+      },
+      {
+        "id": 47966457485,
+        "name": "Regressão visual desktop",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457485",
+        "run_number": 775
+      },
+      {
+        "id": 47966457567,
+        "name": "CodeQL",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457567",
+        "run_number": 2874
+      },
+      {
+        "id": 47966457438,
+        "name": "Hardening específico de sincronização operacional",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457438",
+        "run_number": 431
+      },
+      {
+        "id": 47966457468,
+        "name": "Homologação integral pré-production",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457468",
+        "run_number": 2879
+      },
+      {
+        "id": 47966457451,
+        "name": "Saúde das dependências",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457451",
+        "run_number": 2114
+      },
+      {
+        "id": 47966457562,
+        "name": "Dependency Review",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457562",
+        "run_number": 227
+      },
+      {
+        "id": 47966457488,
+        "name": "Validar snapshot canônico do RADAR",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457488",
+        "run_number": 1438
+      },
+      {
+        "id": 47966457528,
+        "name": "Compatibilidade controlada Ubuntu 24.04 x 26.04",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457528",
+        "run_number": 305
+      },
+      {
+        "id": 47966457447,
+        "name": "Smoke autenticado real em Production",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457447",
+        "run_number": 586
+      },
+      {
+        "id": 47966457555,
+        "name": "Reprodutibilidade do bundle Ajv",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457555",
+        "run_number": 738
+      },
+      {
+        "id": 47966457448,
+        "name": "Lighthouse CI",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457448",
+        "run_number": 3019
+      },
+      {
+        "id": 47966457636,
+        "name": "Export remediation source",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457636",
+        "run_number": 167
+      },
+      {
+        "id": 47966457686,
+        "name": "Homologação do Excel SME",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457686",
+        "run_number": 1065
+      },
+      {
+        "id": 47966457670,
+        "name": "Monitoramento contínuo de Production",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457670",
+        "run_number": 2305
+      },
+      {
+        "id": 47966457473,
+        "name": "Estabilidade de posição do Prontuário",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457473",
+        "run_number": 666
+      },
+      {
+        "id": 47966457699,
+        "name": "Validar RADAR PDDE",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457699",
+        "run_number": 5396
+      },
+      {
+        "id": 47966457516,
+        "name": "Supabase CLI v3 — verificação remota descartável",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457516",
+        "run_number": 245
+      },
+      {
+        "id": 47966457866,
+        "name": "Preflight da Gestão de Equipe em produção",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457866",
+        "run_number": 156
+      },
+      {
+        "id": 47966457578,
+        "name": "Regressões específicas do help desk",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457578",
+        "run_number": 437
+      },
+      {
+        "id": 47966457870,
+        "name": "Nomenclatura Painel",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457870",
+        "run_number": 172
+      },
+      {
+        "id": 47966457470,
+        "name": "Backup e restauração descartáveis",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457470",
+        "run_number": 1614
+      },
+      {
+        "id": 47966457855,
+        "name": "Retificação auditável direcionada",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457855",
+        "run_number": 968
+      },
+      {
+        "id": 47966457481,
+        "name": "Identificação de Despesa a identificar",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457481",
+        "run_number": 473
+      },
+      {
+        "id": 47966457469,
+        "name": "Confiabilidade funcional com Supabase real",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457469",
+        "run_number": 1726
+      },
+      {
+        "id": 47966457424,
+        "name": "Ciclos funcionais reais com Supabase",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457424",
+        "run_number": 1703
+      },
+      {
+        "id": 47966457560,
+        "name": "Gate remoto de perfis e viewports",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457560",
+        "run_number": 2642
+      },
+      {
+        "id": 47966457831,
+        "name": "Uso real operacional com volume semelhante a Production",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457831",
+        "run_number": 482
+      },
+      {
+        "id": 47966457824,
+        "name": "Testes E2E Playwright",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457824",
+        "run_number": 4066
+      }
+    ]
+  },
+  "check_runs": {
+    "total": 58,
+    "returned": 58,
+    "checks": [
+      {
+        "id": 147147589220,
+        "name": "Comparação de custo e invariantes",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457831/job/147147589220",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T02:08:13Z",
+        "summary": null
+      },
+      {
+        "id": 147147272305,
+        "name": "Gate final pré-production",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457468/job/147147272305",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T02:07:21Z",
+        "summary": null
+      },
+      {
+        "id": 147141849768,
+        "name": "CodeQL",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/runs/147141849768",
+        "app": "github-advanced-security",
+        "completed_at": "2026-12-08T01:55:33Z",
+        "summary": "[View all branch alerts](/WilsonMPeixoto-2/RADARPDDE/security/code-scanning?query=pr%3A595+tool%3ACodeQL+is%3Aopen)."
+      },
+      {
+        "id": 147141529877,
+        "name": "Contas reais x leitura + CRUD fiscal reversível",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457447/job/147141529877",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:54:45Z",
+        "summary": null
+      },
+      {
+        "id": 147141529861,
+        "name": "Credenciais de Production pendentes",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457447/job/147141529861",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:54:45Z",
+        "summary": null
+      },
+      {
+        "id": 147141495384,
+        "name": "Auditar invariantes agregadas em Production",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457462/job/147141495384",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:54:40Z",
+        "summary": null
+      },
+      {
+        "id": 147141421630,
+        "name": "Vercel Preview Comments",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/runs/147141421630",
+        "app": "vercel",
+        "completed_at": "2026-12-08T01:54:31Z",
+        "summary": "💬 0 unresolved, 0 resolved."
+      },
+      {
+        "id": 147141401691,
+        "name": "Auth, perfis, RLS e persistência no Preview",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457699/job/147141401691",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:54:28Z",
+        "summary": null
+      },
+      {
+        "id": 147141399825,
+        "name": "Contrato de nomenclatura",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457870/job/147141399825",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:56:55Z",
+        "summary": null
+      },
+      {
+        "id": 147141399637,
+        "name": "Seis sessões reais (candidate)",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457831/job/147141399637",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T02:06:09Z",
+        "summary": null
+      },
+      {
+        "id": 147141399630,
+        "name": "Contratos exatos do hardening",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457438/job/147141399630",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:56:47Z",
+        "summary": null
+      },
+      {
+        "id": 147141399612,
+        "name": "OPTIONS autorizado e origem indevida bloqueada",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457866/job/147141399612",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:56:34Z",
+        "summary": null
+      },
+      {
+        "id": 147141399476,
+        "name": "Menu e Guia exibem Painel",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457870/job/147141399476",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:57:29Z",
+        "summary": null
+      },
+      {
+        "id": 147141399314,
+        "name": "Duas sessões, Realtime real e degradação visível",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457438/job/147141399314",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:59:32Z",
+        "summary": null
+      },
+      {
+        "id": 147141399164,
+        "name": "Seis sessões reais (baseline)",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457831/job/147141399164",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T02:07:57Z",
+        "summary": null
+      },
+      {
+        "id": 147141399111,
+        "name": "Sintaxe, auditoria e testes de domínio",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457699/job/147141399111",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:55:55Z",
+        "summary": null
+      },
+      {
+        "id": 147141398972,
+        "name": "CodeQL — javascript-typescript",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457567/job/147141398972",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:58:14Z",
+        "summary": null
+      },
+      {
+        "id": 147141398914,
+        "name": "Desktop homologado",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457824/job/147141398914",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T02:08:20Z",
+        "summary": null
+      },
+      {
+        "id": 147141398852,
+        "name": "targeted-retification",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457855/job/147141398852",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:57:00Z",
+        "summary": null
+      },
+      {
+        "id": 147141398797,
+        "name": "supabase-local",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457622/job/147141398797",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T02:03:24Z",
+        "summary": null
+      },
+      {
+        "id": 147141398652,
+        "name": "Site, assets, bloqueio anônimo e Edge Functions",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457670/job/147141398652",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:55:34Z",
+        "summary": null
+      },
+      {
+        "id": 147141398637,
+        "name": "export-source",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457636/job/147141398637",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:56:19Z",
+        "summary": null
+      },
+      {
+        "id": 147141398602,
+        "name": "CodeQL — actions",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457567/job/147141398602",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:55:37Z",
+        "summary": null
+      },
+      {
+        "id": 147141398593,
+        "name": "migration-smoke",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457622/job/147141398593",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:57:04Z",
+        "summary": null
+      },
+      {
+        "id": 147141398546,
+        "name": "Histórico, guia e fluxos essenciais",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457485/job/147141398546",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:58:39Z",
+        "summary": null
+      },
+      {
+        "id": 147141398517,
+        "name": "readiness",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457622/job/147141398517",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:57:40Z",
+        "summary": null
+      },
+      {
+        "id": 147141398364,
+        "name": "Criar editar converter excluir avaliar e reanalisar",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457424/job/147141398364",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T02:01:00Z",
+        "summary": null
+      },
+      {
+        "id": 147141398243,
+        "name": "gerar-e-validar",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457686/job/147141398243",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:55:26Z",
+        "summary": null
+      },
+      {
+        "id": 147141398047,
+        "name": "Dependências introduzidas pelo PR",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457562/job/147141398047",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:55:20Z",
+        "summary": null
+      },
+      {
+        "id": 147141398046,
+        "name": "Backup e restauração descartáveis",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "failure",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457468/job/147141398046",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:56:42Z",
+        "summary": null
+      },
+      {
+        "id": 147141397958,
+        "name": "RPC real da observação patrimonial",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457578/job/147141397958",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:56:52Z",
+        "summary": null
+      },
+      {
+        "id": 147141397921,
+        "name": "Autoria real do Histórico de Contatos",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457578/job/147141397921",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:57:13Z",
+        "summary": null
+      },
+      {
+        "id": 147141397843,
+        "name": "Supabase local, Auth, RLS e pgTAP",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457468/job/147141397843",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:59:20Z",
+        "summary": null
+      },
+      {
+        "id": 147141397837,
+        "name": "Lighthouse CI desktop",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457468/job/147141397837",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:56:28Z",
+        "summary": null
+      },
+      {
+        "id": 147141397827,
+        "name": "Dependências e segurança",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457468/job/147141397827",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:54:55Z",
+        "summary": null
+      },
+      {
+        "id": 147141397810,
+        "name": "Excel SME, OOXML e rota pública local",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457468/job/147141397810",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:54:49Z",
+        "summary": null
+      },
+      {
+        "id": 147141397806,
+        "name": "Migrations em PostgreSQL limpo",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457468/job/147141397806",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:55:07Z",
+        "summary": null
+      },
+      {
+        "id": 147141397788,
+        "name": "Toolchain e Chromium (ubuntu-26.04)",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457528/job/147141397788",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:55:11Z",
+        "summary": null
+      },
+      {
+        "id": 147141397721,
+        "name": "Perfis × Desktop, Android e iPhone",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457560/job/147141397721",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T02:01:01Z",
+        "summary": null
+      },
+      {
+        "id": 147141397687,
+        "name": "Playwright completo desktop",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457468/job/147141397687",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T02:07:16Z",
+        "summary": null
+      },
+      {
+        "id": 147141397591,
+        "name": "Jornada leiga e identificação por tipo",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457481/job/147141397591",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:57:07Z",
+        "summary": null
+      },
+      {
+        "id": 147141397527,
+        "name": "Observação patrimonial sem mudar status",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457578/job/147141397527",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:56:31Z",
+        "summary": null
+      },
+      {
+        "id": 147141397512,
+        "name": "Bem Permanente pela RPC real",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457481/job/147141397512",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:56:41Z",
+        "summary": null
+      },
+      {
+        "id": 147141397481,
+        "name": "Toolchain e Chromium (ubuntu-24.04)",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457528/job/147141397481",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:55:12Z",
+        "summary": null
+      },
+      {
+        "id": 147141397473,
+        "name": "Jornadas reais sem salto de tela",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457473/job/147141397473",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:55:39Z",
+        "summary": null
+      },
+      {
+        "id": 147141397422,
+        "name": "Prontidão completa",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457468/job/147141397422",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:55:06Z",
+        "summary": null
+      },
+      {
+        "id": 147141397392,
+        "name": "Salvar, recarregar e reler fluxos críticos",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457469/job/147141397392",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:57:43Z",
+        "summary": null
+      },
+      {
+        "id": 147141397302,
+        "name": "Contratos locais da auditoria",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457462/job/147141397302",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:54:40Z",
+        "summary": null
+      },
+      {
+        "id": 147141397188,
+        "name": "Contratos do smoke autenticado",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457447/job/147141397188",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:54:45Z",
+        "summary": null
+      },
+      {
+        "id": 147141397068,
+        "name": "Vulnerabilidades, integridade e inventário",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457451/job/147141397068",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:55:08Z",
+        "summary": null
+      },
+      {
+        "id": 147141397035,
+        "name": "verificar",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457555/job/147141397035",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:54:50Z",
+        "summary": null
+      },
+      {
+        "id": 147141397009,
+        "name": "Contrato de opções identificáveis",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457481/job/147141397009",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:54:52Z",
+        "summary": null
+      },
+      {
+        "id": 147141396971,
+        "name": "Contratos de posição e composição",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457473/job/147141396971",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:54:54Z",
+        "summary": null
+      },
+      {
+        "id": 147141396961,
+        "name": "Baseline desktop",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457448/job/147141396961",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:55:53Z",
+        "summary": null
+      },
+      {
+        "id": 147141396933,
+        "name": "remote-contract",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457516/job/147141396933",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:56:02Z",
+        "summary": null
+      },
+      {
+        "id": 147141396918,
+        "name": "snapshot-canonico",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457488/job/147141396918",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:55:11Z",
+        "summary": null
+      },
+      {
+        "id": 147141396907,
+        "name": "Dump, restauração e equivalência",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457470/job/147141396907",
+        "app": "github-actions",
+        "completed_at": "2026-12-08T01:57:01Z",
+        "summary": null
+      },
+      {
+        "id": 147141364678,
+        "name": "Supabase Preview",
+        "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/runs/147141364678",
+        "app": "supabase",
+        "completed_at": "2026-12-08T01:54:22Z",
+        "summary": "This git branch is not associated with any Supabase Branch. You can open a PR to create a new branch."
+      }
+    ]
+  },
+  "known_primary_failure": {
+    "run_id": 47966457468,
+    "job_id": 147141398046,
+    "step": "Executar backup, restauração e comparação",
+    "message": "failed to bind host port 0.0.0.0:55322/tcp: address already in use",
+    "evidence_file": "radar-close-backup-failure.json",
+    "consequent_gate_job_id": 147147272305
+  },
+  "cancelled_check": {
+    "id": 147141398914,
+    "name": "Desktop homologado",
+    "conclusion": "cancelled",
+    "reviewer_requested_cancellation": false
+  },
+  "external_statuses": [
+    {
+      "context": "Vercel",
+      "state": "success",
+      "target_url": "https://vercel.com/wilson-m-peixotos-projects/radarpdde-fix/FzJq9bsEGCjmmEAJ99GiVo7GxE9a"
+    },
+    {
+      "context": "Vercel Deployments – Wilson M Peixoto's projects",
+      "state": "success",
+      "target_url": "https://vercel.com/wilson-m-peixotos-projects/~/deployments?repo=github%2FWilsonMPeixoto-2%2FRADARPDDE&filterBranch=chore%2Fintelligence-tooling-refresh-20261207&sha=dae1d38dcfea3deb8874513a03a0f4c199fa4014"
+    }
+  ],
+  "candidate_supabase_check": [
+    {
+      "id": 147141364678,
+      "name": "Supabase Preview",
+      "head_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/runs/147141364678",
+      "app": "supabase",
+      "completed_at": "2026-12-08T01:54:22Z",
+      "summary": "This git branch is not associated with any Supabase Branch. You can open a PR to create a new branch."
+    }
+  ],
+  "known_main_supabase_failure": {
+    "id": 147139706453,
+    "name": "Supabase Preview",
+    "head_sha": "f0688f16e17ac508d451b82012dc9631be5aa4f6",
+    "app": "supabase",
+    "status": "completed",
+    "conclusion": "failure",
+    "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/runs/147139706453",
+    "completed_at": "2026-12-08T01:50:43Z",
+    "summary": "```\nRemote migration versions not found in local migrations directory.\n```"
+  },
+  "production": {
+    "url": "https://radarpdde-fix.vercel.app/radar-build-manifest.json",
+    "observed_at": "2026-12-08T02:09:02.664449+00:00",
+    "manifest": {
+      "schemaVersion": 1,
+      "commitSha": "f0688f16e17ac508d451b82012dc9631be5aa4f6",
+      "vercelEnvironment": "production",
+      "runtimeEnvironment": "production",
+      "dataMode": "supabase-production",
+      "supabaseRepositoryEnabled": true,
+      "productionActivationApproved": true,
+      "operationalCorrectionRelease": true,
+      "bonificationCorrectionRelease": true,
+      "contextDeletionRelease": true,
+      "itemHistoryRelease": true,
+      "granularHistoryRelease": true
+    },
+    "matches_candidate_commit": false,
+    "expected_to_match_before_merge": false
+  },
+  "interpretation": "Superseded HEAD is not approved: 28 workflows succeeded, preproduction failed on backup port binding, and standalone E2E was cancelled. Production still serves the previously merged #594 SHA; candidate success must be established on c4619b69."
+}

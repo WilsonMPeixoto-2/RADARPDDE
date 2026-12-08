@@ -1,0 +1,37 @@
+✔ comprovar: reserva origem e restauração preservando portas vazias (8.294201ms)
+✔ comprovar: reserva origem e restauração preservando portas 41000-41002,62000 (4.808235ms)
+✔ backup-restore: reserva origem e restauração preservando portas vazias (4.512467ms)
+✔ backup-restore: reserva origem e restauração preservando portas 41000-41002,62000 (3.957524ms)
+✔ backup e restauração usam duas pilhas Supabase descartáveis e comparam integridade (0.992181ms)
+✔ bloqueadores não exigem recurso pago de proteção contra senhas vazadas (1.771826ms)
+✔ todos os runners Ubuntu do RADAR usam explicitamente 26.04 (5.952762ms)
+✔ compatibilidade Ubuntu 26 é testada isoladamente sem operações remotas (0.312392ms)
+✔ mantém o renderer institucional interno e fixa ExcelJS somente para o produto SME (9.240244ms)
+✔ mantém scripts de segurança, dependências e desempenho como gates úteis (0.474253ms)
+✔ alinha a Edge Function à versão estável fixada do Supabase JS (1.307599ms)
+✔ configura Knip para analisar o projeto híbrido sem falsos positivos de runtime (1.916109ms)
+✔ Lighthouse desktop mede métricas, oportunidades e bloqueia regressões graves (1.229653ms)
+✔ CI homologado permanece restrito ao desktop (0.325843ms)
+✔ Fase C3 usa um único servidor Node canônico e remove http-server da árvore ativa (0.91077ms)
+✔ não mantém workflows temporários de diagnóstico (0.195029ms)
+✔ Vercel limita deploy automático à main e preserva filtro do Dependabot (0.315507ms)
+✔ Dependabot não reabre versões do Supabase CLI já rejeitadas por RLS (0.507242ms)
+✔ Supabase readiness e pré-production toleram apenas falha transitória conhecida do registry (0.529524ms)
+✔ tooling A/B fixa ambiente, qualidade CSS, revisão de dependências e regressão visual (359.412731ms)
+✔ checker de workflows exige SHA imutável para Actions externas (0.249479ms)
+✔ relatórios temporários do Knip profundo são ignorados sem esconder evidências versionadas (0.239424ms)
+✔ inventário das dependências modernas acompanha o manifesto e mantém decisões rastreáveis (1.067872ms)
+✔ aceita scripts, testes, globs, configuração Playwright e ação local existentes (7.122035ms)
+✔ bloqueia arquivo de teste inexistente chamado por node --test (1.742192ms)
+✔ bloqueia npm script inexistente (1.321068ms)
+✔ ignora heredoc, expressões dinâmicas e artefatos gerados em runtime (1.328569ms)
+✔ bloqueia caminhos YAML locais inexistentes ou action sem metadata (1.429028ms)
+✔ bloqueia action externa sem SHA imutável (1.01872ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 504.203008

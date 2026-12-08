@@ -1,0 +1,67 @@
+{
+  "checked_at": "2026-12-08T01:47:52.886339+00:00",
+  "results": [
+    {
+      "url": "https://registry.npmjs.org/msw",
+      "latest": "3.0.10",
+      "published_3_0_9": "2026-12-05T01:22:43.749Z",
+      "published_3_0_10": "2026-12-08T01:17:23.343Z",
+      "metadata": {
+        "version": "3.0.10",
+        "engines": {
+          "node": ">=22.12.0"
+        },
+        "dependencies": {
+          "yargs": "^18.2.0",
+          "cookie": "^2.0.2",
+          "rettime": "^0.11.13",
+          "@msw/url": "^0.1.3",
+          "type-fest": "^5.5.0",
+          "outvariant": "^1.4.3",
+          "until-async": "^3.0.3",
+          "tough-cookie": "^6.1.0",
+          "is-node-process": "^1.2.0",
+          "headers-polyfill": "^5.0.1",
+          "@inquirer/confirm": "^6.4.1",
+          "@mswjs/interceptors": "^0.45.15"
+        },
+        "peerDependencies": {
+          "vite": ">=6",
+          "graphql": ">=16",
+          "typescript": ">=5.9.x"
+        },
+        "dist": {
+          "shasum": "1991981f0b768d18f2dc8d9a6e00336879db91f4",
+          "tarball": "https://registry.npmjs.org/msw/-/msw-3.0.10.tgz",
+          "fileCount": 258,
+          "integrity": "sha512-g9n4FWOLqISC49sEYkqbeTEB+q8DTk4f7FPTyxryuyIgKtR3vDz/ZyEidB+MD8915LTxgsnbbQAXIajkN2iB3A==",
+          "signatures": [
+            {
+              "sig": "MEYCIQD69L/rDb1jJ7qqmHs2maY1qxloSwB295tEX9HDw75++wIhAPlTh+//73t/S9C2DflMSoDI7EQ4DqQdbTZwrp7aR0JW",
+              "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+            },
+            {
+              "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+              "sig": "MEQCIDSz/9AD4tieOHMXJL4g+r3q1mWJZ/F5x0RFlv/D3UD4AiARIvh4L7IsPHTP9XlP2rR+PFg6MPAbYGO8S9Yb37DBBw=="
+            }
+          ],
+          "attestations": {
+            "url": "https://registry.npmjs.org/-/npm/v1/attestations/msw@3.0.10",
+            "provenance": {
+              "predicateType": "https://slsa.dev/provenance/v1"
+            }
+          },
+          "unpackedSize": 3457127
+        }
+      }
+    },
+    {
+      "url": "https://api.github.com/repos/mswjs/msw/releases/tags/v3.0.10",
+      "tag_name": "v3.0.10",
+      "published_at": "2026-12-08T01:13:21Z",
+      "prerelease": false,
+      "html_url": "https://github.com/mswjs/msw/releases/tag/v3.0.10",
+      "body": "## v3.0.10 (2026-12-08)\n\n### Bug Fixes\n\n- **worker:** improve navigation and `_blank` links handling (#2847) (85be60753488365450920b0e780e707b6e3a6734) @kettanaito"
+    }
+  ]
+}

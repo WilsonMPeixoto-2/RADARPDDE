@@ -1,0 +1,775 @@
+{
+  "observed_at": "2026-12-08T01:48:02Z",
+  "repository": "WilsonMPeixoto-2/RADARPDDE",
+  "main": {
+    "name": "main",
+    "sha": "272ffbbd3db302ac608dad960bb6b63b5c8191ab",
+    "protected": false,
+    "protection": {
+      "enabled": false,
+      "required_status_checks": {
+        "enforcement_level": "off",
+        "contexts": [],
+        "checks": []
+      }
+    }
+  },
+  "pull_requests": [
+    {
+      "number": 594,
+      "head_sha": "35d9f66bafa5978c2a1eabdc655ffcaf5cb556ba",
+      "base": "main",
+      "base_sha": "272ffbbd3db302ac608dad960bb6b63b5c8191ab",
+      "draft": true,
+      "mergeable": true,
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/594",
+      "reviews": {
+        "reviews": []
+      },
+      "threads": {
+        "review_threads": []
+      },
+      "workflow_runs": [
+        {
+          "id": 47929403640,
+          "name": "Testes E2E Playwright",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403876,
+          "name": "Uso real operacional com volume semelhante a Production",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403856,
+          "name": "Backup e restauração descartáveis",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403428,
+          "name": "Identificação de Despesa a identificar",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403511,
+          "name": "Nomenclatura Painel",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403430,
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403425,
+          "name": "Estabilidade de posição do Prontuário",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403802,
+          "name": "Regressão visual desktop",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403467,
+          "name": "Hardening específico de sincronização operacional",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403700,
+          "name": "Regressões específicas do help desk",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403398,
+          "name": "Gate remoto de perfis e viewports",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403432,
+          "name": "Compatibilidade controlada Ubuntu 24.04 x 26.04",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403782,
+          "name": "Ciclos funcionais reais com Supabase",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403466,
+          "name": "Preflight da Gestão de Equipe em produção",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403393,
+          "name": "Validar RADAR PDDE",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403474,
+          "name": "Validar snapshot canônico do RADAR",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403469,
+          "name": "Reprodutibilidade do bundle Ajv",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403503,
+          "name": "Homologação do Excel SME",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403508,
+          "name": "Saúde das dependências",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403391,
+          "name": "Monitoramento contínuo de Production",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403453,
+          "name": "Dependency Review",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403524,
+          "name": "Lighthouse CI",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403868,
+          "name": "Retificação auditável direcionada",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403424,
+          "name": "Smoke autenticado real em Production",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403435,
+          "name": "Supabase CLI v3 — verificação remota descartável",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403535,
+          "name": "Integridade contínua dos dados de Production",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403742,
+          "name": "Export remediation source",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403591,
+          "name": "Supabase readiness",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403482,
+          "name": "Confiabilidade funcional com Supabase real",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47929403351,
+          "name": "Homologação integral pré-production",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "checks": {
+        "pr": 594,
+        "total": 58,
+        "count": 58,
+        "conclusions": {
+          "success": 53,
+          "skipped": 5
+        },
+        "non_success": [
+          {
+            "id": 147014812027,
+            "name": "Auditar invariantes agregadas em Production",
+            "status": "completed",
+            "conclusion": "skipped",
+            "summary": null,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47929403535/job/147014812027"
+          },
+          {
+            "id": 147014366238,
+            "name": "Contas reais x leitura + CRUD fiscal reversível",
+            "status": "completed",
+            "conclusion": "skipped",
+            "summary": null,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47929403424/job/147014366238"
+          },
+          {
+            "id": 147014365854,
+            "name": "Credenciais de Production pendentes",
+            "status": "completed",
+            "conclusion": "skipped",
+            "summary": null,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47929403424/job/147014365854"
+          },
+          {
+            "id": 147013488321,
+            "name": "Supabase Preview",
+            "status": "completed",
+            "conclusion": "skipped",
+            "summary": "Creating a new preview branch per PR is disabled. You can re-enable it in Project Integrations Settings.",
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/runs/147013488321"
+          },
+          {
+            "id": 147013440411,
+            "name": "Auth, perfis, RLS e persistência no Preview",
+            "status": "completed",
+            "conclusion": "skipped",
+            "summary": null,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47929403393/job/147013440411"
+          }
+        ],
+        "gates": [
+          {
+            "id": 147023429636,
+            "name": "Gate final pré-production",
+            "conclusion": "success",
+            "annotations": 0,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47929403351/job/147023429636",
+            "completed_at": "2026-12-07T22:16:29Z"
+          },
+          {
+            "id": 147022121993,
+            "name": "Comparação de custo e invariantes",
+            "conclusion": "success",
+            "annotations": 0,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47929403876/job/147022121993",
+            "completed_at": "2026-12-07T22:14:35Z"
+          },
+          {
+            "id": 147014812027,
+            "name": "Auditar invariantes agregadas em Production",
+            "conclusion": "skipped",
+            "annotations": 0,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47929403535/job/147014812027",
+            "completed_at": "2026-12-07T22:03:20Z"
+          },
+          {
+            "id": 147013440432,
+            "name": "Seis sessões reais (candidate)",
+            "conclusion": "success",
+            "annotations": 0,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47929403876/job/147013440432",
+            "completed_at": "2026-12-07T22:12:06Z"
+          },
+          {
+            "id": 147013439961,
+            "name": "Seis sessões reais (baseline)",
+            "conclusion": "success",
+            "annotations": 0,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47929403876/job/147013439961",
+            "completed_at": "2026-12-07T22:14:23Z"
+          },
+          {
+            "id": 147013439322,
+            "name": "Contratos locais da auditoria",
+            "conclusion": "success",
+            "annotations": 0,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47929403535/job/147013439322",
+            "completed_at": "2026-12-07T22:03:19Z"
+          },
+          {
+            "id": 147013438455,
+            "name": "Dependências introduzidas pelo PR",
+            "conclusion": "success",
+            "annotations": 0,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47929403453/job/147013438455",
+            "completed_at": "2026-12-07T22:01:40Z"
+          },
+          {
+            "id": 147013438398,
+            "name": "Baseline desktop",
+            "conclusion": "success",
+            "annotations": 0,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47929403524/job/147013438398",
+            "completed_at": "2026-12-07T22:02:45Z"
+          },
+          {
+            "id": 147013438263,
+            "name": "Sintaxe, auditoria e testes de domínio",
+            "conclusion": "success",
+            "annotations": 0,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47929403393/job/147013438263",
+            "completed_at": "2026-12-07T22:01:59Z"
+          },
+          {
+            "id": 147013436924,
+            "name": "Dependências e segurança",
+            "conclusion": "success",
+            "annotations": 10,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47929403351/job/147013436924",
+            "completed_at": "2026-12-07T22:01:55Z"
+          }
+        ]
+      },
+      "external_statuses": [
+        {
+          "context": "Vercel",
+          "state": "success",
+          "target_url": "https://vercel.com/wilson-m-peixotos-projects/radarpdde-fix/i5PtxnmYQ6MnYyWNHzPvGZ9kwUe5"
+        },
+        {
+          "context": "Vercel Deployments – Wilson M Peixoto's projects",
+          "state": "success",
+          "target_url": "https://vercel.com/wilson-m-peixotos-projects/~/deployments?repo=github%2FWilsonMPeixoto-2%2FRADARPDDE&filterBranch=chore%2Fsetup-node-7-2-0-reconciled-20261207&sha=35d9f66bafa5978c2a1eabdc655ffcaf5cb556ba"
+        }
+      ]
+    },
+    {
+      "number": 595,
+      "head_sha": "c146b80776657c767a59be7258b0da574e5805a7",
+      "base": "main",
+      "base_sha": "272ffbbd3db302ac608dad960bb6b63b5c8191ab",
+      "draft": true,
+      "mergeable": true,
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/595",
+      "reviews": {
+        "reviews": []
+      },
+      "threads": {
+        "review_threads": []
+      },
+      "workflow_runs": [
+        {
+          "id": 47937249251,
+          "name": "Export remediation source",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249135,
+          "name": "Monitoramento contínuo de Production",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249209,
+          "name": "Reprodutibilidade do bundle Ajv",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249193,
+          "name": "Dependency Review",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249096,
+          "name": "Preflight da Gestão de Equipe em produção",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249487,
+          "name": "Saúde das dependências",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249176,
+          "name": "Smoke autenticado real em Production",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249337,
+          "name": "Validar snapshot canônico do RADAR",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249205,
+          "name": "Nomenclatura Painel",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249163,
+          "name": "Compatibilidade controlada Ubuntu 24.04 x 26.04",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249328,
+          "name": "Regressões específicas do help desk",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249295,
+          "name": "Identificação de Despesa a identificar",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249150,
+          "name": "Supabase CLI v3 — verificação remota descartável",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249177,
+          "name": "Backup e restauração descartáveis",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249161,
+          "name": "Integridade contínua dos dados de Production",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249731,
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249146,
+          "name": "Estabilidade de posição do Prontuário",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249384,
+          "name": "Lighthouse CI",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249427,
+          "name": "Homologação do Excel SME",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249292,
+          "name": "Validar RADAR PDDE",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249301,
+          "name": "Retificação auditável direcionada",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249491,
+          "name": "Supabase readiness",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249174,
+          "name": "Testes E2E Playwright",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249707,
+          "name": "Regressão visual desktop",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249401,
+          "name": "Confiabilidade funcional com Supabase real",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249211,
+          "name": "Hardening específico de sincronização operacional",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249183,
+          "name": "Gate remoto de perfis e viewports",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249137,
+          "name": "Ciclos funcionais reais com Supabase",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249470,
+          "name": "Homologação integral pré-production",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47937249248,
+          "name": "Uso real operacional com volume semelhante a Production",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "checks": {
+        "pr": 595,
+        "total": 58,
+        "count": 58,
+        "conclusions": {
+          "success": 53,
+          "skipped": 5
+        },
+        "non_success": [
+          {
+            "id": 147042113575,
+            "name": "Auditar invariantes agregadas em Production",
+            "status": "completed",
+            "conclusion": "skipped",
+            "summary": null,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47937249161/job/147042113575"
+          },
+          {
+            "id": 147041912003,
+            "name": "Contas reais x leitura + CRUD fiscal reversível",
+            "status": "completed",
+            "conclusion": "skipped",
+            "summary": null,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47937249176/job/147041912003"
+          },
+          {
+            "id": 147041911470,
+            "name": "Credenciais de Production pendentes",
+            "status": "completed",
+            "conclusion": "skipped",
+            "summary": null,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47937249176/job/147041911470"
+          },
+          {
+            "id": 147041078182,
+            "name": "Auth, perfis, RLS e persistência no Preview",
+            "status": "completed",
+            "conclusion": "skipped",
+            "summary": null,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47937249292/job/147041078182"
+          },
+          {
+            "id": 147041026285,
+            "name": "Supabase Preview",
+            "status": "completed",
+            "conclusion": "skipped",
+            "summary": "This git branch is not associated with any Supabase Branch. You can open a PR to create a new branch.",
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/runs/147041026285"
+          }
+        ],
+        "gates": [
+          {
+            "id": 147053693607,
+            "name": "Comparação de custo e invariantes",
+            "conclusion": "success",
+            "annotations": 0,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47937249248/job/147053693607",
+            "completed_at": "2026-12-07T23:05:55Z"
+          },
+          {
+            "id": 147051442843,
+            "name": "Gate final pré-production",
+            "conclusion": "success",
+            "annotations": 0,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47937249470/job/147051442843",
+            "completed_at": "2026-12-07T23:01:54Z"
+          },
+          {
+            "id": 147042743265,
+            "name": "Seis sessões reais (candidate)",
+            "conclusion": "success",
+            "annotations": 0,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47937249248/job/147042743265",
+            "completed_at": "2026-12-07T22:55:35Z"
+          },
+          {
+            "id": 147042742649,
+            "name": "Seis sessões reais (baseline)",
+            "conclusion": "success",
+            "annotations": 0,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47937249248/job/147042742649",
+            "completed_at": "2026-12-07T23:05:36Z"
+          },
+          {
+            "id": 147042113575,
+            "name": "Auditar invariantes agregadas em Production",
+            "conclusion": "skipped",
+            "annotations": 0,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47937249161/job/147042113575",
+            "completed_at": "2026-12-07T22:46:14Z"
+          },
+          {
+            "id": 147041301211,
+            "name": "Dependências e segurança",
+            "conclusion": "success",
+            "annotations": 10,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47937249470/job/147041301211",
+            "completed_at": "2026-12-07T22:46:25Z"
+          },
+          {
+            "id": 147041085820,
+            "name": "Contratos locais da auditoria",
+            "conclusion": "success",
+            "annotations": 0,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47937249161/job/147041085820",
+            "completed_at": "2026-12-07T22:46:14Z"
+          },
+          {
+            "id": 147041075646,
+            "name": "Sintaxe, auditoria e testes de domínio",
+            "conclusion": "success",
+            "annotations": 0,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47937249292/job/147041075646",
+            "completed_at": "2026-12-07T22:47:03Z"
+          },
+          {
+            "id": 147041074407,
+            "name": "Baseline desktop",
+            "conclusion": "success",
+            "annotations": 0,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47937249384/job/147041074407",
+            "completed_at": "2026-12-07T22:46:17Z"
+          },
+          {
+            "id": 147041073764,
+            "name": "Dependências introduzidas pelo PR",
+            "conclusion": "success",
+            "annotations": 0,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47937249193/job/147041073764",
+            "completed_at": "2026-12-07T22:44:48Z"
+          }
+        ]
+      },
+      "external_statuses": [
+        {
+          "context": "Vercel",
+          "state": "success",
+          "target_url": "https://vercel.com/wilson-m-peixotos-projects/radarpdde-fix/q6LyQMpvgAHLtFeLoqBRFJCMDtUR"
+        },
+        {
+          "context": "Vercel Deployments – Wilson M Peixoto's projects",
+          "state": "success",
+          "target_url": "https://vercel.com/wilson-m-peixotos-projects/~/deployments?repo=github%2FWilsonMPeixoto-2%2FRADARPDDE&filterBranch=chore%2Fintelligence-tooling-refresh-20261207&sha=c146b80776657c767a59be7258b0da574e5805a7"
+        }
+      ]
+    },
+    {
+      "number": 596,
+      "head_sha": "38c2906a51e5ba42632c7d70d34b1af54aee1e5f",
+      "base": "chore/intelligence-tooling-refresh-20261207",
+      "base_sha": "c146b80776657c767a59be7258b0da574e5805a7",
+      "draft": true,
+      "mergeable": true,
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/596",
+      "reviews": {
+        "reviews": []
+      },
+      "threads": {
+        "review_threads": []
+      },
+      "workflow_runs": [
+        {
+          "id": 47958158400,
+          "name": "Validar RADAR PDDE",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "checks": {
+        "pr": 596,
+        "total": 4,
+        "count": 4,
+        "conclusions": {
+          "skipped": 2,
+          "success": 2
+        },
+        "non_success": [
+          {
+            "id": 147113322701,
+            "name": "Supabase Preview",
+            "status": "completed",
+            "conclusion": "skipped",
+            "summary": "Creating a new preview branch per PR is disabled. You can re-enable it in Project Integrations Settings.",
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/runs/147113322701"
+          },
+          {
+            "id": 147113318838,
+            "name": "Auth, perfis, RLS e persistência no Preview",
+            "status": "completed",
+            "conclusion": "skipped",
+            "summary": null,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47958158400/job/147113318838"
+          }
+        ],
+        "gates": [
+          {
+            "id": 147113315901,
+            "name": "Sintaxe, auditoria e testes de domínio",
+            "conclusion": "success",
+            "annotations": 0,
+            "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47958158400/job/147113315901",
+            "completed_at": "2026-12-08T00:58:56Z"
+          }
+        ]
+      },
+      "external_statuses": [
+        {
+          "context": "Vercel",
+          "state": "success",
+          "target_url": "https://vercel.com/wilson-m-peixotos-projects/radarpdde-fix/2m3isTqkbU4rMQTTBYiKStfFPVpE"
+        },
+        {
+          "context": "Vercel Deployments – Wilson M Peixoto's projects",
+          "state": "success",
+          "target_url": "https://vercel.com/wilson-m-peixotos-projects/~/deployments?repo=github%2FWilsonMPeixoto-2%2FRADARPDDE&filterBranch=chore%2Fradar-intelligence-agent-foundation-20261207&sha=38c2906a51e5ba42632c7d70d34b1af54aee1e5f"
+        }
+      ]
+    }
+  ]
+}

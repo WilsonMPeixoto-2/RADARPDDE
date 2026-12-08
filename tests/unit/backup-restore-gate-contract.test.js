@@ -2,11 +2,64 @@ const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const { spawnSync } = require('node:child_process');
 
 const ROOT = path.resolve(__dirname, '../..');
 
 function read(relativePath) {
   return fs.readFileSync(path.join(ROOT, relativePath), 'utf8');
+}
+
+for (const [workflowPath, jobName] of [
+  ['.github/workflows/backup-restore-disposable.yml', 'comprovar'],
+  ['.github/workflows/preproduction-full-validation.yml', 'backup-restore']
+]) {
+  for (const existing of ['', '41000-41002,62000']) {
+    test(`${jobName}: reserva origem e restauração preservando portas ${existing || 'vazias'}`,
+      { skip: process.platform !== 'linux' }, () => {
+        const workflow = read(workflowPath);
+        const job = workflow.match(new RegExp(`^  ${jobName}:[\\s\\S]*?(?=^  [\\w-]+:|$(?![\\s\\S]))`, 'm'))?.[0];
+        assert.ok(job, `${workflowPath}: job de backup ausente`);
+        const blocks = [...job.matchAll(/^        run: \|\n((?:(?: {10}[^\n]*|)\n)+)/gm)];
+        const reserve = blocks.find(match => match[1].includes('net.ipv4.ip_local_reserved_ports'));
+        assert.ok(reserve, `${workflowPath}: falta reserva anterior ao startup`);
+        assert.ok(reserve.index < job.indexOf('uses: actions/setup-node@'),
+          'reservar antes de downloads e inicialização das pilhas');
+        const shell = reserve[1].split('\n').map(line => line.replace(/^ {10}/, '')).join('\n');
+        const stub = `
+sysctl() {
+  if [[ "$1" == '-n' && "$2" == 'net.ipv4.ip_local_reserved_ports' ]]; then
+    printf '%s\\n' "$RADAR_TEST_RESERVED_PORTS"
+  elif [[ "$1" == '-w' && "$2" == net.ipv4.ip_local_reserved_ports=* ]]; then
+    RADAR_TEST_RESERVED_PORTS="\${2#*=}"
+  else
+    return 91
+  fi
+}
+sudo() { [[ "$1" == 'sysctl' ]] || return 92; "$@"; }
+`;
+        const result = spawnSync('bash', ['-c', `${stub}\n${shell}\nprintf 'RESULT=%s\\n' "$RADAR_TEST_RESERVED_PORTS"`], {
+          encoding: 'utf8', env: { ...process.env, RADAR_TEST_RESERVED_PORTS: existing }
+        });
+        assert.equal(result.status, 0, result.stderr || String(result.error || ''));
+        const setting = result.stdout.match(/^RESULT=(.*)$/m)?.[1];
+        assert.ok(setting);
+        const reserved = new Set();
+        for (const range of setting.split(',')) {
+          assert.match(range, /^\d+(?:-\d+)?$/);
+          const [start, finish = start] = range.split('-').map(Number);
+          for (let port = start; port <= finish; port += 1) reserved.add(port);
+        }
+        for (const port of [54320, 54321, 54322, 55320, 55321, 55322]) {
+          assert.ok(reserved.has(port), `porta local necessária ${port} não foi reservada`);
+        }
+        if (existing) {
+          for (const port of [41000, 41001, 41002, 62000]) {
+            assert.ok(reserved.has(port), `reserva anterior ${port} foi descartada`);
+          }
+        }
+      });
+  }
 }
 
 test('backup e restauração usam duas pilhas Supabase descartáveis e comparam integridade', () => {

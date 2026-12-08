@@ -1,0 +1,70 @@
+{
+  "594_changed_files": [
+    ".github/workflows/ajv-bundle-reproducibility.yml",
+    ".github/workflows/architecture-remediation-branch-ci.yml",
+    ".github/workflows/backup-restore-disposable.yml",
+    ".github/workflows/dependency-health.yml",
+    ".github/workflows/dependency-review.yml",
+    ".github/workflows/excel-sme-homologation.yml",
+    ".github/workflows/excel-sme-production-smoke.yml",
+    ".github/workflows/export-remediation-source.yml",
+    ".github/workflows/functional-reliability-lifecycle.yml",
+    ".github/workflows/functional-reliability-supabase.yml",
+    ".github/workflows/gate-remoto-perfis-viewports.yml",
+    ".github/workflows/helpdesk-regressions-targeted.yml",
+    ".github/workflows/homologacao-deployment-perfis.yml",
+    ".github/workflows/importar-snapshot-canonico-supabase.yml",
+    ".github/workflows/lighthouse-ci.yml",
+    ".github/workflows/operational-real-usage-gate.yml",
+    ".github/workflows/painel-label-targeted.yml",
+    ".github/workflows/playwright-mobile.yml",
+    ".github/workflows/preproduction-full-validation.yml",
+    ".github/workflows/production-authenticated-read.yml",
+    ".github/workflows/production-data-integrity.yml",
+    ".github/workflows/production-system-smoke.yml",
+    ".github/workflows/production-team-account-preflight.yml",
+    ".github/workflows/prontuario-position-stability.yml",
+    ".github/workflows/remove-test-invoice-1234.yml",
+    ".github/workflows/retification-targeted.yml",
+    ".github/workflows/snapshot-canonico-radar.yml",
+    ".github/workflows/supabase-cli-v3-disposable-remote.yml",
+    ".github/workflows/supabase-readiness.yml",
+    ".github/workflows/supabase-remote-post-apply.yml",
+    ".github/workflows/supabase-remote-validation.yml",
+    ".github/workflows/sync-hardening-targeted.yml",
+    ".github/workflows/ubuntu-26-compatibility.yml",
+    ".github/workflows/unidentified-expense-identification-targeted.yml",
+    ".github/workflows/update-inventory-process-0411012.yml",
+    ".github/workflows/validate.yml",
+    ".github/workflows/visual-regression.yml",
+    "docs/CURRENT_STAGE.md",
+    "docs/audits/2026-12-07-supabase-security-priorities.md",
+    "tests/unit/production-data-integrity-workflow.test.js",
+    "tests/unit/production-system-workflow.test.js"
+  ],
+  "594_596_overlap": [
+    "docs/CURRENT_STAGE.md"
+  ],
+  "combined_tree": "b07b7cb3e7d9ab19f6701509d32d5fbb6d12ef0f",
+  "setup_node_count": 55,
+  "setup_node_shas": [
+    "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce"
+  ],
+  "node_version_count": 55,
+  "node_versions": [
+    "24.23.0"
+  ],
+  "stale_catalog_sources": [],
+  "contracts": {
+    "tests/unit/production-system-workflow.test.js": [
+      "assert.match(source, /actions\\/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce/u);"
+    ],
+    "tests/unit/production-data-integrity-workflow.test.js": [
+      "assert.match(workflow, /actions\\/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce/u);"
+    ]
+  },
+  "runtime_files": {
+    ".nvmrc": "24.23.0",
+    ".node-version": "24.23.0"
+  }
+}

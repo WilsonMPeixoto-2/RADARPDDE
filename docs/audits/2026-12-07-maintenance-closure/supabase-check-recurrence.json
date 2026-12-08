@@ -1,0 +1,54 @@
+{
+  "observed_at": "2026-12-08T01:55:33Z",
+  "current": {
+    "id": 147139706453,
+    "name": "Supabase Preview",
+    "head_sha": "f0688f16e17ac508d451b82012dc9631be5aa4f6",
+    "html_url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/runs/147139706453",
+    "details_url": "https://supabase.com/dashboard/project/scnryinorqeucbfkioxo",
+    "conclusion": "failure",
+    "started_at": "2026-12-08T01:50:35Z",
+    "completed_at": "2026-12-08T01:50:43Z",
+    "output": {
+      "title": "Supabase Preview",
+      "summary": "```\nRemote migration versions not found in local migrations directory.\n```",
+      "text": null,
+      "annotations_count": 0,
+      "annotations_url": "https://api.github.com/repos/WilsonMPeixoto-2/RADARPDDE/check-runs/147139706453/annotations"
+    },
+    "check_suite": {
+      "id": 129676081494
+    }
+  },
+  "previous": {
+    "id": 146911930303,
+    "name": "Supabase Preview",
+    "head_sha": "272ffbbd3db302ac608dad960bb6b63b5c8191ab",
+    "html_url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/runs/146911930303",
+    "details_url": "https://supabase.com/dashboard/project/scnryinorqeucbfkioxo",
+    "conclusion": "failure",
+    "started_at": "2026-12-07T19:16:46Z",
+    "completed_at": "2026-12-07T19:16:54Z",
+    "output": {
+      "title": "Supabase Preview",
+      "summary": "```\nRemote migration versions not found in local migrations directory.\n```",
+      "text": null,
+      "annotations_count": 0,
+      "annotations_url": "https://api.github.com/repos/WilsonMPeixoto-2/RADARPDDE/check-runs/146911930303/annotations"
+    },
+    "check_suite": {
+      "id": 129499257563
+    }
+  },
+  "historical_comment": [
+    {
+      "id": 7493428030,
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/593#issuecomment-7493428030",
+      "created_at": "2026-12-07T19:19:24Z",
+      "body": "**Registro de integração e produção — 07/12/2026**\n\n- HEAD homologado `25e44baae06156c47114508896f572f83bb8bf66`: 20/20 workflows pull_request concluídos com sucesso. `Saúde das dependências` run 47878040121/job 146834937071: zero vulnerabilidades, zero aceitações por alcance, assinaturas/proveniência aprovadas, bundle oficial 947702 bytes; `Validar RADAR PDDE` run 47878040180/job 146834937557: aprovado. Preview Auth/RLS opcional foi skipped; Supabase descartável e gate final aprovados.\n- Merge squash `272ffbbd3db302ac608dad960bb6b63b5c8191ab` confirmado em main, árvore idêntica à homologada `1893fb4a29f5c8766e3ed7c2879a75313a6b237a`. Vercel production `dpl_D4dGQ4FsbeZBFR6Jz9J3QUw79ag7` READY, build 1617/1617 unitários, 0 falhas/ignorados. Alias oficial confirmado via HTTP 200 em 19:17:41 UTC, manifesto no SHA exato, supabase-production e cinco flags preservadas. Vercel status success. Consulta breve de erros/fatal do deployment sem grupos retornados; não constitui certificação de estabilidade prolongada.\n- Limitações: revisão Codex indisponível por limite de uso (não aprovada). GitHub ainda não apresentou workflows push para o SHA após consultas diretas; não declarar gates pós-merge aprovados. Supabase Preview check do merge falhou com `Remote migration versions not found in local migrations directory`. Consulta de leitura ao projeto `scnryinorqeucbfkioxo`: ACTIVE_HEALTHY, 72 migrations remotas vs 69 na main, nenhuma local ausente remotamente; faltam localmente `20261203193122_pdde_operational_evidence`, `20261203194118_pdde_evidence_nullable_program` e `20261205013707_pdde_financial_memory`. As duas primeiras estão no PR #587 ainda aberto; terceira não está no HEAD dele. A árvore da atualização não contém alteração em migrations. Não aplicar repair, reset ou modificar DB/merge #587 neste lote. Reconciliação separada é necessária para a integração Preview; não confundir com a publicação Vercel confirmada.\n- Próximo ato: confirmar observabilidade pós-merge quando disponível; tratar divergência de migrations em frente institucional própria, preservando dados e histórico. Avaliar upgrades de tooling separadamente sobre o novo HEAD. Nenhum dado ou schema alterado nesta execução."
+    }
+  ],
+  "current_database_accessed": false,
+  "current_migration_versions_identified_by_api": false,
+  "inference": "Same API error on previous main and post-594 main; no migrations changed by tooling. Historical version list is not a fresh database observation."
+}

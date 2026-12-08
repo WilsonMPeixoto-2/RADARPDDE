@@ -1,0 +1,59 @@
+{
+  "observed_at": "2026-12-08T01:51:37.302365+00:00",
+  "base_pr_head": "c146b80776657c767a59be7258b0da574e5805a7",
+  "merged_main": "f0688f16e17ac508d451b82012dc9631be5aa4f6",
+  "scope": "MSW 3.0.10 and composition with setup-node 7.2.0; synthetic/local checks only",
+  "checks": [
+    {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "v24.23.0\n"
+    },
+    {
+      "command": [
+        "npm",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "11.21.3\n"
+    },
+    {
+      "command": [
+        "npm",
+        "install",
+        "--package-lock-only",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "exit_code": 0,
+      "output": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\nup to date in 432ms\n"
+    },
+    {
+      "command": [
+        "npm",
+        "ci",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "exit_code": 0,
+      "output": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\nnpm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.\n\nadded 385 packages in 5s\n"
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "tests/unit/msw-remote-failures.test.js",
+        "tests/unit/tooling-contract.test.js",
+        "tests/unit/production-data-integrity-workflow.test.js",
+        "tests/unit/production-system-workflow.test.js",
+        "tests/unit/workflow-references.test.js"
+      ],
+      "exit_code": 1,
+      "output": "[MSW] Error: intercepted a request without a matching request handler:\n\n  • GET http://127.0.0.1:45233/unhandled-probe\n\nIf you still wish to intercept this unhandled request, please create a request handler for it.\nRead more: https://mswjs.io/docs/http/intercepting-requests\n✔ requisição sem handler não alcança transporte real disponível (73.070831ms)\n✔ 500 remoto restaura o estado local e não confirma interface falsa (5640.698955ms)\n✔ timeout remoto restaura a mutação otimista (10.585444ms)\n✔ conflito de row_version é tratado como falha e preserva o estado anterior (3.968206ms)\n✔ resposta autoritativa incompleta força reconciliação remota antes de estabilizar o estado (4952.056835ms)\n✔ auditoria executa a cada seis horas e manualmente (0.853193ms)\n✔ pull request executa somente contratos locais sem receber secrets (0.248889ms)\n✔ consulta Production com os secrets administrativos já existentes e permissões mínimas (0.302418ms)\n✔ workflow instala somente a árvore fixada, não persiste credenciais e sempre publica resumo (0.196581ms)\n✔ SQL periódico falha em contrato inválido ou inconsistência sem alterar dados (0.758583ms)\n✔ monitor de Production executa após main, a cada hora e manualmente (1.21621ms)\n✔ monitor usa somente leitura de conteúdo e escrita de incidentes (0.486811ms)\n✔ monitor não instala dependências nem persiste credenciais do checkout (0.280515ms)\n✔ monitor valida sistema inteiro e preflight com ações fixadas por SHA (0.266505ms)\n✔ monitor exige SHA apenas quando o artefato web mudou e evita corrida com deployment automático (0.286514ms)\n✔ monitor gerencia incidentes fora de pull requests sem mascarar o resultado principal (0.324651ms)\n✔ monitor aguarda propagação apenas quando o artefato web mudou e sempre publica resumo (0.244142ms)\n✔ mantém o renderer institucional interno e fixa ExcelJS somente para o produto SME (5.297743ms)\n✔ mantém scripts de segurança, dependências e desempenho como gates úteis (0.435435ms)\n✔ alinha a Edge Function à versão estável fixada do Supabase JS (0.380123ms)\n✔ configura Knip para analisar o projeto híbrido sem falsos positivos de runtime (1.403999ms)\n✔ Lighthouse desktop mede métricas, oportunidades e bloqueia regressões graves (0.646357ms)\n✔ CI homologado permanece restrito ao desktop (0.363468ms)\n✔ Fase C3 usa um único servidor Node canônico e remove http-server da árvore ativa (0.895325ms)\n✔ não mantém workflows temporários de diagnóstico (0.156952ms)\n✔ Vercel limita deploy automático à main e preserva filtro do Dependabot (0.367785ms)\n✔ Dependabot não reabre versões do Supabase CLI já rejeitadas por RLS (0.483967ms)\n✔ Supabase readiness e pré-production toleram apenas falha transitória conhecida do registry (0.660868ms)\n✔ tooling A/B fixa ambiente, qualidade CSS, revisão de dependências e regressão visual (258.188193ms)\n✔ checker de workflows exige SHA imutável para Actions externas (0.170552ms)\n✔ relatórios temporários do Knip profundo são ignorados sem esconder evidências versionadas (0.23665ms)\n✖ inventário das dependências modernas acompanha o manifesto e mantém decisões rastreáveis (1.339963ms)\n✔ aceita scripts, testes, globs, configuração Playwright e ação local existentes (7.066872ms)\n✔ bloqueia arquivo de teste inexistente chamado por node --test (1.944459ms)\n✔ bloqueia npm script inexistente (0.904248ms)\n✔ ignora heredoc, expressões dinâmicas e artefatos gerados em runtime (2.732044ms)\n✔ bloqueia caminhos YAML locais inexistentes ou action sem metadata (1.424168ms)\n✔ bloqueia action externa sem SHA imutável (1.145977ms)\nℹ tests 38\nℹ suites 0\nℹ pass 37\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 26868.602176\n\n✖ failing tests:\n\ntest at tests/unit/tooling-contract.test.js:324:1\n✖ inventário das dependências modernas acompanha o manifesto e mantém decisões rastreáveis (1.339963ms)\n  AssertionError [ERR_ASSERTION]: versão sem correspondência: msw\n  \n  '3.0.9' !== '3.0.10'\n  \n      at TestContext.<anonymous> (/tmp/radar-maintenance-close/tests/unit/tooling-contract.test.js:341:16)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)\n      at Test.postRun (node:internal/test_runner/test:1572:19)\n      at Test.run (node:internal/test_runner/test:1497:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: '3.0.9',\n    expected: '3.0.10',\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    }
+  ]
+}
