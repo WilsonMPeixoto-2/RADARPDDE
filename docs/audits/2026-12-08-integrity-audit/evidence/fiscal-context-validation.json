@@ -1,0 +1,227 @@
+{
+  "scope": "Second investigation: proven verification/asset context defects; synthetic local database only",
+  "previousCandidateCommit": "e83a56dc5972bf07f8ea989ecd0c208706932a53",
+  "initialContextRedTestCommit": "963ffdd83b16c62c0fdc206291906588f03934e1",
+  "initialContextRed": {
+    "assertions": 19,
+    "passed": 3,
+    "failed": 16
+  },
+  "finalCodeCommit": "28c876742a5971a25ae684a252b00ef79bd474fc",
+  "finalFileSha256": {
+    "supabase/migrations/20261208030446_permanent_invoice_rpc_link_integrity.sql": "3357b2702c1a66467d90a94b318d38048589e4ac119c835ef151d3531f3d003d",
+    "supabase/tests/database/invoice-context-boundary.test.sql": "c62dce173b193a3ba8eb8f269ecd5d14a412ed0fcf417cd8724946aa6d2fce3e",
+    "supabase/tests/database/permanent-invoice-link-boundary.test.sql": "9d8fc4fc3ebd9905953ce90bdeeeeaf78fd03cd264d5ff1a42bfd3abf590119f",
+    "docs/audits/2026-12-08-integrity-audit/evidence/permanent-link-concurrency-proof.py": "d243b97455e8e6929f59acc88a4cdda107dc008867b40f7f2f1128e344b34e44"
+  },
+  "finalContextTestAgainstPreviousAuthority": {
+    "sql_passed": 3,
+    "sql_failed": 19,
+    "concurrency_exit": 1,
+    "concurrency_evidence": [
+      {
+        "scenario": "two real sessions, same absent invoice, controlled INSERT barrier",
+        "valid_committed": true,
+        "malformed_rejected": true,
+        "linked_pairs": 1,
+        "orphans": 0,
+        "valid_logs": 1,
+        "invalid_logs": 0,
+        "receipts": 1
+      },
+      {
+        "scenario": "concurrent verification context change",
+        "stale_context_rejected": false,
+        "invoices": 1,
+        "receipts": 1
+      }
+    ]
+  },
+  "finalContextTestAgainstNewAuthority": {
+    "sql_passed": 22,
+    "sql_failed": 0,
+    "concurrency_exit": 0,
+    "concurrency_evidence": [
+      {
+        "scenario": "two real sessions, same absent invoice, controlled INSERT barrier",
+        "valid_committed": true,
+        "malformed_rejected": true,
+        "linked_pairs": 1,
+        "orphans": 0,
+        "valid_logs": 1,
+        "invalid_logs": 0,
+        "receipts": 1
+      },
+      {
+        "scenario": "concurrent verification context change",
+        "stale_context_rejected": true,
+        "invoices": 0,
+        "receipts": 0
+      },
+      {
+        "scenario": "explicit context refresh after rejection",
+        "corrected_intent_committed": true
+      }
+    ]
+  },
+  "relatedSuites": [
+    {
+      "suite": "invoice-rpc",
+      "exit": 0,
+      "passed": 15,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "invoice-asset-transition",
+      "exit": 0,
+      "passed": 9,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "invoice-idempotency",
+      "exit": 0,
+      "passed": 9,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "invoice-document-analysis-pendency",
+      "exit": 0,
+      "passed": 32,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "corrective-submission-integrity",
+      "exit": 0,
+      "passed": 19,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "expense-bonification-independence",
+      "exit": 0,
+      "passed": 13,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "expense-verification-ownership",
+      "exit": 0,
+      "passed": 18,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "first-expense-authority",
+      "exit": 0,
+      "passed": 14,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "inventory-terminal-state",
+      "exit": 0,
+      "passed": 7,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "inventory-terminal-delete",
+      "exit": 0,
+      "passed": 18,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "operational-correction",
+      "exit": 0,
+      "passed": 93,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "context-correction-r2",
+      "exit": 0,
+      "passed": 33,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "bonification-correction-r2",
+      "exit": 0,
+      "passed": 30,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "permanent-invoice-link-boundary",
+      "exit": 0,
+      "passed": 25,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "quality-provisional-movements",
+      "exit": 0,
+      "passed": 22,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "unidentified-expense",
+      "exit": 0,
+      "passed": 5,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "service-advisory-corrective-submission",
+      "exit": 0,
+      "passed": 17,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "invoice-bonus-result-clear",
+      "exit": 0,
+      "passed": 8,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "invoice-context-boundary",
+      "exit": 0,
+      "passed": 22,
+      "failed": [],
+      "error": null
+    }
+  ],
+  "total": {
+    "suites": 19,
+    "passed": 409,
+    "failed": 0
+  },
+  "fixtureCorrection": {
+    "file": "supabase/tests/database/permanent-invoice-link-boundary.test.sql",
+    "cause": "The first new test helper used asset ID as fiscal number; legitimate synthetic fixtures now pass the matching invoice fiscal number explicitly",
+    "preserved": "No canonical legacy suite or assertion weakened; negative mismatched-context cases are explicit in the new context suite",
+    "oldRelatedSuitesUnaffected": 362
+  },
+  "migrationNamingProvenance": {
+    "file": "20261208030446_permanent_invoice_rpc_link_integrity.sql",
+    "origin": "UTC timestamp manually chosen before Supabase skill became available to the integrator",
+    "cliGenerated": false,
+    "alreadyHostedByThisAgent": false,
+    "decision": "Integrator explicitly instructed preserving the committed unapplied candidate identity; future new migration files must use Supabase CLI migration new"
+  },
+  "runtimeLimits": "Same PostgreSQL17/pgTAP disposable harness as fiscal-validation.json: baseline69 migrations exceptRealtime plus functional candidate; recovered private-memory migrations are not part of this scoped run. Synthetic Auth claims and JSON-schema stub; no Auth HTTP/Realtime/Edge/PostgREST",
+  "authorizationClaim": "Tests prove relational integrity defects. They do not establish a confidentiality bypass because the synthetic profile may read both schools.",
+  "residuals": [
+    "No institutional data change or attribution of the two real invoice causes by this subagent",
+    "Administrative DML/import bypass remains outside canonical RPC prevention",
+    "Hosted migration application and full Supabase/CI/publication remain integration gates"
+  ]
+}

@@ -1,0 +1,25 @@
+✔ comprovar: reserva origem e restauração preservando portas vazias (7.281188ms)
+✔ comprovar: reserva origem e restauração preservando portas 41000-41002,62000 (4.400213ms)
+✔ backup-restore: reserva origem e restauração preservando portas vazias (4.045158ms)
+✔ backup-restore: reserva origem e restauração preservando portas 41000-41002,62000 (3.978248ms)
+✔ backup e restauração usam duas pilhas Supabase descartáveis e comparam integridade (1.084936ms)
+✔ bloqueadores não exigem recurso pago de proteção contra senhas vazadas (1.621149ms)
+✔ fingerprint compara estrutura privada, RLS e privilégios, sem confundir o instante da leitura (1.99292ms)
+✔ backup preserva tabelas de mesmo nome em schemas distintos e detecta mudança só na memória privada (1.155299ms)
+✔ coleta de backup rejeita resposta incompleta em vez de certificar ausência de dados (0.248468ms)
+✔ ensaio de escrita e restauração recusa destinos fora de loopback (0.667568ms)
+✔ destino de restauração exige pilha dedicada e distinta mesmo com aliases de loopback (0.507441ms)
+✔ diagnóstico identifica concessão extra sem publicar valores ou corpos SQL (0.82458ms)
+✔ prova CI consome o array de linhas retornado pelo Supabase CLI 3.5 (4.213186ms)
+✔ prova CI rejeita envelope errado, cardinalidade inválida e perda de garantias (19.255271ms)
+✔ diagnóstico institucional aceita somente o projeto explicitamente autorizado (12.874887ms)
+✔ modo normal mantém o preflight experimental e o dry-run; diagnóstico não autoriza aplicação (3.89152ms)
+✔ coleta de metadados usa uma instrução preparada e não serializa SQL original (0.551186ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 164.4301

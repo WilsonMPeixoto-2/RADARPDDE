@@ -1,0 +1,57 @@
+{
+  "check": "fiscal-function-definition-recovery",
+  "environment": "PostgreSQL17 local disposable, wholly synthetic data",
+  "scope": "one function definition only; not an institutional data backup",
+  "source_commit_at_execution": "253776a234c970c4cdb73557bb37a57d5efce9db",
+  "source_fiscal_commit": "e76bd4b56a29b33a272e8d60b8313238368d397b",
+  "proof_script_sha256": "a2e6826f3d211ad1c13a1a9e1e8e4fa495182fd52fd066926142318f3a7dfa86",
+  "generic_pg_limitations": [
+    "Local 72-version history is preserved; this proof does not apply migrations",
+    "No Auth HTTP/PostgREST/Realtime",
+    "No hosted DDL event-trigger proof",
+    "Schema-usage grants only in disposable pgTAP harness"
+  ],
+  "baseline_migration_count": 72,
+  "baseline_versions_match_versioned_original_files": true,
+  "original_definition_source": "pg_get_functiondef from local rebuilt 72-migration baseline, JSON-decoded in memory before candidate application",
+  "production_ddl_artifact_loaded_or_exported": false,
+  "local_definition_sha256": "44659ef32b2c46e89dd98f5c2bdf3945f102ac909e03b523d6c19bd9d6450b4b",
+  "local_definition_with_one_extra_transport_newline_sha256": "6b4f69dc3774fa56a6b4c6a404e0150e49e40476998e20f6d47f8eaa40deb2f8",
+  "candidate_migration_sha256": "6611a554a39c230fbf2e6e69b8bf27f9e0bd38980617fc8a6c6cf9dd29dbfd83",
+  "original_and_restored_definition_md5": "501237c356338518652676642a1402f3",
+  "candidate_definition_md5": "38e175c0ddb411014ceee520c868bb74",
+  "local_original_matches_expected_definition_md5": true,
+  "candidate_changed_only_target_function_body": true,
+  "function_oid_owner_acl_signature_config_and_properties_preserved": true,
+  "candidate_preserved_all_rows": true,
+  "candidate_reapplication_preserved_definition_metadata_and_rows": true,
+  "row_digest_tables": 31,
+  "row_digest_schemas": [
+    "auth",
+    "public",
+    "radar_private",
+    "supabase_migrations"
+  ],
+  "original_catalog_sha256": "9dc92350a80bcd410219c8dd23711a6f7a1fa01381d705a50ba71e37b124214a",
+  "restored_catalog_sha256": "9dc92350a80bcd410219c8dd23711a6f7a1fa01381d705a50ba71e37b124214a",
+  "before_and_after_candidate_data_sha256": "799dd1b0a72f5d4ba67afa47fe791ba82851c72d0b7fb1435239a312f8a8805a",
+  "post_write_and_after_restore_data_sha256": "a6125f5fb6a32f5b1d595e95f5bd4446cbec68c8b1c8771e33aad972c564bee3",
+  "valid_write_after_candidate_persisted": true,
+  "restoration_preserved_valid_post_change_write": true,
+  "original_function_and_all_catalog_metadata_restored": true,
+  "regression_tests": [
+    {
+      "suite": "permanent-invoice-link-boundary.test.sql",
+      "passed": 25,
+      "failed": 0
+    },
+    {
+      "suite": "invoice-context-boundary.test.sql",
+      "passed": 40,
+      "failed": 0
+    }
+  ],
+  "production_written": false,
+  "institutional_backup_availability_verified": false,
+  "institutional_data_recovery_verified": false
+}

@@ -1,0 +1,209 @@
+{
+  "scope": "Isolated synthetic PostgreSQL validation only; no institutional data or hosted mutation",
+  "baseCommit": "5340cc061165e4726ddaa982c920b1173e6949dc",
+  "redTestCommit": "8b18eecb1d04526410df3a48449ee07a17098385",
+  "candidateCodeCommit": "e83a56dc5972bf07f8ea989ecd0c208706932a53",
+  "migration": {
+    "file": "supabase/migrations/20261208030446_permanent_invoice_rpc_link_integrity.sql",
+    "sha256": "ae91bd46d876a17ce8e22f1d5cd116799db6803b39e8975df85276b27d22944f"
+  },
+  "runtime": {
+    "postgresql": "17.12 (Debian 17.12-0+deb13u1)",
+    "pgTAP": "1.3.3",
+    "timezone": "UTC",
+    "bootstrap": "supabase/tests/bootstrap.sql, local auth schema grants and dual claim support",
+    "jsonSchema": "canonical generic smoke stub, not pg_jsonschema extension",
+    "realtime": "20260920013656 excluded, same generic smoke limitation",
+    "supabaseServices": "Auth HTTP, PostgREST, Realtime and Edge not running in this harness"
+  },
+  "boundaryRed": {
+    "assertions": 25,
+    "passed": 12,
+    "failed": 13,
+    "note": "Failures include rollback consequences and one downstream positive blocked by the already deleted asset; not 13 independent defects"
+  },
+  "boundaryGreen": {
+    "assertions": 25,
+    "passed": 25,
+    "failed": 0
+  },
+  "relatedSuites": [
+    {
+      "suite": "invoice-rpc",
+      "exit": 0,
+      "passed": 15,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "invoice-asset-transition",
+      "exit": 0,
+      "passed": 9,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "invoice-idempotency",
+      "exit": 0,
+      "passed": 9,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "invoice-document-analysis-pendency",
+      "exit": 0,
+      "passed": 32,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "corrective-submission-integrity",
+      "exit": 0,
+      "passed": 19,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "expense-bonification-independence",
+      "exit": 0,
+      "passed": 13,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "expense-verification-ownership",
+      "exit": 0,
+      "passed": 18,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "first-expense-authority",
+      "exit": 0,
+      "passed": 14,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "inventory-terminal-state",
+      "exit": 0,
+      "passed": 7,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "inventory-terminal-delete",
+      "exit": 0,
+      "passed": 18,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "operational-correction",
+      "exit": 0,
+      "passed": 93,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "context-correction-r2",
+      "exit": 0,
+      "passed": 33,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "bonification-correction-r2",
+      "exit": 0,
+      "passed": 30,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "permanent-invoice-link-boundary",
+      "exit": 0,
+      "passed": 25,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "quality-provisional-movements",
+      "exit": 0,
+      "passed": 22,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "unidentified-expense",
+      "exit": 0,
+      "passed": 5,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "service-advisory-corrective-submission",
+      "exit": 0,
+      "passed": 17,
+      "failed": [],
+      "error": null
+    },
+    {
+      "suite": "invoice-bonus-result-clear",
+      "exit": 0,
+      "passed": 8,
+      "failed": [],
+      "error": null
+    }
+  ],
+  "relatedTotal": {
+    "suites": 18,
+    "passed": 387,
+    "failed": 0
+  },
+  "concurrency": {
+    "red": {
+      "scenario": "two real sessions, same absent invoice, controlled INSERT barrier",
+      "valid_committed": false,
+      "malformed_rejected": false,
+      "linked_pairs": 0,
+      "orphans": 1,
+      "valid_logs": 0,
+      "invalid_logs": 1,
+      "receipts": 1
+    },
+    "green": {
+      "scenario": "two real sessions, same absent invoice, controlled INSERT barrier",
+      "valid_committed": true,
+      "malformed_rejected": true,
+      "linked_pairs": 1,
+      "orphans": 0,
+      "valid_logs": 1,
+      "invalid_logs": 0,
+      "receipts": 1
+    },
+    "barrier": "Both sessions observed absent invoice and waited in BEFORE INSERT on a held advisory lock; malformed request queued first"
+  },
+  "localHarnessCorrections": [
+    {
+      "initialFailure": "schema auth / extensions USAGE missing for authenticated",
+      "correction": "Grants only in synthetic harness; no product permissions changed"
+    },
+    {
+      "initialFailure": "auth.uid stub ignored JSON request.jwt.claims",
+      "correction": "Local fallback extracts sub from JSON claims"
+    },
+    {
+      "initialFailure": "timestamp::text compared local -03 to expected +00",
+      "correction": "PGOPTIONS timezone=UTC; test and product unchanged"
+    }
+  ],
+  "review": {
+    "reviewer": "independent connection-integrity agent",
+    "result": "No blocking issue found in the 17-line function delta; wording narrowed to RETURNING and current RPC scope; tests not repeated by reviewer"
+  },
+  "residuals": [
+    "Cause of two institutional invoices requires private audit/document evidence",
+    "Direct administrative DML/import remains able to preserve or create legacy orphans; prevention is at canonical RPC",
+    "Full Supabase stack, public types, CI, deployment and real authenticated checks require integration validation"
+  ]
+}

@@ -49,6 +49,12 @@ Foram também preparadas correções para uma corrida de restauração de sessã
 
 A candidata publicada no [PR #597](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/597) reúne as 72 migrations, a recuperação seletiva do #587, o comparador de backup privado, o monitor estrito e a correção de sessão. O conjunto técnico foi enviado no HEAD `e4b292d74f4571ae171dec1629cc339407ca13ae`, após a autorização expressa do proprietário. Sua árvore `a20074b71370070ccace8ca62727635e6e6138e7` é exatamente igual à composição local `731236aa` e ao merge sintético `988ee402`. O checkpoint anterior `e9d12c93` continha somente documentação inicial. A migration fiscal nova será tratada em candidata separada, após os controles pertinentes à alteração institucional.
 
+O PR avançou para `394518b54b1c298df2ea9c648583b2aa93f045ea`, árvore
+`e27d4bdd422bd698612279af48a138ae1d5532ea`, com as correções comprovadas dos
+gates da CLI e de restauração. O GitHub confirmou a árvore idêntica à composição
+local `504c6c64`; a nova CI está em execução. A candidata fiscal abaixo incorpora
+exatamente essa base técnica.
+
 - [Reconciliação, catálogo e backup](migration-backup-review.md): originais iguais ao histórico; reconstrução estrutural com zero divergência nos objetos da aplicação e classificação explícita das diferenças gerenciadas.
 - [Conexão, sessão e monitor](connection-monitor-review.md) e [revisão independente](independent-connection-review.md): defeitos reproduzidos e provas antes/depois; a primeira CI da composição aprovou as jornadas em navegador com Auth real descartável, conforme o recibo abaixo. A leitura autenticada institucional permanece sem prova atual.
 - [Leitura inicial de produção](evidence/production-readonly-baseline.json): dez consultas complementares sem ocorrências; seis tabelas de memória com 8.686 registros. Digest serve para comparação de preservação, não como backup.
@@ -80,7 +86,7 @@ aguarda os gates de Supabase/Auth/CI e não foi aplicada institucionalmente.
 
 | Dependência | Estado comprovado em 08/12/2026 |
 | --- | --- |
-| Publicação do conjunto técnico | Duas rejeições anteriores da revisão automática de aprovação em `create_tree`. A primeira motivou a exclusão de quatro corpos documentais institucionais; a segunda abrangeu runbooks e detalhes técnicos de produção. Em 08/12 o proprietário autorizou expressamente publicar códigos, SQL originais, correções, testes sintéticos, contratos, documentação e evidências técnicas desta missão, incluindo envio ao #597, homologação, integração e publicação após validação. O envio será retomado sob essa autorização; qualquer novo bloqueio deve ser registrado sem contorno. |
+| Publicação do conjunto técnico | Duas rejeições anteriores da revisão automática de aprovação em `create_tree` foram preservadas na documentação. Em 08/12 o proprietário autorizou expressamente publicar códigos, SQL originais, correções, testes sintéticos, contratos, documentação e evidências técnicas desta missão, incluindo envio ao #597, homologação, integração e publicação após validação. O novo envio foi aceito; o commit `e4b292d7` foi publicado e a branch conferida. |
 | CI do checkpoint remoto | Cinco workflows concluídos com sucesso no HEAD `e9d12c93`; validam a árvore desse checkpoint, sem as correções locais. Não substituem CI da candidata composta. |
 | Supabase Preview | O check desse HEAD está `skipped`: criação de branches por PR desativada na integração. Não é prova de reconciliação aprovada. O histórico remoto continua com 72 versões e a main com 69. |
 | Vercel do checkpoint | Deploy ignorado pelo filtro de build de documentação. Produção permanece na main `5340cc06`. |
@@ -92,6 +98,85 @@ A atualização do corpo do PR registra os impedimentos e a publicação técnic
 autorizada. Os detalhes institucionais desnecessários à revisão permanecem nas
 fontes privadas autorizadas; não foram copiados para logs públicos para superar
 a falta de acesso documental.
+
+## Candidata fiscal separada — corte `6611a554`
+
+A candidata local de 73 migrations incorpora a base de reconciliação e a correção
+fiscal revisada em `e76bd4b5`; o registro histórico dos bloqueadores de `3357b270`
+acima foi preservado. A [frente fiscal](fiscal-asset-integrity.md) reúne alcance,
+RED/GREEN, análise dos locks, limites de DML direto/importação e as provas
+compostas. A reconstrução via CLI aplicou todos os 72 originais e somente a
+73ª versão corretiva, preservou o histórico anterior e terminou sem pendências
+no dry-run. As 22 suítes SQL passaram 540/540 asserções; a recuperação delimitada
+comprovou preservação de 31 tabelas com fixtures não vazias nas seis memórias.
+
+O SQL completo de pós-apply permaneceu estrito e falhou pela ausência da extensão
+`pg_jsonschema` no harness PostgreSQL genérico; Supabase completo e jornadas
+autenticadas mantêm os gates próprios. O histórico institucional observado
+continua em 72. A composição segue para a branch autorizada
+`fix/invoice-asset-integrity-20261208`, com a migration original
+`20261208030446_permanent_invoice_rpc_link_integrity.sql`. Não houve merge,
+aplicação hospedada ou regularização das ocorrências. A CI deve comprovar essa
+árvore na pilha Supabase completa; documentação institucional e backup de dados
+continuam com seus limites explícitos. Os quatro índices operacionais preservam
+exatamente os bytes da main inicial.
+
+O merge da candidata fiscal deve ser tratado como possível aplicação automática
+da 73ª versão pela integração Supabase. Antes dele, reconferir a definição remota,
+ACL e histórico, a [recuperação delimitada](function-recovery/README.md) e o
+[recibo de segurança da integração](evidence/integration-publication-safety.json).
+Não usar `apply_migration` com versão automática nem `repair` para adaptar o
+histórico a esta migration. A cópia da definição permite compensação do objeto;
+não certifica recuperação de dados ou de operações posteriores.
+
+### Publicação fiscal: artefatos reservados e prova local
+
+A revisão automática de aprovação de `create_tree` recusou publicar
+`function-recovery/production-before.sql` e
+`function-recovery/production-before-metadata.json`: eram a cópia integral da
+definição observada em produção e sua foto administrativa de proprietário/ACL.
+A rejeição não foi contornada. Os dois arquivos foram retirados da árvore
+candidata; a cópia exata ficou reservada, fora do Git, disponível ao responsável.
+Nenhum identificador ou link privado de custódia integra esta documentação.
+Esse bloqueio específico pertence à candidata fiscal e não altera o PR #597.
+
+A alternativa substitui a dependência dos arquivos reservados nos dois roteiros
+de recuperação pela captura, **em memória**, da definição reconstruída no banco
+local de 72 migrations. O MD5 esperado é validado antes de qualquer escrita.
+As comparações integrais de OID, proprietário, ACL, configuração e demais
+propriedades foram mantidas; a foto administrativa de produção não é necessária
+à prova. A migration fiscal conserva SHA-256 `6611a554…`.
+
+Os [novos recibos de recuperação](function-recovery/README.md) resultam de dois
+clones sintéticos frescos: **65/65 pgTAP em cada roteiro**, 31 tabelas preservadas,
+catálogo restaurado e escrita legítima posterior mantida. A prova composta
+inclui fixtures não vazias nas seis memórias. Os recibos históricos permanecem
+inalterados. A definição local exata tem SHA-256 `44659ef3…`; uma cópia em memória
+com um único newline adicional de transporte produz `6b4f69dc…`, o hash raw do
+arquivo histórico reservado. Os bytes diferentes são explicitamente
+distinguidos. Não houve leitura ou escrita de produção, push ou aplicação
+hospedada para essa adaptação; ela não certifica backup dos dados institucionais.
+
+### Conferência institucional antes da integração
+
+A [nova consulta somente leitura](premerge-production-readonly.sql), de
+08/12 às 01:28 em `America/Sao_Paulo`, confirmou os mesmos nomes, versões e
+fingerprints de statements das 72 migrations desde a coleta inicial. As seis
+tabelas de memória conservaram exatamente as contagens e os digests de seus
+8.686 registros. O corpo fiscal continua no hash original `501237c3…` e o
+monitor mantém duas ocorrências, sem flexibilização.
+[Resultado agregado](evidence/premerge-production-readonly.json).
+
+O [preflight CORS hospedado](evidence/premerge-edge-preflight.json), executado
+pelo script canônico com duas requisições OPTIONS, retornou 200 para a origem
+autorizada e 403 para a origem indevida. Essa é a posição anterior ao merge;
+não substitui a conferência posterior de publicação ou uma sessão autenticada.
+
+A revisão automatizada Codex solicitada no #597 não concluiu: os comentários
+`7505836803` e `7505839621` registram limite de utilização de code reviews.
+Não houve revisão submetida nem achado inline nessa tentativa. As revisões
+críticas locais e independentes estão preservadas; não foram apresentadas como
+aprovação do serviço automatizado.
 
 ## Direcionamento causal confirmado pelo proprietário
 

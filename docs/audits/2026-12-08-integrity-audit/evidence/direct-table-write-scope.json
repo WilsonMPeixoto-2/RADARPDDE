@@ -1,0 +1,15 @@
+{
+  "observedAt": "2026-12-08T03:54:37.636891+00:00",
+  "sourceCommit": "ec8aaa00bc2798314105a624beda04a088b8270e",
+  "scope": "Synthetic authenticated SQL table path under actual RLS; no PostgREST HTTP request",
+  "transactionRolledBack": true,
+  "productionAccessed": false,
+  "observed": {
+    "role": "authenticated",
+    "insertPrivilege": true,
+    "updatePrivilege": true,
+    "rowSecurityEnabled": true,
+    "syntheticDirectInsertPersisted": true,
+    "syntheticDirectUpdatePersisted": true
+  }
+}

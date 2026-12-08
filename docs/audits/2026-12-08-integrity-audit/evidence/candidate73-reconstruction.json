@@ -1,0 +1,404 @@
+{
+  "observedAt": "2026-12-08T03:52:23.244402+00:00",
+  "sourceCommit": "7dc5c19a4a3d7cb96b0f1cfad658f159814e1e5e",
+  "fiscalSourceCommit": "e76bd4b5",
+  "databaseCreatedEmpty": true,
+  "productionAccessed": false,
+  "postgresVersion": "PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "cliVersion": "3.5.0",
+  "appliedCount": 73,
+  "historicalVersionsAppliedByCli": 72,
+  "fiscalVersionAppliedByCli": "20261208030446",
+  "priorHistoryUnchangedAfterFiscal": true,
+  "subsequentDryRunUpToDate": true,
+  "skipVault": true,
+  "migrationRepairUsed": false,
+  "seedsApplied": false,
+  "rolesFileApplied": false,
+  "applications": [
+    {
+      "version": "202607130001",
+      "file": "202607130001_core_schema.sql",
+      "sha256": "6f98f9202f3fada14ee15dccb5f1ba1f5c57aed9c64afa24e27a1a5c0111dc3c"
+    },
+    {
+      "version": "202607130002",
+      "file": "202607130002_auth_and_rls.sql",
+      "sha256": "e3642f6ad5ec94cd0f5db3f4264c2726e995c5bb1a3294009edc05c4f811243f"
+    },
+    {
+      "version": "202607130003",
+      "file": "202607130003_audit_and_import.sql",
+      "sha256": "71d29a1c9f02f85469925731f8741ecef51bd4c20af81f1ed124d745df1d29e0"
+    },
+    {
+      "version": "202607130004",
+      "file": "202607130004_competence_bonus_deadline.sql",
+      "sha256": "bc29886419fb52a15a6d548220683f7d432fc4c6c5de5bfef7fb36ab6bcbbf4d"
+    },
+    {
+      "version": "202607130005",
+      "file": "202607130005_operational_context.sql",
+      "sha256": "d94f887b0195d838e8268499e7e0ea584cf7c4cabde6b8cf3d7993acab1cb95c"
+    },
+    {
+      "version": "202607130006",
+      "file": "202607130006_authorization_hardening.sql",
+      "sha256": "1de83b8627b4b89a3e968f5c5d37b7daf34f8595cf6ca6dd0e370f21b1213c2d"
+    },
+    {
+      "version": "202607130007",
+      "file": "202607130007_configuration_audit_coverage.sql",
+      "sha256": "316a42a37cc2d20e146fd9796054ca79ebb55d8b04d5fb290bfb2f7ba9c6d399"
+    },
+    {
+      "version": "202607130008",
+      "file": "202607130008_atomic_invoice_operations.sql",
+      "sha256": "9e9b1c817a35d28fd026823a04bc9b44c418f3942ac11b41a649087a7f2340c4"
+    },
+    {
+      "version": "202607140009",
+      "file": "202607140009_verification_payload.sql",
+      "sha256": "73397e0c9a3466424952fc761083543c8030d9404e58729213f075ae72cab040"
+    },
+    {
+      "version": "20260714180621",
+      "file": "20260714180621_preconnection_auth_and_api_grants.sql",
+      "sha256": "6de735a1022b4bb9fc76b90ee2a91febbae288ec91cc514e49eb2c3687f9d8f5"
+    },
+    {
+      "version": "20260714220136",
+      "file": "20260714220136_preconnection_transactions_and_json_contracts.sql",
+      "sha256": "355498f90541c5afb2b4313b666e6c5d5db4cc2f12034f947d62329170c6eb8a"
+    },
+    {
+      "version": "20260714220146",
+      "file": "20260714220146_preconnection_reversible_import.sql",
+      "sha256": "a31e3c081b4877ee9f728a5e4339541d902d7a99ad41434f514fd8fb45600973"
+    },
+    {
+      "version": "202607190001",
+      "file": "202607190001_team_management_auth_alignment.sql",
+      "sha256": "c5ecbeafd69e40dd8ed455e0e4f9e78c55ba8b1e2085504d006b65301e9c70ff"
+    },
+    {
+      "version": "20260720030046",
+      "file": "20260720030046_activation_basic_hardening.sql",
+      "sha256": "880385899328b7756f81cb1380977e33c449fb477afe82827a284673aa97eb38"
+    },
+    {
+      "version": "20260720193000",
+      "file": "20260720193000_performance_and_rls_hardening.sql",
+      "sha256": "0a96cd12ccbd6d7df175408af5b44c35014c55b583cb3b5afda268585f3e124f"
+    },
+    {
+      "version": "20260721090000",
+      "file": "20260721090000_controller_collaborative_cre_access.sql",
+      "sha256": "599aaa2a1c77fc265fa98f02118347da32293c0f7ffdd8a3d4ad8861b313460c"
+    },
+    {
+      "version": "20260721152515",
+      "file": "20260721152515_inventory_cre_read_access.sql",
+      "sha256": "03f44cba0f0f9275f3767a014a10fe9b7a0d9863f526f9bc335e8583dbaadd17"
+    },
+    {
+      "version": "20260721152634",
+      "file": "20260721152634_inventory_capital_section_scope.sql",
+      "sha256": "7b9bdc41e9f4ad34330ce4ae100403c8dfce143f6c2f827f73a73859c9c9a93c"
+    },
+    {
+      "version": "20260721153758",
+      "file": "20260721153758_inventory_capital_section_inline_scope.sql",
+      "sha256": "ec3616c9f8b0bbd7f06c187910024d76ddeb19ecccfd43267987ac3cf614f707"
+    },
+    {
+      "version": "20260721160056",
+      "file": "20260721160056_inventory_generic_asset_scope_by_cre.sql",
+      "sha256": "d39b53b8d6038a50a63c00a3c993c03bc898a8208c0cc3017e9a73f03a3c415f"
+    },
+    {
+      "version": "202607220001",
+      "file": "202607220001_atomic_verification_operations.sql",
+      "sha256": "c0930af7b266c34d1d17b06cf6ccea4eea9fdadae5c9b539844ad9a98383f1c4"
+    },
+    {
+      "version": "202607220002",
+      "file": "202607220002_atomic_operational_commands.sql",
+      "sha256": "01975cff0eccc7c89d229929020def9e059fee02fe52206a835f5ff37cdae075"
+    },
+    {
+      "version": "202607230001",
+      "file": "202607230001_enable_pgtap_remote_validation.sql",
+      "sha256": "22745f5308790a6d00e6f8e15c648aa30de1c99f8a371a16bf693480f5de48b7"
+    },
+    {
+      "version": "20260723043129",
+      "file": "20260723043129_security_and_rls_hardening.sql",
+      "sha256": "d3c60fa218ccaee8f276058cc870ca40cc6bb7f42a6feeabb2c011b8287bb7d2"
+    },
+    {
+      "version": "20260728182226",
+      "file": "20260728182226_sme_access_governance.sql",
+      "sha256": "c6c0f3488a945fedad51f131907c8882d3f700e451b538e9b673fb4c8a7d7b46"
+    },
+    {
+      "version": "202608040001",
+      "file": "202608040001_production_integrity_monitor.sql",
+      "sha256": "e17791b3300b2c264d3f3f23c7a62f6cb056d0a597be39c7125da7e74f581925"
+    },
+    {
+      "version": "202608050001",
+      "file": "202608050001_school_assignment_authorization.sql",
+      "sha256": "019ee91c55dc735473f1c0c5cb6607f0dab3733e3d5d363c4fb22c13aa9200ff"
+    },
+    {
+      "version": "202608060001",
+      "file": "202608060001_team_auth_legacy_repair.sql",
+      "sha256": "33a4fe042e38d86b08f7cc94d70e2f6bb7167e5d7c283d82b87e38a19b37faf7"
+    },
+    {
+      "version": "202608060002",
+      "file": "202608060002_functional_integrity_remediation.sql",
+      "sha256": "48f17b46897ce3b243508ca89489b531eb9f5d88d1952a9a050fd63087965c65"
+    },
+    {
+      "version": "202608060003",
+      "file": "202608060003_school_institutional_identity.sql",
+      "sha256": "ea854b2cce3697163d3c970ae391c6dc5b6020332c315e73c5c0273925e9cc35"
+    },
+    {
+      "version": "20260809165500",
+      "file": "20260809165500_restrict_pendency_reanalysis_roles.sql",
+      "sha256": "789c268f441578d03b920249cf7a900f7a97e6b538c25fbd39f30accd8bda7d6"
+    },
+    {
+      "version": "20260811181312",
+      "file": "20260811181312_individualize_service_invoice_advisory.sql",
+      "sha256": "429bd6ebb84905cc0fb794d760f5e41e5609e687b4294aaa32efcd8caedb48a9"
+    },
+    {
+      "version": "20260811190712",
+      "file": "20260811190712_require_empty_controller_portfolio_before_deactivation.sql",
+      "sha256": "07e4be738cd8003c188b7af086a376c5195d3adc1a58ceb6076c9561c00c44a7"
+    },
+    {
+      "version": "20260816205046",
+      "file": "20260816205046_unidentified_expense.sql",
+      "sha256": "6a386d2e01a8c35491a5f04127eb574dc60dce2298ea22870bda6b95596106e3"
+    },
+    {
+      "version": "20260816214535",
+      "file": "20260816214535_atomic_pendency_open_analysis.sql",
+      "sha256": "e141ae70503ccb498dda4ab6b04cec8b499c29bed8f03623a13b595b3a86b2f7"
+    },
+    {
+      "version": "20260822040642",
+      "file": "20260822040642_invoice_asset_transition_integrity.sql",
+      "sha256": "2408c955f0f3ff47059918c4e7b6f9eea840329e97ee6d066463428b806f21c0"
+    },
+    {
+      "version": "20260823003500",
+      "file": "20260823003500_invoice_bonus_result_clear_semantics.sql",
+      "sha256": "cdee8a185b5a77d0b9b6c4a89d475da3a720f5257a1ab7814f6c7bd088d5e8f4"
+    },
+    {
+      "version": "20260823010000",
+      "file": "20260823010000_pendency_attempt_availability.sql",
+      "sha256": "ac880c55ce098554e3578e9836e9892ec1a39e5945dbb26fa786085aed58e5bf"
+    },
+    {
+      "version": "20260823032000",
+      "file": "20260823032000_service_advisory_pendency_invoice.sql",
+      "sha256": "fe0089139ba4f9f421925d2292a496af76d1126bebb4cc4487367d0467b424e6"
+    },
+    {
+      "version": "20260823045000",
+      "file": "20260823045000_service_advisory_corrective_submission.sql",
+      "sha256": "2ecef82ca0155ac016d62901330a213fcda567248f9654a450d7070f8d221dcc"
+    },
+    {
+      "version": "20260823050000",
+      "file": "20260823050000_delete_invoice_bonus_result_clear_semantics.sql",
+      "sha256": "3fc7073491118f9fabc984a7bafb929007f24143db35a408ac29f447362babff"
+    },
+    {
+      "version": "20260827130000",
+      "file": "20260827130000_internet_bill_expense_type.sql",
+      "sha256": "d44341a4570604e6ac66cb1e3b8f7e0169be0caeb9f5c95a231b0be46fe289a9"
+    },
+    {
+      "version": "20260828023000",
+      "file": "20260828023000_invoice_document_analysis_pendency.sql",
+      "sha256": "78129352ec15f0d7bb7abe3500e28b2f60470bea5e18feeb31a4b7b9ad6abc0f"
+    },
+    {
+      "version": "20260830223000",
+      "file": "20260830223000_payload_row_version_boundary.sql",
+      "sha256": "4a7afa88ba3f1e3d7f77a07fbfb2829e3ab0483364bcc026ca06fa81bfe5fcf6"
+    },
+    {
+      "version": "20260903175000",
+      "file": "20260903175000_corrective_submission_integrity.sql",
+      "sha256": "94a83af53bdc7e32366f70c2f40f493d350eb86f346058c97637a809c7b16426"
+    },
+    {
+      "version": "20260904040000",
+      "file": "20260904040000_functional_reliability_inventory_sync.sql",
+      "sha256": "90578d678e213cbc859b263ec0dc8d24b34db5414153bcc66c977d302100fb26"
+    },
+    {
+      "version": "20260905231000",
+      "file": "20260905231000_inventory_terminal_state.sql",
+      "sha256": "5df71eba1f3e7b06db476d589e75572a47d7d8c75f835baa344d774f811b7a0e"
+    },
+    {
+      "version": "20260906062000",
+      "file": "20260906062000_team_account_optimistic_concurrency.sql",
+      "sha256": "d4250780c558fbbd0658357c8a728eb9009e7bd07bb565d7454cc30a668592d1"
+    },
+    {
+      "version": "20260906065000",
+      "file": "20260906065000_invoice_save_idempotency.sql",
+      "sha256": "0ab74b647349c648b0457ae9866565d1a9bd495629f4b49dfc2fc09c1d55b132"
+    },
+    {
+      "version": "20260906072000",
+      "file": "20260906072000_pendency_reanalysis_server_invariants.sql",
+      "sha256": "b2b2b61755b2faf31e5369c66235503d564dfdba91e0c02c3085c576a3799e7f"
+    },
+    {
+      "version": "20260910201500",
+      "file": "20260910201500_evaluation_retification_atomic_cancel.sql",
+      "sha256": "941c6b43eca98609783ed15c19e03d2425fbbf5df2cbf852f2735cc06e68d690"
+    },
+    {
+      "version": "20260917011723",
+      "file": "20260917011723_administrative_log_cursor_index.sql",
+      "sha256": "722dc99cffd2daa675250ec433c50e9c4331b1e7b3ab03af7911566fbe98cb46"
+    },
+    {
+      "version": "20260919234500",
+      "file": "20260919234500_rls_set_based_access.sql",
+      "sha256": "bccb5337116468cf8a86cd2026085a04dff8053b2e6e43dc50979877633c6b22"
+    },
+    {
+      "version": "20260920013656",
+      "file": "20260920013656_realtime_operational_invalidation.sql",
+      "sha256": "c4134c8c250bcc97104365db8cbfbf08c0869681b4949a1ec9e0f443ff62c3fc"
+    },
+    {
+      "version": "20260922234500",
+      "file": "20260922234500_fix_permanent_identification_asset_description.sql",
+      "sha256": "f77f6b0d26a0a0320f6b12dd104b383276b74cf340f78de9d519a62f21892ba0"
+    },
+    {
+      "version": "20260929143215",
+      "file": "20260929143215_read_operational_context.sql",
+      "sha256": "98ac0b1f2ab6639061064fe5988d6957ed72e0e44a05a1cb83aae2da7cdb07a5"
+    },
+    {
+      "version": "20260929213000",
+      "file": "20260929213000_expense_bonification_independence.sql",
+      "sha256": "26ab84baf226ea9f10f9a1c0d6ee9e78d11ea671ce59b55f7ff273bd5fd16e5d"
+    },
+    {
+      "version": "20260930003000",
+      "file": "20260930003000_expense_verification_field_ownership.sql",
+      "sha256": "cb3aebc3c56d003f003ff63368c1a1aacd49e5b714cea03f2e67dea1369af663"
+    },
+    {
+      "version": "20261004132755",
+      "file": "20261004132755_read_school_operational_context.sql",
+      "sha256": "6e9d822e6bbffe47ca2ec8641d004fe04f1360ea5f6ce8cbf82d2196478e81f5"
+    },
+    {
+      "version": "20261004210000",
+      "file": "20261004210000_realtime_school_invalidation_context.sql",
+      "sha256": "1e901714a1e53bf1c094eef6796e2df4ffdd159eb0c38661f5bd775a37cac167"
+    },
+    {
+      "version": "20261011193500",
+      "file": "20261011193500_inventory_terminal_delete_protection.sql",
+      "sha256": "42cbced36bb8ea5d563c8b389e666df34dc05180b807f35a62b29e07b5860589"
+    },
+    {
+      "version": "20261024120000",
+      "file": "20261024120000_quality_provisional_movements.sql",
+      "sha256": "b7b5fe1ea95d2559b65082dfc938a6f23655d9f2fe6b57cd9ecf301c2f1a675a"
+    },
+    {
+      "version": "20261114000100",
+      "file": "20261114000100_operational_correction_contract.sql",
+      "sha256": "a1e75e150555fe69abba1e0a6e76fec61d30195bc85c1fd3eed53c78a7ea54bb"
+    },
+    {
+      "version": "20261121000100",
+      "file": "20261121000100_operational_correction_followup.sql",
+      "sha256": "18c4c5bc975f7af319bdc5a2bb8a20c1f6d72f19f29efd83f0c543bbe5a72b69"
+    },
+    {
+      "version": "20261121000200",
+      "file": "20261121000200_correct_fiscal_bonification.sql",
+      "sha256": "36fdd4d0efc56ebe3acae8a1c42857a5e7d102a8fcb0ade3b836138154953f99"
+    },
+    {
+      "version": "20261123000100",
+      "file": "20261123000100_t4_delete_program_context.sql",
+      "sha256": "26e611a679ef9e6eac1a97fba58b4114724ab34a5398cf47ef9b65a171fd1fb3"
+    },
+    {
+      "version": "20261123000200",
+      "file": "20261123000200_t4_clear_item_history.sql",
+      "sha256": "8095cfca9c808313ea0f0994eed25dd9acb8b62fb1a44f19e5887a66d9da8cd9"
+    },
+    {
+      "version": "20261124000100",
+      "file": "20261124000100_extend_bonification_correction.sql",
+      "sha256": "4fcac2ce2ca94118d7670264aa12b1a727e58653083d5ab27aab894dd767a1b1"
+    },
+    {
+      "version": "20261125064516",
+      "file": "20261125064516_t5_granular_history_inventory.sql",
+      "sha256": "ebd35ec85d2f73da916c5f67fa864beec08aa57609fcce31f11165e9a1b7bf8c"
+    },
+    {
+      "version": "20261203193122",
+      "file": "20261203193122_pdde_operational_evidence.sql",
+      "sha256": "d82e45e670e4a532ebd33624dec60e045fafdeaf692fddda7600da92c629d3f6"
+    },
+    {
+      "version": "20261203194118",
+      "file": "20261203194118_pdde_evidence_nullable_program.sql",
+      "sha256": "7bb48b926cce91c5c0d34fa555e0d915e7e1361300beab68d36e64874978ff06"
+    },
+    {
+      "version": "20261205013707",
+      "file": "20261205013707_pdde_financial_memory.sql",
+      "sha256": "3bfd01ab058f42481464081653ae271a69751e98650c16a973bfe0a416142b6c"
+    },
+    {
+      "version": "20261208030446",
+      "file": "20261208030446_permanent_invoice_rpc_link_integrity.sql",
+      "sha256": "6611a554a39c230fbf2e6e69b8bf27f9e0bd38980617fc8a6c6cf9dd29dbfd83"
+    }
+  ],
+  "fiscalStructuralDelta": {
+    "function": [
+      "radar_private",
+      "save_invoice_with_effects_impl",
+      "p_invoice jsonb, p_asset jsonb, p_verification_patch jsonb, p_expected_invoice_version integer, p_expected_asset_version integer, p_expected_verification_version integer, p_administrative_log jsonb"
+    ],
+    "changedFields": [
+      "definition_md5"
+    ],
+    "beforeDefinitionMd5": "501237c356338518652676642a1402f3",
+    "afterDefinitionMd5": "38e175c0ddb411014ceee520c868bb74",
+    "allOtherApplicationObjectsEqual": true,
+    "allFunctionPrivilegesEqual": true
+  },
+  "limitations": [
+    "Generic PostgreSQL17 with canonical Auth/Realtime dependency harness, not their HTTP services.",
+    "pg_jsonschema is the canonical bootstrap compatibility function; real extension validation remains a full Supabase gate.",
+    "No production migration or institutional row was applied, fetched, copied or modified."
+  ]
+}

@@ -11,17 +11,25 @@ O Supabase foi consultado diretamente: 72 migrations e duas ocorrências no
 controle de notas permanentes sem patrimônio; os três SQL originais ausentes
 da main foram recuperados. A missão está em execução e ainda não está
 integralmente homologada. A manutenção encerrada abaixo é preservada; esta
-autorização não inicia novas funcionalidades do RADAR Intelligence.
+autorização não inicia novas funcionalidades do RADAR Intelligence. A composição fiscal local passou a conter 73 arquivos reais, com SQL corrigido `6611a554` e provas compostas registradas no checkpoint; o histórico institucional observado continua com 72 e a nova migration não foi aplicada por esta frente.
 
 O conjunto técnico foi publicado no [PR #597](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/597),
-HEAD `e4b292d7`; a main ainda está em `5340cc06`. A primeira homologação dessa
-árvore aprovou 1.097 asserções SQL e jornadas autenticadas descartáveis, mas
+HEAD `394518b5`; a main ainda está em `5340cc06`. A primeira homologação da
+árvore anterior `e4b292d7` aprovou 1.097 asserções SQL e jornadas autenticadas descartáveis, mas
 encontrou um erro no consumidor JSON da CLI e uma diferença real de privilégios
-na restauração. Ambos estão sendo corrigidos antes da próxima CI. Os recibos,
+na restauração. Ambos foram corrigidos, revisados e enviados; a nova CI está em execução. Os recibos,
 limites e estados posteriores pertencem ao checkpoint único acima. A hipótese
 prioritária para as duas ocorrências institucionais é de lançamentos históricos
 incompletos; não se atribui sua autoria ou canal apenas à ausência de usuário
 na auditoria, nem se reabre o fluxo fiscal além dos defeitos reproduzidos.
+
+A correção fiscal é versionada separadamente na branch
+`fix/invoice-asset-integrity-20261208`, baseada na árvore do #597. Seu único
+efeito estrutural é substituir a função fiscal existente, com recuperação da
+definição anterior comprovada em ambiente descartável. Essa capacidade de
+recuperação não comprova backup institucional de dados. A publicação dessa
+candidata e sua CI não constituem aplicação institucional; conferir o checkpoint
+antes de qualquer integração que possa disparar a implantação automática.
 
 ## Fechamento das atualizações e da preparação analítica — 07/12/2026
 

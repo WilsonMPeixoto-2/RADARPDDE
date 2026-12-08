@@ -1,0 +1,16 @@
+{
+  "variant": "current candidate",
+  "inventory_waited_on_lock": false,
+  "invoice_exit": 0,
+  "inventory_exit": 0,
+  "invoice_deadlock": false,
+  "inventory_deadlock": false,
+  "invoice_error": "",
+  "inventory_error": "",
+  "state": {
+    "invoice_description": "Despesa sintética editada",
+    "asset_status": "Encaminhada",
+    "mismatches": 0
+  },
+  "candidate_migration_sha256": "6611a554a39c230fbf2e6e69b8bf27f9e0bd38980617fc8a6c6cf9dd29dbfd83"
+}
