@@ -2,6 +2,17 @@
 
 # RADAR PDDE — estado atual e continuidade verificável
 
+## Missão vigente — auditoria e reconciliação de integridade (08/12/2026)
+
+O proprietário autorizou uma nova missão delimitada de investigação, correção,
+reconciliação de migrations, homologação e integração. O [checkpoint da missão](audits/2026-12-08-integrity-audit/README.md)
+concentra estado confirmado, autorização, evidências, testes e impedimentos.
+O Supabase foi consultado diretamente: 72 migrations e duas ocorrências no
+controle de notas permanentes sem patrimônio; os três SQL originais ausentes
+da main foram recuperados. A missão está em execução e ainda não está
+integralmente homologada. A manutenção encerrada abaixo é preservada; esta
+autorização não inicia novas funcionalidades do RADAR Intelligence.
+
 ## Fechamento das atualizações e da preparação analítica — 07/12/2026
 
 **Atualizações e preparação concluídas nesta entrega.** O proprietário
