@@ -25,4 +25,6 @@ Tecnologias citadas são candidatas ou recursos já preparados com limites docum
 
 ## Continuidade
 
+Na solicitação seguinte, o proprietário pediu uma avaliação prática do produto operacional. A [análise de usabilidade do RADAR PDDE](../../../audits/2026-12-08-human-ux-review/README.md) foi registrada separadamente, com leitura de código e observação autenticada de telas. Ela não transforma esta proposta de Intelligence em implementação.
+
 Este estudo complementa a [entrada do RADAR Intelligence](../../README.md), a [visão registrada](../../VISION.md), o [mapa de dados](../../DATA_AND_PROVENANCE.md) e as regras canônicas. Não substitui ADRs, contratos, o estado efetivo dos serviços ou a autorização própria de cada futura entrega. Uma eventual decisão de implementação deve registrar seu recorte e critérios de aceitação antes de transformar sugestões em compromissos.

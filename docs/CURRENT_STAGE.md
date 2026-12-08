@@ -2,7 +2,28 @@
 
 # RADAR PDDE — estado atual e continuidade verificável
 
-## Missão vigente — auditoria e reconciliação de integridade (08/12/2026)
+## Frente atual — preservação do estudo Intelligence e análise de usabilidade (08/12/2026)
+
+O proprietário solicitou preservar remotamente a reflexão e o documento de produto
+do RADAR Intelligence e, em seguida, propor melhorias práticas de experiência humana
+para o RADAR PDDE. O [PR #599](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/599)
+reúne a [reflexão e a proposta, incluindo o Word original](radar-intelligence/development/2026-12-08-product-proposal/README.md)
+e a [análise funcional de usabilidade](audits/2026-12-08-human-ux-review/README.md).
+São estudos exploratórios: as sugestões não foram implementadas e não constituem
+um plano aprovado de desenvolvimento.
+
+A base de código consultada foi a main `7941e9daff28ba58e0fbad22ebe85b1c16b9ac4c`.
+Houve navegação autenticada de leitura no produto publicado, com escopo e limites
+descritos no estudo. Não houve nova auditoria de infraestrutura ou alteração de
+dados institucionais nesta frente. O estado de integração desta entrega documental
+deve ser conferido no PR; ele não representa publicação de funcionalidades novas.
+
+## Registro histórico — auditoria e reconciliação de integridade (08/12/2026)
+
+O bloco a seguir preserva a posição documentada antes das integrações posteriores;
+seus SHAs, contagens e expressões de execução não são o estado atual revalidado.
+O checkpoint da própria missão preserva suas evidências. Esta frente de estudo
+não retoma os casos institucionais ou as investigações que o proprietário encerrou.
 
 O proprietário autorizou uma nova missão delimitada de investigação, correção,
 reconciliação de migrations, homologação e integração. O [checkpoint da missão](audits/2026-12-08-integrity-audit/README.md)

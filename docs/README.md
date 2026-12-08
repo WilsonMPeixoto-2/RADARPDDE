@@ -6,6 +6,8 @@
 
 **Radar Intelligence — estudo exploratório de produto (08/12/2026).** [Reflexão e proposta](radar-intelligence/development/2026-12-08-product-proposal/README.md), com pesquisa, texto integral e Word original, versionados por solicitação do proprietário. Não é plano de execução aprovado.
 
+**RADAR PDDE — experiência humana (08/12/2026).** [Análise funcional de usabilidade](audits/2026-12-08-human-ux-review/README.md), baseada no código atual e em navegação autenticada: encontrabilidade, continuidade entre escolas, organização de filtros, leitura de tabelas e hierarquia visual. Estudo de propostas; nenhuma alteração funcional foi implementada.
+
 **FRENTE VIGENTE EM 25/11/2026:** [continuidade e protocolo](continuity/prontuario-t0-t6/README.md) · [checkpoint único](continuity/prontuario-t0-t6/CHECKPOINT.md) · [decisões e contribuições](continuity/prontuario-t0-t6/registry.json). T0–T5 estão publicados; o [PR #565](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/565) e o checkpoint registram merge, migration 69 e T5 ativo. A continuidade cobre as lacunas posteriores e a [D023 — registro remoto sistemático e usabilidade humana permanente](continuity/prontuario-t0-t6/D023_CONTINUIDADE_REMOTA_E_USABILIDADE.md), aplicada na política, catálogo, método e gate existentes. Revalidar ambiente quando necessário, sem repetir releases concluídas.
 
 **Arquivo histórico — registro de 14/11 (não é rota vigente):** [contrato funcional de destino](reference/PRONTUARIO_CORRECAO_CONTRATO.md), [plano integrado original](superpowers/plans/2026-11-14-prontuario-visual-correcao-integrada.md) e [handoff original](handoff/2026-11-14-prontuario-correcao-integrada.md). Estes arquivos preservam contexto e decisões; execução corrente segue o checkpoint acima.
