@@ -9,7 +9,7 @@
 
 ### Radar Intelligence — esclarecimento de 07/12/2026
 
-A [complementação da ADR-057](../DECISION_LOG.md#esclarecimento-da-adr-057--radar-intelligence-e-memória-compartilhada) registra o nome e a intenção da frente agêntica existente. [Fontes e preparação](../radar-intelligence/README.md) é um **roteiro técnico derivado e plano de evolução**, não um novo cânone funcional. O catálogo estruturado é um índice verificável das referências, sem prevalência sobre as fontes. Manifestos de reuso e provas sintéticas não certificam a validade de uma análise institucional.
+A [complementação da ADR-057](../DECISION_LOG.md#esclarecimento-da-adr-057--radar-intelligence-e-memória-compartilhada) registra o nome e a intenção da frente agêntica existente. [Fontes e preparação](../radar-intelligence/README.md) é um **guia da preparação entregue e de possibilidades preliminares**, não um novo cânone funcional. A orientação de encerramento registra que essas possibilidades não são plano formal nem fila de execução aprovada. O catálogo estruturado é um índice verificável das referências, sem prevalência sobre as fontes. Manifestos de reuso e provas sintéticas não certificam a validade de uma análise institucional.
 
 A hipótese de que seria necessário localizar um repositório separado com esse nome, registrada na revisão inicial de ferramentas de 07/12, está **superada pelo esclarecimento do proprietário e pela leitura do acervo**. As evidências históricas daquela revisão conservam seu alcance técnico. Datas de checkpoints de novembro não anulam as decisões e os aprendizados operacionais de dezembro.
 
