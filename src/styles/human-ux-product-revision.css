@@ -1058,7 +1058,7 @@ body.radar-product-preview .pendency-filter-panel {
 
     body.radar-product-preview .global-competence-badge > :not(select) { display: none; }
     body.radar-product-preview #global-competence-select { width: 100%; min-width: 0; padding: 7px 22px 7px 8px; font-size: calc(var(--radar-base-font-size, 14px) * .8); }
-    body.radar-product-preview #exercise-select { width: 76px; min-width: 76px; max-width: 76px; padding: 7px 22px 7px 8px; font-size: calc(var(--radar-base-font-size, 14px) * .86); }
+    body.radar-product-preview #exercise-select { width: 90px; min-width: 90px; max-width: 90px; padding: 7px 22px 7px 8px; font-size: calc(var(--radar-base-font-size, 14px) * .86); }
     body.radar-product-preview #theme-toggle-btn { margin: 0 !important; width: 44px; }
     body.radar-product-preview .header-actions .bell-button { width: 44px; padding: 6px; }
     body.radar-product-preview .radar-appearance-open { position: absolute; top: 12px; right: 16px; width: 44px; height: 44px; padding: 8px; }
