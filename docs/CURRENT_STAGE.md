@@ -9,8 +9,11 @@ U01–U09 e a aplicação proporcional dos princípios visuais do SEIRIO em uma 
 Preview. O [checkpoint da candidata](audits/2026-12-08-human-ux-review/PREVIEW.md)
 concentra escopo, composição, evidências e URL. A branch é
 `feat/human-ux-preview-20261208`, sobre a main reconfirmada `7941e9da` e os documentos
-do PR #599. A publicação será isolada e demonstrativa; esta autorização não inclui
-main/Production nem desenvolvimento do RADAR Intelligence.
+do PR #599. A candidata está no [PR #600](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/600),
+em revisão, com publicação Vercel de Preview confirmada para `f9ed669d`.
+A prévia é demonstrativa; o acesso à URL exige a autenticação Vercel já configurada.
+As evidências por SHA e os ajustes em homologação estão no checkpoint. Esta
+autorização não inclui main/Production nem desenvolvimento do RADAR Intelligence.
 
 ## Estudo de origem — preservação do Intelligence e análise de usabilidade (08/12/2026)
 

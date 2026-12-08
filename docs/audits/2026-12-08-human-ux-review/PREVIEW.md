@@ -13,7 +13,8 @@ Fonte das propostas: [estudo funcional e complemento SEIRIO](README.md). Este ar
 - Main reconfirmada: `7941e9daff28ba58e0fbad22ebe85b1c16b9ac4c`.
 - Estudo preservado no PR #599: `d1419aeecd55ad8da64dcee6402506d5d0d115f1`.
 - Branch da implementação: `feat/human-ux-preview-20261208`, derivada dessa documentação sobre a mesma base de código.
-- Preview planejado pelo caminho Git/Vercel existente, habilitado somente para esta branch.
+- [PR #600](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/600), aberto como draft para revisão desta candidata.
+- Preview pelo caminho Git/Vercel existente, habilitado somente para esta branch além da main já habilitada.
 - Modo demonstrativo local e isolado; nenhum Supabase institucional será usado como fixture.
 
 ## Matriz de implementação
@@ -47,4 +48,32 @@ Sintaxe, CSS, lint E2E e continuidade passaram no conjunto local. Um aviso adici
 
 O Chromium local está ausente; a instalação pela CDN falhou com HTTP 403. Tentativas abortadas antes do lançamento não são resultados do produto. Os workflows existentes executarão os E2E completos, incluindo os novos testes; seus artifacts preservam capturas e traces. O navegador do Preview será usado para inspeção humana. Goldens e limites de contraste/overflow permanecem estritos; as imagens alteradas intencionalmente só serão atualizadas após inspeção.
 
-Nenhuma mudança desta candidata foi publicada em Production. Próximo ato: publicar a branch autorizada, confirmar isolamento/SHA e revisar a experiência no Preview.
+Nenhuma mudança desta candidata foi publicada em Production.
+
+## Publicação e primeira rodada no GitHub
+
+Candidato **`f9ed669dd2ac7ae996420f87a6e3ffbd7f4331e6`**, publicado remotamente no PR #600. Os blobs dos 41 arquivos de código, testes e configuração foram comparados com a cópia enviada, além dos três documentos do lote. O checkpoint anterior remoto é `9109135dccd7f08a2d8ec1f73cc7ec43a0a0b667`.
+
+- [Preview da branch](https://radarpdde-fix-git-feat-human-01eccc-wilson-m-peixotos-projects.vercel.app).
+- [Deployment Vercel](https://vercel.com/wilson-m-peixotos-projects/radarpdde-fix/AFYqSs86cKievVMuChenkFPLHr8p): status `success` confirmado no commit.
+- O navegador recebeu a tela de login da Vercel antes da aplicação. Essa proteção foi preservada. A inspeção do app publicado e a leitura de seu manifesto ainda não estão comprovadas; o sucesso do deployment não as substitui.
+- [Readiness da candidata](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48096985618): **1.662/1.662 unitários e 8/8 integrações** aprovados; também passaram CSS, lints de segurança/E2E, configuração pública, geração e TypeScript. Uma etapa posterior encontrou a colisão de nome descrita abaixo. Não se declara o workflow inteiro aprovado.
+- [Posição do Prontuário](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48096985499): 11/11 jornadas de avaliação e a jornada de novo envio passaram. A reanálise chegou a Resolvida/Correto, preservando contexto e removendo as linhas, mas reprovou a expectativa literal da mensagem antiga.
+
+### Ajustes decorrentes da primeira rodada
+
+1. A auditoria funcional tratava o parâmetro genérico `config` do módulo de demonstração como configuração institucional. A renomeação para `runtimeConfig` conserva todos os predicados e o auditor estrito. Após o ajuste, `audit:functional` passou com 128 arquivos, 11 raízes e nenhuma lacuna; os quatro testes próprios da demonstração passaram.
+2. Duas jornadas tentavam selecionar um filtro complementar sem abrir o novo disclosure “Mais filtros”. Os testes passaram a realizar a mesma abertura disponível ao usuário.
+3. A jornada de resolução esperava “Nenhuma pendência ativa nesta escola”, substituído pela proposta aprovada “Nenhuma pendência ativa registrada para esta escola.”. Atualizou-se somente a expectativa de linguagem; as verificações de estado, contexto, foco e posição continuam presentes.
+
+Esses ajustes serão comprovados no próximo SHA. Nenhum limite de contraste, overflow, segurança ou comparação de imagens foi reduzido. A homologação visual e a navegação continuam em execução; resultados não executados e estados pendentes não são aprovação.
+
+### Revisão visual e do cenário demonstrativo
+
+O [workflow visual do primeiro candidato](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48096985607) aprovou **16/19 cenários**. Os três cenários reprovados contêm diferenças de referência visual em Pendências, Prontuário e drawer da despesa; adicionalmente, o título fiscal ultrapassou a primeira tela (959,72 px em altura de 900 px). As imagens reais foram abertas e examinadas. Mantendo o limite de 900 px, o ajuste seguinte retira espaçamentos acumulados de cabeçalho/cartão/localizador. A fila de Pendências também passa a manter título à esquerda e exportação/resumo em grupo próprio, sem o retorno contextual deslocar o título para a direita.
+
+Os sete cenários do Guia e os seis do Histórico passaram nessa execução. Alterações intencionais de aparência não autorizam apagar a falha de densidade; a nova geometria precisa ser medida pelo navegador antes da homologação.
+
+A revisão de composição confirmou `preview/local`, Supabase desconectado, controlador fictício e oito escolas na Minha Carteira. Identificou também que as antigas designações `DEMO-01` não alimentavam as abas regionais do Painel. A nova seed usa `DEMO.10.001` e os demais segmentos sintéticos de região, mantendo identidades e nomes explicitamente fictícios. Experiências locais já editadas não são sobrescritas por essa atualização da seed.
+
+Para comprovar o conjunto sem depender da sessão Vercel, a suíte visual existente recebeu duas jornadas do **build real de Preview**: 1440×900 e 390×844, dois temas, navegação Carteira → escola → localizador, uma edição fictícia pelo formulário e releitura depois do reload. O teste constrói o `dist` com ambiente explícito sem credenciais, usa o servidor canônico em porta descartável e bloqueia qualquer destino remoto inesperado. As capturas do Painel, Carteira e Prontuário e o manifesto são anexos da mesma execução. Build/HTTP e descoberta dos dois testes passaram localmente; execução do navegador e revisão dessas novas capturas permanecem pendentes neste registro.

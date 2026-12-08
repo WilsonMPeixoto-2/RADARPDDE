@@ -1943,7 +1943,7 @@ test.describe('reanálise atômica da pendência documental no desktop', () => {
     await expect(page.locator('[data-tab="pendencias"]')).toHaveClass(/active/);
     await expect(sourceTab).toHaveClass(/active/);
     await expect(sourceTab.locator('tr[data-pendency-ref]')).toHaveCount(0);
-    await expect(sourceTab).toContainText('Nenhuma pendência ativa nesta escola');
+    await expect(sourceTab).toContainText('Nenhuma pendência ativa registrada para esta escola.');
     await expect.poll(() => page.evaluate(() => {
       const focused = document.activeElement;
       return {

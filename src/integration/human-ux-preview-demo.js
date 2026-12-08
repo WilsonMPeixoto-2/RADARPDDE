@@ -12,13 +12,13 @@
     const BANNER_ID = 'human-ux-preview-banner';
     const pending = new WeakMap();
 
-    function isAllowed(config = {}, capabilities = {}) {
-        return config.deploymentTarget === 'preview'
-            && config.environment === 'preview'
-            && config.dataMode === 'local'
-            && config.activeRepository === 'local'
-            && config.features?.supabaseRepositoryEnabled === false
-            && config.supabase?.connectionEnabled === false
+    function isAllowed(runtimeConfig = {}, capabilities = {}) {
+        return runtimeConfig.deploymentTarget === 'preview'
+            && runtimeConfig.environment === 'preview'
+            && runtimeConfig.dataMode === 'local'
+            && runtimeConfig.activeRepository === 'local'
+            && runtimeConfig.features?.supabaseRepositoryEnabled === false
+            && runtimeConfig.supabase?.connectionEnabled === false
             && capabilities.remote === false;
     }
 
@@ -40,16 +40,17 @@
         ];
         const schools = names.map((name, index) => {
             const suffix = String(index + 1).padStart(2, '0');
+            const region = ['10', '11', '30', '31'][index % 4];
             const programIds = index < 2 ? programs.map(program => program.id) : ['BASIC', 'LEITURA'];
             return {
                 id: `demo-escola-${suffix}`,
-                designação: `DEMO-${suffix}`,
+                designação: `DEMO.${region}.${suffix.padStart(3, '0')}`,
                 denominação: name,
                 inep: `990000${suffix}`,
                 cnpj: '',
                 sici: `DEMO-${suffix}`,
                 cre: '4ª CRE',
-                ra: index < 4 ? 'Região fictícia A' : 'Região fictícia B',
+                ra: `${region}ª R.A.`,
                 diretor: `Direção fictícia ${suffix}`,
                 diretorAdjunto: '',
                 telefone: '',

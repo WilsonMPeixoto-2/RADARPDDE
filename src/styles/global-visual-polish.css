@@ -1633,17 +1633,48 @@ body .page-title p {
     font-size: 0.82rem;
 }
 
+.pendency-page-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+    align-items: center;
+    gap: 10px 20px;
+}
+
+.pendency-page-header > .radar-contextual-back {
+    grid-column: 1 / -1;
+    justify-self: start;
+}
+
+.pendency-page-header .page-title :is(h1, p) {
+    text-align: left;
+}
+
 .pendency-page-header .page-title p {
     max-width: 66ch;
 }
 
 .pendency-page-header-actions {
-    align-items: flex-end;
-    gap: 8px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 12px;
+}
+
+.pendency-page-header-actions .pendency-export-button {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+}
+
+.pendency-page-header-actions .pendency-active-summary {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
 }
 
 .pendency-export-scope {
-    max-width: 260px;
+    grid-column: 1 / -1;
+    grid-row: 2;
     color: var(--text-muted);
     font-size: 0.73rem;
     line-height: 1.4;
@@ -1703,6 +1734,39 @@ body .page-title p {
     background: var(--surface-selected);
 }
 
+/* Evita somar espaçamentos de cartão, cabeçalho e localizador no desktop. */
+@media (min-width: 1100px) {
+    #main-container .prontuario-school-header {
+        padding-block: 4px;
+        row-gap: 4px;
+    }
+
+    .prontuario-school-header .page-title {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        column-gap: 12px;
+    }
+
+    .prontuario-school-header .page-title h1 {
+        flex-basis: 100%;
+    }
+
+    #tab-verificacoes > .panel-card {
+        padding-top: 0;
+    }
+
+    #tab-verificacoes > .panel-card > .panel-header {
+        padding-top: 8px;
+        margin-bottom: 6px;
+    }
+
+    #tab-verificacoes .prontuario-document-locator {
+        margin-block: 4px;
+        padding-block: 8px;
+    }
+}
+
 @media (max-width: 1100px) {
     .school-filter-grid,
     .pendency-filter-grid {
@@ -1720,6 +1784,14 @@ body .page-title p {
 }
 
 @media (max-width: 900px) {
+    .pendency-page-header {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pendency-page-header-actions {
+        max-width: 440px;
+    }
+
     .prontuario-school-header .page-title {
         grid-column: 1 / -1;
         grid-row: 2;

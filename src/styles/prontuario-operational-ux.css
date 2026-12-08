@@ -51,12 +51,25 @@
     flex: 0 0 auto;
 }
 
+.prontuario-locator-label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+}
+
 #prontuario-document-scope,
 #prontuario-document-count {
     margin: 6px 0 0;
     font-size: 0.78rem;
     line-height: 1.45;
     color: var(--text-muted);
+}
+
+#prontuario-document-scope {
+    margin: 0;
+    font-weight: 400;
 }
 
 #prontuario-document-count:empty {
