@@ -1,0 +1,106 @@
+........FFFFFFF.....F.F......F.
+======================================================================
+FAIL: test_incomplete_or_unknown_inventories_block_a_candidate (__main__.ReusePlanTests.test_incomplete_or_unknown_inventories_block_a_candidate) (field='record_inventory', value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/4771b8eb2e85/RADARPDDE/tools/radar-intelligence/test_reuse_plan.py", line 185, in test_incomplete_or_unknown_inventories_block_a_candidate
+    self.assertTrue(all(item["status"] == "not_verifiable" for item in report["results"]))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_incomplete_or_unknown_inventories_block_a_candidate (__main__.ReusePlanTests.test_incomplete_or_unknown_inventories_block_a_candidate) (field='record_inventory', value={'complete': False, 'ids': []})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/4771b8eb2e85/RADARPDDE/tools/radar-intelligence/test_reuse_plan.py", line 185, in test_incomplete_or_unknown_inventories_block_a_candidate
+    self.assertTrue(all(item["status"] == "not_verifiable" for item in report["results"]))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_incomplete_or_unknown_inventories_block_a_candidate (__main__.ReusePlanTests.test_incomplete_or_unknown_inventories_block_a_candidate) (field='record_inventory', value={'complete': 1, 'ids': []})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/4771b8eb2e85/RADARPDDE/tools/radar-intelligence/test_reuse_plan.py", line 185, in test_incomplete_or_unknown_inventories_block_a_candidate
+    self.assertTrue(all(item["status"] == "not_verifiable" for item in report["results"]))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_incomplete_or_unknown_inventories_block_a_candidate (__main__.ReusePlanTests.test_incomplete_or_unknown_inventories_block_a_candidate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/4771b8eb2e85/RADARPDDE/tools/radar-intelligence/test_reuse_plan.py", line 187, in test_incomplete_or_unknown_inventories_block_a_candidate
+    self.assertEqual(self.result()["status"], "not_verifiable")
+AssertionError: 'candidate_for_reuse' != 'not_verifiable'
+- candidate_for_reuse
++ not_verifiable
+
+
+======================================================================
+FAIL: test_indirect_rule_or_record_change_does_not_escape_its_context (__main__.ReusePlanTests.test_indirect_rule_or_record_change_does_not_escape_its_context) (kind='rule')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/4771b8eb2e85/RADARPDDE/tools/radar-intelligence/test_reuse_plan.py", line 111, in test_indirect_rule_or_record_change_does_not_escape_its_context
+    self.assertEqual(results[0]["status"], "review_required")
+AssertionError: 'candidate_for_reuse' != 'review_required'
+- candidate_for_reuse
++ review_required
+
+
+======================================================================
+FAIL: test_indirect_rule_or_record_change_does_not_escape_its_context (__main__.ReusePlanTests.test_indirect_rule_or_record_change_does_not_escape_its_context) (kind='record')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/4771b8eb2e85/RADARPDDE/tools/radar-intelligence/test_reuse_plan.py", line 111, in test_indirect_rule_or_record_change_does_not_escape_its_context
+    self.assertEqual(results[0]["status"], "review_required")
+AssertionError: 'candidate_for_reuse' != 'review_required'
+- candidate_for_reuse
++ review_required
+
+
+======================================================================
+FAIL: test_negative_record_set_empty_to_new_requires_review (__main__.ReusePlanTests.test_negative_record_set_empty_to_new_requires_review)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/4771b8eb2e85/RADARPDDE/tools/radar-intelligence/test_reuse_plan.py", line 126, in test_negative_record_set_empty_to_new_requires_review
+    self.assertEqual(result["status"], "review_required")
+AssertionError: 'candidate_for_reuse' != 'review_required'
+- candidate_for_reuse
++ review_required
+
+
+======================================================================
+FAIL: test_record_version_change_is_conservative_within_its_context (__main__.ReusePlanTests.test_record_version_change_is_conservative_within_its_context)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/4771b8eb2e85/RADARPDDE/tools/radar-intelligence/test_reuse_plan.py", line 87, in test_record_version_change_is_conservative_within_its_context
+    self.assertEqual(self.result("conclusion-b")["status"], "review_required")
+AssertionError: 'candidate_for_reuse' != 'review_required'
+- candidate_for_reuse
++ review_required
+
+
+======================================================================
+FAIL: test_removed_indirect_record_changes_the_relevant_set (__main__.ReusePlanTests.test_removed_indirect_record_changes_the_relevant_set)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/4771b8eb2e85/RADARPDDE/tools/radar-intelligence/test_reuse_plan.py", line 135, in test_removed_indirect_record_changes_the_relevant_set
+    self.assertEqual(result["status"], "review_required")
+AssertionError: 'candidate_for_reuse' != 'review_required'
+- candidate_for_reuse
++ review_required
+
+
+======================================================================
+FAIL: test_unknown_record_inventory_member_is_not_a_known_negative_set (__main__.ReusePlanTests.test_unknown_record_inventory_member_is_not_a_known_negative_set)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/4771b8eb2e85/RADARPDDE/tools/radar-intelligence/test_reuse_plan.py", line 144, in test_unknown_record_inventory_member_is_not_a_known_negative_set
+    self.assertEqual(self.result()["status"], "not_verifiable")
+AssertionError: 'candidate_for_reuse' != 'not_verifiable'
+- candidate_for_reuse
++ not_verifiable
+
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.022s
+
+FAILED (failures=10)

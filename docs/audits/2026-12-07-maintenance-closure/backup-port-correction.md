@@ -56,6 +56,10 @@ posição do passo antes dos downloads. Não altera o kernel do executor local.
   a incerteza sobre o ocupante original. Cleanup parcial foi uma observação
   secundária, sem nexo demonstrado com a primeira colisão e fora desta mudança.
 
-A prova real de bind, backup, restauração e equivalência será a execução do
-novo HEAD no CI descartável. O resultado anterior não foi apagado e nenhum
-gate, fingerprint, timeout ou regra de falha foi reduzido para obter aprovação.
+A [prova real no HEAD `c4619b69`](c461-backup-proof.json) confirmou a reserva
+efetiva nos dois jobs, o bind e a inicialização da segunda pilha, o backup,
+a restauração e a equivalência. O [snapshot final](pr595-c4619b69-final.json)
+registra 30/30 workflows favoráveis. O resultado anterior não foi apagado e
+nenhum gate, fingerprint, timeout ou regra de falha foi reduzido para obter
+aprovação. Isso comprova o funcionamento corrigido; não identifica
+retroativamente o socket que causou a primeira colisão.

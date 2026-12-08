@@ -4,7 +4,7 @@
 
 **Classe:** auditoria e checkpoint de manutenção; não cria regra funcional.
 **Data:** 07/12/2026, horário de Brasília.
-**Estado deste checkpoint:** implementação e provas locais concluídas; gates remotos finais em acompanhamento; ainda não integrado em `main` nem publicado em Production.
+**Estado deste checkpoint:** implementação e provas locais concluídas; 30/30 workflows remotos aprovados no HEAD final `c146b807`; ainda não integrado em `main` nem publicado em Production. A [preparação agêntica posterior](2026-12-07-radar-intelligence-foundation.md) é uma continuação separada.
 **Base:** `main@272ffbbd3db302ac608dad960bb6b63b5c8191ab`.
 **Branch:** `chore/intelligence-tooling-refresh-20261207`.
 **PR:** [#595](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/595), draft.
@@ -138,12 +138,14 @@ das atestações; conserva as 116 identidades verificadas e seus digests.
 ## Atividades analíticas e identificação da fonte
 
 A [nota de contexto](2026-12-07-intelligence-tooling/intelligence-context.md)
-registra o fluxo agêntico comprovado e a lacuna atual: as fontes públicas
-disponíveis descrevem SharePoint/OneDrive, consultas de leitura, cobertura e
-cruzamentos por IDs, mas não identificam um repositório/ambiente separado com o
-nome Radar Intelligence. O proprietário recebeu uma pergunta não bloqueante
-solicitando essa localização. Não apresentar os checkpoints de novembro como
-levantamento completo das atividades recentes mencionadas.
+foi reconciliada após o esclarecimento do proprietário: Radar Intelligence é
+a frente agêntica já documentada no próprio RADAR PDDE. A busca inicial por um
+nome separado era estreita e não constitui mais uma pendência. A leitura das
+pastas de continuidade encontrou métodos de PDF/Excel/SQL, rodadas, cobertura,
+aprendizados e decisões de 03–04/12 posteriores aos checkpoints de novembro.
+O [levantamento e a preparação seguinte](2026-12-07-radar-intelligence-foundation.md)
+partem dessas atividades reais. As instalações e os arquivos privados de outras
+contas continuam sujeitos à verificação de ambiente; não se presume acesso.
 
 O novo Playwright MCP evita sobrescrever downloads homônimos; isso ajuda a
 coleta, mas não equivale a versionamento documental. Identidade da origem,

@@ -1,0 +1,279 @@
+{
+  "observed_at": "2026-12-08T02:26:02.724160+00:00",
+  "foundation_head": "38c2906a51e5ba42632c7d70d34b1af54aee1e5f",
+  "runtime_candidate": "c4619b696770278397e5c31eaddfb1611b8f89c4",
+  "runtime_main": "0b7c2e766defe3a9773fc51a0e1d2ef36faa7eba",
+  "runtime_checked_paths": [
+    ".github",
+    "package.json",
+    "package-lock.json",
+    "tests",
+    "src",
+    "supabase",
+    "scripts",
+    "docs/runbooks/CI_TOOLCHAIN_REGISTRY.md"
+  ],
+  "runtime_differences": [],
+  "unchanged_tool_files": true,
+  "catalog_check": {
+    "status": "current",
+    "sources": 18,
+    "index": "docs/radar-intelligence/continuity-index.json"
+  },
+  "artifacts": [
+    {
+      "path": "docs/radar-intelligence/continuity-index.json",
+      "sha256": "a09f3b32efce326bc247e34d3b44e696b6984080cdef688017ae94e98b651274",
+      "matches": true
+    },
+    {
+      "path": "docs/radar-intelligence/continuity-sources.json",
+      "sha256": "f11d33f042f0d60417873428c73263415c89aee2093bcf78e02ef9fbda38a4ce",
+      "matches": true
+    },
+    {
+      "path": "tools/agent-analytics/.gitignore",
+      "sha256": "66c8c0cd62a718d82396c8949195f3b0b35276ece45afc01c40495522735d335",
+      "matches": true
+    },
+    {
+      "path": "tools/agent-analytics/README.md",
+      "sha256": "a3131efb57a066df6894192d871cb02d3d994f4227c3a2f34625ac2ef66afc47",
+      "matches": true
+    },
+    {
+      "path": "tools/agent-analytics/bootstrap.py",
+      "sha256": "1c0675a2da800cc714e8f6956f64f025b70f410a9fd898d91d12191b43369371",
+      "matches": true
+    },
+    {
+      "path": "tools/agent-analytics/requirements.in",
+      "sha256": "fa7a47307537c700231765925dea6bb41b639b5de14ee7bdd86951b2314a68c8",
+      "matches": true
+    },
+    {
+      "path": "tools/agent-analytics/requirements.lock",
+      "sha256": "5b1cf6ebdef4e95f4e251e06b755c82b75bbf66707c56fda8a6d2a7419e11fcc",
+      "matches": true
+    },
+    {
+      "path": "tools/agent-analytics/smoke.py",
+      "sha256": "c18e768045d59aea422c7ca5021bcd2b50bafae42936b5ac65f22cee0ed383dd",
+      "matches": true
+    },
+    {
+      "path": "tools/radar-intelligence/REUSE.md",
+      "sha256": "f1692c667fc3864bc4860a7d5a32e31ccbd321da190cca8e3c75314a7c99a30b",
+      "matches": true
+    },
+    {
+      "path": "tools/radar-intelligence/continuity_catalog.py",
+      "sha256": "43fc695a88b250d107e786d0bd158603b5fea3868e7d01d3e127aedb47f5ed4c",
+      "matches": true
+    },
+    {
+      "path": "tools/radar-intelligence/fixtures/manifest.json",
+      "sha256": "661d0d5067a132673b6749277b275c84bbafd5a6f1def5879a0b8d510c6b45dc",
+      "matches": true
+    },
+    {
+      "path": "tools/radar-intelligence/fixtures/observed.json",
+      "sha256": "e055125541ac867e6c714f753ce7a21896e0a19637ffc2035f742ea20504e95a",
+      "matches": true
+    },
+    {
+      "path": "tools/radar-intelligence/reuse_plan.py",
+      "sha256": "8f2e19ad28a62a171016850bc6af42894db61ca372680c2973ad4f1e29b660c1",
+      "matches": true
+    },
+    {
+      "path": "tools/radar-intelligence/test_continuity_catalog.py",
+      "sha256": "1be753f2f5c61c4cba3190d83fbf47d64a32ba174fc1bb5ba3a95212d2fb5450",
+      "matches": true
+    },
+    {
+      "path": "tools/radar-intelligence/test_reuse_plan.py",
+      "sha256": "7c0bbcb043ff794b7aa700423c649b0a9f96704dd996ce3bcb07b89672c742bf",
+      "matches": true
+    }
+  ],
+  "added_relative_links": [
+    {
+      "source": "docs/CURRENT_STAGE.md",
+      "target": "DECISION_LOG.md#esclarecimento-da-adr-057--radar-intelligence-e-memória-compartilhada"
+    },
+    {
+      "source": "docs/CURRENT_STAGE.md",
+      "target": "audits/2026-12-07-maintenance-closure/README.md"
+    },
+    {
+      "source": "docs/CURRENT_STAGE.md",
+      "target": "audits/2026-12-07-radar-intelligence-foundation.md"
+    },
+    {
+      "source": "docs/CURRENT_STAGE.md",
+      "target": "audits/2026-12-07-maintenance-closure/pr587-scope-review.md"
+    },
+    {
+      "source": "docs/CURRENT_STAGE.md",
+      "target": "DECISION_LOG.md#adr-057--gestão-analítica-e-inteligência-operacional-do-radar"
+    },
+    {
+      "source": "docs/CURRENT_STAGE.md",
+      "target": "audits/2026-12-06-security-low-risk-dependency-refresh.md"
+    },
+    {
+      "source": "docs/DECISION_LOG.md",
+      "target": "CURRENT_STAGE.md"
+    },
+    {
+      "source": "docs/DECISION_LOG.md",
+      "target": "audits/2026-12-07-maintenance-closure/README.md"
+    },
+    {
+      "source": "docs/DECISION_LOG.md",
+      "target": "radar-intelligence/README.md"
+    },
+    {
+      "source": "docs/DECISION_LOG.md",
+      "target": "CURRENT_STAGE.md"
+    },
+    {
+      "source": "docs/radar-intelligence/README.md",
+      "target": "../DECISION_LOG.md#esclarecimento-da-adr-057--radar-intelligence-e-memória-compartilhada"
+    },
+    {
+      "source": "docs/radar-intelligence/README.md",
+      "target": "../audits/2026-12-07-radar-intelligence-foundation.md"
+    },
+    {
+      "source": "docs/radar-intelligence/README.md",
+      "target": "../audits/2026-12-07-maintenance-closure/README.md"
+    },
+    {
+      "source": "docs/radar-intelligence/VISION.md",
+      "target": "../DECISION_LOG.md#adr-057--gestão-analítica-e-inteligência-operacional-do-radar"
+    },
+    {
+      "source": "docs/radar-intelligence/VISION.md",
+      "target": "../audits/2026-12-07-radar-intelligence-foundation.md"
+    },
+    {
+      "source": "docs/radar-intelligence/VISION.md",
+      "target": "README.md#possibilidades-futuras-sem-plano-aprovado"
+    },
+    {
+      "source": "docs/audits/2026-12-07-radar-intelligence-foundation.md",
+      "target": "2026-12-07-maintenance-closure/README.md"
+    },
+    {
+      "source": "docs/audits/2026-12-07-radar-intelligence-foundation.md",
+      "target": "../radar-intelligence/README.md"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/README.md",
+      "target": "dependency-review.md"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/README.md",
+      "target": "registry-review.json"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/README.md",
+      "target": "msw-official-release.json"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/README.md",
+      "target": "msw-before-tracker-reconciliation.json"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/README.md",
+      "target": "msw-final-local.json"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/README.md",
+      "target": "pr595-c4619b69-final.json"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/README.md",
+      "target": "backup-port-correction.md"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/README.md",
+      "target": "pr595-dae1d38d-final.json"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/README.md",
+      "target": "c461-backup-proof.json"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/README.md",
+      "target": "c461-unit-tests-summary.json"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/README.md",
+      "target": "post594-final.json"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/README.md",
+      "target": "post595-publication.json"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/README.md",
+      "target": "supabase-check-recurrence.json"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/README.md",
+      "target": "pr587-scope-review.md"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/README.md",
+      "target": "foundation-preservation.json"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/README.md",
+      "target": "msw-final-review.md"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/README.md",
+      "target": "scope-final-review.md"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/README.md",
+      "target": "../../reference/TEST_GOVERNANCE.md#5-quantidade-de-testes"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/README.md",
+      "target": "pr596-proportional-gates.md"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/backup-port-correction.md",
+      "target": "backup-ci-failure.json"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/backup-port-correction.md",
+      "target": "backup-ci-failure.md"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/backup-port-correction.md",
+      "target": "backup-port-before.log"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/backup-port-correction.md",
+      "target": "backup-port-after.log"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/backup-port-correction.md",
+      "target": "backup-port-review.md"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/backup-port-correction.md",
+      "target": "c461-backup-proof.json"
+    },
+    {
+      "source": "docs/audits/2026-12-07-maintenance-closure/backup-port-correction.md",
+      "target": "pr595-c4619b69-final.json"
+    }
+  ],
+  "limits": "Composition, artifact identity and documentation links; previous functional and analytic tests remain attributed to their exact source commits."
+}

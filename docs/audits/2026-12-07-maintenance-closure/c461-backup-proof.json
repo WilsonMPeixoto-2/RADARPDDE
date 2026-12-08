@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-08T02:13:32Z",
+  "repository": "WilsonMPeixoto-2/RADARPDDE",
+  "commit_sha": "c4619b696770278397e5c31eaddfb1611b8f89c4",
+  "effective_reserved_ranges": [
+    "54320-54323",
+    "55320-55322"
+  ],
+  "hosted_database_accessed_by_reviewer": false,
+  "old_socket_owner_retrospectively_identified": false,
+  "jobs": [
+    {
+      "kind": "standalone",
+      "run_id": 47968319277,
+      "job_id": 147147648472,
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47968319277/job/147147648472",
+      "relevant_steps": [
+        {
+          "name": "Reservar portas locais Supabase fora da faixa efêmera",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Iniciar Supabase descartável de origem",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Isolar serviços auxiliares da pilha de restauração",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Comprovar backup e restauração na segunda pilha",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        }
+      ],
+      "sanitized_log_excerpts": [
+        "2026-12-08T02:09:28.6211258Z net.ipv4.ip_local_reserved_ports = 54320-54323,55320-55322",
+        "2026-12-08T02:11:09.9531542Z Started supabase local development setup.",
+        "2026-12-08T02:11:36.5506934Z → Iniciar segunda pilha Supabase descartável",
+        "2026-12-08T02:11:48.1025086Z Started supabase local development setup.",
+        "2026-12-08T02:11:49.1758311Z → Restaurar backup lógico na segunda pilha",
+        "2026-12-08T02:11:50.8528420Z Backup e restauração descartáveis comprovados com integridade equivalente."
+      ],
+      "statement": "The effective kernel reservation includes source and restore ranges; target startup and full restore/equivalence completed successfully."
+    },
+    {
+      "kind": "preproduction",
+      "run_id": 47968319107,
+      "job_id": 147147648216,
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47968319107/job/147147648216",
+      "relevant_steps": [
+        {
+          "name": "Reservar portas locais Supabase fora da faixa efêmera",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Iniciar e recriar Supabase descartável",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Executar backup, restauração e comparação",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        }
+      ],
+      "sanitized_log_excerpts": [
+        "2026-12-08T02:09:37.2760414Z net.ipv4.ip_local_reserved_ports = 54320-54323,55320-55322",
+        "2026-12-08T02:10:47.1033353Z Started supabase local development setup.",
+        "2026-12-08T02:11:09.6500989Z → Iniciar segunda pilha Supabase descartável",
+        "2026-12-08T02:11:22.4636071Z Started supabase local development setup.",
+        "2026-12-08T02:11:23.2227393Z → Restaurar backup lógico na segunda pilha",
+        "2026-12-08T02:11:24.6890573Z Backup e restauração descartáveis comprovados com integridade equivalente."
+      ],
+      "statement": "The effective kernel reservation includes source and restore ranges; target startup and full restore/equivalence completed successfully."
+    }
+  ]
+}

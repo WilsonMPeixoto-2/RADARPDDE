@@ -3,8 +3,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 6787,
-      "sha256": "bbe44416d0dc1fc86cf5f2f1e3094f61c9afafdcbc761c2e0fb4a5b8e445016b"
+      "bytes": 7182,
+      "sha256": "1077518b623b7e343478f03a5f1352ae4b7c181819e03e498da3b5b5862f3108"
     },
     {
       "path": "install.log",
@@ -18,8 +18,8 @@
     },
     {
       "path": "opportunities.md",
-      "bytes": 14228,
-      "sha256": "2d9c1eca6491a4b03b75e3ae28ab48c10049f8462e1350c2b1fe52a44cb6d45c"
+      "bytes": 14435,
+      "sha256": "5678e4c131905de03e149dcfb59809c3360ec73ac695eb0a167d9e721f02e52c"
     },
     {
       "path": "pip-check.log",
@@ -121,5 +121,21 @@
       "bytes": 65,
       "sha256": "8d6ad14528a9a5a2328a52a36352840eef4b78d21f807a5e1e4651bbb678f69c"
     }
-  ]
+  ],
+  "documentation_revision": {
+    "baseline_commit": "c146b80776657c767a59be7258b0da574e5805a7",
+    "reason": "Context corrected after owner clarified Radar Intelligence and recent PR 587 evidence was inspected. Computational scripts, fixtures, query and recorded results are unchanged.",
+    "changed": [
+      {
+        "path": "README.md",
+        "previous_sha256": "bbe44416d0dc1fc86cf5f2f1e3094f61c9afafdcbc761c2e0fb4a5b8e445016b",
+        "current_sha256": "1077518b623b7e343478f03a5f1352ae4b7c181819e03e498da3b5b5862f3108"
+      },
+      {
+        "path": "opportunities.md",
+        "previous_sha256": "2d9c1eca6491a4b03b75e3ae28ab48c10049f8462e1350c2b1fe52a44cb6d45c",
+        "current_sha256": "5678e4c131905de03e149dcfb59809c3360ec73ac695eb0a167d9e721f02e52c"
+      }
+    ]
+  }
 }

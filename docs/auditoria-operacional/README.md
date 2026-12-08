@@ -2,6 +2,8 @@
 
 Esta é a entrada para a conferência de prestações de contas e os lançamentos institucionais no RADAR PDDE 2.0. A equipe pode retomar trabalhos de contas e chats diferentes a partir dos mesmos arquivos na `main`.
 
+**Radar Intelligence** é o nome dado pelo proprietário à evolução desse trabalho: análises cruzadas, memória versionada, aprendizado entre agentes e consultas que aproveitam o que já foi conferido. O [mapa de fontes e preparação do ambiente](../radar-intelligence/README.md) ajuda a recuperar esse acervo e suas dependências. Para executar a missão, continuam valendo o roteiro abaixo, as decisões aplicáveis e a autorização própria da rodada.
+
 **Para consultas gerenciais no ChatGPT (sem nova auditoria ou lançamentos):** seguir o [procedimento de inteligência analítica imediata](runbooks/CONSULTAS_ANALITICAS.md). Essa frente é independente da entrega de funcionalidades no site. Consulte primeiro fontes atualizadas e memória autorizada; devolva a informação, análise, visualização ou relatório pedido, sem reabrir missões concluídas.
 
 **Cobranças e comunicação com as escolas.** Toda solicitação documental precisa de exigência previamente estabelecida e aplicável à unidade e à etapa. Nesta etapa, o comprovante de encaminhamento dos documentos de inventário está dispensado. Consulte a [decisão vigente](DECISION_LOG.md#cobrança-documental-e-redação-para-as-escolas) e o [roteiro de revisão e redação](aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md).

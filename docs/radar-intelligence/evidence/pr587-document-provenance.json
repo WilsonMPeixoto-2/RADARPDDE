@@ -1,0 +1,37 @@
+{
+  "source_repository": "WilsonMPeixoto-2/RADARPDDE",
+  "source_pr": 587,
+  "source_head": "4f1b778e182b2d6077740cb5ca0622b589344557",
+  "source_pr_state_observed": "open, not merged",
+  "selection": "Public methodology, aggregate historical closeout and linked round register only; exact original bytes. No SQL migrations, production changes, private records or full branch merge.",
+  "files": [
+    {
+      "path": "docs/auditoria-operacional/runbooks/OUTLOOK_DRIVE_E_MEMORIA.md",
+      "source_commit": "4f1b778e182b2d6077740cb5ca0622b589344557",
+      "git_blob_sha": "edd9f930bce88dc24f57ef4df8c8a4c4ba85ad4b",
+      "sha256": "3d505daaaefb2b6e0d4ec352224951a9ad0b546c2ad3270551ff76e0bf1ebd7b",
+      "bytes": 17829
+    },
+    {
+      "path": "docs/auditoria-operacional/aprendizados/REUTILIZACAO_E_HISTORICO_PDDE_2026-12-04.md",
+      "source_commit": "4f1b778e182b2d6077740cb5ca0622b589344557",
+      "git_blob_sha": "656af40aaa7e707e62e11f37522351b0fe74cc75",
+      "sha256": "61a7eb147d123767a06c4f03760e7ee710c9549e23d5ad774bc0574b04bfa002",
+      "bytes": 11240
+    },
+    {
+      "path": "docs/auditoria-operacional/relatorios/2026/2026-12-03-outlook-drive-radar.md",
+      "source_commit": "4f1b778e182b2d6077740cb5ca0622b589344557",
+      "git_blob_sha": "7b6a03eb2cf67768146b15968ab02b8d2ca4d0e3",
+      "sha256": "d167738ded390b5be6574c5cb7b15a20bd7ba8c23200de5cfbaf2ba3f310256b",
+      "bytes": 2893
+    },
+    {
+      "path": "docs/auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md",
+      "source_commit": "4f1b778e182b2d6077740cb5ca0622b589344557",
+      "git_blob_sha": "7d2b548308830caf71e47723fe9cc1954f3ffdb0",
+      "sha256": "751ef91fa9bbbe3453fba6dfe16e56d01e8ec34d2b1d1412eff2db8f87b366b8",
+      "bytes": 21418
+    }
+  ]
+}

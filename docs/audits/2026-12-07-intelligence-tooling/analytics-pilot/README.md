@@ -4,7 +4,7 @@
 
 **Resultado:** DuckDB **2.0.1** foi instalado em um ambiente virtual isolado com **Python 3.12.16**. A prova passou em **17 verificações**, cobrindo SQL com joins, CTE, seleção da última versão por janela, agregação monetária exata, equivalência de CSV/Parquet tipados e rastreabilidade de bytes por SHA-256.
 
-Este material é um experimento de tooling. O ambiente e o repositório específicos do Radar Intelligence ainda não foram identificados neste piloto; ele não declara que essa aplicação foi atualizada. Nenhum módulo do produto, banco remoto, documento institucional, integração SharePoint ou deployment foi alterado.
+Este material é um experimento de tooling. Na execução original, a identificação da frente estava incompleta. **Esclarecimento posterior do proprietário:** Radar Intelligence é o trabalho agêntico já documentado no próprio RADAR PDDE, sem exigir outro repositório. A [preparação fundamentada nas fontes de continuidade](../../2026-12-07-radar-intelligence-foundation.md) registra a correção. Os resultados e logs deste piloto preservam o alcance da execução original; não declaram atualização de todas as instalações dos agentes. Nenhum módulo do produto, banco remoto, documento institucional, integração SharePoint ou deployment foi alterado.
 
 ## Escopo e ambiente
 
@@ -75,4 +75,4 @@ O script regenera apenas seus arquivos sintéticos e resultados neste diretório
 
 O ensaio confirma instalação e correção desse conjunto pequeno. Não mede ganho de desempenho, memória com dados grandes, extração de PDF, conformidade de planilhas complexas ou comportamento do Microsoft Graph. IDs, origens e ordens de versão são simulados; o ensaio não certifica retenção, permissões ou histórico de um tenant real.
 
-Não foram instalados pandas, Polars, PyArrow ou SQLGlot. DuckDB e a biblioteca padrão Python bastaram para esta prova. A adoção no trabalho diário depende de localizar o ambiente real do Radar Intelligence e confrontar uma consulta representativa com o fluxo existente, preservando identidade de origem, cobertura e precisão dos resultados.
+Não foram instalados pandas, Polars, PyArrow ou SQLGlot. DuckDB e a biblioteca padrão Python bastaram para esta prova. O fluxo real foi posteriormente recuperado nas pastas de continuidade. A adoção no trabalho diário deve confrontar uma consulta representativa com as fontes, as instalações e o recorte autorizados, preservando identidade de origem, cobertura e precisão dos resultados.

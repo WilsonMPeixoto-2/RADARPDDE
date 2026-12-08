@@ -2,44 +2,59 @@
 
 # RADAR PDDE — estado atual e continuidade verificável
 
-## Manutenção atual orientada ao Radar Intelligence — 07/12/2026
+## Fechamento das atualizações e da preparação analítica — 07/12/2026
 
-**Em andamento, ainda não integrada.** O proprietário pediu consulta nova às
-versões disponíveis, correções proativas e avaliação de novas ferramentas com
-base nas atividades recentes de análise de dados, documentos versionados e
-cruzamentos complexos do Radar Intelligence. Pediu também salvar o trabalho no
-GitHub remoto. Branch `chore/intelligence-tooling-refresh-20261207` sobre
-`main@272ffbbd`; [checkpoint único desta manutenção](audits/2026-12-07-intelligence-tooling-refresh.md).
-Knip 6.53.0, Lighthouse 13.7.0 e Puppeteer Core 26.0.0 instalados na candidata,
-lockfile gerado por npm 11 real, contratos reconciliados e auditoria sem
-vulnerabilidades. MCPs Playwright 0.0.86/Chrome DevTools 1.15.0 e guias oficiais
-incorporados; Node 24.23.0/npm 11.21.3 fixados. No código consolidado
-`3e5273fb`, readiness local aprovado com 1.617 unitários e oito integrações;
-116 assinaturas verificadas, nenhuma inválida/ausente. Protocolo dos quatro
-MCPs aprovado. Smoke Chromium/Puppeteer/Lighthouse e piso Lighthouse desktop
-aprovados no CI; demais gates do [PR #595](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/595)
-acompanhados por SHA no checkpoint. Piloto isolado DuckDB 2.0.1 acrescenta prova
-reproduzível de consultas cruzadas, precisão decimal, CSV/Parquet e manifesto
-de versões e hashes com dados sintéticos. Releases atuais de Actions também
-conferidas; setup-node 7.2.0 permanece no PR #594 independente, com 30/30
-workflows aprovados no HEAD `35d9f66b`. A identificação do ambiente específico
-e dos artefatos recentes de Radar Intelligence continua pendente de fonte.
-Não confundir piloto com atualização desse ambiente, nem validação com
-integração ou publicação. Nenhuma operação institucional decorre desta
-atualização de ferramentas.
+**Atualizações e preparação concluídas nesta entrega.** O proprietário
+orientou concluir as atualizações do RADAR PDDE e a preparação já realizada para
+as tarefas analíticas. Suas ideias sobre próximas etapas são preliminares, sem
+plano formal ou fila de desenvolvimento aprovados. [Origem e alcance na
+ADR-057](DECISION_LOG.md#esclarecimento-da-adr-057--radar-intelligence-e-memória-compartilhada).
+O [checkpoint de fechamento](audits/2026-12-07-maintenance-closure/README.md)
+concentra composição, versões, provas por SHA e situação de integração.
 
-Na continuação do CI em `a1bf4778`, o baseline do comparativo de volume falhou
-na opacidade do painel durante login, antes dos gestos medidos. Correção
-delimitada da preparação do harness e diagnóstico por sessão registrados no
-checkpoint; não altera produto, baseline histórico, carga nem pisos. Nova
-prova comparativa requerida no HEAD corrigido. O inventário foi ampliado com
-sete bibliotecas Python de planilhas/PDF, versões atuais e requisitos de
-migração, sem alterar o runtime compartilhado ou presumir a stack de
-Intelligence.
+- #593 já integrado em `272ffbbd`: correção Glob/ExcelJS preservada.
+- #594 integrado em `f0688f16`: setup-node 7.2.0 e contratos reconciliados;
+  manifesto público e smoke de Production confirmados nesse SHA.
+- #595 integrado em `0b7c2e766defe3a9773fc51a0e1d2ef36faa7eba`, árvore
+  idêntica ao HEAD `c4619b69`, após **30/30 workflows com success**.
+  Manifesto público e smoke Excel confirmados em `0b7c2e76`.
+  Node 24.23.0/npm 11.21.3, Knip 6.53.0, Lighthouse 13.7.0, Puppeteer Core
+  26.0.0, MSW 3.0.10 e MCPs Playwright 0.0.86/Chrome DevTools 1.15.0.
+  A colisão de porta detectada em `dae1d38d` foi tratada nos dois jobs de
+  backup; restauração real e equivalência passaram. **1.621 testes unitários**,
+  audit zero, assinaturas inválidas/ausentes zero e referências de workflow
+  válidas. O checkpoint conserva tanto a falha quanto as provas finais.
+- #596 preserva fontes e documentação de continuidade, catálogo de 18 fontes
+  (12/12 testes), comparação offline de dependências (27/27) e perfil isolado
+  PDF/Excel/SQL (31 controles): Python 3.12.16, DuckDB 2.0.1, openpyxl 3.1.5,
+  XlsxWriter 3.3.5 e PyMuPDF 2.2. O [PR de integração do fechamento](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/596)
+  registra o SHA de merge e a confirmação de publicação; [preparação e seus limites](audits/2026-12-07-radar-intelligence-foundation.md).
+
+A identificação de Radar Intelligence pelo conteúdo das análises e pastas está
+resolvida. Quatro documentos do #587 foram incorporados com proveniência por
+SHA, conservando seus bytes. O PR integral contém migrations e permanece fora
+desta integração de manutenção; sua documentação descreve operações anteriores,
+sem nova inspeção do Supabase nesta sessão. [Revisão do alcance do #587](audits/2026-12-07-maintenance-closure/pr587-scope-review.md).
+
+**Pendência externa preexistente:** a integração Supabase volta a reportar
+`Remote migration versions not found in local migrations directory`, mesma
+mensagem no #593 e nos merges do #594 e #595. O fechamento histórico do #593 registrou
+72 versões remotas e 69 na main; este ciclo não fez nova leitura do banco.
+A falha é distinta dos workflows Actions e dos smokes de publicação aprovados.
+Sua correção exige reconciliar o histórico institucional completo; ela não foi
+mascarada nem tratada como defeito dos pacotes atualizados.
+
+A comparação de custos anterior conserva o resultado `not-established` /
+`report-only`, sem ganho global comprovado. A preparação sintética não certifica
+desempenho com o acervo real, OCR/inferência ONNX, instalação em outras máquinas
+ou uma nova interface. Esta entrega se encerra com a manutenção, a preparação
+já executada e a integração verificada; conferência incremental, expansão
+financeira, organização em massa e funcionalidades futuras não são próximo ato
+implícito.
 
 ## Direção de evolução — gestão analítica e inteligência operacional (29/11/2026)
 
-O proprietário definiu expressamente o uso dos dados após o lançamento como foco estratégico: consultas cruzadas, gestão em escala de pendências, comunicação, prazos, relatórios e análise de execução financeira. [ADR-057](DECISION_LOG.md#adr-057--gestão-analítica-e-inteligência-operacional-do-radar) registra origem, evidência atual e obrigações G01–G08 planejadas. Próximo ato: elaborar plano específico de aproveitamento do que já existe, priorizar gestão de pendências/consultas e estudar a completude da base financeira. A direção está aprovada; funcionalidades, modelo financeiro, layout, implementação e publicação ainda dependem de planejamento e aprovação específicos. Preservar D024/D025, ADR-054/055/056 e as operações institucionais independentes. Nenhum novo desenvolvimento ou mudança no banco foi realizado nesta etapa.
+O proprietário definiu expressamente o uso dos dados após o lançamento como foco estratégico: consultas cruzadas, gestão em escala de pendências, comunicação, prazos, relatórios e análise de execução financeira. [ADR-057](DECISION_LOG.md#adr-057--gestão-analítica-e-inteligência-operacional-do-radar) registra origem, evidência atual e obrigações G01–G08 planejadas. A possibilidade de elaborar um plano específico de aproveitamento do que já existe permanece registrada; a orientação de encerramento de 07/12 não inicia essa frente nem estabelece prioridade para futuras tarefas. A direção está aprovada; funcionalidades, modelo financeiro, layout, implementação e publicação ainda dependem de planejamento e aprovação específicos. Preservar D024/D025, ADR-054/055/056 e as operações institucionais independentes. Nenhum novo desenvolvimento ou mudança no banco foi realizado nesta etapa.
 
 ### Frente analítica imediata — 29/11/2026
 
@@ -51,11 +66,17 @@ O proprietário explicitou que os agentes devem produzir consultas inteligentes,
 
 **Glob/ExcelJS encerrado e publicado.** [PR #593](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/593) integrado em `272ffbbd3db302ac608dad960bb6b63b5c8191ab`; 20/20 workflows pré-merge aprovados, auditoria npm integral zero, 28/28 testes focais e 1.617/1.617 testes unitários no build publicado. [Registro de fechamento](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/593#issuecomment-7493428030): Vercel Production READY e manifesto conferido nesse SHA; Codex indisponível por limite de uso. Pós-merge: [Saúde das dependências](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47900065772), [Lighthouse](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47900052823) e [Monitoramento contínuo](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47900049899) reportaram `startup_failure`, sem jobs iniciados; causa não comprovada. Preview Supabase falhou por divergência de três migrations remotas; tratar separadamente, sem repair/reset/merge de #587 ou alteração institucional. Não repetir Glob/ExcelJS.
 
-**Retomada de tooling — candidata, não homologada.** Autorização do proprietário neste chat: “continue a ATIVIDADE de atualização de pacotes e dependencias”. Em branch exclusiva `chore/setup-node-7-2-0-reconciled-20261207`, reaplicar a atualização do #592 sobre a main após #593, confirmar tag oficial `v7.2.0` → `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce`, preservar Node 24/npm 11, todos os gates, permissões e parâmetros. Ajustar exclusivamente as duas asserções de pin dos contratos de monitoramento/integridade. Nenhuma alteração de package.json, lockfile, produto ou banco. A homologação depende de CI executável. Knip 6.53.0, Lighthouse 13.7.0 e Puppeteer 25.19.0/26.0.0 permanecem candidatos a validar separadamente; ambiente local deste agente sem DNS para GitHub/registry npm e Node 22/npm 10, portanto nenhum lockfile foi fabricado. Não integrar #590/#591/#592 automaticamente. Próximo ato: validar o SHA final, classificar `startup_failure`, testar cada upgrade com npm 11/Node 24 e preservar audit zero.
+**Retomada de tooling reconciliada nesta entrega.** O #594 superou a condição
+histórica de candidata sem CI: 30/30 workflows no HEAD `35d9f66b`, merge
+`f0688f16` e publicação/smoke confirmados. O #595 reúne as versões de runtime,
+pacotes e MCPs; o #596 reúne a preparação analítica. O estado e as provas por
+SHA estão no checkpoint de fechamento acima. As limitações do executor antigo
+(Node 22/npm 10 e falta de DNS) não descrevem o ambiente utilizado nesta revisão.
+
 
 ## Manutenção independente de dependências — 06/12/2026
 
-**Encerrada e publicada.** PR #588: 20/20 workflows aprovados no HEAD `8672755f`, merge `91186f1c3524f632d8ab9ad57ad71c1d13d89ae6`, 7/7 pós-integração aprovados. Vercel Production READY e monitoramento confirmou o SHA no alias oficial. [Evidências](audits/2026-12-06-security-low-risk-dependency-refresh.md). Exceção estrita de Glob até 18/12/2026; risco residual não eliminado. Não repetir esta homologação.
+**Encerrada e publicada.** PR #588: 20/20 workflows aprovados no HEAD `8672755f`, merge `91186f1c3524f632d8ab9ad57ad71c1d13d89ae6`, 7/7 pós-integração aprovados. Vercel Production READY e monitoramento confirmou o SHA no alias oficial. [Evidências](audits/2026-12-06-security-low-risk-dependency-refresh.md). Naquele corte havia exceção estrita de Glob até 18/12/2026; a correção posterior foi integrada pelo #593. Não repetir esta homologação.
 
 ## Manutenção independente de dependências — 29/11/2026
 

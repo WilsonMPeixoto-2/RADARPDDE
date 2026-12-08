@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-08T00:00:00Z",
+  "sources": {
+    "source-a": {
+      "status": "observed",
+      "observed_at": "2026-12-08T00:00:00Z",
+      "identity": {
+        "provider": "synthetic",
+        "container_id": "synthetic-drive",
+        "item_id": "item-a"
+      },
+      "sha256": "2ba94f46f1ae2944409d8c854bb76cbe55eb95351b777f554563e8a119ff4cae",
+      "hash_verified": true,
+      "provider_version": "1.0",
+      "metadata_version": "metadata-1",
+      "name": "Synthetic-a.txt",
+      "path": "/synthetic/a.txt",
+      "etag": "synthetic-etag-1"
+    },
+    "source-b": {
+      "status": "observed",
+      "observed_at": "2026-12-08T00:00:00Z",
+      "identity": {
+        "provider": "synthetic",
+        "container_id": "synthetic-drive",
+        "item_id": "item-b"
+      },
+      "sha256": "7616366497527cd404f985e89197684011295139fd88dfbfef6c728ffeeb08d2",
+      "hash_verified": true,
+      "provider_version": "1.0",
+      "metadata_version": "metadata-1",
+      "name": "Synthetic-b.txt",
+      "path": "/synthetic/b.txt",
+      "etag": "synthetic-etag-1"
+    }
+  },
+  "rules": {
+    "rule-base": {
+      "status": "observed",
+      "observed_at": "2026-12-08T00:00:00Z",
+      "sha256": "57d09e95fc1f38e7387b5eee8d3b938d21a80e835f339f57b120a8193a368dda"
+    }
+  },
+  "records": {
+    "record-a": {
+      "status": "observed",
+      "observed_at": "2026-12-08T00:00:00Z",
+      "table": "synthetic_invoices",
+      "id": "invoice-a",
+      "row_version": 3
+    },
+    "record-b": {
+      "status": "observed",
+      "observed_at": "2026-12-08T00:00:00Z",
+      "table": "synthetic_invoices",
+      "id": "invoice-b",
+      "row_version": 3
+    }
+  },
+  "contexts": {
+    "synthetic-context": {
+      "status": "observed",
+      "observed_at": "2026-12-08T00:00:00Z",
+      "definition_complete": true,
+      "scope": {
+        "schools": [
+          "SYNTH-0001",
+          "SYNTH-0002"
+        ],
+        "competence": "2026-10",
+        "fact_period": {
+          "from": "2026-10-01",
+          "to": "2026-10-31"
+        },
+        "data_cutoff": "2026-11-30T23:59:59Z",
+        "recording_period": {
+          "from": "2026-11-01",
+          "to": "2026-11-30"
+        }
+      },
+      "parameters": {
+        "program_id": "SYNTH_PROGRAM",
+        "include_closed": false,
+        "minimum_amount": 0
+      },
+      "query_sha256": "5cf1456f33fa6a7aa3c83ddc46d857f53ff8d890f8db7d7a8e85219662a9afed",
+      "methodology": {
+        "id": "synthetic-method-1",
+        "sha256": "26722fb0ae83d84d2d2057fbd67c2701f38f440a08e847c734fcf0a0811a4fa6"
+      },
+      "coverage": {
+        "complete": true,
+        "details": {
+          "schools": 2,
+          "records": 2,
+          "sources": 2,
+          "missing_records": 0
+        }
+      },
+      "source_inventory": {
+        "complete": true,
+        "ids": [
+          "source-a",
+          "source-b"
+        ]
+      },
+      "rule_inventory": {
+        "complete": true,
+        "ids": [
+          "rule-base"
+        ]
+      },
+      "record_inventory": {
+        "complete": true,
+        "ids": [
+          "record-a",
+          "record-b"
+        ]
+      }
+    }
+  }
+}

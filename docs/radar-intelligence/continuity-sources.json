@@ -1,0 +1,576 @@
+{
+  "schema_version": 1,
+  "notice": "Índice derivado de navegação, sem novo cânone ou autorização. Leia as referências de autoridade atuais e a fonte integral antes de aplicar um critério. Papel, tópicos e datas são curados; proximidade lexical e data do arquivo não determinam validade. Datas declaradas descrevem o evento indicado, nunca uma data de análise inferida do Git. Origem pinada contém metadados declarados: o CLI compara o blob informado aos bytes locais, mas não verifica repositório, commit ou vínculo do caminho ao commit. Também não comprova merge do PR nem revalida o banco ou as fontes institucionais hoje.",
+  "scope": "Metodologia e governança da frente agêntica Radar Intelligence. Somente títulos, cabeçalhos e metadados; exclui conteúdo individual de relatórios e resultados institucionais.",
+  "always_read": [
+    "agent-router",
+    "operational-decisions",
+    "operational-entry"
+  ],
+  "sources": [
+    {
+      "id": "agent-router",
+      "path": "AGENTS.md",
+      "role": "roteador de agentes e precedência",
+      "topics": [
+        "governança",
+        "autoridade",
+        "decisões",
+        "continuidade",
+        "escopo",
+        "agentes",
+        "Radar Intelligence"
+      ],
+      "authority_refs": [],
+      "declared_dates": []
+    },
+    {
+      "id": "operational-entry",
+      "path": "docs/auditoria-operacional/README.md",
+      "role": "entrada da auditoria e das consultas",
+      "topics": [
+        "retomada",
+        "memória compartilhada",
+        "consultas",
+        "missões",
+        "análises",
+        "fontes",
+        "precedência",
+        "Radar Intelligence"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "agent-router"
+      ],
+      "declared_dates": []
+    },
+    {
+      "id": "operational-decisions",
+      "path": "docs/auditoria-operacional/DECISION_LOG.md",
+      "role": "decisões operacionais vigentes",
+      "topics": [
+        "decisões",
+        "regras supervenientes",
+        "vigência",
+        "exigibilidade",
+        "inventário",
+        "redação",
+        "autoria",
+        "armazenamento",
+        "memória"
+      ],
+      "authority_refs": [
+        "agent-router"
+      ],
+      "declared_dates": [
+        {
+          "date": "2026-11-29",
+          "kind": "esclarecimento_do_proprietario",
+          "label": "Critério de despesa a identificar",
+          "source_marker": "**29/11/2026 · Esclarecimento do proprietário"
+        },
+        {
+          "date": "2026-12-03",
+          "kind": "orientacao_do_proprietario",
+          "label": "Revisão de pendências antes da comunicação",
+          "source_marker": "## Revisão de pendências antes do e-mail à escola — 03/12/2026"
+        },
+        {
+          "date": "2026-12-04",
+          "kind": "orientacao_do_proprietario",
+          "label": "Exigibilidade documental e redação",
+          "source_marker": "**04/12/2026 · Orientação expressa do proprietário"
+        }
+      ]
+    },
+    {
+      "id": "operational-methodology",
+      "path": "docs/auditoria-operacional/METODOLOGIA.md",
+      "role": "método vigente de auditoria por escola",
+      "topics": [
+        "metodologia",
+        "leitura",
+        "conciliação",
+        "cruzamentos",
+        "documentos",
+        "planilhas",
+        "patrimônio",
+        "gravação",
+        "releitura",
+        "cobertura"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-entry"
+      ],
+      "declared_dates": [
+        {
+          "date": "2026-12-04",
+          "kind": "decisao_referenciada",
+          "label": "Exigibilidade do comprovante de encaminhamento",
+          "source_marker": "[decisão de 04/12/2026]"
+        }
+      ]
+    },
+    {
+      "id": "round-registry",
+      "path": "docs/auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md",
+      "role": "protocolo de identidade e revisão das rodadas",
+      "topics": [
+        "rodada",
+        "identidade",
+        "autoria",
+        "datas",
+        "revisão cruzada",
+        "reuso",
+        "memória compartilhada",
+        "publicação concorrente",
+        "versões"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-entry"
+      ],
+      "declared_dates": [
+        {
+          "date": "2026-11-28",
+          "kind": "orientacao_do_proprietario",
+          "label": "Qualidade da memória e identidade da rodada",
+          "source_marker": "## Controle de qualidade da memória e identidade da rodada — orientação do proprietário de 28/11/2026"
+        },
+        {
+          "date": "2026-12-04",
+          "kind": "rodada_historica_registrada",
+          "label": "Retomada da rodada de correção do custeio do PROEC",
+          "source_marker": "### 04/12/2026 · Correção do custeio recebido em 2026 no PROEC"
+        }
+      ],
+      "origin": {
+        "repository": "WilsonMPeixoto-2/RADARPDDE",
+        "commit": "4f1b778e182b2d6077740cb5ca0622b589344557",
+        "path": "docs/auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md",
+        "git_blob_sha1": "7d2b548308830caf71e47723fe9cc1954f3ffdb0",
+        "pull_request": 587
+      }
+    },
+    {
+      "id": "coverage-model",
+      "path": "docs/auditoria-operacional/missoes/MATRIZ_MODELO.md",
+      "role": "modelo da cobertura e da evidência",
+      "topics": [
+        "cobertura",
+        "evidência",
+        "versão",
+        "versões",
+        "estado",
+        "identificadores",
+        "reanálise",
+        "revisão",
+        "próximo ato",
+        "chaves"
+      ],
+      "authority_refs": [
+        "round-registry",
+        "operational-methodology",
+        "operational-decisions"
+      ],
+      "declared_dates": []
+    },
+    {
+      "id": "operational-lessons",
+      "path": "docs/auditoria-operacional/aprendizados/CADERNO_2026-11-28.md",
+      "role": "aprendizado histórico subordinado às regras vigentes",
+      "topics": [
+        "aprendizados",
+        "falhas",
+        "conciliação",
+        "PDF",
+        "Excel",
+        "OCR",
+        "assinaturas",
+        "fórmulas",
+        "duplicidade",
+        "reuso",
+        "memória"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-methodology",
+        "operational-entry"
+      ],
+      "declared_dates": [
+        {
+          "date": "2026-11-28",
+          "kind": "referencia_historica",
+          "label": "Caderno de aprendizado operacional",
+          "source_marker": "**Referência de trabalho | 28/11/2026**"
+        }
+      ]
+    },
+    {
+      "id": "execution-quality",
+      "path": "docs/auditoria-operacional/aprendizados/PADRAO_QUALIDADE_EXECUCAO_2026-11-29.md",
+      "role": "padrão de qualidade derivado da execução",
+      "topics": [
+        "qualidade",
+        "método",
+        "fontes",
+        "validação independente",
+        "gravação",
+        "releitura",
+        "retry-after",
+        "falhas",
+        "cobertura",
+        "reuso"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-methodology",
+        "operational-entry"
+      ],
+      "declared_dates": [
+        {
+          "date": "2026-11-29",
+          "kind": "solicitacao_de_registro",
+          "label": "Registro do padrão de qualidade das rodadas",
+          "source_marker": "em 29/11/2026, e consolidado"
+        }
+      ]
+    },
+    {
+      "id": "pendency-review",
+      "path": "docs/auditoria-operacional/aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md",
+      "role": "revisão de evidências e redação de providências",
+      "topics": [
+        "revisão",
+        "pendências",
+        "documentos",
+        "e-mail",
+        "redação",
+        "reuso",
+        "exigibilidade",
+        "complementos",
+        "células",
+        "versões",
+        "inventário"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-methodology",
+        "operational-entry"
+      ],
+      "declared_dates": [
+        {
+          "date": "2026-12-03",
+          "kind": "orientacao_do_proprietario",
+          "label": "Revisão de comunicados com evidências atuais",
+          "source_marker": "Orientação do proprietário registrada em 03/12/2026"
+        },
+        {
+          "date": "2026-12-04",
+          "kind": "decisao_referenciada",
+          "label": "Critério de exigibilidade aplicado à redação",
+          "source_marker": "[orientação de 04/12/2026]"
+        }
+      ]
+    },
+    {
+      "id": "analytical-queries",
+      "path": "docs/auditoria-operacional/runbooks/CONSULTAS_ANALITICAS.md",
+      "role": "procedimento de consultas imediatas de leitura",
+      "topics": [
+        "consultas",
+        "SQL",
+        "cruzamentos",
+        "análises complexas",
+        "agregação",
+        "granularidade",
+        "IDs",
+        "nulos",
+        "totais",
+        "reuso",
+        "cobertura",
+        "relatórios",
+        "dados"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-entry"
+      ],
+      "declared_dates": [
+        {
+          "date": "2026-11-29",
+          "kind": "direcao_referenciada",
+          "label": "Complementação da direção analítica ADR-057",
+          "source_marker": "[ADR-057 e complementação de 29/11/2026]"
+        }
+      ]
+    },
+    {
+      "id": "source-reading",
+      "path": "docs/auditoria-operacional/runbooks/SHAREPOINT.md",
+      "role": "acesso e leitura verificável dos originais",
+      "topics": [
+        "SharePoint",
+        "OneDrive",
+        "documentos",
+        "versão",
+        "versões",
+        "download",
+        "leitura",
+        "PDF",
+        "Excel",
+        "openpyxl",
+        "PyMuPDF",
+        "pdftotext",
+        "pdfsig",
+        "OCR",
+        "assinaturas"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-methodology",
+        "operational-entry"
+      ],
+      "declared_dates": []
+    },
+    {
+      "id": "radar-operations",
+      "path": "docs/auditoria-operacional/runbooks/RADAR.md",
+      "role": "contratos operacionais para leitura e confirmação",
+      "topics": [
+        "RADAR",
+        "Supabase",
+        "SQL",
+        "vínculos",
+        "row_version",
+        "identidade",
+        "histórico",
+        "gravação",
+        "releitura",
+        "bonificação",
+        "persistência",
+        "duplicidade"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-methodology",
+        "operational-entry"
+      ],
+      "declared_dates": [
+        {
+          "date": "2026-11-28",
+          "kind": "recuperacao_historica",
+          "label": "Recuperação de acesso relatada; revalidar no ambiente atual",
+          "source_marker": "## Recuperação de acesso confirmada em setembro — 28/11/2026"
+        }
+      ]
+    },
+    {
+      "id": "agent-handoff",
+      "path": "docs/auditoria-operacional/handoffs/README.md",
+      "role": "passagem e preservação das rodadas",
+      "topics": [
+        "handoff",
+        "continuidade",
+        "retomada",
+        "memória compartilhada",
+        "versão",
+        "versões",
+        "Word",
+        "checkpoint",
+        "SHA",
+        "sobreposição"
+      ],
+      "authority_refs": [
+        "round-registry",
+        "operational-decisions",
+        "operational-entry"
+      ],
+      "declared_dates": []
+    },
+    {
+      "id": "original-memory",
+      "path": "docs/continuity/metodologia-auditoria-documental-radar-pdde.md",
+      "role": "memória histórica com ponte para metodologia vigente",
+      "topics": [
+        "memória",
+        "aprendizados",
+        "reuso",
+        "versão",
+        "versões",
+        "documentos",
+        "PDF",
+        "Excel",
+        "openpyxl",
+        "PyMuPDF",
+        "pdfsig",
+        "SQL",
+        "falhas",
+        "conciliação"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-methodology",
+        "operational-entry"
+      ],
+      "declared_dates": [
+        {
+          "date": "2026-11-28",
+          "kind": "memoria_historica",
+          "label": "Origem da memória documental",
+          "source_marker": "**Memória original de 28/11/2026.**"
+        }
+      ]
+    },
+    {
+      "id": "original-school-method",
+      "path": "docs/continuity/metodo-de-auditoria-por-escola.md",
+      "role": "método histórico substituído pela referência vigente",
+      "topics": [
+        "método",
+        "escola",
+        "originais",
+        "cruzamentos",
+        "leitura",
+        "fórmulas",
+        "valores",
+        "evidência",
+        "retomada"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-methodology",
+        "operational-entry"
+      ],
+      "declared_dates": []
+    },
+    {
+      "id": "agentic-scope",
+      "path": "docs/continuity/prontuario-t0-t6/D024_ESCOPO_AUDITORIA_AGENTICA.md",
+      "role": "origem da delimitação da frente agêntica",
+      "topics": [
+        "escopo",
+        "agentes",
+        "inteligência documental",
+        "Radar Intelligence",
+        "SharePoint",
+        "documentos",
+        "cruzamentos",
+        "planejamento",
+        "experimentos"
+      ],
+      "authority_refs": [
+        "agent-router",
+        "operational-decisions"
+      ],
+      "declared_dates": [
+        {
+          "date": "2026-11-25",
+          "kind": "esclarecimento_do_proprietario",
+          "label": "Origem de D024 e do fluxo agêntico",
+          "source_marker": "em 25/11/2026, seguido de"
+        }
+      ]
+    },
+    {
+      "id": "outlook-drive-memory",
+      "path": "docs/auditoria-operacional/runbooks/OUTLOOK_DRIVE_E_MEMORIA.md",
+      "role": "procedimento operacional histórico de fontes, versões e memória existente",
+      "topics": [
+        "Outlook",
+        "Drive",
+        "SharePoint",
+        "memória existente",
+        "Supabase",
+        "radar_private",
+        "cinco tabelas",
+        "rodadas",
+        "versões",
+        "SHA-256",
+        "fontes",
+        "histórico",
+        "consultas",
+        "cortes",
+        "OOXML",
+        "cache de fórmulas",
+        "centavos",
+        "vazio zero"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "analytical-queries",
+        "radar-operations",
+        "source-reading",
+        "operational-entry"
+      ],
+      "declared_dates": [
+        {
+          "date": "2026-12-03",
+          "kind": "registro_historico_do_procedimento",
+          "label": "Registro do procedimento Outlook, Drive e memória",
+          "source_marker": "**Registro de 03/12/2026.**"
+        }
+      ],
+      "origin": {
+        "repository": "WilsonMPeixoto-2/RADARPDDE",
+        "commit": "4f1b778e182b2d6077740cb5ca0622b589344557",
+        "path": "docs/auditoria-operacional/runbooks/OUTLOOK_DRIVE_E_MEMORIA.md",
+        "git_blob_sha1": "edd9f930bce88dc24f57ef4df8c8a4c4ba85ad4b",
+        "pull_request": 587
+      }
+    },
+    {
+      "id": "incremental-reuse-history",
+      "path": "docs/auditoria-operacional/aprendizados/REUTILIZACAO_E_HISTORICO_PDDE_2026-12-04.md",
+      "role": "aprendizado histórico verificável de reuso, cobertura e comparação datada",
+      "topics": [
+        "reutilização",
+        "reuso",
+        "incremental",
+        "memória existente",
+        "histórico",
+        "fontes",
+        "versão",
+        "versões",
+        "SHA-256",
+        "metadados",
+        "cobertura",
+        "dados",
+        "consultas",
+        "planilhas",
+        "referência",
+        "financeira",
+        "comparação",
+        "vazio zero"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "outlook-drive-memory",
+        "analytical-queries",
+        "round-registry"
+      ],
+      "declared_dates": [
+        {
+          "date": "2026-12-04",
+          "kind": "registro_historico_de_aprendizado",
+          "label": "Registro de reutilização das conferências e histórico",
+          "source_marker": "# Reutilização das conferências e histórico do PDDE — 04/12/2026"
+        },
+        {
+          "date": "2026-12-04",
+          "kind": "inspecao_historica_em_leitura",
+          "label": "Inspeção de cobertura relatada; não revalidada ao gerar o índice",
+          "source_marker": "Inspeção de leitura no Supabase institucional em 04/12/2026"
+        }
+      ],
+      "origin": {
+        "repository": "WilsonMPeixoto-2/RADARPDDE",
+        "commit": "4f1b778e182b2d6077740cb5ca0622b589344557",
+        "path": "docs/auditoria-operacional/aprendizados/REUTILIZACAO_E_HISTORICO_PDDE_2026-12-04.md",
+        "git_blob_sha1": "656af40aaa7e707e62e11f37522351b0fe74cc75",
+        "pull_request": 587
+      }
+    }
+  ]
+}

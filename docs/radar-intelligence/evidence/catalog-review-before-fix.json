@@ -1,0 +1,49 @@
+{
+  "fence_body_leak": {
+    "build_succeeded": true,
+    "matched_headings": [
+      {
+        "level": 1,
+        "text": "PRIVATE_FENCE_SENTINEL synthetic value 123",
+        "line": 6
+      }
+    ]
+  },
+  "html_comment_body_leak": {
+    "matched_headings": [
+      {
+        "level": 1,
+        "text": "PRIVATE_COMMENT_SENTINEL synthetic value 456",
+        "line": 4
+      }
+    ]
+  },
+  "stale_body_change": {
+    "exit": 1,
+    "stderr": "continuity-catalog: Índice obsoleto (docs/method.md); execute build e revise a alteração"
+  },
+  "source_symlink_escape": {
+    "exit": 1,
+    "stderr": "continuity-catalog: Caminho fora do repositório: docs/method.md"
+  },
+  "output_symlink_escape": {
+    "exit": 1,
+    "stderr": "continuity-catalog: Caminho fora do repositório: docs/radar-intelligence/continuity-index.json",
+    "outside_unchanged": true
+  },
+  "declared_origin_not_verified": {
+    "origin": {
+      "repository": "synthetic/does-not-exist",
+      "commit": "0000000000000000000000000000000000000000",
+      "path": "unrelated/path.md",
+      "git_blob_sha1": "f7c99a10fa89f33bcfcb9c8eedbc57c63a981074",
+      "url": "https://github.com/synthetic/does-not-exist/blob/0000000000000000000000000000000000000000/unrelated/path.md"
+    },
+    "origin_matches_current_bytes": true
+  },
+  "scope": {
+    "all_fixtures_synthetic": true,
+    "repo_files_modified": false
+  },
+  "phase": "Pre-fix counterexamples; fixed by final tests and parser recorded in local-verification.json"
+}
