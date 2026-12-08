@@ -134,6 +134,14 @@ test.describe('Prontuário operacional no desktop', () => {
     await expect(page.locator('.prontuario-tablist .tab-button')).toHaveCount(6);
     expect(geometry.actionsInside).toBe(true);
     expect(geometry.tabsInside).toBe(true);
+
+    // A ajuda da ação na borda deve permanecer legível, sem criar rolagem lateral.
+    const details = page.getByRole('button', { name: 'Exibir dados da unidade', exact: true });
+    await details.hover();
+    await expect.poll(() => details.evaluate(element => getComputedStyle(element, '::after').visibility))
+      .toBe('visible');
+    expect(await page.locator('main.content-area').evaluate(element => element.scrollWidth - element.clientWidth))
+      .toBeLessThanOrEqual(1);
   });
 
   test('organiza ações cadastrais e fluxo operacional na ordem aprovada', async ({ page }, testInfo) => {

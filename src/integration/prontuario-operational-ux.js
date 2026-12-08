@@ -132,6 +132,7 @@
         let form = panel.querySelector('[data-document-locator]');
         if (!form) {
             form = root.document.createElement('form');
+            form.id = 'prontuario-document-locator';
             form.className = 'prontuario-document-locator';
             form.dataset.documentLocator = 'true';
             form.setAttribute('role', 'search');
@@ -148,10 +149,10 @@
                     if (first) { event.preventDefault(); first.focus(); }
                 }
             });
-            form.addEventListener('submit', event => {
+            form.onsubmit = event => {
                 event.preventDefault();
                 if (root.document.activeElement === query) form.querySelector('li button')?.click();
-            });
+            };
             select.addEventListener('change', () => {
                 locatorState.programId = select.value;
                 form.querySelector('[data-program-jump]').disabled = !select.value;

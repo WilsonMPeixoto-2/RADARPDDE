@@ -1627,6 +1627,20 @@ body .page-title p {
     font-size: 0.77rem;
 }
 
+@media (min-width: 901px) {
+    /* As ações cadastrais ficam na borda direita: a ajuda deve abrir para dentro. */
+    .prontuario-school-header .prontuario-tooltip[data-tooltip]::after {
+        left: auto;
+        right: 0;
+        transform: translateY(5px);
+    }
+
+    .prontuario-school-header .prontuario-tooltip[data-tooltip]:hover::after,
+    .prontuario-school-header .prontuario-tooltip[data-tooltip]:focus-visible::after {
+        transform: translateY(0);
+    }
+}
+
 .prontuario-active-context,
 .prontuario-school-identity {
     margin-top: 5px;

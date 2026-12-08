@@ -355,12 +355,13 @@
         return true;
     }
 
-    async function restoreFocus(root, focus) {
+    async function restoreFocus(root, focus, isCurrent = () => true) {
         const document = root?.document;
         const canVerify = Boolean(document && 'activeElement' in document);
         let focused = false;
 
         for (let attempt = 0; attempt < MAX_FOCUS_RESTORE_FRAMES; attempt += 1) {
+            if (!isCurrent()) return false;
             const target = findFocusTarget(root, focus || {});
             if (target && (!canVerify || document.activeElement !== target)) {
                 target.focus?.({ preventScroll: true });
@@ -370,6 +371,7 @@
             await nextFrame(root);
         }
 
+        if (!isCurrent()) return false;
         if (!canVerify) return focused;
         const finalTarget = findFocusTarget(root, focus || {});
         if (finalTarget && document.activeElement !== finalTarget) {
@@ -379,10 +381,11 @@
         return Boolean(finalTarget && document.activeElement === finalTarget);
     }
 
-    async function restoreViewport(root, context) {
+    async function restoreViewport(root, context, isCurrent) {
+        if (!isCurrent()) return;
         restoreScrollState(root, context);
-        await restoreFocus(root, context.focus || {});
-        restoreScrollState(root, context);
+        await restoreFocus(root, context.focus || {}, isCurrent);
+        if (isCurrent()) restoreScrollState(root, context);
     }
 
     function navigate(root, route) {
@@ -396,6 +399,7 @@
     async function returnToOrigin(root) {
         const storage = root?.sessionStorage;
         const context = popReturnContext(storage);
+        const destination = context?.origin || normalizeRoute({ view: 'escolas' });
         root.__radarContextualNavigationRestoring = true;
         try {
             if (context) {
@@ -403,24 +407,33 @@
                 if (context.origin.view === 'escolas' && context.walletSelection) {
                     root.RadarCycleBCarteira?.restoreSelectionState?.(context.walletSelection);
                 }
-                navigate(root, context.origin);
-                await afterRender(root);
-                await restoreViewport(root, context);
-                ensureBackButton(root);
-                return context;
             }
-            const fallbackRoute = normalizeRoute({ view: 'escolas' });
-            navigate(root, fallbackRoute);
-            await afterRender(root);
-            const fallbackContext = {
-                scrollTarget: contentScrollPort(root) ? 'content-area' : 'window',
-                scrollY: 0
-            };
-            restoreScrollState(root, fallbackContext);
-            ensureBackButton(root);
-            return { fallback: true, origin: fallbackRoute };
+            navigate(root, destination);
         } finally {
+            // Apenas a navegação programática deve suprimir a captura. A pessoa
+            // pode abrir outra escola enquanto o foco do retorno se estabiliza.
             root.__radarContextualNavigationRestoring = false;
+        }
+
+        const restoredRoute = JSON.stringify(currentRoute(root));
+        let interrupted = false;
+        const interrupt = () => { interrupted = true; };
+        const interactionEvents = ['pointerdown', 'keydown', 'input', 'wheel'];
+        const isCurrent = () => !interrupted && JSON.stringify(currentRoute(root)) === restoredRoute;
+        interactionEvents.forEach(name => root.document?.addEventListener?.(name, interrupt, true));
+        try {
+            await afterRender(root);
+            if (isCurrent()) {
+                if (context) await restoreViewport(root, context, isCurrent);
+                else restoreScrollState(root, {
+                    scrollTarget: contentScrollPort(root) ? 'content-area' : 'window',
+                    scrollY: 0
+                });
+                if (isCurrent()) ensureBackButton(root);
+            }
+            return context || { fallback: true, origin: destination };
+        } finally {
+            interactionEvents.forEach(name => root.document?.removeEventListener?.(name, interrupt, true));
         }
     }
 

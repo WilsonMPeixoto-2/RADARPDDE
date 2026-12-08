@@ -1993,16 +1993,9 @@ test.describe('reanálise atômica da pendência documental no desktop', () => {
 
     await awaitingCard.click();
     await expect(page.getByRole('heading', { name: 'Escolas e Carteiras' })).toBeVisible();
-    const pendenciesFilter = page.locator('#filter-escola-pendencias');
-    await expect(pendenciesFilter.locator('option[value="aberta"]'))
-      .toHaveText('Pendência aberta');
-    await expect(pendenciesFilter.locator('option[value="aguardando"]'))
-      .toHaveText('Aguardando reanálise');
-    await expect(pendenciesFilter.locator('option[value="com"]'))
-      .toHaveText('Com pendência ativa');
-    await expect(pendenciesFilter.locator('option[value="sem"]'))
-      .toHaveText('Sem pendência ativa');
-    await expect(pendenciesFilter).toHaveValue('aguardando');
+    await expect(awaitingCard).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-dashboard-filter-label]')).toHaveText('Aguardando reanálise');
+    await expect(page.locator('#filter-escola-pendencias')).toHaveCount(0);
     const schoolsResult = page.locator('.panel-card').filter({
       has: page.getByRole('heading', { name: 'Resultado da carteira', exact: true })
     });

@@ -77,3 +77,18 @@ Os sete cenários do Guia e os seis do Histórico passaram nessa execução. Alt
 A revisão de composição confirmou `preview/local`, Supabase desconectado, controlador fictício e oito escolas na Minha Carteira. Identificou também que as antigas designações `DEMO-01` não alimentavam as abas regionais do Painel. A nova seed usa `DEMO.10.001` e os demais segmentos sintéticos de região, mantendo identidades e nomes explicitamente fictícios. Experiências locais já editadas não são sobrescritas por essa atualização da seed.
 
 Para comprovar o conjunto sem depender da sessão Vercel, a suíte visual existente recebeu duas jornadas do **build real de Preview**: 1440×900 e 390×844, dois temas, navegação Carteira → escola → localizador, uma edição fictícia pelo formulário e releitura depois do reload. O teste constrói o `dist` com ambiente explícito sem credenciais, usa o servidor canônico em porta descartável e bloqueia qualquer destino remoto inesperado. As capturas do Painel, Carteira e Prontuário e o manifesto são anexos da mesma execução. Build/HTTP e descoberta dos dois testes passaram localmente; execução do navegador e revisão dessas novas capturas permanecem pendentes neste registro.
+
+### Fechamento da primeira suíte desktop e reparos
+
+O [desktop completo do primeiro candidato](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48096985471) terminou em 17 minutos: **291 aprovados, 11 falhos, um aprovado somente na repetição e 101 ignorados**, em 404 casos. Ignorados e flaky não são aprovação limpa. O localizador passou 2/2 e a Carteira 5/5; o contraste escuro também passou.
+
+Além dos rótulos/geometrias antigos já descritos, a execução permitiu identificar:
+
+- **Botão de limpeza:** `hidden` era sobreposto pelo `display` da classe de botão. O comando agora é removido quando não há recorte e recriado quando um cartão volta a selecionar uma condição. O teste verifica os dois ciclos.
+- **Retorno seguido de nova abertura rápida:** a trava do retorno permanecia ativa durante os 30 frames de restauração visual, impedindo capturar a nova lista. A trava passa a cobrir somente a navegação programática; a vigilância de foco continua para renderizações tardias e termina quando a pessoa inicia outra interação. Dois testes determinísticos falharam antes e passaram depois; com as regressões relacionadas, 58/58 casos focais passaram, mantendo os testes prévios de foco/rolagem.
+- **Ajuda na borda direita:** a dica de 300 px continuava centralizada sobre uma ação agora alinhada à direita. Isso explica os 37 px adicionais de largura observados. A dica passa a abrir para dentro; o teste mantém o limite de overflow e também o verifica com a dica visível. A nova CI deve confirmar a geometria.
+- **Formulário do localizador:** o callback de Enter já funcionava, mas o inventário estrutural não reconhecia o listener registrado. O mesmo callback agora usa `form.onsubmit`, com ID descritivo. O auditor foi preservado; a jornada acrescenta Enter diretamente no campo após re-renderização.
+
+As expectativas antigas remanescentes passaram a conferir “Todas as competências”, o recorte do próprio Painel por rótulo/seleção, e a nova organização de título/ações sem sobreposição. As verificações de quantidade de escolas, reanálise, largura, altura e contraste continuam presentes.
+
+A comparação automatizada de volume operacional teve execução favorável da candidata, mas o baseline não inicializou o ambiente descartável por limite do registry e porta Docker ocupada. Não foi aberta uma frente de infraestrutura para esse impedimento do runner, nem atribuído resultado favorável à comparação sem baseline.

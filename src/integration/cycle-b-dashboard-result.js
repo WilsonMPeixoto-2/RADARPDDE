@@ -52,17 +52,24 @@
             status.className = 'cycle-b-result-filter-status';
             status.innerHTML = `
                 <p class="cycle-b-filter-caption" role="status"><strong>Filtro ativo:</strong> <span data-dashboard-filter-label></span></p>
-                <button type="button" class="btn btn-secondary btn-sm" data-clear-dashboard-filter>Limpar recorte</button>
             `;
             header.appendChild(status);
-            status.querySelector('[data-clear-dashboard-filter]').addEventListener('click', () => {
-                root.changeCycleBDashboardFilter?.('all');
-            });
         }
         const label = status.querySelector('[data-dashboard-filter-label]');
         const nextLabel = activeFilterLabel();
         if (label.textContent !== nextLabel) label.textContent = nextLabel;
-        status.querySelector('[data-clear-dashboard-filter]').hidden = activeFilter() === 'all';
+        const clearButton = status.querySelector('[data-clear-dashboard-filter]');
+        if (activeFilter() === 'all') {
+            clearButton?.remove();
+        } else if (!clearButton) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'btn btn-secondary btn-sm';
+            button.setAttribute('data-clear-dashboard-filter', '');
+            button.textContent = 'Limpar recorte';
+            button.addEventListener('click', () => root.changeCycleBDashboardFilter?.('all'));
+            status.appendChild(button);
+        }
         return true;
     }
 
@@ -75,7 +82,7 @@
         });
         root.addEventListener('resize', enhanceResultPanel);
         root.RadarCycleBDashboardResult = Object.freeze({
-            VERSION: '1.1.0',
+            VERSION: '1.1.1',
             enhance: enhanceResultPanel
         });
         enhanceResultPanel();

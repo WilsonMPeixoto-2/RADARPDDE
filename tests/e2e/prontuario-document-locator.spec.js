@@ -60,6 +60,11 @@ test('localiza a despesa pelo contexto correto sem filtrar documentos nem altera
   await expect(query).toHaveValue('manutencao rede');
   await expect(query).toBeFocused();
   await expect(results.getByRole('button')).toHaveCount(1);
+  await query.press('Enter');
+  await expect(invoice).toBeFocused();
+  await expect(invoice).toHaveClass(/prontuario-record-target/);
+  await page.getByRole('button', { name: 'Voltar ao localizador', exact: true }).click();
+  await expect(query).toBeFocused();
   await query.fill('999');
   await expect(results.getByRole('button')).toHaveCount(0);
   await expect(page.locator('#prontuario-document-count')).toContainText('Nenhum resultado neste mês');
