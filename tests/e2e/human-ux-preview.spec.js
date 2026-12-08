@@ -173,6 +173,19 @@ for (const layout of [
       await schools.filter({ hasText: 'Escola Fictícia Horizonte' }).getByRole('link', { name: 'Ver Unidade', exact: true }).click();
       await expect(page).toHaveURL(/\/escolas\/demo-escola-01$/);
       await expect(page.locator('.prontuario-school-header h1')).toHaveText('Escola Fictícia Horizonte');
+      // Regressão observada no deployment: display:contents legado desmontava
+      // a barra e empilhava seis abas em uma coluna alta no desktop.
+      const tabGeometry = await page.locator('.prontuario-tablist').evaluate(element => {
+        const tabs = Array.from(element.querySelectorAll('[role="tab"]'));
+        return {
+          width: element.getBoundingClientRect().width,
+          rows: new Set(tabs.map(tab => Math.round(tab.getBoundingClientRect().top))).size,
+          height: element.getBoundingClientRect().height
+        };
+      });
+      expect(tabGeometry.width).toBeGreaterThan(250);
+      expect(tabGeometry.rows).toBeLessThanOrEqual(layout.name === 'desktop' ? 2 : 3);
+      expect(tabGeometry.height).toBeLessThan(layout.name === 'desktop' ? 120 : 200);
       await expect(page.locator('#global-competence-select')).toHaveValue('2026-11');
       const query = page.getByRole('searchbox', { name: 'Localizar documento ou despesa neste mês', exact: true });
       await expect(query).toBeVisible();

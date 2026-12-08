@@ -182,7 +182,9 @@ test('aparência preview: preferências persistem, controles modificam a leitura
   await page.keyboard.press('Escape');
   await expect(panel).toBeHidden();
   await expect(page.getByRole('button', { name: 'Personalizar aparência', exact: true })).toBeFocused();
-  expect(await page.locator('body').evaluate(node => node.style.overflow)).toBe(overflow);
+  // Native dialog.close() restores focus before its queued `close` event runs.
+  // Wait for the handler that restores scroll, preserving the exact prior value.
+  await expect.poll(() => page.locator('body').evaluate(node => node.style.overflow)).toBe(overflow);
   expect(parseFloat(await cell.evaluate(node => getComputedStyle(node).paddingTop))).toBeLessThan(before.padding);
   expect(parseFloat(await heading.evaluate(node => getComputedStyle(node).fontSize))).toBeGreaterThan(before.font);
   const background = await page.locator('body').evaluate(node => getComputedStyle(node).backgroundColor);
@@ -237,7 +239,7 @@ test('aparência preview mobile: painel cabe na tela, permite rolagem própria e
   expect(diagnostics.unexpectedRequests).toEqual([]);
 });
 
-test('aparência preview: foco por teclado permanece visível no menu escuro e nos indicadores do Painel', async ({ page, previewArtifact }, testInfo) => {
+test('aparência preview: foco no menu e no Painel e competência ativa do Prontuário mantêm contraste', async ({ page, previewArtifact }, testInfo) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   const diagnostics = await openBuiltPreview(page, previewArtifact);
   const report = [];
@@ -278,9 +280,23 @@ test('aparência preview: foco por teclado permanece visível no menu escuro e n
     assertPairs(indicatorPairs, JSON.stringify(combination));
     expect(indicatorPairs[0].outlineStyle).not.toBe('none');
     expect(parseFloat(indicatorPairs[0].outlineWidth)).toBeGreaterThanOrEqual(2);
-    report.push({ combination, navigationPairs, indicatorPairs });
+    await openDestination(page, 'nav-escolas');
+    const school = page.locator('.school-work-table tr[data-school-id="demo-escola-01"]');
+    await school.getByRole('link', { name: 'Ver Unidade', exact: true }).click();
+    await expect(page.locator('.prontuario-school-header h1')).toHaveText('Escola Fictícia Horizonte');
+    const activeMonth = page.locator('#tab-verificacoes .comp-sub-tab.active');
+    await expect(activeMonth).toBeVisible();
+    await expect(activeMonth.locator('.comp-pendency-count')).toBeVisible();
+    const monthPairs = await measuredPairs(page, [
+      { name: 'Competência ativa do Prontuário', selector: '#tab-verificacoes .comp-sub-tab.active' },
+      { name: 'Nome do mês ativo', selector: '#tab-verificacoes .comp-sub-tab.active > span:nth-child(2)' },
+      { name: 'Pendências do mês ativo', selector: '#tab-verificacoes .comp-sub-tab.active .comp-pendency-count' }
+    ]);
+    assertPairs(monthPairs, JSON.stringify(combination));
+    report.push({ combination, navigationPairs, indicatorPairs, monthPairs });
+    await openDestination(page, 'nav-dashboard');
   }
-  await testInfo.attach('contraste-foco-menu-e-painel', { body: JSON.stringify(report, null, 2), contentType: 'application/json' });
+  await testInfo.attach('contraste-foco-menu-painel-e-mes-ativo', { body: JSON.stringify(report, null, 2), contentType: 'application/json' });
   expect(diagnostics.errors).toEqual([]);
   expect(diagnostics.unexpectedRequests).toEqual([]);
 });

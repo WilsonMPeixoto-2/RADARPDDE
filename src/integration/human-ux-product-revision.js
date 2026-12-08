@@ -22,7 +22,28 @@
         return node;
     }
 
+    function installCompactExerciseLabel() {
+        const select = doc.getElementById('exercise-select');
+        if (!select || select.dataset.productLabel) return;
+        select.dataset.productLabel = 'true';
+        const narrow = root.matchMedia('(max-width: 900px)');
+        const update = () => {
+            for (const option of select.options) {
+                const year = option.value.match(/^\d{4}$/)?.[0];
+                if (!year) continue;
+                if (!option.dataset.fullLabel) option.dataset.fullLabel = option.textContent;
+                const label = narrow.matches ? year : option.dataset.fullLabel;
+                if (option.textContent !== label) option.textContent = label;
+            }
+        };
+        // Só abrevia o rótulo visual. Valor, exercício e autoridade não mudam.
+        narrow.addEventListener('change', update);
+        new MutationObserver(update).observe(select, { childList: true, subtree: true });
+        update();
+    }
+
     function decorateShell() {
+        installCompactExerciseLabel();
         const logo = doc.querySelector('.sidebar-logo');
         if (logo && !logo.dataset.productRevision) {
             logo.dataset.productRevision = 'true';

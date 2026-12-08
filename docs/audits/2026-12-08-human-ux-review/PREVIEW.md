@@ -93,6 +93,26 @@ O guia Word anterior descreve a primeira preview e não cobre automaticamente es
 capacidades. O próximo ato é conferir a candidata com os ajustes visuais acima,
 registrar sua própria CI e apresentar a revisão ao proprietário. Aceite pendente.
 
+### Segunda conferência — 74458a90
+
+O deployment `dpl_4vnuAk8cBmZkyQRdumqYTkQ8qzb4` confirmou `READY` para
+`74458a90ad459f1dd984d0f3dd42a32fc4c576e5`. [Readiness](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48151564939)
+aprovado. O [visual](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48151564997)
+concluiu com 28 cenários aprovados inicialmente e um aprovado no retry. Esse último
+lia a restauração de overflow antes do evento nativo assíncrono `close`; a próxima
+prova aguardará o estado final observado, mantendo a exigência de restauração.
+Não se apresenta esta rodada como 29 aprovações sem instabilidade.
+
+A inspeção direta confirmou a retirada do gradiente, o tamanho dos indicadores e
+a fila com cabeçalho horizontal. Também encontrou três correções pontuais adicionais:
+preservar o padding próprio do filtro da Carteira; abreviar apenas o rótulo do
+exercício no celular (mantendo o valor canônico); e vencer o `display: contents`
+legado da barra de abas do Prontuário, que empilhava as abas verticalmente. A régua
+mensal passa a usar o destaque e o primeiro plano derivados pelo motor de cores,
+inclusive no contador de pendências. Foram acrescentadas provas de geometria das
+abas e contraste da competência selecionada. Essas correções não alteram registros,
+regras fiscais ou competências ativas. A próxima candidata terá sua própria prova.
+
 ---
 
 # Preview de usabilidade do RADAR PDDE — 08/12/2026
