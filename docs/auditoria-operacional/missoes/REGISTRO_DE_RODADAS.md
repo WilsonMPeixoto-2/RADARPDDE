@@ -2,6 +2,24 @@
 
 Use o [estado atual](../CURRENT_STAGE.md) para retomar sua missão e este registro para saber quem produziu cada análise. Uma rodada é o trabalho atribuído pelo proprietário a um executor em um programa, competência e conjunto de escolas. Os avanços por unidade e grupo ficam no checkpoint dessa rodada.
 
+## Rodadas encerradas
+
+| Data de referência | Operação | Período analisado | Rodada no Supabase |
+| --- | --- | --- | --- |
+| 2026-12-03 | [Conferência de envios no Outlook](../relatorios/2026/2026-12-03-outlook-drive-radar.md) | Pendências de setembro a novembro de 2026 | `2026-12-03-outlook-pendencias-set-nov` |
+| 2026-12-03 | [Conferência do Bloco 2 do PDDE Qualidade](../relatorios/2026/2026-12-03-outlook-drive-radar.md) | Exercício de 2026 | `2026-12-03-qualidade-bloco-2` |
+| 2026-12-03 | [Posição histórica das pendências do RADAR](../relatorios/2026/2026-12-03-outlook-drive-radar.md) | Competências de 2026, 4ª CRE | `2026-12-03-radar-pendencias` |
+
+Para consultar ou revisar uma rodada, valide a [data de corte, a versão da fonte e o recorte](../runbooks/OUTLOOK_DRIVE_E_MEMORIA.md#datas-e-versões). As rodadas posteriores podem tratar de uma nova data ou de uma revisão sobre o mesmo período.
+
+### 04/12/2026 · Correção do custeio recebido em 2026 no PROEC
+
+Na conferência da planilha atualizada da SME, o proprietário autorizou preencher o custeio do PROEC em 13 demonstrativos de 2026 da 4ª CRE. Em cada arquivo, o valor foi lançado em `MemóriaQ!C38`, na linha *recebido no exercício*. O campo 09 conservou a fórmula `=MemóriaQ!C38` em `PROEC!D20`.
+
+Depois do salvamento, os 13 arquivos foram baixados novamente do SharePoint. A célula da SME, a entrada da memória e o valor calculado do demonstrativo coincidiram nas 13 unidades. Seis lançamentos de R$ 2.500,00 e sete de R$ 3.000,00 somaram R$ 36.000,00. Os outros 195 campos de ação e categoria da conferência dessas escolas conservaram os valores anteriores. A correção sucede a conferência de 03/12 e usa a referência da SME atualizada em 04/12. As cinco divergências de outras ações identificadas antes da correção ficam fora deste fechamento.
+
+A [revisão de memória e continuidade](../aprendizados/REUTILIZACAO_E_HISTORICO_PDDE_2026-12-04.md) documenta a cobertura da reconferência, a prova pós-correção e o inventário do que pode ser consultado no Supabase e no acervo. O ID de documentação é `2026-12-04-qualidade-proec-correcao`. Na inspeção de 04/12, a reconferência completa e a releitura pós-correção ainda estavam fora do catálogo de rodadas do Supabase.
+
 ## Rodadas em execução
 
 | Rodada | Escopo atribuído | Executor da análise | Natureza | Registro de trabalho |

@@ -7,6 +7,12 @@
 - [Estado atual da auditoria](../auditoria-operacional/CURRENT_STAGE.md) — quadro de retomada com um [checkpoint vigente por missão](../auditoria-operacional/missoes/README.md).
 - [Decisões operacionais](../auditoria-operacional/DECISION_LOG.md) — origem, vigência e efeito das decisões. As diretrizes avulsas e as notas de conferências anteriores preservam seu valor histórico nas datas indicadas.
 
+### Radar Intelligence — esclarecimento de 07/12/2026
+
+A [complementação da ADR-057](../DECISION_LOG.md#esclarecimento-da-adr-057--radar-intelligence-e-memória-compartilhada) registra o nome e a intenção da frente agêntica existente. [Fontes e preparação](../radar-intelligence/README.md) é um **roteiro técnico derivado e plano de evolução**, não um novo cânone funcional. O catálogo estruturado é um índice verificável das referências, sem prevalência sobre as fontes. Manifestos de reuso e provas sintéticas não certificam a validade de uma análise institucional.
+
+A hipótese de que seria necessário localizar um repositório separado com esse nome, registrada na revisão inicial de ferramentas de 07/12, está **superada pelo esclarecimento do proprietário e pela leitura do acervo**. As evidências históricas daquela revisão conservam seu alcance técnico. Datas de checkpoints de novembro não anulam as decisões e os aprendizados operacionais de dezembro.
+
 **Rota persistente de retomada T0–T6:** [registro/protocolo](../continuity/prontuario-t0-t6/README.md), [decisões e sugestões rastreadas](../continuity/prontuario-t0-t6/registry.json) e [checkpoint operacional](../continuity/prontuario-t0-t6/CHECKPOINT.md). Classe: **registro de proveniência e estado transitório**, subordinado às decisões funcionais aprovadas. O [handoff de 15/11](../handoff/2026-11-15-prontuario-integracao-verificada.md) e as seções antigas com título “vigente” são **fontes históricas datadas**, não roteadores de execução concorrentes. Atualizar checkpoint e registro antes de encerrar chat com avanço material.
 
 

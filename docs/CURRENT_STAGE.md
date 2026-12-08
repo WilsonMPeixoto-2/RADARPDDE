@@ -2,6 +2,14 @@
 
 # RADAR PDDE — estado atual e continuidade verificável
 
+## Radar Intelligence — memória e preparação do ambiente agêntico (07/12/2026)
+
+**Identificação resolvida; preparação em andamento, ainda não integrada.** O proprietário esclareceu que Radar Intelligence é a evolução das análises documentais, cruzamentos, consultas e memória compartilhada já existentes no RADAR PDDE. O nome foi usado em conversas e não identifica necessariamente outro repositório. [Origem e alcance na ADR-057](DECISION_LOG.md#esclarecimento-da-adr-057--radar-intelligence-e-memória-compartilhada).
+
+A investigação por conteúdo recuperou metodologia, rodadas, cobertura, aprendizados e decisões, inclusive revisão de 03/12 e orientação superveniente de 04/12. A indicação posterior do [PR #587](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/587), aberto em `4f1b778e`, acrescentou a memória estruturada de cinco tabelas privadas e a reconferência de 163 demonstrativos. SQL e evidências documentais foram lidos; o banco não foi reinspecionado. Documentos publicáveis foram incorporados seletivamente com proveniência, sem migrations. [Mapa e roteiro](radar-intelligence/README.md).
+
+A preparação usa uma branch própria, `chore/radar-intelligence-agent-foundation-20261207`, baseada no HEAD homologado `c146b807` do #595. Escopo: catálogo derivado de continuidade, comparação offline das dependências de conclusões e perfil isolado PDF/Excel/SQL com provas sintéticas. [Checkpoint único desta continuação](audits/2026-12-07-radar-intelligence-foundation.md). A origem institucional e o estado oficial permanecem nas autoridades existentes. Próximo ato: concluir e verificar as ferramentas e confirmar os artefatos remotos; não é nova auditoria, módulo de produto, migration ou autorização de escrita institucional.
+
 ## Manutenção atual orientada ao Radar Intelligence — 07/12/2026
 
 **Em andamento, ainda não integrada.** O proprietário pediu consulta nova às
@@ -22,20 +30,23 @@ acompanhados por SHA no checkpoint. Piloto isolado DuckDB 2.0.1 acrescenta prova
 reproduzível de consultas cruzadas, precisão decimal, CSV/Parquet e manifesto
 de versões e hashes com dados sintéticos. Releases atuais de Actions também
 conferidas; setup-node 7.2.0 permanece no PR #594 independente, com 30/30
-workflows aprovados no HEAD `35d9f66b`. A identificação do ambiente específico
-e dos artefatos recentes de Radar Intelligence continua pendente de fonte.
-Não confundir piloto com atualização desse ambiente, nem validação com
-integração ou publicação. Nenhuma operação institucional decorre desta
-atualização de ferramentas.
+workflows aprovados no HEAD `35d9f66b`. A hipótese inicial de falta de um projeto
+separado chamado Radar Intelligence foi superada pelo esclarecimento e pela
+leitura das fontes indicadas na abertura. O piloto permanece uma prova
+sintética, sem certificação do acervo real ou das instalações de outras contas.
+Validação não equivale a integração ou publicação. Nenhuma operação
+institucional decorre desta atualização de ferramentas.
 
 Na continuação do CI em `a1bf4778`, o baseline do comparativo de volume falhou
 na opacidade do painel durante login, antes dos gestos medidos. Correção
 delimitada da preparação do harness e diagnóstico por sessão registrados no
-checkpoint; não altera produto, baseline histórico, carga nem pisos. Nova
-prova comparativa requerida no HEAD corrigido. O inventário foi ampliado com
+checkpoint; não altera produto, baseline histórico, carga nem pisos. A prova
+comparativa passou no HEAD corrigido `c146b807`, com 30/30 workflows aprovados
+no #595. O diagnóstico de custo permaneceu `not-established` / `report-only`;
+não há ganho global comprovado. O inventário foi ampliado com
 sete bibliotecas Python de planilhas/PDF, versões atuais e requisitos de
-migração, sem alterar o runtime compartilhado ou presumir a stack de
-Intelligence.
+migração, sem alterar o runtime compartilhado. A seleção orientada aos métodos
+efetivamente documentados prossegue no checkpoint da preparação agêntica.
 
 ## Direção de evolução — gestão analítica e inteligência operacional (29/11/2026)
 

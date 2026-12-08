@@ -1,0 +1,111 @@
+# Radar Intelligence — memória analítica e ambiente dos agentes
+
+**Classe:** roteiro técnico derivado, com preparação e plano de evolução. As regras continuam nos documentos canônicos, na ADR-057 e nas decisões operacionais. **Origem:** [esclarecimento do proprietário em 07/12/2026](../DECISION_LOG.md#esclarecimento-da-adr-057--radar-intelligence-e-memória-compartilhada). **Entrega em andamento:** [checkpoint e provas](../audits/2026-12-07-radar-intelligence-foundation.md).
+
+## O que esta frente reúne
+
+Radar Intelligence é a evolução da análise documental e das consultas realizadas pelos agentes no próprio RADAR PDDE. O trabalho já existe nas pastas de auditoria, continuidade, relatórios e aprendizados: localizar originais, ler peças de diferentes tipos, cruzar evidências, registrar conclusões e operações autorizadas, conferir o resultado e deixar uma retomada utilizável por outro agente.
+
+A preparação parte desse acervo. O objetivo é recuperar o conhecimento já produzido, saber a qual versão e recorte ele se refere e identificar o que realmente precisa de nova conferência. A manutenção do site continua em sua própria frente. Uma consulta pode ser respondida pelos agentes antes de existir uma nova tela. A [visão consolidada fornecida pelo proprietário](VISION.md) amplia o recorte para investigação institucional entre documentos, finanças, comunicações e dados oficiais, com relações e histórico recuperáveis.
+
+**Fonte recente fora da main:** o [PR #587](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/587), aberto no HEAD `4f1b778e`, documenta cinco tabelas privadas de memória, as rodadas de 03/12 e a reconferência de 04/12. A investigação inicial limitada à main não cobria essa contribuição. Foram incorporados seletivamente os documentos publicáveis, preservando os bytes e a [origem por SHA](evidence/pr587-document-provenance.json). O SQL foi lido na branch de origem; nenhuma migration foi transportada ou executada nesta preparação. A existência e a releitura do conteúdo no Supabase são fatos documentados pela rodada anterior, não nova inspeção do banco nesta sessão.
+
+## Por onde começar
+
+| Necessidade | Entrada existente | O que conferir |
+| --- | --- | --- |
+| Retomar uma auditoria | [Índice operacional](../auditoria-operacional/README.md), estado e checkpoint da própria missão | Autorização, rodada, escopo, autoria, último ato e revisão posterior |
+| Responder uma pergunta gerencial | [Consultas analíticas](../auditoria-operacional/runbooks/CONSULTAS_ANALITICAS.md) | Fonte atual, chaves, granularidade, período, cobertura, diferenças entre registro e evidência |
+| Recuperar critérios | [Decisões operacionais](../auditoria-operacional/DECISION_LOG.md), Prompt Mestre e [metodologia](../auditoria-operacional/METODOLOGIA.md) | Decisão aplicável, vigência e alcance; critérios posteriores ao checkpoint |
+| Recuperar conferência, posição histórica ou comunicação já documentada | [Outlook, Drive e memória](../auditoria-operacional/runbooks/OUTLOOK_DRIVE_E_MEMORIA.md) e [reutilização de 04/12](../auditoria-operacional/aprendizados/REUTILIZACAO_E_HISTORICO_PDDE_2026-12-04.md) | Rodada fechada, fonte, células, data do corte, vínculo de revisão e acesso autorizado ao esquema privado |
+| Aproveitar uma técnica ou evitar erro conhecido | [Aprendizados](../auditoria-operacional/aprendizados/README.md), runbooks e [memória original](../continuity/metodologia-auditoria-documental-radar-pdde.md) | Etapa, ambiente, problema observado, alternativa comprovada e limite do caso |
+| Entender os dados já disponíveis | [Mapa de dados e proveniência](DATA_AND_PROVENANCE.md) | Entidade canônica, versão, histórico, leitura existente e cobertura |
+| Preparar ferramentas dos agentes | Catálogo, verificador de reuso e perfil analítico descritos abaixo | Prova sintética, versões fixadas e alcance de cada ferramenta |
+
+O [levantamento das fontes](CONTINUITY_SOURCES.md) reconstrói os documentos prioritários, incluindo a contribuição do #587. A revisão recente de pendências foi documentada em 03/12, e a orientação de cobrança de 04/12 atualizou critérios sem depender de uma nova rodada completa. Os checkpoints de 29–30/11 são úteis para localizar o trabalho, mas não bastam para determinar a orientação vigente ou o estágio da memória em outras branches.
+
+## Memória que vale preservar
+
+Reutilizar a chave já definida na [matriz de cobertura](../auditoria-operacional/missoes/MATRIZ_MODELO.md) e no [registro de rodadas](../auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md): **rodada + escola + programa/ação + competência + despesa/ocorrência**. A nova preparação não introduz identificador operacional no banco.
+
+| Camada | Conteúdo necessário | Limite de interpretação |
+| --- | --- | --- |
+| Fonte | Identidade de origem, versão observada, hash dos bytes lidos quando disponível, destino autorizado e página/aba/célula | Nome ou link não prova leitura. Hash não prova autenticidade fiscal ou assinatura válida. |
+| Observação | Dado extraído, localização, método, momento e grau de inspeção | Pasta vista, arquivo localizado, original lido e conteúdo conciliado são estados diferentes. |
+| Análise | Pergunta, recorte, regras, cálculos/cruzamentos, conclusão e dependências | Um resultado parcial não cobre automaticamente todo o acervo ou cadastro. |
+| Aprendizado | Erro observado, causa comprovada ou hipótese, solução testada, ambiente e limite | A solução de um caso não se torna exigência universal para as escolas. |
+| Ação e resultado | Registro canônico envolvido, versão, operação autorizada e releitura independente | Sugestão, tentativa de gravação e efeito confirmado são fatos distintos. |
+| Continuidade | ID da rodada, autoria por ato, datas separadas, revisão vinculada, cobertura e próximo passo | Timestamp e autor do commit não são a data e o autor da análise institucional. |
+
+RADAR/Supabase conserva o estado oficial das operações; SharePoint/OneDrive conserva os originais; fichas e relatórios preservam evidências e raciocínio; GitHub compartilha método e conteúdo autorizado à publicação. Outlook sustenta os fatos de comunicação observados, e sistemas governamentais podem sustentar repasses e outras informações oficiais conforme consulta autorizada. A memória histórica iniciada em `radar_private.pdde_*` complementa essas fontes e preserva o seu corte. Referenciar um artefato privado não comprova que a próxima conta conseguirá recuperá-lo. A confirmação de acesso faz parte da passagem.
+
+### Memória financeira com relações múltiplas
+
+Uma despesa pode ter vários pagamentos; uma transferência pode quitar ou agrupar mais de uma obrigação; retenções, estornos, devoluções e recomposições precisam de relações e evidências próprias. Não impor uma relação 1:1 entre nota, pagamento, documento e pendência. A ligação deve permitir percorrer os dados nos dois sentidos: da nota aos débitos e documentos; do débito à despesa e à justificativa; da pendência às versões que fundamentaram a abertura e a revisão.
+
+O futuro modelo precisa preservar montante e natureza de cada vínculo, datas do fato e da observação, contas de origem/destino quando autorizadas e cobertura da conciliação. Na conta compartilhada do Qualidade, atribuir uma ação exige evidência; aplicação e resgate interno não representam novo repasse consolidado. Esses requisitos orientam o plano, sem criar agora uma nova tabela ou contabilidade no produto.
+
+## Quando reaproveitar e quando revisar
+
+O agente deve começar pela pergunta e pelo conhecimento já disponível. Se o pedido for apenas melhorar a redação, pode aproveitar a conferência anterior e informar sua data. Para posição atual, deve consultar o estado atual pertinente. Para nova conclusão documental, conferir as fontes cuja mudança, falta ou dúvida afeta essa conclusão. Esse fluxo deriva da memória original, do runbook analítico e do roteiro de revisão de pendências.
+
+| Situação observada | Consequência para a revisão |
+| --- | --- |
+| Mesma identidade, mesmos bytes, mesmas dependências e recorte comprovados | Conclusão candidata ao reuso, com fonte, data e cobertura explícitas |
+| Arquivo renomeado ou movido, identidade e bytes preservados | Atualizar a referência; a mudança do nome sozinha não exige reler o documento |
+| Uma fonte foi substituída | Rever as conclusões dependentes, preservando a versão anterior |
+| Nova regra aplicável, documento inalterado | Rever interpretação/providência segundo a regra; os fatos anteriores podem continuar úteis |
+| Registro canônico mudou | Confrontar a conclusão com o estado e histórico pertinentes |
+| Novo documento ou decisão entrou no recorte | Verificar quais conclusões a novidade pode afetar, inclusive quando não estava na lista antiga de dependências |
+| Nova pergunta, outro período ou outra unidade de contagem | Recalcular o recorte; não transportar um total ou percentual sem sua definição |
+| Fonte inacessível, versão/observação desconhecida ou inventário incompleto | Declarar o limite; não transformar desconhecido em igualdade, ausência ou zero |
+
+Para uma pergunta histórica, conservar o corte e a regra pertinente àquela pergunta; uma orientação atual não reescreve automaticamente o que se sabia na data da análise. Para uma providência atual, aplicar a orientação vigente. Identidade, data do documento, data da análise, observação do estado atual e publicação são dimensões separadas.
+
+## Preparação executável
+
+### 1. Catálogo de continuidade
+
+O catálogo derivado localiza documentos metodológicos e suas revisões por SHA-256 e hash de blob Git. A seleção é explícita: títulos, papéis, tópicos e cabeçalhos ajudam a busca; os relatórios individualizados não são copiados para o índice. A busca é lexical e devolve referências, acompanhadas das fontes de autoridade. Não interpreta automaticamente o mérito de uma regra.
+
+Arquivos: `continuity-sources.json`, `continuity-index.json` e `tools/radar-intelligence/continuity_catalog.py`. A verificação deve recusar índice desatualizado, fonte ausente e caminhos fora do repositório. Regerar o índice após uma mudança de fonte não substitui a leitura crítica da mudança.
+
+### 2. Comparação das dependências de uma análise
+
+`tools/radar-intelligence/reuse_plan.py` compara um manifesto com uma observação fornecida pelo agente, sem consultar rede ou banco. Considera identidade/hash de fonte, versões de registros, regras/método, consulta/recorte/cobertura e inventários de fontes/regras. Um inventário desconhecido não comprova que nada novo apareceu.
+
+O resultado distingue **candidata ao reuso**, **revisão necessária** e **não verificável**, por conclusão e com motivos. Ele verifica a coerência dos metadados fornecidos. Não observa os originais por conta própria, não certifica o mérito da análise e não autoriza operações. As fixtures são inteiramente sintéticas; manifestos institucionais devem permanecer em destino compatível com seu conteúdo.
+
+### 3. Perfil isolado para PDF, Excel e SQL
+
+`tools/agent-analytics/` concentra um ambiente reproduzível dos agentes, com dependências fixadas e prova sintética. Os usos são os que aparecem na metodologia real: texto e página de PDF, inspeção/renderização, fórmula versus valor armazenado de Excel, cruzamentos por chaves e precisão decimal. A seleção final de versões e os resultados constam do checkpoint e da evidência do perfil.
+
+O perfil não integra o bundle do site. Openpyxl não recalcula Excel: `data_only=True` lê o último valor armazenado. Texto extraído/OCR não comprova assinatura, atesto ou correção da despesa. A presença de `pdfsig` não equivale à validação da cadeia de um documento institucional. A verificação visual continua necessária onde a metodologia a exige.
+
+## Plano de evolução fundamentado no trabalho existente
+
+| Etapa | Entrega e benefício | Condição de conclusão |
+| --- | --- | --- |
+| Preparação atual | Fontes recuperáveis, comparação de dependências e ambiente isolado comprovado | Ferramentas reproduzíveis, casos sintéticos materiais, limites e checkpoint remoto |
+| Reutilização da memória já iniciada | Conferir o catálogo `pdde_evidence_runs`, fontes, valores, comunicações e snapshots do #587; vincular revisões e novas observações sem repetir a auditoria | Acesso autorizado confirmado; corte, marcador de fechamento, versões e cobertura verificados; lacunas históricas preservadas |
+| Consultas reutilizáveis | Transformar perguntas recorrentes em definições revisáveis de filtros, chaves, métricas e parâmetros | Resumo/detalhe reconciliados; valores registrados separados de pagamentos e saldos comprovados; fontes e data citáveis |
+| Investigação em linguagem natural | Agente recupera trabalho existente, identifica fontes e formula consultas e cruzamentos novos conforme a pergunta | Consultas recorrentes reaproveitadas; investigações novas com chaves, granularidade e resultados verificados; fonte/regra/recorte e lacunas explícitos |
+| Visualizações e painéis | Comparações e acompanhamento com recorte/cobertura visíveis e ligação ao detalhe | Benefício validado em perguntas reais; plano específico para qualquer funcionalidade nativa |
+
+As etapas futuras são um plano técnico derivado da direção aprovada. Consultas reutilizáveis são atalhos e referências de qualidade; não limitam o agente a perguntas antecipadas por um desenvolvedor. A preparação atual não instala um modelo de IA, não fornece execução irrestrita de SQL e não cria schema de produção. Índices semânticos e embeddings podem ser avaliados depois de organizar identidade, versão, cobertura e permissões; sem esses controles, similaridade textual não resolve a confiabilidade da consulta.
+
+### Primeiras perguntas de referência
+
+- “Quais pendências abertas ainda exigem providência das escolas neste programa e mês?” Usar posição atual, responsável e regra vigente; preservar histórico de resolvidas/canceladas.
+- “Quais despesas cadastradas já têm pagamento conciliado e quais só têm evidência fiscal?” Cruzar registros e memória documental por IDs; classificar cobertura sem confundir montante cadastrado com débito pago.
+- “O que mudou depois da última análise e quais conclusões precisam ser revistas?” Comparar inventários, versões, registros e decisões; manter a análise anterior e a revisão vinculada.
+- “Quais erros de leitura ou conciliação já ocorreram neste tipo de documento?” Recuperar aprendizados com etapa, causa e solução comprovada; distinguir técnica de regra institucional.
+- “Compare saldos e rendimentos confirmados entre períodos.” Usar apenas parcelas documentalmente conciliadas; não somar transferências internas como novos recursos nem converter faltantes em zero.
+
+Para avaliar benefício, registrar tempo de recuperação, quantidade de originais reabertos, conclusões reaproveitadas/revisadas/não verificáveis, cobertura e divergências encontradas. Essas são métricas propostas; a preparação sintética não demonstra ganho de produtividade com o acervo real.
+
+## Limites deste levantamento
+
+A investigação leu código, schema versionado e documentação pública do próprio repositório, incluindo a contribuição ainda aberta do #587 após a indicação do proprietário. Não verificou o banco hospedado, originais institucionais, relatórios privados de outras contas ou instalações em todas as máquinas. Os pontos ainda desconhecidos são esses fatos de ambiente e cobertura, e não a existência ou a localização nominal de Radar Intelligence.
+
+A atualização inicial de ferramentas permanece documentada no [PR #595](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/595). Seu piloto DuckDB continua válido como prova sintética delimitada. A hipótese inicial de falta de um projeto separado foi corrigida após o esclarecimento do proprietário e a leitura das fontes por conteúdo.

@@ -1,0 +1,54 @@
+# Reutilização das conferências e histórico do PDDE — 04/12/2026
+
+**Rodada documentada** `2026-12-04-qualidade-proec-correcao`.  
+**Execução e releitura** ChatGPT Business, com sessão institucional do SharePoint.  
+**Escopo** 4ª CRE, exercício 2026. A reconferência cobriu 163 escolas. O proprietário autorizou a correção do custeio recebido do PROEC em 13 delas.  
+**Ponto de retomada** [Registro de rodadas](../missoes/REGISTRO_DE_RODADAS.md#04122026--correção-do-custeio-recebido-em-2026-no-proec) · [procedimento de fontes e versões](../runbooks/OUTLOOK_DRIVE_E_MEMORIA.md) · [consultas analíticas](../runbooks/CONSULTAS_ANALITICAS.md).
+
+## O que o trabalho de 04/12 demonstrou
+
+| Observação | Fonte e cobertura | Resultado |
+| --- | --- | --- |
+| Posição de 03/12 | Rodada fechada no Supabase, 163 escolas | 38 divergências monetárias no campo 09 em 35 escolas. Campo 08 coincidente. |
+| Reconferência antes da correção | Planilha atualizada da SME e originais consultados em 04/12, 163 escolas | Campo 08 coincidente. Campo 09 com 18 diferenças em 17 escolas. Das 163 planilhas das escolas, 136 tinham o mesmo SHA-256 da rodada anterior. Entre as 27 com bytes diferentes, três valores do Bloco 2 mudaram, em duas escolas. A SME acrescentou 43 valores de custeio do PROEC. |
+| Releitura após a correção | 13 originais baixados novamente do SharePoint | R$ 36.000,00 lançados em `MemóriaQ!C38` e conferidos em `PROEC!D20`. O texto das fórmulas foi preservado. Os outros 195 campos 08 e 09 dessas unidades foram comparados com a reconferência anterior. As cinco ocorrências em outras ações continuam com a data da conferência anterior à edição. |
+
+No caso das 13 escolas, o campo 09 usava `=MemóriaQ!C38`. Antes de editar, conferir a ligação em cada arquivo, o exercício, a identidade da escola e os rótulos *PROEC*, *Custeio* e *recebido no exercício*. Em outra versão, a origem pode estar em outra célula. Reexibir somente a aba de memória quando necessário e restaurar sua visibilidade de origem. Em edição pelo Excel Web, conferir o número completo na barra de fórmulas antes de confirmar. Uma digitação parcial na São João Batista foi detectada pela releitura e corrigida antes do fechamento.
+
+Validar o valor na origem e no campo calculado após salvar. Reabrir ou baixar novamente os originais, conservar nome, versão ou SHA-256, e conferir fórmulas, valores e cobertura. O Excel de conferência anterior à correção conserva o retrato original de divergências. A releitura pós-correção de 13 unidades tem evidência própria, `Evidencia_PROEC_2026-12-04.json` na pasta privada de trabalho do projeto, com células da SME, valores antes/depois e SHA-256 por arquivo. Os demonstrativos permanecem no acervo institucional.
+
+## Onde começar cada consulta
+
+| Pergunta | Primeira fonte | Quando usar os originais |
+| --- | --- | --- |
+| O que constava no Qualidade em 03/12? | `radar_private.pdde_quality_amounts` e `pdde_quality_sources`, com o ID da rodada e código escolar. | Para verificar a evidência exata, fórmulas ou campos que ficaram fora da captura. |
+| O que mudou com a nova planilha da SME? | Comparar a referência nova com a última posição fechada dos demonstrativos pelo código, ação, campo e categoria. | Conferir no SharePoint os metadados dos arquivos do escopo. Reabrir os alterados, novos, sem versão comparável ou com evidência incompleta. Identificar no resultado o que foi reutilizado. |
+| Qual é o valor no demonstrativo hoje? Preciso corrigir? | Localizar o original atual por ID ou caminho confirmado. A posição arquivada ajuda a localizar a célula e a diferença. | Ler o arquivo vigente para confirmar o valor. Na edição autorizada, gravar na fonte da fórmula e reler o arquivo salvo. |
+| O que está pendente hoje e o que mudou desde uma captura? | `public.pendencies` para a posição vigente. Usar a captura privada para o corte anterior e `audit_events` para explicar o histórico por ID, quando disponível. | Quando o documento ou comprovante for necessário para julgar se a pendência foi atendida. |
+| Quanto foi cadastrado como despesa, pago ou conciliado? | `registered_invoices` para despesa registrada e `quality_provisional_movements` para saídas a identificar. Consultar a evidência já conferida para pagamentos e saldos. | Para confirmar cobertura bancária, pagamento, crédito efetivo, estorno, rendimento ou conciliação ainda sem evidência suficiente. |
+
+Para reduzir leituras, usar listagem ou busca em lote pelo código completo e validar a pasta, o exercício e o ID do item. Priorizar metadado de versão antes de baixar. Usar o hash dos bytes quando for preciso confirmar identidade do arquivo. A reconferência feita abriu todas as 163 fontes e só depois calculou os hashes. As 136 coincidências indicam o potencial de reaproveitamento se o controle de versão puder ser feito antes. Essa economia ainda precisa ser medida. A correção de 13 arquivos exigiu interação com os originais, mesmo com as células anteriores já conhecidas. Quando a conexão autenticou na conta pessoal e não abriu o arquivo, funcionou usar o Excel Web na conta institucional e baixar o lote de conferência pelo SharePoint.
+
+## O que já existe para consulta histórica
+
+Inspeção de leitura no Supabase institucional em 04/12/2026, horário de Brasília.
+
+| Informação | Cobertura verificada | Limite para consulta |
+| --- | --- | --- |
+| Demonstrativos do Qualidade | `2026-12-03-qualidade-bloco-2` tem 163 fontes, 2.608 campos por ação e 652 totais. | A reconferência e a correção de 04/12 estão documentadas e têm evidências privadas. No catálogo do banco, o último corte fechado dessa classe era 03/12. |
+| Pendências | A captura `2026-12-03-radar-pendencias` tem 1.536 pendências. O cadastro consultado na 4ª CRE tinha 1.539. | Comparação por ID resultou em 1.516 iguais, oito com campos ou versão diferentes, 12 presentes só na captura e 15 só no cadastro vigente. Para interpretar as saídas, consultar os eventos e possíveis retificações. |
+| Notas, despesas e patrimônio | O cadastro da 4ª CRE tinha 1.252 despesas em 133 escolas, sendo 968 nas competências de setembro a novembro de 2026. Há registros de bens, avaliações e 52 movimentos provisórios do Qualidade. | `audit_events` tem inclusões, alterações com antes/depois e exclusões para despesas, pendências, bens e avaliações. Validar cobertura, recorte e retenção antes de recompor uma posição completa. |
+| Extratos, pagamentos e conciliação | Extratos e comprovantes originais estão no SharePoint. Há evidências de conciliações realizadas em relatórios datados, além de campos e referências pontuais no cadastro. Na amostra das 968 despesas de setembro a novembro, 18 traziam a chave `dataPagamento` e duas a chave `extratoFonte`. | Essas chaves medem preenchimento de campos específicos. Não foi localizado no esquema consultado um acervo estruturado de extratos, saldos e conciliações com cobertura por conta, escola e competência. A completude financeira depende das evidências da rodada. |
+| Outlook | `2026-12-03-outlook-pendencias-set-nov` tem 24 linhas de acompanhamento, 23 com data de envio. | Itens Enviados sustenta o envio. Entrega, leitura, resposta e regularização exigem evidência própria. |
+
+O teste de pendências usou `FULL JOIN` entre a captura fechada e as pendências vigentes da 4ª CRE com competência de 2026, pela chave `pendency_id = id`. Comparou código escolar, competência de origem, programa, documento, situação, próximo responsável, motivo e versão com `IS DISTINCT FROM`. A data do corte e o momento da consulta devem acompanhar qualquer reprodução. Para os demonstrativos, a chave de comparação é escola, ação, campo e categoria. Excluir `TOTAL` da soma por ação e preservar vazio, zero, fora do recorte e fonte indisponível como situações distintas. [Consulta de referência e identificadores das rodadas](../runbooks/OUTLOOK_DRIVE_E_MEMORIA.md#consultas-de-referência).
+
+## Continuidade proposta
+
+1. **Fechar no catálogo privado a rodada completa de 04/12 e a releitura parcial dos 13 originais.** Na próxima carga autorizada, reutilizar as tabelas existentes. Vincular a posição anterior à reconferência e esta à correção. A melhoria é observação nova da fonte, com cobertura, data e arquivos próprios. O registro histórico original deve continuar disponível. A marca de fechamento depende de releitura por chave, totais e impressão digital. As cinco ocorrências de outras ações ficam pendentes de avaliação própria.
+2. **Testar uma conferência incremental em leitura.** Usar o catálogo existente para localizar os mesmos itens no SharePoint. Comparar metadados em lote, baixar alterados ou incertos, reaproveitar os campos da versão confirmada e cruzar só a referência e as fontes afetadas. Conferir um subconjunto de fontes reaproveitadas contra os originais, incluindo arquivo de exercício diferente, cópia, aba oculta, ausência de cache e zero versus vazio. Medir escolas cobertas, chamadas, arquivos baixados, tempo de execução e divergências frente à leitura integral.
+3. **Pilotar memória financeira em um grupo já conferido.** Começar com uma competência e poucas escolas com extratos completos. Catalogar arquivo, versão, período, páginas e cobertura por conta corrente e investimento. Preservar saldo inicial/final, créditos, rendimentos, débitos conciliados, estornos e recomposições. Ligar despesas e pagamentos por IDs com possibilidade de vínculos múltiplos. Na conta consolidada do Qualidade, aplicações e resgates internos não representam novo repasse. A ação só é atribuída com evidência. Usar os dados já cadastrados e a documentação datada para reduzir releituras.
+4. **Padronizar comparações datadas e perguntas de trabalho.** Expor primeiro consultas autorizadas em leitura para “o que mudou desde o último corte?”, “o que falta confirmar nesta escola?” e “quais pagamentos têm extrato identificado?”. Cada resposta deve mostrar as duas datas, as fontes, a cobertura, as inclusões e correções e a evidência de cada diferença. Priorizar consultas repetidas e medir tempo e completude antes de propor tela ou automação.
+5. **Separar data do fato, competência, corte, versão e gravação.** Um pagamento retroativo conciliado hoje conserva a data bancária. Uma alteração no RADAR conserva o ID, a versão e a data da operação. Um extrato ou demonstrativo substituído terá nova versão, com a anterior identificada. Registre cobertura parcial de forma explícita. Na recuperação de cargas, reprocessar pelas chaves da rodada e confirmar o que persistiu antes de repetir.
+
+Estas propostas seguem a frente de consulta imediata e as condições de [D024](../../continuity/prontuario-t0-t6/D024_ESCOPO_AUDITORIA_AGENTICA.md) para evolução do produto. A consulta desta revisão foi somente leitura. Procedimentos, consultas e resultados agregados ficam na documentação. Originais, dados bancários, notas e evidências individualizadas exigem os destinos institucionais ou privados já autorizados.

@@ -10,7 +10,7 @@ O piloto mínimo de **DuckDB 2.0.1** foi executado em um ambiente virtual isolad
 
 Para documentos, a prioridade é registrar **identidade estável da origem, versão efetivamente analisada e hash dos bytes**. Microsoft Graph já expõe identidade, histórico de versões e marcadores de mudança para OneDrive/SharePoint. Esse caminho pode aproveitar o conector ou integração existente, conforme suas capacidades reais. Um SDK novo só se justifica quando a integração atual não expuser a operação necessária. [Modelo driveItem](https://learn.microsoft.com/en-us/graph/api/resources/driveitem?view=graph-rest-1.0); [versões de arquivos](https://learn.microsoft.com/en-us/graph/api/driveitem-list-versions?view=graph-rest-1.0).
 
-**Limite de contexto:** o repositório, o runtime, os volumes, as consultas e os artefatos recentes específicos do Radar Intelligence ainda não foram confirmados nesta investigação. As prioridades abaixo são inferências a partir das atividades descritas pelo proprietário. Não constituem afirmação de que essas ferramentas estão ausentes, instaladas ou adequadas a todos os fluxos existentes.
+**Contexto da pesquisa original, depois esclarecido:** este inventário precedeu a identificação por conteúdo da frente agêntica no próprio RADAR PDDE. O proprietário explicou que o nome não exige outro repositório. A [continuação fundamentada na memória operacional](../../2026-12-07-radar-intelligence-foundation.md) registra os métodos reais e a preparação correspondente. Os volumes, o acesso privado e as instalações de outras contas continuam não medidos. As oportunidades abaixo são hipóteses técnicas; não demonstram que ferramentas estejam ausentes ou adequadas a todos os fluxos.
 
 ## Versões estáveis verificadas agora
 
