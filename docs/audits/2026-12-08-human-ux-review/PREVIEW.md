@@ -56,9 +56,42 @@ as jornadas de build real, capturas, matriz de contraste computado, seleção,
 comparação, recortes e comunicações para homologação. Não se confunde a prova
 matemática dos tokens com contraste efetivo do CSS legado nem certificação WCAG.
 
-O guia Word anterior descreve a primeira preview. Ele não documenta automaticamente
-as funcionalidades desta revisão. O próximo ato é conferir a CI e as telas
-renderizadas, corrigir a composição necessária e registrar o resultado real.
+## Candidata publicada e inspeção humana — 9a184e06
+
+Código publicado: `9a184e06b6ca5efafe69d65e6fbd8cc73d57828f`, árvore
+`86cc9d5ff8f0de53bdb2338da75a7bcc342157cc`. Vercel confirmou `READY` no deployment
+`dpl_FzLg6RohNaoCr6cDozsSSJHsAcw8`, apontando o alias da Preview para esse SHA.
+O navegador conectado abriu diretamente a versão publicada, sem remover a proteção
+Vercel. Foram conferidos Painel, Carteira, Aparência claro/escuro, escolha Oceano,
+seleção de duas escolas, comparação por PDDE Básico e preparação da rodada de
+comunicações. A viewport móvel 390 × 844 também foi inspecionada.
+
+- Readiness local e [job remoto](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48150193929):
+  **1.692/1.692 unitários**, **8/8 integrações**, zero falhas ou ignorados nessas
+  suítes. Os 27 testes novos incluem recuperação de recorte entre exercícios.
+- [Visual](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48150194240):
+  **28/29 cenários aprovados**. A matriz de 26 combinações renderizadas, aparência
+  móvel, preferências/reload, comparação/recortes, comunicação e jornadas antigas
+  passaram. A prova de foco recusou corretamente um gradiente legado no fundo do
+  Painel, sem supor um contraste plano. A falha também ocorreu no retry e não foi
+  contada como aprovação.
+- A inspeção direta identificou espaçamento duplicado em painéis, fonte pequena
+  nos indicadores e comparação no canto da janela. A revisão seguinte remove o
+  gradiente, reduz o espaçamento somente em Painel/Carteira, melhora a hierarquia
+  dos indicadores, centraliza os diálogos do Workbench e reorganiza o cabeçalho
+  móvel para preservar espaço de leitura dos seletores. Mantém os critérios de
+  contraste e acrescenta verificação de centralização.
+
+**Publicação segura:** a revisão automática recusou a tentativa de publicar o
+conteúdo integral de `app.js`, pois esse arquivo legado contém cadastros pessoais.
+Nenhuma tentativa indireta de publicar o payload recusado foi feita. A alternativa
+foi restaurar `app.js` exatamente à base e implementar o adaptador somente no módulo
+novo de comunicação, com snapshot e formatadores canônicos. O teste de equivalência
+com o gerador existente passou. O commit publicado não altera `app.js`.
+
+O guia Word anterior descreve a primeira preview e não cobre automaticamente estas
+capacidades. O próximo ato é conferir a candidata com os ajustes visuais acima,
+registrar sua própria CI e apresentar a revisão ao proprietário. Aceite pendente.
 
 ---
 

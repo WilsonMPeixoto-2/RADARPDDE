@@ -199,6 +199,9 @@
 }
 
 .school-workbench-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
     border: 1px solid var(--border-color);
     border-radius: 20px;
     background: var(--bg-card);

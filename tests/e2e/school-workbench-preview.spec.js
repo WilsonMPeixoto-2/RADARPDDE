@@ -32,6 +32,14 @@ async function openWallet(page) {
     await expect(page.getByRole('region', { name: 'Trabalho com escolas selecionadas' })).toBeVisible();
 }
 
+async function expectCentered(dialog, viewport) {
+    await expect.poll(async () => {
+        const box = await dialog.boundingBox();
+        return box ? Math.max(Math.abs(box.x + box.width / 2 - viewport.width / 2),
+            Math.abs(box.y + box.height / 2 - viewport.height / 2)) : Number.POSITIVE_INFINITY;
+    }).toBeLessThanOrEqual(2);
+}
+
 for (const layout of [{ name: 'desktop', width: 1440, height: 900 }, { name: 'mobile', width: 390, height: 844 }]) {
     test(`mesa de escolas ${layout.name}: compara programas, abre prontuário e retoma recorte salvo`, async ({ page, preview }, testInfo) => {
         test.setTimeout(90_000);
@@ -57,10 +65,12 @@ for (const layout of [{ name: 'desktop', width: 1440, height: 900 }, { name: 'mo
         await compareButton.click();
         const comparison = page.getByRole('dialog', { name: 'Comparar escolas', exact: true });
         await expect(comparison).toBeVisible();
+        await expectCentered(comparison, layout);
         await expect(comparison).toContainText('3.016,75');
         await expect(comparison).toContainText('780,50');
         await expect(comparison).toContainText('Valores de despesas cadastradas não comprovam pagamento');
         await comparison.getByRole('combobox', { name: 'Comparar programa', exact: true }).selectOption('BASIC');
+        await expectCentered(comparison, layout);
         await expect(comparison).toContainText('2.450,00');
         await expect(comparison.getByRole('row', { name: /Documentos fiscais/ })).toContainText('Incorreto');
         await expect(comparison.getByRole('row', { name: /Documentos fiscais/ })).toContainText('1 aguardando reanálise');
@@ -77,6 +87,7 @@ for (const layout of [{ name: 'desktop', width: 1440, height: 900 }, { name: 'mo
         await page.locator('#school-workbench summary').click();
         await page.getByRole('button', { name: 'Salvar recorte atual', exact: true }).click();
         const saveDialog = page.getByRole('dialog', { name: 'Salvar este recorte', exact: true });
+        await expectCentered(saveDialog, layout);
         await saveDialog.getByLabel('Nome do recorte').fill('Conferência Horizonte');
         await saveDialog.getByRole('button', { name: 'Salvar recorte', exact: true }).click();
         await page.getByRole('button', { name: 'Renomear recorte Conferência Horizonte', exact: true }).click();
