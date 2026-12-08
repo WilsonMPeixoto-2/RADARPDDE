@@ -1,0 +1,22 @@
+{
+  "scope": "local-disposable-only",
+  "productionAccessed": false,
+  "scenarios": [
+    {
+      "scenario": "same-request-replay",
+      "bothSessionsObservedWaiting": true,
+      "successfulResponses": 2,
+      "rejectedResponses": 0,
+      "persistedRevisions": 1
+    },
+    {
+      "scenario": "different-request-conflict",
+      "bothSessionsObservedWaiting": true,
+      "successfulResponses": 1,
+      "rejectedResponses": 1,
+      "persistedRevisions": 1
+    }
+  ],
+  "observedAt": "2026-12-08T03:32:34.608Z",
+  "cleanupVerified": true
+}

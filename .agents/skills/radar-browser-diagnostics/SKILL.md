@@ -40,9 +40,10 @@ description: Use ao diagnosticar ou validar o RADAR PDDE pelo navegador com Chro
 - Preview não significa banco descartável. Antes de CRUD, confirmar o runtime
   e o projeto Supabase de destino, além do escopo autorizado. A configuração
   Vercel atual não publica automaticamente branches de PR.
-- Não disparar `production-authenticated-read.yml` manualmente para uma prova
-  somente leitura: `workflow_dispatch` habilita CRUD fiscal. O runbook explica
-  as alternativas e os flags explícitos de leitura da suíte existente.
+- Para `production-authenticated-read.yml`, conferir que o workflow selecionado
+  contém o input `write_cycle` e mantê-lo em `false` na prova somente leitura.
+  Versões históricas sem esse input habilitavam CRUD no disparo manual; não usá-las.
+  Seguir os flags e as salvaguardas do runbook vigente.
 - Traces, screenshots, rede e heap podem conter dados institucionais mesmo com
   headers mascarados. Manter brutos fora do Git e compartilhar só evidência
   revisada. Uma medição no domínio real não certifica todo o sistema.

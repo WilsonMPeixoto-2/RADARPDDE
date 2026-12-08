@@ -7,6 +7,11 @@ on:
         description: Referência do projeto Supabase experimental autorizado
         required: true
         type: string
+      integrity_metadata_only:
+        description: Coletar somente metadados de integridade do projeto institucional autorizado
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -42,10 +47,15 @@ jobs:
       - name: Validar autorização e segredos do ambiente
         env:
           PROJECT_REF: ${{ inputs.project_ref }}
+          INTEGRITY_METADATA_ONLY: ${{ inputs.integrity_metadata_only }}
         run: |
           test -n "${SUPABASE_ACCESS_TOKEN}" || { echo 'SUPABASE_ACCESS_TOKEN ausente.' >&2; exit 1; }
           test -n "${PGPASS_REMOTE}" || { echo 'Segredo de senha do banco ausente.' >&2; exit 1; }
           test -n "${PROJECT_REF}" || { echo 'project_ref ausente.' >&2; exit 1; }
+          if [[ "${INTEGRITY_METADATA_ONLY}" == 'true' && "${PROJECT_REF}" != 'scnryinorqeucbfkioxo' ]]; then
+            echo 'Diagnóstico institucional exige o projeto RADAR explicitamente autorizado.' >&2
+            exit 1
+          fi
 
       - name: Vincular projeto experimental autorizado
         env:
@@ -59,10 +69,20 @@ jobs:
             | tee /tmp/supabase-migration-list.txt
 
       - name: Simular aplicação das migrations sem alterar o banco
+        if: ${{ !inputs.integrity_metadata_only }}
         run: |
           set -o pipefail
           npx --no-install supabase db push --remote --dry-run --password "${PGPASS_REMOTE}" 2>&1 \
             | tee /tmp/supabase-migration-dry-run.txt
+
+      - name: Consultar metadados institucionais sem dados ou SQL original
+        if: ${{ inputs.integrity_metadata_only }}
+        env:
+          PGOPTIONS: '-c default_transaction_read_only=on -c statement_timeout=30000 -c lock_timeout=3000'
+        run: |
+          set -o pipefail
+          npx --no-install supabase db query --remote --read-only --output-format json --file supabase/verification/remote-integrity-metadata.sql \
+            > /tmp/supabase-integrity-metadata.json
 
       - name: Verificar capacidades obrigatórias do projeto
         env:
@@ -92,5 +112,6 @@ jobs:
             /tmp/supabase-migration-dry-run.txt
             /tmp/supabase-capabilities.txt
             /tmp/supabase-branches.json
+            /tmp/supabase-integrity-metadata.json
           if-no-files-found: warn
           retention-days: 14

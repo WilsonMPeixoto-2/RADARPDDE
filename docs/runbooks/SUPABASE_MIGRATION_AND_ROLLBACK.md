@@ -1,7 +1,7 @@
 # Runbook — migrations, backup, restauração e rollback Supabase
 
 **Estado:** vigente  
-**Atualizado em:** 7 de agosto de 2026
+**Atualizado em:** 8 de dezembro de 2026
 
 ## 1. Objetivo
 
@@ -52,7 +52,7 @@ RADAR_ALLOW_DISPOSABLE_BACKUP_RESTORE=true npm run test:backup-restore
 
 1. confirmar branch e SHA;
 2. confirmar projeto vinculado;
-3. executar `supabase migration list --linked`;
+3. executar `supabase migration list --remote`;
 4. comparar arquivos e histórico remoto;
 5. executar gates de alinhamento;
 6. verificar schema atual;
@@ -62,8 +62,28 @@ RADAR_ALLOW_DISPOSABLE_BACKUP_RESTORE=true npm run test:backup-restore
 10. executar backup/restauração;
 11. revisar privilégios, `search_path`, RLS e efeitos em dados existentes;
 12. documentar reversão;
-13. executar `supabase db push --linked --dry-run`;
+13. executar `supabase db push --remote --dry-run`;
 14. interromper diante de desvio não explicado.
+
+Esse preflight também vale para agentes que usam MCP, API administrativa ou
+conexão PostgreSQL autorizada: o sucesso de uma chamada administrativa não
+substitui o arquivo SQL versionado nem a reconciliação prévia. Se o remoto
+contiver versão ausente da main ou SQL divergente, suspender novas alterações
+estruturais e recuperar a evidência original. A suspensão não impede consultas
+somente de leitura, investigação ou reconstrução descartável.
+
+O receipt da intervenção deve relacionar projeto, instante, SHA aprovado,
+caminho e SHA-256 de cada arquivo, versões antes/depois e identidade do processo
+executor quando disponível. Versionar somente o receipt sanitizado nos locais
+canônicos de continuidade; SQL com dados, segredos ou referências restritas deve
+permanecer em destino privado autorizado. A autorização da mudança não dispensa
+a incorporação dos arquivos comprovados à main e a verificação posterior do
+histórico remoto.
+
+O modo `integrity_metadata_only` do preflight remoto auxilia o diagnóstico sem
+produzir aprovação de alinhamento. Ele não autoriza aplicar, reaplicar ou reparar
+migrations. Os checks locais continuam comparando a lista integral de versões,
+identificando entradas ausentes, inesperadas, inválidas e duplicadas.
 
 ## 6. Criação de migration
 
@@ -81,6 +101,10 @@ RADAR_ALLOW_DISPOSABLE_BACKUP_RESTORE=true npm run test:backup-restore
 - aplicação remota somente dentro do escopo aprovado.
 
 Mudança direta de schema pelo painel remoto é proibida quando contorna histórico versionado.
+
+Recuperar uma migration histórica já aplicada é uma operação de reconciliação:
+preservar seu identificador e seu SQL original comprovado, sem criar timestamp
+substituto, migration vazia ou nova execução do mesmo SQL em produção.
 
 ## 7. Aplicação remota
 
@@ -142,6 +166,8 @@ Opções:
 .github/workflows/backup-restore-disposable.yml
 scripts/verify-supabase-backup-restore.mjs
 tests/unit/backup-restore-gate-contract.test.js
+tests/unit/supabase-backup-fingerprints.test.js
+supabase/verification/remote-integrity-metadata.sql
 ```
 
 Fluxo:
@@ -158,6 +184,29 @@ pilha de origem
 ```
 
 O gate não usa Production e não substitui DR institucional.
+
+O catálogo de comparação cobre `public` e `radar_private`: schemas, relações,
+colunas, constraints, índices, triggers, funções e políticas, incluindo os estados
+de RLS, proprietários e privilégios normalizados. A mesma consulta de catálogo do
+preflight evita dois inventários estruturais concorrentes. Dados de tabelas dos
+dois schemas são comparados separadamente, com nomes qualificados; Auth e o
+histórico de migrations mantêm suas verificações específicas.
+
+A origem descartável recebe uma rodada sintética na memória operacional antes do
+dump. Depois da restauração equivalente, cinco contraprovas alteram apenas o
+destino descartável: conteúdo dessa rodada, RLS, privilégio, coluna e função
+privada. Cada alteração deve modificar o fingerprint pertinente e a reversão deve
+recuperar exatamente o fingerprint inicial. URLs de origem e destino devem ser
+PostgreSQL em loopback; o opt-in explícito continua obrigatório. Nenhuma dessas
+escritas é permitida no banco institucional.
+
+Uma aprovação comprova a equivalência dos objetos e dados cobertos no ensaio
+executado; não comprova existência, atualidade, acessibilidade ou restauração de
+um backup institucional. O fingerprint anterior ao fechamento de integridade de
+dezembro de 2026 comparava apenas `public` na cobertura geral de schema e dados.
+A [contraprova de cobertura privada](../audits/2026-12-08-integrity-audit/migration-backup-review.md)
+documenta a lacuna e a correção, sem atribuir essa cobertura nova aos ensaios
+históricos.
 
 ## 10-A. Backup cifrado da Production no release do PR #438
 

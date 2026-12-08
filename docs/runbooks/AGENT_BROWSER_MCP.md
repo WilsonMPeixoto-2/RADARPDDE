@@ -218,9 +218,11 @@ protegido com contas autorizadas. Para leitura, habilitar
 `RADAR_PRODUCTION_WRITE_SMOKE_REQUIRED=0`. Preferir a sessão conectada quando a
 prova deve usar o navegador do responsável.
 
-**Não disparar manualmente `production-authenticated-read.yml` como teste de
-leitura:** o `workflow_dispatch` desse workflow habilita e exige CRUD fiscal
-reversível em Production. O agendamento é somente leitura. Consultar o
+O `production-authenticated-read.yml` vigente tem `write_cycle=false` por padrão:
+manter esse valor na verificação somente leitura. Confirmar a presença do input
+no workflow escolhido, pois versões históricas habilitavam CRUD no disparo manual.
+Agendamento e push relevante na main usam leitura; no push, o manifesto deve
+confirmar o SHA integrado antes da jornada autenticada. Consultar o
 [runbook Supabase](SUPABASE_CONNECTION.md#15-smoke-autenticado-real-de-production)
 antes de operar essa automação.
 

@@ -1,0 +1,48 @@
+{
+  "observedAt": "2026-12-08T03:39:42.135903+00:00",
+  "scope": "local disposable clone of reconstructed72; no production access",
+  "cliVersion": "3.5.0",
+  "file": "20261208030446_permanent_invoice_rpc_link_integrity.sql",
+  "fileSha256": "3357b2702c1a66467d90a94b318d38048589e4ac119c835ef151d3531f3d003d",
+  "beforeCount": 72,
+  "afterCount": 73,
+  "newVersion": "20261208030446",
+  "priorVersionsUnchanged": true,
+  "skipVault": true,
+  "migrationRepairUsed": false,
+  "operations": [
+    {
+      "dryRun": true,
+      "migrations": [
+        "20261208030446_permanent_invoice_rpc_link_integrity.sql"
+      ],
+      "seeds": [],
+      "roles": []
+    },
+    {
+      "dryRun": false,
+      "migrations": [
+        "20261208030446_permanent_invoice_rpc_link_integrity.sql"
+      ],
+      "seeds": [],
+      "roles": []
+    }
+  ],
+  "subsequentDryRunUpToDate": true,
+  "structuralDelta": {
+    "changedFunction": [
+      "radar_private",
+      "save_invoice_with_effects_impl",
+      "p_invoice jsonb, p_asset jsonb, p_verification_patch jsonb, p_expected_invoice_version integer, p_expected_asset_version integer, p_expected_verification_version integer, p_administrative_log jsonb"
+    ],
+    "changedFields": [
+      "definition_md5"
+    ],
+    "beforeDefinitionMd5": "501237c356338518652676642a1402f3",
+    "afterDefinitionMd5": "1c9f5682921e5201da0baa38a8b14cab",
+    "otherApplicationObjectsUnchanged": true,
+    "allFunctionPrivilegesUnchanged": true
+  },
+  "postVerifiedAt": "2026-12-08T03:40:28.806632+00:00",
+  "sourceMigrationCommit": "28c876742a5971a25ae684a252b00ef79bd474fc"
+}

@@ -71,6 +71,8 @@
             this.waiters = new Set();
             this.subscription = null;
             this.establishing = null;
+            this.sessionGeneration = 0;
+            this.selectedSession = null;
         }
 
         createSignedOutState() {
@@ -107,16 +109,40 @@
             return snapshot;
         }
 
+        matchesSelectedSession(session) {
+            return Boolean(session?.user?.id && this.selectedSession
+                && this.selectedSession.userId === String(session.user.id)
+                && this.selectedSession.accessToken === String(session.access_token || ''));
+        }
+
+        selectSession(session) {
+            if (!this.matchesSelectedSession(session)) {
+                this.sessionGeneration += 1;
+                this.selectedSession = session?.user?.id ? {
+                    userId: String(session.user.id),
+                    accessToken: String(session.access_token || '')
+                } : null;
+                this.establishing = null;
+            }
+            return this.sessionGeneration;
+        }
+
         initialize() {
             if (!this.subscription && typeof this.client.auth.onAuthStateChange === 'function') {
                 const response = this.client.auth.onAuthStateChange((event, session) => {
                     if (event === 'SIGNED_OUT' || !session) {
+                        this.selectSession(null);
                         this.publish(this.createSignedOutState());
                         return;
                     }
+                    // Reserve the current generation before queueing: a subsequent
+                    // logout or account change must invalidate even this microtask.
+                    const generation = this.selectSession(session);
                     queueMicrotask(() => {
-                        this.establish(session).catch(() => {
-                            this.publish(this.createSignedOutState());
+                        this.establish(session, generation).catch(() => {
+                            if (generation === this.sessionGeneration) {
+                                this.publish(this.createSignedOutState());
+                            }
                         });
                     });
                 });
@@ -126,12 +152,17 @@
         }
 
         async restore() {
+            const generation = this.sessionGeneration;
             const { data, error } = await this.client.auth.getSession();
+            if (generation !== this.sessionGeneration) return this.getState();
             if (error) {
                 fail('SESSION_EXPIRED', 'A sessão não pôde ser restaurada.', 'restore', error);
             }
             const session = data?.session || null;
-            if (!session?.user) return this.publish(this.createSignedOutState());
+            if (!session?.user) {
+                this.selectSession(null);
+                return this.publish(this.createSignedOutState());
+            }
             return this.establish(session);
         }
 
@@ -142,23 +173,33 @@
                 fail('VALIDATION_FAILED', 'Informe e-mail e senha.', 'signIn');
             }
 
+            const requestedGeneration = this.sessionGeneration;
             const { data, error } = await this.client.auth.signInWithPassword({ email, password });
+            if (requestedGeneration !== this.sessionGeneration && !this.matchesSelectedSession(data?.session)) {
+                return this.getState();
+            }
             if (error || !data?.session?.user) {
                 fail('INVALID_CREDENTIALS', 'E-mail ou senha inválidos.', 'signIn', error);
             }
 
+            const generation = this.selectSession(data.session);
             try {
-                return await this.establish(data.session);
+                return await this.establish(data.session, generation);
             } catch (authorizationError) {
+                if (generation !== this.sessionGeneration) return this.getState();
                 await this.client.auth.signOut().catch(() => null);
+                if (generation !== this.sessionGeneration && this.selectedSession) return this.getState();
+                this.selectSession(null);
                 this.publish(this.createSignedOutState());
                 throw authorizationError;
             }
         }
 
         async signOut() {
+            const generation = this.selectSession(null);
             const { error } = await this.client.auth.signOut();
             if (error) fail('SIGN_OUT_FAILED', 'Não foi possível encerrar a sessão.', 'signOut', error);
+            if (generation !== this.sessionGeneration && this.selectedSession) return this.getState();
             return this.publish(this.createSignedOutState());
         }
 
@@ -172,19 +213,21 @@
         }
 
         dispose() {
+            this.selectSession(null);
             this.subscription?.unsubscribe?.();
             this.subscription = null;
             this.listeners.clear();
             this.waiters.clear();
         }
 
-        async establish(session) {
+        async establish(session, generation = this.selectSession(session)) {
+            if (generation !== this.sessionGeneration) return this.getState();
             const userId = String(session?.user?.id || '');
             if (!userId) fail('SESSION_EXPIRED', 'A sessão autenticada não possui usuário válido.', 'establish');
-            if (this.establishing?.userId === userId) return this.establishing.promise;
+            if (this.establishing?.generation === generation) return this.establishing.promise;
 
-            const promise = this.establishFresh(session);
-            this.establishing = { userId, promise };
+            const promise = this.establishFresh(session, generation);
+            this.establishing = { generation, promise };
             try {
                 return await promise;
             } finally {
@@ -192,9 +235,16 @@
             }
         }
 
-        async establishFresh(session) {
+        async establishFresh(session, generation) {
             const user = session.user;
-            const authorization = await this.loadAuthorization(user);
+            let authorization;
+            try {
+                authorization = await this.loadAuthorization(user);
+            } catch (error) {
+                if (generation !== this.sessionGeneration) return this.getState();
+                throw error;
+            }
+            if (generation !== this.sessionGeneration) return this.getState();
             return this.publish({
                 status: 'authenticated',
                 session: normalizeSession(session),

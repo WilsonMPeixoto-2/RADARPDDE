@@ -5,7 +5,7 @@ const path = require('node:path');
 const { test, expect } = require('@playwright/test');
 const {
   validateAccountsDocument,
-  isSuspiciousMutationRequest,
+  installReadOnlyGuard,
   sanitizeObservedError
 } = require('../support/production-authenticated-read.js');
 
@@ -38,7 +38,7 @@ test.beforeEach(async ({ page }) => {
   page.setDefaultTimeout(30000);
 });
 
-function observePage(page) {
+async function observePage(page) {
   const errors = [];
   const mutations = [];
 
@@ -50,12 +50,7 @@ function observePage(page) {
       errors.push(`console: ${sanitizeObservedError(message.text())}`);
     }
   });
-  page.on('request', request => {
-    if (isSuspiciousMutationRequest(request.method(), request.url())) {
-      const url = new URL(request.url());
-      mutations.push(`${request.method()} ${url.origin}${url.pathname}`);
-    }
-  });
+  await installReadOnlyGuard(page, mutations);
 
   return { errors, mutations };
 }
@@ -146,7 +141,7 @@ async function readAuthorizedProjection(page, profileId) {
 }
 
 function expectReadSucceeded(result, label) {
-  expect(result.error, `${label} retornou erro de leitura`).toBeNull();
+  expect(result.error === null, `${label} retornou erro de leitura (detalhes restritos)`).toBe(true);
   expect(Array.isArray(result.rows), `${label} não retornou coleção`).toBe(true);
 }
 
@@ -338,9 +333,9 @@ async function cleanupResidualInvoice(page, account, context, invoiceNumber) {
 
 for (const account of accounts) {
   test(`${account.profileId} conclui as leituras autorizadas com conta real`, async ({ browser }) => {
-    const context = await browser.newContext();
+    const context = await browser.newContext({ serviceWorkers: 'block' });
     const page = await context.newPage();
-    const observation = observePage(page);
+    const observation = await observePage(page);
 
     await signIn(page, account);
 

@@ -1,0 +1,66 @@
+{
+  "observedAt": "2026-12-08T03:14:59.421Z",
+  "scope": "isolated local PostgreSQL 17.12, no production",
+  "baselineCommit": "5340cc061165e4726ddaa982c920b1173e6949dc",
+  "currentScriptSha256": "257c42860fe4098e66a11ac9acd4d04910e6dc28da7216b2b44764c3983d1594",
+  "oldMissed": [
+    {
+      "name": "private-data",
+      "oldIncorrectlyPassed": true
+    },
+    {
+      "name": "private-rls",
+      "oldIncorrectlyPassed": true
+    },
+    {
+      "name": "private-grant",
+      "oldIncorrectlyPassed": true
+    },
+    {
+      "name": "private-column",
+      "oldIncorrectlyPassed": true
+    },
+    {
+      "name": "private-function",
+      "oldIncorrectlyPassed": true
+    }
+  ],
+  "newDetectedAndRestored": [
+    {
+      "name": "private-data",
+      "detected": true,
+      "restored": true
+    },
+    {
+      "name": "private-rls",
+      "detected": true,
+      "restored": true
+    },
+    {
+      "name": "private-grant",
+      "detected": true,
+      "restored": true
+    },
+    {
+      "name": "private-column",
+      "detected": true,
+      "restored": true
+    },
+    {
+      "name": "private-function",
+      "detected": true,
+      "restored": true
+    }
+  ],
+  "allOriginalFingerprintsRestored": true,
+  "privateTablesInFingerprint": [
+    "radar_private.invoice_operation_idempotency",
+    "radar_private.operational_change_ledger",
+    "radar_private.pdde_evidence_runs",
+    "radar_private.pdde_mail_dispatches",
+    "radar_private.pdde_pendency_snapshots",
+    "radar_private.pdde_quality_amounts",
+    "radar_private.pdde_quality_sources"
+  ],
+  "limitation": "This proves the fingerprint defect and correction on real PostgreSQL; the two-stack Supabase dump/restore remains a separate CI gate."
+}

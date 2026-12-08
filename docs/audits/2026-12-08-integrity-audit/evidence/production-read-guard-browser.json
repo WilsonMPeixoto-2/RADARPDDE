@@ -1,0 +1,40 @@
+{
+  "sourceHead": "e23d5c60ca8ed7130a76bb6d40e111339a122958",
+  "files": {
+    "tests/e2e/production-read-guard.spec.js": "dd2fd2b8c6661b8a55395ad038fdf451f3454717753ede5580ea3088500a75a1",
+    "tests/support/production-authenticated-read.js": "e66089987b64cdfdcd3b5721ecfd6f8d53f855a9d7c25662b8674840f76f4a11"
+  },
+  "observedAt": "2026-12-08T03:48:08.511Z",
+  "playwrightVersion": "1.65.2",
+  "browser": {
+    "name": "Chromium headless shell",
+    "version": "156.0.8078.129",
+    "distribution": "Debian trixie-security snapshot 20261204T015000Z",
+    "packages": {
+      "chromium-common_156.0.8078.129-1~deb13u1_amd64.deb": "e6f04d70c96c6ed5c7addf57322cb336b4051ca917137658d3f0c27257cabc3c",
+      "chromium-headless-shell_156.0.8078.129-1~deb13u1_amd64.deb": "c72f52761bf10ef78d98a8d955882686de201aa85eda3f713f75e635dc5c6be4"
+    }
+  },
+  "results": {
+    "startTime": "2026-12-08T03:48:08.511Z",
+    "duration": 1220.4840000000002,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "coverage": [
+    "Two allowed POST read RPCs reached an actual loopback HTTP server.",
+    "A mutating POST RPC was rejected before reaching that server."
+  ],
+  "priorRuntimeAttempt": {
+    "result": "failed-before-test",
+    "reason": "chromium-common ICU data missing",
+    "resolution": "extracted the matching official chromium-common package into the disposable runtime"
+  },
+  "limitations": [
+    "Browser package supplied by Debian, not the Playwright bundled CI browser.",
+    "Loopback synthetic server only; not authenticated Production or full Supabase/Auth.",
+    "No application dependency or global system package was changed."
+  ]
+}

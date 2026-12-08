@@ -68,6 +68,63 @@ for (const [email, role] of identities) {
     });
 }
 
+test('logout em outra aba invalida autorização em trânsito e permite novo login pelo gate', async ({ browser }) => {
+    test.setTimeout(60000);
+    const controller = fixtures.find(fixture => fixture.profileId === 'controller' && fixture.active);
+    const context = await browser.newContext({ serviceWorkers: 'block' });
+    const first = await context.newPage();
+    const restoring = await context.newPage();
+    let releaseResponses;
+    const released = new Promise(resolve => { releaseResponses = resolve; });
+    let markResponsesReady;
+    const responsesReady = new Promise(resolve => { markResponsesReady = resolve; });
+    const receivedPaths = new Set();
+    const authorizationPath = /\/rest\/v1\/(?:user_profiles|user_school_scopes|rpc\/current_app_role)(?:\?|$)/;
+    try {
+        await signIn(first, controller.email);
+        await waitForApplication(first, 'controller');
+        await restoring.route(authorizationPath, async route => {
+            const response = await route.fetch();
+            receivedPaths.add(new URL(route.request().url()).pathname);
+            if (receivedPaths.size === 3) markResponsesReady();
+            // Retém respostas reais anteriores ao logout, sem fabricar Auth/RLS.
+            await released;
+            await route.fulfill({ response });
+        });
+        await restoring.goto('/');
+        await responsesReady;
+        const pendingAuthorization = restoring.evaluate(async () => {
+            const service = window.RadarSessionContext.service;
+            await service.establishing.promise;
+            return service.getState().status;
+        });
+        pendingAuthorization.catch(() => null);
+        await Promise.all([
+            restoring.evaluate(() => new Promise(resolve => {
+                const unsubscribe = window.RadarSessionContext.service.onChange(state => {
+                    if (state.status === 'signed_out') {
+                        unsubscribe();
+                        resolve();
+                    }
+                });
+            })),
+            first.locator('#auth-logout-button').click()
+        ]);
+        releaseResponses();
+        expect(await pendingAuthorization).toBe('signed_out');
+        await expect(restoring.locator('#radar-auth-gate')).toBeVisible();
+        expect(await restoring.evaluate(() => Boolean(window.RadarDataContext?.ready))).toBe(false);
+        await restoring.unroute(authorizationPath);
+        await restoring.locator('#radar-auth-email').fill(controller.email);
+        await restoring.locator('#radar-auth-password').fill(fixturePassword);
+        await restoring.locator('#radar-auth-form button[type="submit"]').click();
+        await waitForApplication(restoring, 'controller');
+    } finally {
+        releaseResponses();
+        await context.close();
+    }
+});
+
 test('Administrador técnico recebe navegação completa e alterna entre os quatro perfis funcionais', async ({ page }) => {
     await signIn(page, fixtures.find(fixture => fixture.profileId === 'technical_admin').email);
     await waitForApplication(page, 'technical_admin');

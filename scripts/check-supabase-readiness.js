@@ -193,9 +193,23 @@ function validateRuntimeConfigSource(source) {
 
 function validateMigrationManifest(fileNames) {
     const available = new Set(fileNames || []);
-    return REQUIRED_MIGRATIONS
+    const findings = REQUIRED_MIGRATIONS
         .filter(name => !available.has(name))
         .map(name => `Migration obrigatória ausente: ${name}`);
+    const versions = new Map();
+    for (const name of fileNames || []) {
+        const parsed = /^(\d{12}|\d{14})_[a-z][a-z0-9_]*\.sql$/.exec(String(name));
+        if (!parsed) {
+            findings.push(`Nome de migration inválido: ${name}`);
+            continue;
+        }
+        if (versions.has(parsed[1])) {
+            findings.push(`Versão de migration duplicada: ${parsed[1]} (${versions.get(parsed[1])}, ${name}).`);
+        } else {
+            versions.set(parsed[1], name);
+        }
+    }
+    return findings;
 }
 
 function validateReadinessArtifacts(fileNames) {
@@ -218,9 +232,9 @@ function validateMigrationDocumentation(source, migrationFileNames) {
     }
 
     const commandLines = text.split(/\r?\n/).map(line => line.trim());
-    const hasDryRun = commandLines.some(line => /^supabase db push --linked --dry-run\s*$/.test(line));
-    const hasEffectivePush = commandLines.some(line => /^supabase db push --linked\s*$/.test(line));
-    const hasMigrationList = commandLines.some(line => /^supabase migration list --linked\s*$/.test(line));
+    const hasDryRun = commandLines.some(line => /^supabase db push --remote --dry-run\s*$/.test(line));
+    const hasEffectivePush = commandLines.some(line => /^supabase db push --remote\s*$/.test(line));
+    const hasMigrationList = commandLines.some(line => /^supabase migration list --remote\s*$/.test(line));
     if (!hasDryRun || !hasEffectivePush || !hasMigrationList) {
         findings.push('SUPABASE_CONNECTION.md deve usar o histórico do CLI como fonte de ordem das migrations.');
     }
@@ -309,10 +323,17 @@ function validateRemoteVerificationSql(preflightSource, postApplySource) {
 function validatePostApplyMigrationHistory(postApplySql, migrationFiles) {
     const declaration = String(postApplySql || '').match(/v_expected\s+text\[\]\s*:=\s*array\[([\s\S]*?)\]/i);
     if (!declaration) return ['Contrato pós-aplicação não declara o histórico de migrations esperado.'];
-    const actual = [...declaration[1].matchAll(/'(\d{12,14})'/g)].map(match => match[1]);
+    const entries = declaration[1].split(',').map(entry => entry.trim());
+    if (entries.some(entry => !/^'(?:\d{12}|\d{14})'$/.test(entry))) {
+        return ['Contrato pós-aplicação contém versão inválida; cada entrada deve ser um identificador literal de 12 ou 14 dígitos.'];
+    }
+    const actual = entries.map(entry => entry.slice(1, -1));
     const expected = [...migrationFiles].sort().map(file => file.split('_')[0]);
     if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-        return [`Contrato pós-aplicação deve refletir exatamente as ${expected.length} migrations do candidato; sua lista contém ${actual.length} versões ou uma ordem divergente.`];
+        const absent = expected.filter(version => !actual.includes(version));
+        const unexpected = actual.filter(version => !expected.includes(version));
+        const duplicates = [...new Set(actual.filter((version, index) => actual.indexOf(version) !== index))];
+        return [`Contrato pós-aplicação deve refletir exatamente as ${expected.length} migrations do candidato; sua lista contém ${actual.length} versões ou uma ordem divergente. Ausentes: ${absent.join(', ') || 'nenhuma'}. Inesperadas: ${unexpected.join(', ') || 'nenhuma'}. Duplicadas: ${duplicates.join(', ') || 'nenhuma'}.`];
     }
     return [];
 }

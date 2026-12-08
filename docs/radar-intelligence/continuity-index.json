@@ -16,8 +16,8 @@
     {
       "id": "agent-router",
       "path": "AGENTS.md",
-      "sha256": "5eff06f4e87670d0be1c27513f452dd1f5f0ed19157be6dc8d87b7f19b8da0e1",
-      "git_blob_sha1": "ccf0e02572cc9399b8b526dc90291f7126635567",
+      "sha256": "f19142a76e37bd4e916bdaa3d037daf6e29dad5fef455eb373c649eb1c03f2ae",
+      "git_blob_sha1": "688a87c0c0fd27c5370b33f24d438aa85927602f",
       "title": "AGENTS.md — RADAR PDDE 2026",
       "title_line": 5,
       "role": "roteador de agentes e precedência",
@@ -41,92 +41,92 @@
         {
           "level": 2,
           "text": "Governança e delimitação de frentes paralelas — esclarecimento do proprietário (20/11/2026)",
-          "line": 17
+          "line": 19
         },
         {
           "level": 2,
           "text": "Continuidade da frente T0–T6",
-          "line": 29
+          "line": 31
         },
         {
           "level": 2,
           "text": "Arquivo histórico — leitura da frente anterior ao fatiamento em releases (14–20/11, superada pela rota de continuidade acima)",
-          "line": 42
+          "line": 44
         },
         {
           "level": 2,
           "text": "1. Leitura obrigatória",
-          "line": 69
+          "line": 71
         },
         {
           "level": 2,
           "text": "2. Regra de reconstrução de contexto",
-          "line": 92
+          "line": 94
         },
         {
           "level": 3,
           "text": "Regra contra análise apenas técnica",
-          "line": 112
+          "line": 114
         },
         {
           "level": 3,
           "text": "Regra de julgamento humano e qualidade implícita",
-          "line": 128
+          "line": 130
         },
         {
           "level": 2,
           "text": "3. Precedência de autoridade",
-          "line": 157
+          "line": 159
         },
         {
           "level": 2,
           "text": "4. Identidade do produto",
-          "line": 171
+          "line": 173
         },
         {
           "level": 2,
           "text": "5. Guardrails permanentes",
-          "line": 187
+          "line": 189
         },
         {
           "level": 2,
           "text": "6. Autoridade única em fluxos críticos",
-          "line": 214
+          "line": 216
         },
         {
           "level": 2,
           "text": "7. Escrita e convergência",
-          "line": 243
+          "line": 245
         },
         {
           "level": 2,
           "text": "8. Método de trabalho",
-          "line": 267
+          "line": 269
         },
         {
           "level": 3,
           "text": "Navegador MCP para agentes",
-          "line": 294
+          "line": 296
         },
         {
           "level": 2,
           "text": "9. Documentação: regra de manutenção",
-          "line": 310
+          "line": 312
         },
         {
           "level": 3,
           "text": "Papéis",
-          "line": 314
+          "line": 316
         },
         {
           "level": 3,
           "text": "Obrigação de reconciliação",
-          "line": 327
+          "line": 329
         },
         {
           "level": 2,
           "text": "10. Estado mutável",
-          "line": 343
+          "line": 345
         }
       ]
     },
@@ -705,8 +705,8 @@
     {
       "id": "analytical-queries",
       "path": "docs/auditoria-operacional/runbooks/CONSULTAS_ANALITICAS.md",
-      "sha256": "6c1a932a3d8a6dec2f197d8d56fcea9ec47ba720dc3218af31791d933d413b4b",
-      "git_blob_sha1": "b616e0634c4b5e64a0cabfdb17c90bc0b547491c",
+      "sha256": "ba3c12fbd08027ce4ad4a651e5d018ca106ce23e02f1a50328ca4ab03dfe1237",
+      "git_blob_sha1": "69fd890ca50f9c542467df3b806364a78fc377d0",
       "title": "Consultas analíticas imediatas do RADAR — procedimento de execução por agentes",
       "title_line": 1,
       "role": "procedimento de consultas imediatas de leitura",
@@ -756,27 +756,32 @@
         {
           "level": 2,
           "text": "3. Fluxo de análise e entrega",
-          "line": 20
+          "line": 22
         },
         {
           "level": 2,
           "text": "4. Perguntas que podem ser respondidas com os dados atuais",
-          "line": 29
+          "line": 31
         },
         {
           "level": 2,
           "text": "5. Consultas reutilizáveis: exemplos verificados em leitura",
-          "line": 37
+          "line": 39
         },
         {
           "level": 2,
           "text": "6. Gestão financeira antes da implementação nativa",
-          "line": 66
+          "line": 68
+        },
+        {
+          "level": 3,
+          "text": "Memória financeira para consultas",
+          "line": 74
         },
         {
           "level": 2,
           "text": "7. Produtos e evolução",
-          "line": 72
+          "line": 93
         }
       ]
     },

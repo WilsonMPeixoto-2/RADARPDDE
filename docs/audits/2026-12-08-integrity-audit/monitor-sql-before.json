@@ -1,0 +1,106 @@
+{
+  "check": "production-integrity-health-contract",
+  "sqlSha256": "aecc17900a026775fed40ac5db0133899e8ced7bc28d5b09bab725b41293ad56",
+  "tests": 16,
+  "passed": 1,
+  "failed": 15,
+  "wrapperDefinitionAndAclPreserved": true,
+  "results": [
+    {
+      "name": "healthy_complete",
+      "expected": null,
+      "observed": null,
+      "passed": true
+    },
+    {
+      "name": "checks_absent",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": null,
+      "passed": false
+    },
+    {
+      "name": "checks_null",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": null,
+      "passed": false
+    },
+    {
+      "name": "checks_empty",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": null,
+      "passed": false
+    },
+    {
+      "name": "missing_one_check",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": null,
+      "passed": false
+    },
+    {
+      "name": "unexpected_check",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": null,
+      "passed": false
+    },
+    {
+      "name": "count_negative",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": null,
+      "passed": false
+    },
+    {
+      "name": "count_fractional",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": null,
+      "passed": false
+    },
+    {
+      "name": "count_string",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": null,
+      "passed": false
+    },
+    {
+      "name": "count_null",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": null,
+      "passed": false
+    },
+    {
+      "name": "total_string",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": null,
+      "passed": false
+    },
+    {
+      "name": "schema_string",
+      "expected": "PRODUCTION_INTEGRITY_SCHEMA_INVALID",
+      "observed": null,
+      "passed": false
+    },
+    {
+      "name": "total_contradicts_checks",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": null,
+      "passed": false
+    },
+    {
+      "name": "status_contradicts_total",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": "PRODUCTION_INTEGRITY_FAILED",
+      "passed": false
+    },
+    {
+      "name": "unsafe_integer",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": "PRODUCTION_INTEGRITY_FAILED",
+      "passed": false
+    },
+    {
+      "name": "real_issues_safe_diagnostic",
+      "expected": "PRODUCTION_INTEGRITY_FAILED",
+      "observed": "PRODUCTION_INTEGRITY_FAILED",
+      "passed": false
+    }
+  ]
+}

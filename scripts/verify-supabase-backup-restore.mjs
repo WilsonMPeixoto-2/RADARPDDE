@@ -1,5 +1,6 @@
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { cp, mkdtemp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -8,6 +9,10 @@ import { fileURLToPath } from 'node:url';
 import { sanitizeSupabaseRoleDump } from './lib/sanitize-supabase-role-dump.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const METADATA_SQL = readFileSync(
+  path.join(ROOT, 'supabase/verification/remote-integrity-metadata.sql'),
+  'utf8'
+);
 const OUTPUT_DIR = path.resolve(
   ROOT,
   process.env.RADAR_BACKUP_RESTORE_OUTPUT_DIR || 'artifacts/backup-restore'
@@ -21,19 +26,17 @@ const AUTH_TABLES = Object.freeze([
   { name: 'identities', qualified: 'auth.identities' }
 ]);
 
-if (process.env.RADAR_ALLOW_DISPOSABLE_BACKUP_RESTORE !== 'true') {
-  throw new Error(
-    'Execução bloqueada. Defina RADAR_ALLOW_DISPOSABLE_BACKUP_RESTORE=true somente em ambiente descartável.'
-  );
-}
-
 function redact(value) {
   return String(value || '')
     .replace(/postgresql:\/\/[^\s]+/gi, '[DB_URL_REDACTED]')
     .replace(/(password|secret|token|key)=([^\s]+)/gi, '$1=[REDACTED]');
 }
 
-function run(command, args, { capture = false, cwd = ROOT, env = process.env, label = command } = {}) {
+function run(
+  command,
+  args,
+  { capture = false, cwd = ROOT, env = process.env, label = command } = {}
+) {
   process.stdout.write(`→ ${label}\n`);
   const result = spawnSync(command, args, {
     cwd,
@@ -63,9 +66,9 @@ function parseEnvOutput(output) {
   return Object.fromEntries(
     output
       .split(/\r?\n/)
-      .map(line => line.trim())
-      .filter(line => /^[A-Z0-9_]+=/.test(line))
-      .map(line => {
+      .map((line) => line.trim())
+      .filter((line) => /^[A-Z0-9_]+=/.test(line))
+      .map((line) => {
         const index = line.indexOf('=');
         const key = line.slice(0, index);
         let value = line.slice(index + 1).trim();
@@ -95,10 +98,14 @@ function psql(dbUrl, args, { capture = false, label = 'psql' } = {}) {
 }
 
 function psqlQuery(dbUrl, sql) {
-  return psql(dbUrl, ['--tuples-only', '--no-align', '--quiet', '--command', sql], {
-    capture: true,
-    label: 'Consultar fingerprint PostgreSQL'
-  });
+  return psql(
+    dbUrl,
+    ['--variable', 'ON_ERROR_STOP=1', '--tuples-only', '--no-align', '--quiet', '--command', sql],
+    {
+      capture: true,
+      label: 'Consultar fingerprint PostgreSQL'
+    }
+  );
 }
 
 function sha256(value) {
@@ -118,82 +125,168 @@ async function fileEvidence(filePath) {
   };
 }
 
-function schemaFingerprint(dbUrl) {
-  const sql = String.raw`
-WITH objects AS (
-  SELECT 'column|' || table_name || '|' || ordinal_position || '|' || column_name || '|' ||
-         data_type || '|' || COALESCE(udt_name, '') || '|' || is_nullable || '|' ||
-         COALESCE(column_default, '') AS item
-  FROM information_schema.columns
-  WHERE table_schema = 'public'
-  UNION ALL
-  SELECT 'constraint|' || rel.relname || '|' || con.conname || '|' ||
-         pg_get_constraintdef(con.oid, true)
-  FROM pg_constraint con
-  JOIN pg_class rel ON rel.oid = con.conrelid
-  JOIN pg_namespace ns ON ns.oid = rel.relnamespace
-  WHERE ns.nspname = 'public'
-  UNION ALL
-  SELECT 'index|' || tbl.relname || '|' || pg_get_indexdef(idx.indexrelid)
-  FROM pg_index idx
-  JOIN pg_class tbl ON tbl.oid = idx.indrelid
-  JOIN pg_namespace ns ON ns.oid = tbl.relnamespace
-  WHERE ns.nspname = 'public'
-  UNION ALL
-  SELECT 'policy|' || tablename || '|' || policyname || '|' || permissive || '|' ||
-         COALESCE(array_to_string(roles, ','), '') || '|' || cmd || '|' ||
-         COALESCE(qual, '') || '|' || COALESCE(with_check, '')
-  FROM pg_policies
-  WHERE schemaname = 'public'
-  UNION ALL
-  SELECT 'function|' || proc.oid::regprocedure::text || '|' || pg_get_functiondef(proc.oid)
-  FROM pg_proc proc
-  JOIN pg_namespace ns ON ns.oid = proc.pronamespace
-  WHERE ns.nspname = 'public'
-  UNION ALL
-  SELECT 'trigger|' || tbl.relname || '|' || trg.tgname || '|' || pg_get_triggerdef(trg.oid, true)
-  FROM pg_trigger trg
-  JOIN pg_class tbl ON tbl.oid = trg.tgrelid
-  JOIN pg_namespace ns ON ns.oid = tbl.relnamespace
-  WHERE ns.nspname = 'public' AND NOT trg.tgisinternal
-)
-SELECT item FROM objects ORDER BY item;`;
-  return sha256(psqlQuery(dbUrl, sql));
+export function fingerprintCatalog(metadata) {
+  const catalog = {};
+  for (const key of [
+    'schemas',
+    'relations',
+    'columns',
+    'constraints',
+    'indexes',
+    'triggers',
+    'functions',
+    'policies'
+  ]) {
+    if (!Array.isArray(metadata?.[key])) throw new Error(`Catálogo de schema incompleto: ${key}.`);
+    catalog[key] = metadata[key];
+  }
+  return sha256(JSON.stringify(catalog));
 }
 
-function deterministicTableEvidence(dbUrl, qualified) {
+export function schemaFingerprint(dbUrl, query = psqlQuery) {
+  const sql = `BEGIN TRANSACTION READ ONLY;
+SET LOCAL statement_timeout = '30s';
+SET LOCAL lock_timeout = '3s';
+${METADATA_SQL}
+COMMIT;`;
+  return fingerprintCatalog(JSON.parse(query(dbUrl, sql)));
+}
+
+function deterministicTableEvidence(dbUrl, qualified, query = psqlQuery) {
   const sql = `
 SELECT count(*)::text || '|' || COALESCE(
   md5(string_agg(row_data, E'\\n' ORDER BY row_data)),
   md5('')
 )
 FROM (SELECT to_jsonb(source_row)::text AS row_data FROM ${qualified} AS source_row) rows;`;
-  const [count, fingerprint] = psqlQuery(dbUrl, sql).split('|');
+  const [count, fingerprint] = query(dbUrl, sql).split('|');
+  if (!/^\d+$/.test(count || '') || !/^[0-9a-f]{32}$/.test(fingerprint || '')) {
+    throw new Error('Resposta inválida ao conferir dados do backup.');
+  }
   return { count: Number(count), fingerprint };
 }
 
-function tableDataEvidence(dbUrl) {
-  const tables = psqlQuery(
-    dbUrl,
-    "SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;"
-  )
-    .split(/\r?\n/)
-    .map(value => value.trim())
-    .filter(Boolean);
+export function tableDataEvidence(dbUrl, query = psqlQuery) {
+  const tables = JSON.parse(
+    query(
+      dbUrl,
+      `SELECT coalesce(json_agg(json_build_object('schema',schemaname,'table',tablename)
+      ORDER BY schemaname,tablename),'[]'::json)
+     FROM pg_tables WHERE schemaname IN ('public','radar_private');`
+    )
+  );
+  if (!Array.isArray(tables)) throw new Error('Inventário de tabelas do backup inválido.');
 
   const evidence = {};
   for (const table of tables) {
-    evidence[table] = deterministicTableEvidence(dbUrl, `public.${quoteIdentifier(table)}`);
+    if (!['public', 'radar_private'].includes(table.schema) || typeof table.table !== 'string') {
+      throw new Error('Tabela fora do alcance autorizado de comparação do backup.');
+    }
+    evidence[`${table.schema}.${table.table}`] = deterministicTableEvidence(
+      dbUrl,
+      `${quoteIdentifier(table.schema)}.${quoteIdentifier(table.table)}`,
+      query
+    );
   }
   return evidence;
 }
 
-function dataFingerprint(dbUrl) {
-  const tables = tableDataEvidence(dbUrl);
+export function dataFingerprint(dbUrl, query = psqlQuery) {
+  const tables = tableDataEvidence(dbUrl, query);
   return {
     tables,
     sha256: sha256(JSON.stringify(tables))
   };
+}
+
+export function assertDisposableDatabaseUrl(dbUrl) {
+  const parsed = new URL(dbUrl);
+  if (
+    !['postgres:', 'postgresql:'].includes(parsed.protocol) ||
+    !['127.0.0.1', 'localhost', '[::1]'].includes(parsed.hostname)
+  ) {
+    throw new Error('Backup de prova aceita somente PostgreSQL descartável em loopback.');
+  }
+}
+
+function quoteLiteral(value) {
+  return `'${String(value).replaceAll("'", "''")}'`;
+}
+
+export function seedPrivateMemoryEvidence(dbUrl) {
+  assertDisposableDatabaseUrl(dbUrl);
+  const runId = `synthetic-backup-${randomUUID()}`;
+  psqlQuery(
+    dbUrl,
+    `INSERT INTO radar_private.pdde_evidence_runs
+    (run_id,kind,observed_on,scope_start,scope_end,title,fingerprint_sha256,source_refs)
+    VALUES (${quoteLiteral(runId)},'radar_pendencias','2090-01-02','2090-01-01','2090-01-01',
+      'Synthetic backup fixture',repeat('0',64),'[]');`
+  );
+  return runId;
+}
+
+export function verifyPrivateFingerprintCoverage(dbUrl, original, runId) {
+  assertDisposableDatabaseUrl(dbUrl);
+  if (!/^synthetic-backup-[0-9a-f-]{36}$/.test(runId)) {
+    throw new Error('Contraprova exige a identidade sintética criada nesta execução.');
+  }
+  const id = quoteLiteral(runId);
+  const probes = [
+    {
+      name: 'private-data',
+      kind: 'data',
+      mutate: `UPDATE radar_private.pdde_evidence_runs SET title='Synthetic changed fixture' WHERE run_id=${id};`,
+      restore: `UPDATE radar_private.pdde_evidence_runs SET title='Synthetic backup fixture' WHERE run_id=${id};`
+    },
+    {
+      name: 'private-rls',
+      kind: 'schema',
+      mutate: 'ALTER TABLE radar_private.pdde_evidence_runs DISABLE ROW LEVEL SECURITY;',
+      restore: 'ALTER TABLE radar_private.pdde_evidence_runs ENABLE ROW LEVEL SECURITY;'
+    },
+    {
+      name: 'private-grant',
+      kind: 'schema',
+      mutate: 'GRANT SELECT ON radar_private.pdde_evidence_runs TO authenticated;',
+      restore: 'REVOKE SELECT ON radar_private.pdde_evidence_runs FROM authenticated;'
+    },
+    {
+      name: 'private-column',
+      kind: 'schema',
+      mutate:
+        'ALTER TABLE radar_private.pdde_evidence_runs ADD COLUMN synthetic_backup_probe text;',
+      restore: 'ALTER TABLE radar_private.pdde_evidence_runs DROP COLUMN synthetic_backup_probe;'
+    },
+    {
+      name: 'private-function',
+      kind: 'schema',
+      mutate:
+        "CREATE FUNCTION radar_private.synthetic_backup_probe() RETURNS integer LANGUAGE sql IMMUTABLE SET search_path=pg_catalog AS 'SELECT 1';",
+      restore: 'DROP FUNCTION radar_private.synthetic_backup_probe();'
+    }
+  ];
+  const evidence = [];
+  for (const probe of probes) {
+    const before =
+      probe.kind === 'data' ? original.dataFingerprint.sha256 : original.schemaFingerprint;
+    let changed;
+    let mutated = false;
+    try {
+      psqlQuery(dbUrl, probe.mutate);
+      mutated = true;
+      changed = probe.kind === 'data' ? dataFingerprint(dbUrl).sha256 : schemaFingerprint(dbUrl);
+    } finally {
+      if (mutated) psqlQuery(dbUrl, probe.restore);
+    }
+    const restored =
+      probe.kind === 'data' ? dataFingerprint(dbUrl).sha256 : schemaFingerprint(dbUrl);
+    if (changed === before || restored !== before) {
+      throw new Error(`Contraprova de backup falhou: ${probe.name}.`);
+    }
+    evidence.push({ name: probe.name, detected: true, restored: true });
+  }
+  return evidence;
 }
 
 function authFingerprint(dbUrl) {
@@ -230,7 +323,10 @@ async function prepareRestoreWorkdir(workdir) {
   await mkdir(path.join(supabaseDir, 'migrations'), { recursive: true });
   const sourceConfig = await readFile(path.join(ROOT, 'supabase/config.toml'), 'utf8');
   await writeFile(path.join(supabaseDir, 'config.toml'), createRestoreConfig(sourceConfig));
-  await writeFile(path.join(supabaseDir, 'seed.sql'), '-- restauração descartável: seed desativado\n');
+  await writeFile(
+    path.join(supabaseDir, 'seed.sql'),
+    '-- restauração descartável: seed desativado\n'
+  );
   await cp(path.join(ROOT, 'supabase/functions'), path.join(supabaseDir, 'functions'), {
     recursive: true
   });
@@ -260,7 +356,15 @@ async function dumpSource(sourceDbUrl) {
     { label: 'Gerar backup de dados' }
   );
   runSupabase(
-    ['db', 'dump', `--remote=${sourceDbUrl}`, '-f', files.historySchema, '--schema', 'supabase_migrations'],
+    [
+      'db',
+      'dump',
+      `--remote=${sourceDbUrl}`,
+      '-f',
+      files.historySchema,
+      '--schema',
+      'supabase_migrations'
+    ],
     { label: 'Gerar backup do schema de histórico' }
   );
   runSupabase(
@@ -284,7 +388,12 @@ async function dumpSource(sourceDbUrl) {
 function restoreBackup(targetDbUrl, files) {
   psql(
     targetDbUrl,
-    ['--variable', 'ON_ERROR_STOP=1', '--command', 'DROP SCHEMA IF EXISTS supabase_migrations CASCADE;'],
+    [
+      '--variable',
+      'ON_ERROR_STOP=1',
+      '--command',
+      'DROP SCHEMA IF EXISTS supabase_migrations CASCADE;'
+    ],
     { label: 'Preparar histórico vazio no destino' }
   );
 
@@ -312,6 +421,11 @@ function restoreBackup(targetDbUrl, files) {
 }
 
 async function main() {
+  if (process.env.RADAR_ALLOW_DISPOSABLE_BACKUP_RESTORE !== 'true') {
+    throw new Error(
+      'Execução bloqueada. Defina RADAR_ALLOW_DISPOSABLE_BACKUP_RESTORE=true somente em ambiente descartável.'
+    );
+  }
   await rm(OUTPUT_DIR, { recursive: true, force: true });
   await mkdir(OUTPUT_DIR, { recursive: true });
   run(PSQL, ['--version'], { label: 'Confirmar cliente PostgreSQL' });
@@ -319,6 +433,7 @@ async function main() {
   const restoreWorkdir = await mkdtemp(path.join(os.tmpdir(), 'radar-backup-restore-'));
   let targetStarted = false;
   const evidence = {
+    schemaVersion: 2,
     generatedAt: new Date().toISOString(),
     scope: 'local-disposable-only',
     productionAccessed: false,
@@ -329,7 +444,11 @@ async function main() {
 
   try {
     const sourceStatus = status();
-    const sourceDbUrl = sourceStatus.DB_URL || 'postgresql://postgres:postgres@127.0.0.1:54322/postgres';
+    const sourceDbUrl =
+      sourceStatus.DB_URL || 'postgresql://postgres:postgres@127.0.0.1:54322/postgres';
+    assertDisposableDatabaseUrl(sourceDbUrl);
+    const privateFixtureRunId = seedPrivateMemoryEvidence(sourceDbUrl);
+    evidence.privateFixture = { runId: privateFixtureRunId, synthetic: true };
     const source = {
       schemaFingerprint: schemaFingerprint(sourceDbUrl),
       dataFingerprint: dataFingerprint(sourceDbUrl),
@@ -351,6 +470,7 @@ async function main() {
     const targetDbUrl =
       targetStatus.DB_URL ||
       `postgresql://postgres:postgres@127.0.0.1:${RESTORE_PORTS.db}/postgres`;
+    assertDisposableDatabaseUrl(targetDbUrl);
     restoreBackup(targetDbUrl, files);
 
     const target = {
@@ -373,12 +493,26 @@ async function main() {
       throw new Error(`Restauração divergente: ${JSON.stringify(evidence.comparisons)}`);
     }
 
+    evidence.privateCoverage = verifyPrivateFingerprintCoverage(
+      targetDbUrl,
+      target,
+      privateFixtureRunId
+    );
+
     evidence.result = 'success';
-    await writeFile(path.join(OUTPUT_DIR, 'evidence.json'), `${JSON.stringify(evidence, null, 2)}\n`);
-    process.stdout.write('Backup e restauração descartáveis comprovados com integridade equivalente.\n');
+    await writeFile(
+      path.join(OUTPUT_DIR, 'evidence.json'),
+      `${JSON.stringify(evidence, null, 2)}\n`
+    );
+    process.stdout.write(
+      'Backup e restauração descartáveis comprovados com integridade equivalente.\n'
+    );
   } catch (error) {
     evidence.error = redact(error instanceof Error ? error.message : String(error));
-    await writeFile(path.join(OUTPUT_DIR, 'evidence.json'), `${JSON.stringify(evidence, null, 2)}\n`);
+    await writeFile(
+      path.join(OUTPUT_DIR, 'evidence.json'),
+      `${JSON.stringify(evidence, null, 2)}\n`
+    );
     throw error;
   } finally {
     if (targetStarted) {
@@ -398,4 +532,6 @@ async function main() {
   }
 }
 
-await main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  await main();
+}

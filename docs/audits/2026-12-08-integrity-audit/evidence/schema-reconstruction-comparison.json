@@ -1,0 +1,203 @@
+{
+  "comparedAt": "2026-12-08T03:32:46.391610+00:00",
+  "remoteObservedAt": "2026-12-08T03:29:14.550835+00:00",
+  "remoteTransactionReadOnly": "on",
+  "remoteCatalogSha256": "b4cabb17bf9984c5b7a474cda8475eb8010709eb87b4b562149806ddb1c9ba45",
+  "localCatalogSha256": "a9e3c7dbc5c45241d8688a92116e32bd3a8e700792fba7d9178440ed87b9fbd6",
+  "schemasCompared": [
+    "public",
+    "radar_private"
+  ],
+  "comparison": {
+    "schemas": {
+      "localCount": 2,
+      "remoteCount": 2,
+      "sameSharedObjects": 2,
+      "localOnly": [],
+      "remoteOnly": [],
+      "changed": []
+    },
+    "relations": {
+      "localCount": 30,
+      "remoteCount": 30,
+      "sameSharedObjects": 30,
+      "localOnly": [],
+      "remoteOnly": [],
+      "changed": []
+    },
+    "columns": {
+      "localCount": 334,
+      "remoteCount": 334,
+      "sameSharedObjects": 334,
+      "localOnly": [],
+      "remoteOnly": [],
+      "changed": []
+    },
+    "constraints": {
+      "localCount": 184,
+      "remoteCount": 184,
+      "sameSharedObjects": 184,
+      "localOnly": [],
+      "remoteOnly": [],
+      "changed": []
+    },
+    "indexes": {
+      "localCount": 93,
+      "remoteCount": 93,
+      "sameSharedObjects": 93,
+      "localOnly": [],
+      "remoteOnly": [],
+      "changed": []
+    },
+    "triggers": {
+      "localCount": 59,
+      "remoteCount": 59,
+      "sameSharedObjects": 59,
+      "localOnly": [],
+      "remoteOnly": [],
+      "changed": []
+    },
+    "functions": {
+      "localCount": 113,
+      "remoteCount": 137,
+      "sameSharedObjects": 113,
+      "localOnly": [],
+      "remoteOnly": [
+        [
+          "public",
+          "__plpgsql_show_dependency_tb",
+          "funcoid regprocedure, relid regclass, anyelememttype regtype, anyenumtype regtype, anyrangetype regtype, anycompatibletype regtype, anycompatiblerangetype regtype"
+        ],
+        [
+          "public",
+          "__plpgsql_show_dependency_tb",
+          "name text, relid regclass, anyelememttype regtype, anyenumtype regtype, anyrangetype regtype, anycompatibletype regtype, anycompatiblerangetype regtype"
+        ],
+        [
+          "public",
+          "plpgsql_check_function",
+          "funcoid regprocedure, relid regclass, format text, fatal_errors boolean, other_warnings boolean, performance_warnings boolean, extra_warnings boolean, security_warnings boolean, compatibility_warnings boolean, oldtable name, newtable name, anyelememttype regtype, anyenumtype regtype, anyrangetype regtype, anycompatibletype regtype, anycompatiblerangetype regtype, without_warnings boolean, all_warnings boolean, use_incomment_options boolean, incomment_options_usage_warning boolean, constant_tracing boolean"
+        ],
+        [
+          "public",
+          "plpgsql_check_function",
+          "name text, relid regclass, format text, fatal_errors boolean, other_warnings boolean, performance_warnings boolean, extra_warnings boolean, security_warnings boolean, compatibility_warnings boolean, oldtable name, newtable name, anyelememttype regtype, anyenumtype regtype, anyrangetype regtype, anycompatibletype regtype, anycompatiblerangetype regtype, without_warnings boolean, all_warnings boolean, use_incomment_options boolean, incomment_options_usage_warning boolean, constant_tracing boolean"
+        ],
+        [
+          "public",
+          "plpgsql_check_function_tb",
+          "funcoid regprocedure, relid regclass, fatal_errors boolean, other_warnings boolean, performance_warnings boolean, extra_warnings boolean, security_warnings boolean, compatibility_warnings boolean, oldtable name, newtable name, anyelememttype regtype, anyenumtype regtype, anyrangetype regtype, anycompatibletype regtype, anycompatiblerangetype regtype, without_warnings boolean, all_warnings boolean, use_incomment_options boolean, incomment_options_usage_warning boolean, constant_tracing boolean"
+        ],
+        [
+          "public",
+          "plpgsql_check_function_tb",
+          "name text, relid regclass, fatal_errors boolean, other_warnings boolean, performance_warnings boolean, extra_warnings boolean, security_warnings boolean, compatibility_warnings boolean, oldtable name, newtable name, anyelememttype regtype, anyenumtype regtype, anyrangetype regtype, anycompatibletype regtype, anycompatiblerangetype regtype, without_warnings boolean, all_warnings boolean, use_incomment_options boolean, incomment_options_usage_warning boolean, constant_tracing boolean"
+        ],
+        [
+          "public",
+          "plpgsql_check_pragma",
+          "VARIADIC name text[]"
+        ],
+        [
+          "public",
+          "plpgsql_check_profiler",
+          "enable boolean"
+        ],
+        [
+          "public",
+          "plpgsql_check_tracer",
+          "enable boolean, verbosity text"
+        ],
+        [
+          "public",
+          "plpgsql_coverage_branches",
+          "funcoid regprocedure"
+        ],
+        [
+          "public",
+          "plpgsql_coverage_branches",
+          "name text"
+        ],
+        [
+          "public",
+          "plpgsql_coverage_statements",
+          "funcoid regprocedure"
+        ],
+        [
+          "public",
+          "plpgsql_coverage_statements",
+          "name text"
+        ],
+        [
+          "public",
+          "plpgsql_profiler_function_statements_tb",
+          "funcoid regprocedure"
+        ],
+        [
+          "public",
+          "plpgsql_profiler_function_statements_tb",
+          "name text"
+        ],
+        [
+          "public",
+          "plpgsql_profiler_function_tb",
+          "funcoid regprocedure"
+        ],
+        [
+          "public",
+          "plpgsql_profiler_function_tb",
+          "name text"
+        ],
+        [
+          "public",
+          "plpgsql_profiler_functions_all",
+          ""
+        ],
+        [
+          "public",
+          "plpgsql_profiler_install_fake_queryid_hook",
+          ""
+        ],
+        [
+          "public",
+          "plpgsql_profiler_remove_fake_queryid_hook",
+          ""
+        ],
+        [
+          "public",
+          "plpgsql_profiler_reset",
+          "funcoid regprocedure"
+        ],
+        [
+          "public",
+          "plpgsql_profiler_reset_all",
+          ""
+        ],
+        [
+          "public",
+          "plpgsql_show_dependency_tb",
+          "fnname text, relid regclass, anyelememttype regtype, anyenumtype regtype, anyrangetype regtype, anycompatibletype regtype, anycompatiblerangetype regtype"
+        ],
+        [
+          "public",
+          "plpgsql_show_dependency_tb",
+          "funcoid regprocedure, relid regclass, anyelememttype regtype, anyenumtype regtype, anyrangetype regtype, anycompatibletype regtype, anycompatiblerangetype regtype"
+        ]
+      ],
+      "changed": []
+    },
+    "policies": {
+      "localCount": 80,
+      "remoteCount": 80,
+      "sameSharedObjects": 80,
+      "localOnly": [],
+      "remoteOnly": [],
+      "changed": []
+    }
+  },
+  "classification": {
+    "remoteOnlyFunctions": "24 functions owned by plpgsql_check2.8/public, confirmed via pg_depend by the authorized root query. Not application drift and not copied into the public application type contract.",
+    "acl": "The initial generic harness lacked the hosted postgres/public defaults for service_role. Those defaults and postgres public USAGE were reproduced only in the second disposable database; all application ACLs then matched exactly.",
+    "limits": "Auth and Realtime service dependencies are minimal local harnesses; pg_jsonschema is the generic compatibility function. Full service-stack reconstruction, Preview, dump/restore and final candidate gates remain required."
+  }
+}

@@ -1284,6 +1284,10 @@ export type Database = {
         Args: { p_actor_user_id: string; p_log: Json; p_profile_name: string }
         Returns: string
       }
+      list_pdde_financial_memory: {
+        Args: { p_school_id: string }
+        Returns: Json
+      }
       load_staged_import: { Args: { p_import_id: string }; Returns: Json }
       preview_operational_change: { Args: { p_request: Json }; Returns: Json }
       production_integrity_check: { Args: Record<PropertyKey, never>; Returns: Json }
@@ -1303,6 +1307,10 @@ export type Database = {
       }
       read_operational_context: {
         Args: { p_competence_id: string; p_history_statuses?: string[] }
+        Returns: Json
+      }
+      read_pdde_financial_memory: {
+        Args: { p_memory_key: string; p_revision?: number; p_school_id: string }
         Returns: Json
       }
       read_school_operational_context: {
@@ -1461,6 +1469,20 @@ export type Database = {
           p_invoice: Json
           p_operation_key: string
           p_verification_patch?: Json
+        }
+        Returns: Json
+      }
+      save_pdde_financial_memory: {
+        Args: {
+          p_expected_revision: number
+          p_memory_key: string
+          p_observed_on: string
+          p_period_end: string
+          p_period_start: string
+          p_revision_note: string
+          p_school_id: string
+          p_snapshot: Json
+          p_title: string
         }
         Returns: Json
       }

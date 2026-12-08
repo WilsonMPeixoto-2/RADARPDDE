@@ -13,7 +13,7 @@ module.exports = defineConfig({
   expect: {
     timeout: 30000
   },
-  reporter: [['line']],
+  reporter: [['./tests/support/production-read-reporter.js']],
   use: {
     ...devices['Desktop Chrome'],
     baseURL: process.env.RADAR_PRODUCTION_URL || 'https://radarpdde-fix.vercel.app',

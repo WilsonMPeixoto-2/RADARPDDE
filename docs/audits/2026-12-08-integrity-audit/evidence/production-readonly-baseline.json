@@ -1,0 +1,69 @@
+{
+  "observed_on_utc": "2026-12-08",
+  "time_precision": "day; independent read-only queries during this mission",
+  "project_ref": "scnryinorqeucbfkioxo",
+  "transaction_read_only": true,
+  "complementary": {
+    "counts": {
+      "unvalidated_constraints": 0,
+      "public_tables_without_rls": 0,
+      "invalid_or_not_ready_indexes": 0,
+      "disabled_application_triggers": 0,
+      "pendency_invoice_context_mismatch": 0,
+      "invoice_verification_context_mismatch": 0,
+      "private_tables_with_client_dml_privilege": 0,
+      "explicit_school_scopes_without_active_profile": 0,
+      "active_controllers_without_matching_active_profile": 0,
+      "active_inventory_members_without_matching_active_profile": 0
+    },
+    "diagnostic": "connection-complementary-readonly",
+    "schemaVersion": 1,
+    "monitor_executable_by_anon": false,
+    "monitor_executable_by_authenticated": false
+  },
+  "memory": [
+    {
+      "table_name": "pdde_evidence_runs",
+      "row_count": 5,
+      "content_digest": "abdfc52dd1123c8161c7d30d16e99236"
+    },
+    {
+      "table_name": "pdde_quality_sources",
+      "row_count": 339,
+      "content_digest": "75d358299f092e21a4413362e42eb319"
+    },
+    {
+      "table_name": "pdde_quality_amounts",
+      "row_count": 6780,
+      "content_digest": "44df28c18a2c41554cd4f9ee6022a436"
+    },
+    {
+      "table_name": "pdde_mail_dispatches",
+      "row_count": 24,
+      "content_digest": "62f1f0c8f9372e73878a064c85b1cf56"
+    },
+    {
+      "table_name": "pdde_pendency_snapshots",
+      "row_count": 1536,
+      "content_digest": "857884c5933999d2d31bbe1e177d9d0c"
+    },
+    {
+      "table_name": "pdde_financial_memory",
+      "row_count": 2,
+      "content_digest": "32e40f13b22cd624b102f1098a534d9f"
+    }
+  ],
+  "production_smoke": {
+    "sha": "5340cc061165e4726ddaa982c920b1173e6949dc",
+    "status": "approved",
+    "assetCount": 54,
+    "anonymousRls": "blocked-401",
+    "durationMs": 56421
+  },
+  "limitations": [
+    "Administrative read is not authenticated frontend proof",
+    "Digests are baseline preservation evidence, not backups",
+    "No institutional record changed"
+  ]
+}
+

@@ -61,9 +61,18 @@ test('workflow instala somente a árvore fixada, não persiste credenciais e sem
 test('SQL periódico falha em contrato inválido ou inconsistência sem alterar dados', () => {
   const sql = fs.readFileSync(healthSqlPath, 'utf8');
   assert.match(sql, /public\.production_integrity_check\(\)/iu);
-  assert.match(sql, /v_schema_version\s*<>\s*1/iu);
-  assert.match(sql, /v_status\s+is\s+distinct\s+from\s+'healthy'/iu);
+  assert.match(sql, /schemaVersion'\)\s+is\s+distinct\s+from\s+'1'::jsonb/iu);
+  assert.match(sql, /v_status\s+is\s+distinct\s+from\s+\(case/iu);
   assert.match(sql, /v_total_issues\s*<>\s*0/iu);
   assert.match(sql, /raise exception 'PRODUCTION_INTEGRITY_FAILED/iu);
   assert.doesNotMatch(sql, /\b(?:insert|update|delete|truncate|alter|drop|create)\b/iu);
+});
+
+test('monitor SQL e validador JS exigem o mesmo conjunto completo de controles', async () => {
+  const { INTEGRITY_CHECK_CODES } = await import('../../scripts/check-production-data-integrity.mjs');
+  const sql = fs.readFileSync(healthSqlPath, 'utf8');
+  const array = sql.match(/v_expected_codes constant text\[\] := array\[([\s\S]*?)\];/u)?.[1];
+  assert.ok(array, 'inventário SQL obrigatório');
+  const actual = [...array.matchAll(/'([^']+)'/gu)].map(match => match[1]);
+  assert.deepEqual(actual, [...INTEGRITY_CHECK_CODES]);
 });

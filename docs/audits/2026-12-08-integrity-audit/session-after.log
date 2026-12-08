@@ -1,0 +1,39 @@
+✔ signed_out depois de sessão autenticada invalida memória e recarrega a aplicação (1.980595ms)
+✔ estado inicial signed_out mostra o gate sem recarregar em loop; só uma sessão autenticada passa a exigir limpeza (3.226581ms)
+✔ modo local não cria cliente nem sessão remota (1.90337ms)
+✔ modo remoto aguarda autenticação válida antes de devolver o cliente de dados (3.292468ms)
+✔ sessão restaurada inválida é encerrada e volta ao gate sem liberar dados (1.078558ms)
+✔ logout remoto confirmado recarrega a página para destruir estado e caches da sessão anterior (1.550187ms)
+✔ falha do logout remoto não finge encerramento nem libera troca de usuário sobre a sessão antiga (0.603714ms)
+✔ gate não inicia outra navegação quando a invalidação da sessão já agendou reload (0.345522ms)
+✔ falha após autenticação deixa de parecer senha inválida e oferece recarga segura (1.885814ms)
+✔ rejeição fora da fase de carregamento não é convertida em falso erro pós-login (0.237421ms)
+✔ mapeia os quatro perfis funcionais e identifica o administrador técnico (1.982628ms)
+✔ administrador técnico recebe a interface operacional completa e o seletor de perfis (0.711074ms)
+✔ usuário operacional recebe apenas o próprio perfil e não vê o seletor de simulação (0.346954ms)
+✔ mantém o formulário oculto durante sessão e dados, liberando-o apenas quando o Auth exigir login (0.596434ms)
+✔ inicia perfil, papel efetivo e escopos em paralelo ao restaurar a sessão (2.743605ms)
+✔ deduplica a validação disparada simultaneamente pelo login e pelo evento Auth (2.338135ms)
+✔ exporta somente as entidades solicitadas e inicia leituras remotas concorrentemente (6.545009ms)
+✔ bootstrap remoto solicita apenas as entidades operacionais usadas pela aplicação (0.64161ms)
+✔ SIGNED_OUT invalida autorização pendente e impede ressuscitar a sessão (8.776095ms)
+✔ evento SIGNED_IN enfileirado não inicia autorização depois de SIGNED_OUT (1.251815ms)
+✔ autorização lenta da conta anterior não substitui identidade e escopos da conta nova (1.104637ms)
+✔ refresh de token durante autorização mantém a versão mais recente da mesma sessão (3.008017ms)
+✔ erro tardio de autorização de login anterior não encerra a sessão nova (1.247539ms)
+✔ falha de autorização da sessão atual continua explícita e encerra o login recusado (0.516155ms)
+✔ resultado antigo de getSession é ignorado depois do evento de logout (0.31717ms)
+✔ bootstrap real mantém gate após logout durante leitura e resolve apenas com nova sessão (2.742323ms)
+✔ inicializa sem sessão e aguarda autenticação sem consultar dados institucionais (2.062166ms)
+✔ autentica e devolve perfil, identidade e escopos sujeitos a RLS (0.954054ms)
+✔ distingue usuário sem perfil, perfil inativo e perfis ativos duplicados (0.933593ms)
+✔ recusa divergência entre perfil consultado e papel efetivo do banco (0.305632ms)
+✔ logout limpa contexto local somente depois de encerrar a sessão (0.416097ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 194.355123

@@ -79,6 +79,7 @@ jobs:
         run: npm ci
 
       - name: Validar alvo e credenciais administrativas
+        id: credentials
         shell: bash
         run: |
           set -euo pipefail
@@ -87,6 +88,7 @@ jobs:
           test -n "${PGPASS_REMOTE}" || { echo 'SUPABASE_DB_PASSWORD ausente.' >&2; exit 1; }
 
       - name: Vincular o Supabase Production autorizado
+        id: connection
         run: npx --no-install supabase link --project-ref "${PROJECT_REF}" --password "${PGPASS_REMOTE}"
 
       - name: Consultar integridade de Production
@@ -100,14 +102,20 @@ jobs:
       - name: Resumir auditoria de integridade
         if: always()
         env:
+          CREDENTIALS_OUTCOME: ${{ steps.credentials.outcome }}
+          CONNECTION_OUTCOME: ${{ steps.connection.outcome }}
           INTEGRITY_OUTCOME: ${{ steps.integrity.outcome }}
         run: |
           {
             echo '### Integridade contínua dos dados de Production'
             echo
+            echo "- Configuração de alvo/credenciais: \`${CREDENTIALS_OUTCOME:-não executado}\`"
+            echo "- Vinculação ao projeto: \`${CONNECTION_OUTCOME:-não executado}\`"
             echo "- Resultado: \`${INTEGRITY_OUTCOME:-não executado}\`"
             echo '- Escopo: identidade, equipe, escolas, programas, pendências, inventário e notas fiscais.'
-            echo '- Retorno: somente estado e total agregado; nenhum dado pessoal é publicado.'
-            echo '- Acesso: conexão PostgreSQL administrativa efêmera, sem persistência de credenciais.'
+            echo '- Retorno: estado, total e códigos conhecidos de controles com contagem; nenhum registro institucional é publicado.'
+            echo '- Diagnóstico SQL: PRODUCTION_INTEGRITY_FAILED = registros inconsistentes; PRODUCTION_INTEGRITY_CONTRACT_INVALID/SCHEMA_INVALID = resposta incompleta ou incoerente.'
+            echo '- Falha de configuração, vinculação ou execução sem esses códigos não comprova inconsistência de dados: investigar acesso, rede e serviço.'
+            echo '- Acesso: Supabase CLI no runner efêmero; a consulta e a função chamada são somente leitura. Não comprova Auth, RLS ou frontend autenticado.'
             echo "- Evento: \`${GITHUB_EVENT_NAME}\`"
           } >> "${GITHUB_STEP_SUMMARY}"
