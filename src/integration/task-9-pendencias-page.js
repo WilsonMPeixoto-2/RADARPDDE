@@ -301,6 +301,15 @@
             : '';
     }
 
+    function waitingTimeLabel(record) {
+        if (!['Aberta', 'Aguardando reanálise'].includes(record.status)) return '';
+        if (record.ageDays == null) return 'Data de referência não informada';
+        const days = `${record.ageDays} dia${record.ageDays === 1 ? '' : 's'}`;
+        return record.status === 'Aguardando reanálise'
+            ? `Aguardando reanálise há ${days}`
+            : `Aberta há ${days}`;
+    }
+
     function renderDesktopRow(record) {
         const reference = escapeHtml(encodePendencyIdReference(record.id));
         const isSelected = record.id === activePendencyDetailId;
@@ -322,27 +331,25 @@
                 <td>
                     <strong>${escapeHtml(record.schoolName)}</strong>
                     <small>${escapeHtml(record.schoolDesignation)} · ${escapeHtml(record.controllerName)}</small>
+                    <small data-pendency-competence>${escapeHtml(formatCompetenciaText(record.competence))}</small>
                     ${renderSelectionMarker(isSelected)}
                 </td>
-                <td>${escapeHtml(formatCompetenciaText(record.competence))}</td>
                 <td>
                     <strong>${escapeHtml(record.programName)}</strong>
                     <small>${escapeHtml(record.documentName)}</small>
                     ${expenseIdentity ? `<small class="pendency-expense-identity">${escapeHtml(expenseIdentity)}</small>` : ''}
+                    <div class="pendency-document-errors">${renderErrors(record)}</div>
                 </td>
-                <td>${renderErrors(record)}</td>
-                <td><span class="badge ${getStatusBadgeClass(record.status)}">${escapeHtml(record.status)}</span></td>
-                <td>
+                <td class="pendency-next-action-cell">
+                    <span class="badge ${getStatusBadgeClass(record.status)}">${escapeHtml(record.status)}</span>
                     <strong>${escapeHtml(nextActionLabel(record))}</strong>
                     ${record.nextActor ? `<small>Responsável: ${escapeHtml(record.nextActor)}</small>` : ''}
                 </td>
-                <td>
-                    ${escapeHtml(formatDate(record.latestMovement && record.latestMovement.at))}
-                    ${record.ageDays != null && ['Aberta', 'Aguardando reanálise'].includes(record.status)
-                        ? `<small>${record.ageDays} dia${record.ageDays === 1 ? '' : 's'} aguardando</small>`
-                        : ''}
+                <td class="pendency-followup-cell">
+                    ${waitingTimeLabel(record) ? `<strong>${escapeHtml(waitingTimeLabel(record))}</strong>` : ''}
+                    <small>Última movimentação: ${escapeHtml(formatDate(record.latestMovement && record.latestMovement.at))}</small>
+                    <small>Envios registrados: ${record.attemptCount}</small>
                 </td>
-                <td class="pendency-count-cell">${record.attemptCount}</td>
                 <td>${renderActionButtons(record)}</td>
             </tr>
         `;
@@ -376,7 +383,8 @@
                     <div><dt>Programa</dt><dd>${escapeHtml(record.programName)}</dd></div>
                     <div><dt>Documento</dt><dd>${escapeHtml(record.documentName)}${expenseIdentity ? ` · ${escapeHtml(expenseIdentity)}` : ''}</dd></div>
                     <div><dt>Próxima ação</dt><dd>${escapeHtml(nextActionLabel(record))}</dd></div>
-                    <div><dt>Tempo aguardando</dt><dd>${record.ageDays == null ? 'Não informado' : `${record.ageDays} dia${record.ageDays === 1 ? '' : 's'}`}</dd></div>
+                    <div><dt>Acompanhamento</dt><dd>${escapeHtml(waitingTimeLabel(record) || 'Sem espera ativa')}</dd></div>
+                    <div><dt>Última movimentação</dt><dd>${escapeHtml(formatDate(record.latestMovement && record.latestMovement.at))}</dd></div>
                     <div><dt>Tentativas</dt><dd>${record.attemptCount}</dd></div>
                 </dl>
                 <div class="pendency-mobile-errors">${renderErrors(record)}</div>
@@ -419,14 +427,10 @@
                         <table class="data-table pendency-operations-table">
                             <thead>
                                 <tr>
-                                    <th>Unidade escolar</th>
-                                    <th>Competência</th>
-                                    <th>Programa e documento</th>
-                                    <th>Erros atuais</th>
-                                    <th>Situação</th>
-                                    <th>Próxima ação</th>
-                                    <th>Última movimentação</th>
-                                    <th>Tentativas</th>
+                                    <th>Escola e competência</th>
+                                    <th>Programa, documento e erros</th>
+                                    <th>Situação e providência</th>
+                                    <th>Acompanhamento</th>
                                     <th>Ações</th>
                                 </tr>
                             </thead>
@@ -958,7 +962,7 @@
             <div class="page-header pendency-page-header">
                 <div class="page-title">
                     <h1>Pendências operacionais</h1>
-                    <p>Fila de todas as escolas e competências, incluindo ocorrências ativas e histórico. No Prontuário, veja apenas as pendências ativas da escola selecionada.</p>
+                    <p>Acompanhe providências da escola, reanálises e histórico.</p>
                 </div>
                 <div class="pendency-page-header-actions">
                     <button
@@ -968,6 +972,7 @@
                         onclick="downloadPendencyWorkbook(this)"
                         title="Baixar as pendências considerando a busca e os filtros aplicados, em todas as situações"
                         aria-label="Baixar planilha de pendências em formato Excel"
+                        aria-describedby="pendency-export-scope"
                     >
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -976,6 +981,7 @@
                         </svg>
                         <span>Baixar planilha</span>
                     </button>
+                    <small class="pendency-export-scope" id="pendency-export-scope">Inclui todas as situações e respeita os filtros aplicados.</small>
                     <div class="pendency-active-summary" aria-label="Resumo de pendências ativas">
                         <strong>${model.activeTotal}</strong>
                         <span>pendência${model.activeTotal === 1 ? '' : 's'} ativa${model.activeTotal === 1 ? '' : 's'}</span>

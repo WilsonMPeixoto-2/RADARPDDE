@@ -1,5 +1,7 @@
 # Documentação do RADAR PDDE
 
+- [Preview de usabilidade — implementação U01–U09 e linguagem visual](audits/2026-12-08-human-ux-review/PREVIEW.md): candidata autorizada, evidências e URL.
+
 **Auditoria operacional PDDE.** A [entrada da auditoria](auditoria-operacional/README.md) reúne diretrizes, metodologia, missões, relatórios e retomada dos lançamentos institucionais.
 
 **Radar Intelligence — memória e ambiente dos agentes.** [Mapa e preparação](radar-intelligence/README.md) reúne as fontes de continuidade já existentes, o uso de versões e dependências para reaproveitar análises e a preparação analítica isolada. [Esclarecimento do proprietário](DECISION_LOG.md#esclarecimento-da-adr-057--radar-intelligence-e-memória-compartilhada). O estado da entrega fica em [CURRENT_STAGE](CURRENT_STAGE.md); a rota operacional acima continua sendo a entrada para missões institucionais.

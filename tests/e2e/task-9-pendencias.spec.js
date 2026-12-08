@@ -402,8 +402,9 @@ for (const width of [1280, 1440, 1920, 390]) {
     expect(layout.bodyOverflow).toBeLessThanOrEqual(1);
 
     if (width > 900) {
-      await expect(page.locator('.pendency-desktop-list table.pendency-operations-table thead th').nth(1))
-        .toHaveCSS('white-space', 'nowrap');
+      const documentHeader = page.locator('.pendency-desktop-list table.pendency-operations-table thead th').nth(1);
+      await expect(documentHeader).toHaveText('Programa, documento e erros');
+      await expect(documentHeader).toHaveCSS('white-space', 'normal');
     }
     const topCapture = testInfo.outputPath('drawer-editorial-top.png');
     await page.screenshot({ path: topCapture, animations: 'disabled' });

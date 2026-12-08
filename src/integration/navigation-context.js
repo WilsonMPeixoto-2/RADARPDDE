@@ -65,6 +65,18 @@
         };
     }
 
+    function normalizeSchoolSequence(ids) {
+        return [...new Set((Array.isArray(ids) ? ids : []).map(text).filter(Boolean))];
+    }
+
+    function normalizeWalletSelection(selection = {}) {
+        return {
+            query: selection.query == null ? '' : String(selection.query),
+            filters: normalizeFilters(selection.filters),
+            documentaryFilter: text(selection.documentaryFilter) || 'all'
+        };
+    }
+
     function createReturnContext(input = {}) {
         const context = {
             version: 1,
@@ -77,6 +89,11 @@
         };
         const scrollTarget = text(input.scrollTarget);
         if (scrollTarget) context.scrollTarget = scrollTarget;
+        const schoolSequence = normalizeSchoolSequence(input.schoolSequence);
+        if (schoolSequence.length) context.schoolSequence = schoolSequence;
+        if (input.walletSelection && typeof input.walletSelection === 'object') {
+            context.walletSelection = normalizeWalletSelection(input.walletSelection);
+        }
         return context;
     }
 
@@ -198,14 +215,46 @@
 
     function captureContext(root, origin, target, sourceElement = null) {
         const scroll = captureScrollState(root);
+        const schoolSequence = captureSchoolSequence(root, origin);
         return createReturnContext({
             origin,
             target,
             competenceKey: currentCompetence(root),
             scrollTarget: scroll.scrollTarget,
             scrollY: scroll.scrollY,
-            focus: captureFocus(root, sourceElement)
+            focus: captureFocus(root, sourceElement),
+            schoolSequence: schoolSequence.includes(text(target?.param)) ? schoolSequence : [],
+            walletSelection: origin?.view === 'escolas'
+                ? root?.RadarCycleBCarteira?.getSelectionState?.()
+                : undefined
         });
+    }
+
+    function captureSchoolSequence(root, origin) {
+        const view = text(origin?.view);
+        if (!['escolas', 'dashboard', 'competencias'].includes(view)) return [];
+        const selector = view === 'dashboard'
+            ? '#main-container .dash-layout > div:first-child table.data-table tbody tr[data-school-id]'
+            : '#main-container table.data-table tbody tr[data-school-id], #main-container .cycle-b-wallet-mobile-card[data-school-id]';
+        const rows = Array.from(root?.document?.querySelectorAll?.(selector) || []);
+        const ids = normalizeSchoolSequence(rows.filter(row => !row.hidden)
+            .map(row => row.dataset?.schoolId));
+        if (ids.length || view !== 'escolas') return ids;
+        return normalizeSchoolSequence(root?.RadarCycleBCarteira?.getDisplayedSchoolIds?.());
+    }
+
+    function getSchoolSequence(root, schools, currentSchoolId) {
+        const context = readStack(root?.sessionStorage).reverse().find(item => (
+            item.target.view === 'prontuario'
+        ));
+        if (!context?.schoolSequence?.includes(text(currentSchoolId))) return null;
+        // A seleção é estável durante a tarefa, mas nunca amplia o acervo acessível.
+        const accessibleIds = new Set((Array.isArray(schools) ? schools : [])
+            .map(school => text(school?.id)).filter(Boolean));
+        const schoolIds = context.schoolSequence.filter(id => accessibleIds.has(id));
+        const index = schoolIds.indexOf(text(currentSchoolId));
+        if (index < 0) return null;
+        return { schoolIds, index, sourceView: context.origin.view, label: routeLabel(context.origin) };
     }
 
     function isVisibleFocusCandidate(element, root) {
@@ -351,6 +400,9 @@
         try {
             if (context) {
                 restoreCompetence(root, context.competenceKey);
+                if (context.origin.view === 'escolas' && context.walletSelection) {
+                    root.RadarCycleBCarteira?.restoreSelectionState?.(context.walletSelection);
+                }
                 navigate(root, context.origin);
                 await afterRender(root);
                 await restoreViewport(root, context);
@@ -374,6 +426,12 @@
 
     function currentRoute(root) {
         return root?.RadarNavigationHistory?.currentRoute?.(root) || normalizeRoute({ view: 'dashboard' });
+    }
+
+    function captureNavigation(root, target, sourceElement = null) {
+        const origin = currentRoute(root);
+        if (root?.__radarContextualNavigationRestoring || !shouldCaptureTransition(origin, target)) return null;
+        return pushReturnContext(root?.sessionStorage, captureContext(root, origin, target, sourceElement));
     }
 
     function routeLabel(route) {
@@ -445,11 +503,8 @@
 
         const originalSwitchView = root.switchView.bind(root);
         root.switchView = function switchViewWithContext(view, param = null) {
-            const origin = currentRoute(root);
             const target = normalizeRoute({ view, param });
-            if (!root.__radarContextualNavigationRestoring && shouldCaptureTransition(origin, target)) {
-                pushReturnContext(root.sessionStorage, captureContext(root, origin, target));
-            }
+            captureNavigation(root, target);
             const result = originalSwitchView(view, param);
             scheduleEnsure(root);
             return result;
@@ -458,10 +513,8 @@
         root.document.addEventListener('click', event => {
             const anchor = event.target?.closest?.('a[data-radar-route="true"]');
             if (!anchor || root.__radarContextualNavigationRestoring) return;
-            const origin = currentRoute(root);
             const target = targetRouteFromLink(root, anchor);
-            if (target && shouldCaptureTransition(origin, target)) {
-                pushReturnContext(root.sessionStorage, captureContext(root, origin, target, anchor));
+            if (target && captureNavigation(root, target, anchor)) {
                 scheduleEnsure(root);
             }
         }, true);
@@ -492,6 +545,9 @@
         shouldCaptureTransition,
         captureScrollState,
         captureContext,
+        captureNavigation,
+        captureSchoolSequence,
+        getSchoolSequence,
         restoreCompetence,
         restoreScrollState,
         isVisibleFocusCandidate,

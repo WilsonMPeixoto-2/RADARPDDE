@@ -184,47 +184,35 @@
 }
 
 .pendency-operations-table {
-    min-width: 1320px;
+    width: 100%;
+    min-width: 760px;
     table-layout: fixed;
 }
 
-/* Proporções normalizadas (100%) para evitar colunas esmagadas. */
-.pendency-operations-table th:nth-child(1) { width: 16%; }
-.pendency-operations-table th:nth-child(2) { width: 9%; }
-.pendency-operations-table th:nth-child(3) { width: 13%; }
-.pendency-operations-table th:nth-child(4) { width: 12%; }
-.pendency-operations-table th:nth-child(5) { width: 11%; }
-.pendency-operations-table th:nth-child(6) { width: 13%; }
-.pendency-operations-table th:nth-child(7) { width: 8%; }
-.pendency-operations-table th:nth-child(8) { width: 5%; }
-.pendency-operations-table th:nth-child(9) { width: 13%; }
+/* Compare school/context, evidence, next step and timing without nine narrow columns. */
+.pendency-operations-table th:nth-child(1) { width: 22%; }
+.pendency-operations-table th:nth-child(2) { width: 25%; }
+.pendency-operations-table th:nth-child(3) { width: 20%; }
+.pendency-operations-table th:nth-child(4) { width: 17%; }
+.pendency-operations-table th:nth-child(5) { width: 16%; }
 
-/* Na área desktop, a tabela rola horizontalmente em vez de partir palavras. */
-.pendency-desktop-list table.pendency-operations-table thead th {
+.pendency-desktop-list table.pendency-operations-table thead th,
+.pendency-desktop-list table.pendency-operations-table tbody td {
     white-space: normal;
     word-break: normal;
-    overflow-wrap: normal;
-    line-height: 1.3;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
 }
 
-.pendency-desktop-list table.pendency-operations-table thead th:nth-child(2),
-.pendency-desktop-list table.pendency-operations-table thead th:nth-child(8) {
-    white-space: nowrap;
+.pendency-document-errors {
+    margin-top: 9px;
+    font-size: 0.78rem;
 }
 
-.pendency-desktop-list table.pendency-operations-table tbody td:nth-child(4) .pendency-error-summary li {
-    word-break: normal;
-    overflow-wrap: break-word;
-}
-
-.pendency-desktop-list table.pendency-operations-table tbody td:nth-child(2) {
-    white-space: nowrap;
-}
-
-.pendency-desktop-list table.pendency-operations-table tbody td:nth-child(4),
-.pendency-desktop-list table.pendency-operations-table tbody td:nth-child(5) {
-    word-break: normal;
-    overflow-wrap: break-word;
+.pendency-next-action-cell > strong {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.82rem;
 }
 
 .pendency-operations-table td {

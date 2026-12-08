@@ -197,14 +197,15 @@ test('não mantém workflows temporários de diagnóstico', () => {
 });
 
 
-test('Vercel limita deploy automático à main e preserva filtro do Dependabot', () => {
+test('Vercel limita deploy à main e ao Preview humano autorizado, preservando filtro do Dependabot', () => {
     const vercel = readJson('vercel.json');
 
     assert.match(vercel.ignoreCommand, /VERCEL_GIT_COMMIT_REF/);
     assert.match(vercel.ignoreCommand, /dependabot\/\*/);
     assert.deepEqual(vercel.git?.deploymentEnabled, {
         '*': false,
-        main: true
+        main: true,
+        'feat/human-ux-preview-20261208': true
     });
 });
 

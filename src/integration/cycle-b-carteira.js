@@ -23,6 +23,16 @@
         'nao-analisado': { label: 'Não analisado', className: 'badge-gray' }
     });
 
+    const PROVIDENCE_OPTIONS = Object.freeze([
+        { value: 'all', label: 'Todas as providências' },
+        { value: 'aberta', label: 'Providência da escola (pendência aberta)' },
+        { value: 'aguardando', label: 'Aguardando reanálise' },
+        { value: 'aberta-e-aguardando', label: 'Providência da escola e reanálise' },
+        { value: 'com', label: 'Com pendência ativa' },
+        { value: 'sem', label: 'Sem pendência ativa' },
+        { value: 'incorreto-sem-pendencia', label: 'Incorreto sem pendência ativa' }
+    ]);
+
     function dependenciesReady() {
         return Boolean(
             root.RadarOperationalProjection
@@ -78,8 +88,12 @@
     function matchesPendencyFilter(projection, filter) {
         if (filter === 'aberta') return projection.openCount > 0;
         if (filter === 'aguardando') return projection.awaitingCount > 0;
+        if (filter === 'aberta-e-aguardando') return projection.openCount > 0 && projection.awaitingCount > 0;
         if (filter === 'com') return projection.activeCount > 0;
         if (filter === 'sem') return projection.activeCount === 0;
+        if (filter === 'incorreto-sem-pendencia') {
+            return projection.technicalStatus === 'incorreto' && projection.activeCount === 0;
+        }
         return true;
     }
 
@@ -93,12 +107,42 @@
         return true;
     }
 
+    function getProvidenceFilter() {
+        const pending = activeEscolaFilters?.pendencias || 'all';
+        const documentary = documentaryFilter === 'sem-ativa' ? 'sem' : documentaryFilter;
+        if (documentary === 'all' || documentary === pending) return pending;
+        if (pending === 'all') return documentary;
+        if (pending === 'com' && ['aberta', 'aguardando', 'aberta-e-aguardando'].includes(documentary)) return documentary;
+        if (pending === 'sem' && documentary === 'incorreto-sem-pendencia') return documentary;
+        if ((pending === 'aberta' && documentary === 'aguardando')
+            || (pending === 'aguardando' && documentary === 'aberta')) return 'aberta-e-aguardando';
+        return 'combinada';
+    }
+
+    function getSelectionState() {
+        return {
+            query: typeof escolaSearchQuery === 'string' ? escolaSearchQuery : '',
+            filters: { ...activeEscolaFilters },
+            documentaryFilter
+        };
+    }
+
+    function restoreSelectionState(selection = {}) {
+        const defaults = typeof DEFAULT_ESCOLA_FILTERS === 'object' ? DEFAULT_ESCOLA_FILTERS : activeEscolaFilters;
+        activeEscolaFilters = Object.fromEntries(Object.keys(defaults).map(key => [
+            key, String(selection.filters?.[key] || defaults[key])
+        ]));
+        escolaSearchQuery = selection.query == null ? '' : String(selection.query);
+        documentaryFilter = String(selection.documentaryFilter || 'all');
+        return getSelectionState();
+    }
+
     function getFilteredEscolasEnhanced(competenceKey) {
         const pendingFilter = activeEscolaFilters && activeEscolaFilters.pendencias
             ? activeEscolaFilters.pendencias
             : 'all';
         let base;
-        if (['aberta', 'aguardando'].includes(pendingFilter)) {
+        if (pendingFilter !== 'all') {
             activeEscolaFilters.pendencias = 'all';
             try {
                 base = originalGetFilteredEscolas(competenceKey);
@@ -209,6 +253,7 @@
     }
 
     function getSchoolIdFromRow(row) {
+        if (row.dataset?.schoolId) return row.dataset.schoolId;
         const action = row.querySelector('[onclick*="switchView(\'prontuario\'"]');
         const handler = action && action.getAttribute('onclick');
         if (!handler) return '';
@@ -228,7 +273,8 @@
             if (!school || !item) return;
             row.dataset.schoolId = school.id;
 
-            const pendencyCell = row.children[6];
+            const pendencyCell = row.querySelector('[data-wallet-providence]')
+                || row.children[row.children.length - 2];
             if (pendencyCell && !pendencyCell.querySelector('.cycle-b-wallet-operational-meta')) {
                 pendencyCell.insertAdjacentHTML('beforeend', `
                     <div class="cycle-b-wallet-operational-meta">
@@ -269,44 +315,38 @@
     function injectFilterControls() {
         const pendingSelect = document.getElementById('filter-escola-pendencias');
         if (pendingSelect) {
-            const current = activeEscolaFilters.pendencias || 'all';
-            pendingSelect.innerHTML = `
-                <option value="all">Todas</option>
-                <option value="aberta">Pendência aberta</option>
-                <option value="aguardando">Aguardando reanálise</option>
-                <option value="com">Com pendência ativa</option>
-                <option value="sem">Sem pendência ativa</option>
-            `;
+            const current = getProvidenceFilter();
+            const options = [...PROVIDENCE_OPTIONS];
+            if (current === 'combinada') {
+                options.push({ value: 'combinada', label: 'Condições anteriores combinadas' });
+            }
+            pendingSelect.replaceChildren(...options.map(option => {
+                const element = document.createElement('option');
+                element.value = option.value;
+                element.textContent = option.label;
+                return element;
+            }));
             pendingSelect.value = current;
+            pendingSelect.removeAttribute('onchange');
+            pendingSelect.onchange = event => changeCycleBProvidenceFilter(event.currentTarget.value);
+            const label = document.querySelector('label[for="filter-escola-pendencias"]');
+            if (label) label.textContent = 'Providência atual';
         }
-
-        const grid = document.querySelector('.school-filter-grid');
-        if (!grid || document.getElementById('filter-escola-documental')) return;
-        const field = document.createElement('div');
-        field.className = 'filter-field';
-        field.innerHTML = `
-            <label for="filter-escola-documental">Situação documental</label>
-            <select id="filter-escola-documental" class="form-control" onchange="changeCycleBDocumentaryFilter(this.value)">
-                <option value="all">Todas</option>
-                <option value="aberta">Com providência da escola</option>
-                <option value="aguardando">Aguardando conferência</option>
-                <option value="sem-ativa">Sem pendência ativa</option>
-                <option value="incorreto-sem-pendencia">Incorreto sem pendência ativa</option>
-            </select>
-        `;
-        grid.appendChild(field);
-        field.querySelector('select').value = documentaryFilter;
+        document.getElementById('filter-escola-documental')?.closest('.filter-field')?.remove();
     }
 
     function syncFilterFeedback() {
+        const current = getProvidenceFilter();
         const summary = document.querySelector('.school-filter-summary');
-        if (summary && documentaryFilter !== 'all') {
+        if (summary && current !== 'all') {
             const chip = document.createElement('span');
-            chip.className = 'cycle-b-documentary-chip';
-            chip.textContent = `Situação documental: ${document.getElementById('filter-escola-documental')?.selectedOptions[0]?.textContent || documentaryFilter}`;
+            chip.className = 'cycle-b-providence-chip';
+            const label = PROVIDENCE_OPTIONS.find(option => option.value === current)?.label
+                || 'Condições anteriores combinadas';
+            chip.textContent = `Providência atual: ${label}`;
             summary.appendChild(chip);
         }
-        if (documentaryFilter === 'all') return;
+        if (current === 'all') return;
         const clearButton = document.querySelector('.school-filter-header button[onclick*="clearEscolaFilters"]');
         if (clearButton) clearButton.disabled = false;
         const panel = findResultPanel();
@@ -339,6 +379,14 @@
         return true;
     }
 
+    function changeCycleBProvidenceFilter(value) {
+        if (!PROVIDENCE_OPTIONS.some(option => option.value === value)) return false;
+        documentaryFilter = 'all';
+        activeEscolaFilters = { ...activeEscolaFilters, pendencias: value };
+        root.renderEscolas();
+        return true;
+    }
+
     function clearEscolaFiltersEnhanced() {
         documentaryFilter = 'all';
         return originalClearEscolaFilters ? originalClearEscolaFilters() : false;
@@ -358,6 +406,7 @@
     }
 
     function openWithPendingFilter(filter) {
+        documentaryFilter = 'all';
         activeEscolaFilters = {
             ...activeEscolaFilters,
             pendencias: filter || 'all'
@@ -380,12 +429,19 @@
         root.renderEscolas = renderEscolasEnhanced;
         root.clearEscolaFilters = clearEscolaFiltersEnhanced;
         root.changeCycleBDocumentaryFilter = changeCycleBDocumentaryFilter;
+        root.changeCycleBProvidenceFilter = changeCycleBProvidenceFilter;
         root.openCycleBWalletPendencies = openCycleBWalletPendencies;
         root.RadarCycleBCarteira = Object.freeze({
-            VERSION: '1.2.0',
+            VERSION: '1.3.0',
             enhance: enhanceWallet,
             openWithPendingFilter,
-            getDocumentaryFilter: () => documentaryFilter
+            getDocumentaryFilter: () => documentaryFilter,
+            getProvidenceFilter,
+            getSelectionState,
+            restoreSelectionState,
+            getDisplayedSchoolIds: () => getFilteredEscolasEnhanced(
+                root.RadarCompetenceContext?.getState?.().activeKey
+            ).map(school => String(school.id))
         });
         installed = true;
         const viewport = root.matchMedia && root.matchMedia('(max-width: 900px)');

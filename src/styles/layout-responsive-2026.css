@@ -293,45 +293,7 @@
         border-radius: 12px;
     }
 
-    body.dark-theme {
-        --bg-page: #050507;
-        --bg-sidebar: #0a0a0f;
-        --bg-card: rgba(16, 16, 23, 0.94);
-        --bg-card-hover: rgba(23, 22, 34, 0.98);
-        --bg-input: #111119;
-        --bg-header: rgba(8, 8, 12, 0.92);
-
-        --primary: #b184ff;
-        --primary-hover: #c29dff;
-        --primary-dark: #7f45eb;
-        --primary-glow: rgba(177, 132, 255, 0.20);
-        --accent-plum: #5f2ea0;
-        --accent-plum-light: #9460f5;
-        --accent-lavender: #d4baff;
-
-        --text-main: #fbfaff;
-        --text-muted: #aaa6b7;
-        --border-color: rgba(255, 255, 255, 0.09);
-        --border-hover: rgba(177, 132, 255, 0.34);
-        --border-focus: rgba(177, 132, 255, 0.62);
-
-        --success: #39e6a2;
-        --success-bg: rgba(57, 230, 162, 0.13);
-        --warning: #ffbc57;
-        --warning-bg: rgba(255, 188, 87, 0.13);
-        --danger: #ff7188;
-        --danger-bg: rgba(255, 113, 136, 0.13);
-        --info: #69aaff;
-        --info-bg: rgba(105, 170, 255, 0.13);
-
-        --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.30);
-        --shadow-md: 0 16px 42px rgba(0, 0, 0, 0.42);
-        --shadow-glow: 0 0 22px var(--primary-glow);
-
-        background-image:
-            radial-gradient(circle at 12% 16%, rgba(127, 69, 235, 0.10) 0%, transparent 34%),
-            radial-gradient(circle at 88% 78%, rgba(177, 132, 255, 0.07) 0%, transparent 40%);
-    }
+    /* The shared dark palette stays consistent at every desktop width. */
 
     body.dark-theme .panel-card,
     body.dark-theme .school-info-card,

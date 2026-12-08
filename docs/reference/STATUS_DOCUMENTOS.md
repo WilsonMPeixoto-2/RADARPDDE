@@ -63,6 +63,10 @@ O [handoff original do Argon (14/11)](../handoff/2026-11-14-prontuario-correcao-
 **Classe documental:** Canônico. **Rota temporária e status atualizados em:** 17/11/2026.  
 **Corpo histórico abaixo:** linhas e registros originais de 23/10/2026 e datas anteriores; preservar fatos pretéritos sem usá-los como instruções de retomada.
 
+## Preview de usabilidade — 08/12/2026
+
+O [checkpoint de implementação](../audits/2026-12-08-human-ux-review/PREVIEW.md) acompanha a autorização posterior para implementar U01–U09 em Preview. É registro da candidata, subordinado aos contratos de superfície e ao gate de frontend; não declara publicação em Production nem aprova desenvolvimento do Intelligence.
+
 ## 1. Finalidade e precedência
 
 Este arquivo define quais documentos orientam o presente. Em conflito, aplicar:

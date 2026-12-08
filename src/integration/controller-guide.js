@@ -245,7 +245,7 @@
                     <ul class="controller-guide-notes">
                         <li><strong>Gerar comunicação:</strong> prepare e copie a mensagem. Copiar não envia nem comprova contato com a escola.</li>
                         <li><strong>Registrar Contato:</strong> depois da comunicação, informe canal, data e conteúdo. Vincule à pendência quando for o caso; contatos gerais têm alcance diferente.</li>
-                        <li><strong>Editar Dados:</strong> mantenha os campos cadastrais autorizados. A responsabilidade da carteira não é transferida pelo editor comum.</li>
+                        <li><strong>Editar cadastro:</strong> mantenha os campos cadastrais autorizados. A responsabilidade da carteira não é transferida pelo editor comum.</li>
                         <li><strong>Precisa retomar?</strong> Volte pelo caminho da aplicação para conservar o contexto disponível. Se não encontrar um registro, confira escola, mês, programa e filtros.</li>
                     </ul>
                     ${callout('attention', 'Salvamento, conflito ou atualização pendente', 'Aguarde a resposta da operação. Se houver confirmação de gravação com atualização pendente, atualize a consulta antes de repetir. Em caso de conflito, releia o registro e confira uma nova prévia. A mensagem da tela orienta a próxima ação.')}

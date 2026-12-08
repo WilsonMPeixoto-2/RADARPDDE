@@ -176,6 +176,28 @@ test('Gestão SME mantém eventos gerenciais e oculta detalhe técnico restrito'
   await expect(page.locator('.school-timeline-empty')).toContainText('Nenhuma movimentação corresponde à busca.');
 });
 
+test('histórico abre o registro atual por identidade e permite voltar ao evento', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-chromium', 'Navegação contextual no desktop.');
+  await page.goto('/');
+  await page.evaluate(() => window.RadarProductExtensionsReady);
+  await openTimeline(page);
+  const assetEvent = page.locator('[data-timeline-event-type="asset_inventoried"]');
+  await assetEvent.getByRole('button', { name: 'Ver bem', exact: true }).click();
+  await expect(page.locator('#tab-capital [data-asset-id="TIMELINE-ASSET"]')).toBeFocused();
+  await page.getByRole('button', { name: 'Voltar ao evento no histórico', exact: true }).click();
+  await expect(assetEvent.getByRole('button', { name: 'Ver bem', exact: true })).toBeFocused();
+  const opening = page.locator('[data-timeline-event-type="pendency_opened"]');
+  await opening.getByRole('button', { name: 'Abrir pendência', exact: true }).click();
+  await expect(page.locator('#pendency-preview-drawer')).toBeVisible();
+  await page.locator('#pendency-preview-drawer').getByRole('button', { name: 'Fechar', exact: true }).click();
+  await expect(opening.getByRole('button', { name: 'Abrir pendência', exact: true })).toBeFocused();
+  await page.evaluate(() => { bens = bens.filter(item => item.id !== 'TIMELINE-ASSET'); });
+  await assetEvent.getByRole('button', { name: 'Ver bem', exact: true }).click();
+  await expect(assetEvent).toContainText('O registro atual não está disponível nesta consulta.');
+  await expect(assetEvent).toContainText('Projetor');
+  await expect(page.locator('#tab-historico')).toBeVisible();
+});
+
 test('busca e tipo localizam eventos sem perder contexto nem expor identificadores internos', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-chromium', 'Busca exercitada na mesma projeção do histórico.');
   await page.goto('/');

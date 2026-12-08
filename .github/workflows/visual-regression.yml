@@ -91,5 +91,7 @@ jobs:
             playwright-report-visual/data/*.png
             playwright-report-visual/data/*.pdf
             playwright-report-visual/data/*.md
+            test-results/**/*.png
+            test-results/**/error-context.md
           retention-days: 14
           if-no-files-found: warn

@@ -141,7 +141,7 @@ test.describe('Prontuário operacional no desktop', () => {
 
     const dataActions = page.locator('.prontuario-data-actions .btn');
     await expect(dataActions).toHaveCount(2);
-    await expect(dataActions.nth(0)).toHaveText('Editar Dados');
+    await expect(dataActions.nth(0)).toHaveText('Editar cadastro');
     await expect(dataActions.nth(1)).toHaveText('Exibir dados da unidade');
 
     const labels = await page.locator('.prontuario-flowbar').evaluate(flowbar => {
@@ -390,7 +390,7 @@ test.describe('Prontuário operacional no desktop', () => {
     const scenarios = [
       { button: 'Registrar contato', modal: '#modal-contato' },
       { button: 'Gerar comunicação', modal: '#modal-cobranca' },
-      { button: 'Editar Dados', modal: '#modal-escola-edit' }
+      { button: 'Editar cadastro da escola', modal: '#modal-escola-edit' }
     ];
 
     for (const scenario of scenarios) {

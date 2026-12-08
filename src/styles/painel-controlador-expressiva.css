@@ -4,30 +4,17 @@
  */
 
 body.radar-expressiva-institucional {
-    --primary: #6d28d9;
-    --primary-hover: #5b21b6;
-    --primary-dark: #3f176f;
-    --primary-glow: rgba(109, 40, 217, 0.13);
-    --bg-page: #f6f3fb;
-    --bg-card: rgba(255, 255, 255, 0.94);
-    --bg-input: #f3eef9;
-    --text-main: #21162f;
-    --text-primary: #21162f;
-    --text-muted: #6e637d;
-    --border-color: rgba(88, 52, 127, 0.14);
-    --expressiva-ink: #21162f;
-    --expressiva-plum: #43156f;
-    --expressiva-violet: #6d28d9;
-    --expressiva-violet-bright: #8b5cf6;
-    --expressiva-lilac: #ede4fb;
-    --expressiva-mist: #faf8fd;
-    --expressiva-blue: #2563eb;
-    --expressiva-amber: #c46a08;
-    --expressiva-rose: #b4235a;
-    background:
-        radial-gradient(circle at 78% 5%, rgba(139, 92, 246, 0.09), transparent 30%),
-        linear-gradient(180deg, #faf9fd 0%, #f5f1fa 100%);
-    color: var(--expressiva-ink);
+    --expressiva-ink: var(--text-main);
+    --expressiva-plum: var(--primary-dark);
+    --expressiva-violet: var(--primary);
+    --expressiva-violet-bright: var(--primary-hover);
+    --expressiva-lilac: var(--surface-selected);
+    --expressiva-mist: var(--surface-muted);
+    --expressiva-blue: var(--info);
+    --expressiva-amber: var(--warning);
+    --expressiva-rose: var(--danger);
+    background: var(--bg-page);
+    color: var(--text-main);
     font-size: 14.25px;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
@@ -42,7 +29,7 @@ body.radar-expressiva-institucional aside.sidebar {
     width: 264px;
     padding: 22px 16px 18px;
     border-right: 1px solid rgba(76, 29, 149, 0.10);
-    background: rgba(255, 255, 255, 0.94);
+    background: var(--surface-raised);
     box-shadow: 14px 0 36px rgba(53, 32, 80, 0.045);
     backdrop-filter: blur(18px);
 }
@@ -78,7 +65,7 @@ body.radar-expressiva-institucional .logo-text {
 
 body.radar-expressiva-institucional .logo-sub {
     margin-top: 1px;
-    color: #796d88;
+    color: var(--text-muted);
     font-size: 0.76rem;
     font-weight: 500;
     letter-spacing: 0.015em;
@@ -91,7 +78,7 @@ body.radar-expressiva-institucional .nav-group {
 
 body.radar-expressiva-institucional .nav-label {
     margin: 0 8px 6px;
-    color: #81758f;
+    color: var(--text-muted);
     font-size: 0.69rem;
     font-weight: 750;
     letter-spacing: 0.105em;
@@ -103,7 +90,7 @@ body.radar-expressiva-institucional .nav-item {
     padding: 7px 10px;
     border: 1px solid transparent;
     border-radius: 12px;
-    color: #5f546f;
+    color: var(--text-muted);
     font-size: 0.91rem;
     font-weight: 550;
     transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
@@ -115,8 +102,8 @@ body.radar-expressiva-institucional .nav-item svg {
     flex: 0 0 30px;
     padding: 5px;
     border-radius: 9px;
-    background: #f5f1fa;
-    color: #70657f;
+    background: var(--surface-muted);
+    color: var(--text-muted);
     stroke-width: 1.85;
 }
 
@@ -129,7 +116,7 @@ body.radar-expressiva-institucional .nav-item:hover {
 body.radar-expressiva-institucional .nav-item.active {
     border-color: rgba(109, 40, 217, 0.18);
     background: linear-gradient(90deg, rgba(109, 40, 217, 0.14), rgba(139, 92, 246, 0.055));
-    color: #511b8d;
+    color: var(--primary);
     font-weight: 700;
     box-shadow: inset 3px 0 0 #6d28d9, 0 8px 24px rgba(76, 29, 149, 0.075);
 }
@@ -150,7 +137,7 @@ body.radar-expressiva-institucional .user-badge {
     padding: 11px;
     border: 1px solid rgba(109, 40, 217, 0.10);
     border-radius: 14px;
-    background: linear-gradient(145deg, #ffffff, #f8f4fd);
+    background: var(--surface-raised);
     box-shadow: 0 8px 22px rgba(53, 32, 80, 0.06);
 }
 
@@ -167,7 +154,7 @@ body.radar-expressiva-institucional .user-name {
 }
 
 body.radar-expressiva-institucional .user-role {
-    color: #6d28d9;
+    color: var(--primary);
     font-size: 0.77rem;
     font-weight: 600;
 }
@@ -176,7 +163,7 @@ body.radar-expressiva-institucional header.top-header {
     height: 72px;
     padding: 12px 28px;
     border-bottom: 1px solid rgba(76, 29, 149, 0.09);
-    background: rgba(255, 255, 255, 0.84);
+    background: var(--surface-raised);
     box-shadow: 0 10px 30px rgba(53, 32, 80, 0.035);
     backdrop-filter: blur(18px);
 }
@@ -185,7 +172,7 @@ body.radar-expressiva-institucional .search-bar-container {
     height: 44px;
     border: 1px solid rgba(109, 40, 217, 0.10);
     border-radius: 14px;
-    background: linear-gradient(145deg, rgba(247, 243, 252, 0.98), rgba(240, 234, 248, 0.92));
+    background: var(--surface-raised);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
@@ -195,7 +182,7 @@ body.radar-expressiva-institucional .search-input {
 }
 
 body.radar-expressiva-institucional .search-bar-container svg {
-    color: #6d28d9;
+    color: var(--primary);
     stroke-width: 2;
 }
 
@@ -205,20 +192,20 @@ body.radar-expressiva-institucional .bell-button,
 body.radar-expressiva-institucional .profile-button {
     min-height: 40px;
     border: 1px solid rgba(109, 40, 217, 0.11);
-    background: rgba(248, 244, 253, 0.92);
+    background: var(--surface-muted);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 body.radar-expressiva-institucional .global-competence-badge {
     border-radius: 11px;
-    color: #5f546f;
+    color: var(--text-muted);
     font-family: "Plus Jakarta Sans", sans-serif;
     font-size: 0.84rem;
     font-weight: 600;
 }
 
 body.radar-expressiva-institucional .global-competence-badge strong {
-    color: #5b21b6;
+    color: var(--primary);
     font-weight: 750;
 }
 
@@ -232,7 +219,7 @@ body.radar-expressiva-institucional .exercise-selector {
 body.radar-expressiva-institucional .bell-button {
     border-color: transparent;
     border-radius: 11px;
-    color: #534762;
+    color: var(--text-muted);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(109, 40, 217, 0.07);
 }
 
@@ -261,7 +248,7 @@ body.radar-expressiva-institucional .page-header {
 body.radar-expressiva-institucional .radar-page-eyebrow {
     display: block;
     margin-bottom: 4px;
-    color: #6d28d9;
+    color: var(--primary);
     font-size: 0.69rem;
     font-weight: 800;
     letter-spacing: 0.12em;
@@ -270,7 +257,7 @@ body.radar-expressiva-institucional .radar-page-eyebrow {
 
 body.radar-expressiva-institucional .page-title h1 {
     margin: 0;
-    color: #21162f;
+    color: var(--text-main);
     font-family: Outfit, sans-serif;
     font-size: 2.05rem;
     font-weight: 750;
@@ -281,13 +268,13 @@ body.radar-expressiva-institucional .page-title h1 {
 body.radar-expressiva-institucional .page-title p {
     max-width: 880px;
     margin-top: 7px;
-    color: #655a72;
+    color: var(--text-muted);
     font-size: 0.93rem;
     line-height: 1.55;
 }
 
 body.radar-expressiva-institucional .page-title p strong {
-    color: #43364f;
+    color: var(--text-main);
     font-weight: 750;
 }
 
@@ -296,8 +283,8 @@ body.radar-expressiva-institucional .page-header > .badge-info {
     padding: 7px 12px;
     border: 1px solid rgba(37, 99, 235, 0.10);
     border-radius: 999px;
-    background: #eaf2ff;
-    color: #1d55b5;
+    background: var(--surface-muted);
+    color: var(--info);
     font-size: 0.79rem;
     font-weight: 700;
 }
@@ -310,7 +297,7 @@ body.radar-expressiva-institucional .tab-container {
     padding: 6px;
     border: 1px solid rgba(109, 40, 217, 0.10);
     border-radius: 14px;
-    background: rgba(255, 255, 255, 0.68);
+    background: var(--surface-raised);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 7px 22px rgba(53, 32, 80, 0.04);
 }
 
@@ -319,21 +306,21 @@ body.radar-expressiva-institucional .tab-button {
     padding: 8px 15px;
     border: 1px solid transparent;
     border-radius: 10px;
-    color: #655a73;
+    color: var(--text-muted);
     font-size: 0.84rem;
     font-weight: 650;
     transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
 
 body.radar-expressiva-institucional .tab-button:hover {
-    background: #f4eefb;
-    color: #4c1d95;
+    background: var(--surface-muted);
+    color: var(--primary);
 }
 
 body.radar-expressiva-institucional .tab-button.active {
     border-color: rgba(109, 40, 217, 0.15);
-    background: linear-gradient(145deg, #ffffff, #f0e8fb);
-    color: #5b21b6;
+    background: var(--surface-raised);
+    color: var(--primary);
     font-weight: 750;
     box-shadow: 0 5px 14px rgba(76, 29, 149, 0.10), inset 0 -2px 0 #7c3aed;
 }
@@ -351,7 +338,7 @@ body.radar-expressiva-institucional .cycle-b-dashboard-card {
     overflow: hidden;
     border: 1px solid rgba(88, 52, 127, 0.13);
     border-radius: 18px;
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.98), rgba(250, 248, 253, 0.96));
+    background: var(--surface-raised);
     box-shadow: 0 10px 26px rgba(53, 32, 80, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
@@ -386,8 +373,8 @@ body.radar-expressiva-institucional .cycle-b-dashboard-card .stat-icon {
     margin-bottom: 14px;
     border: 1px solid rgba(109, 40, 217, 0.09);
     border-radius: 14px;
-    background: #f2ebfb;
-    color: #6d28d9;
+    background: var(--surface-muted);
+    color: var(--primary);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86), 0 8px 18px rgba(76, 29, 149, 0.075);
 }
 
@@ -398,7 +385,7 @@ body.radar-expressiva-institucional .cycle-b-dashboard-card .stat-icon svg {
 }
 
 body.radar-expressiva-institucional .cycle-b-dashboard-card .stat-label {
-    color: #5f526d;
+    color: var(--text-muted);
     font-size: 0.84rem;
     font-weight: 720;
     letter-spacing: 0.008em;
@@ -407,7 +394,7 @@ body.radar-expressiva-institucional .cycle-b-dashboard-card .stat-label {
 
 body.radar-expressiva-institucional .cycle-b-dashboard-card .stat-value {
     margin-top: 4px;
-    color: #21162f;
+    color: var(--text-main);
     font-family: Outfit, sans-serif;
     font-size: 1.84rem;
     font-weight: 760;
@@ -417,7 +404,7 @@ body.radar-expressiva-institucional .cycle-b-dashboard-card .stat-value {
 
 body.radar-expressiva-institucional .cycle-b-dashboard-card .cycle-b-card-detail {
     margin-top: 10px;
-    color: #685d74;
+    color: var(--text-muted);
     font-size: 0.82rem;
     line-height: 1.46;
 }
@@ -428,8 +415,8 @@ body.radar-expressiva-institucional .cycle-b-dashboard-card[data-radar-card="bon
 
 body.radar-expressiva-institucional .cycle-b-dashboard-card[data-radar-card="bonus"] .stat-icon {
     border-color: rgba(102, 75, 145, 0.13);
-    background: #eee9f5;
-    color: #654696;
+    background: var(--surface-muted);
+    color: var(--primary);
 }
 
 body.radar-expressiva-institucional .cycle-b-dashboard-card[data-radar-card="open"]::before {
@@ -438,8 +425,8 @@ body.radar-expressiva-institucional .cycle-b-dashboard-card[data-radar-card="ope
 
 body.radar-expressiva-institucional .cycle-b-dashboard-card[data-radar-card="open"] .stat-icon {
     border-color: rgba(217, 119, 6, 0.13);
-    background: #fff1df;
-    color: #bd6506;
+    background: var(--surface-muted);
+    color: var(--warning);
 }
 
 body.radar-expressiva-institucional .cycle-b-dashboard-card[data-radar-card="review"]::before {
@@ -448,8 +435,8 @@ body.radar-expressiva-institucional .cycle-b-dashboard-card[data-radar-card="rev
 
 body.radar-expressiva-institucional .cycle-b-dashboard-card[data-radar-card="review"] .stat-icon {
     border-color: rgba(37, 99, 235, 0.12);
-    background: #eaf2ff;
-    color: #2563eb;
+    background: var(--surface-muted);
+    color: var(--info);
 }
 
 body.radar-expressiva-institucional .cycle-b-dashboard-card[data-radar-card="assets"]::before {
@@ -458,8 +445,8 @@ body.radar-expressiva-institucional .cycle-b-dashboard-card[data-radar-card="ass
 
 body.radar-expressiva-institucional .cycle-b-dashboard-card[data-radar-card="assets"] .stat-icon {
     border-color: rgba(139, 63, 192, 0.12);
-    background: #f4eafd;
-    color: #7b2fb2;
+    background: var(--surface-muted);
+    color: var(--primary);
 }
 
 body.radar-expressiva-institucional .cycle-b-dashboard-card.is-selected,
@@ -519,15 +506,15 @@ body.radar-expressiva-institucional .cycle-b-overlap-note {
     border: 1px solid rgba(109, 40, 217, 0.15);
     border-left: 4px solid #6d28d9;
     border-radius: 12px;
-    background: linear-gradient(90deg, rgba(109, 40, 217, 0.105), rgba(255, 255, 255, 0.75));
-    color: #5f536c;
+    background: var(--surface-raised);
+    color: var(--text-muted);
     box-shadow: 0 7px 20px rgba(53, 32, 80, 0.04);
     font-size: 0.84rem;
     line-height: 1.4;
 }
 
 body.radar-expressiva-institucional .radar-context-caption {
-    color: #725987;
+    color: var(--text-muted);
     font-size: 0.64rem;
     font-weight: 800;
     letter-spacing: 0.10em;
@@ -537,13 +524,13 @@ body.radar-expressiva-institucional .radar-context-caption {
 body.radar-expressiva-institucional .radar-context-value {
     padding-right: 9px;
     border-right: 1px solid rgba(109, 40, 217, 0.18);
-    color: #511b8d;
+    color: var(--primary);
     font-size: 0.84rem;
     font-weight: 800;
 }
 
 body.radar-expressiva-institucional .radar-context-explanation {
-    color: #5d5269;
+    color: var(--text-muted);
     font-size: 0.83rem;
 }
 
@@ -557,7 +544,7 @@ body.radar-expressiva-institucional .panel-card {
     overflow: hidden;
     border: 1px solid rgba(88, 52, 127, 0.13);
     border-radius: 20px;
-    background: rgba(255, 255, 255, 0.96);
+    background: var(--surface-raised);
     box-shadow: 0 14px 34px rgba(53, 32, 80, 0.065), inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
@@ -573,14 +560,14 @@ body.radar-expressiva-institucional .radar-result-panel > .panel-header {
     align-items: end;
     padding: 23px 24px 21px;
     border-bottom: 1px solid rgba(88, 52, 127, 0.14);
-    background: linear-gradient(165deg, #fefcff 0%, #f6f0fb 100%);
+    background: var(--surface-raised);
     box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.75);
 }
 
 body.radar-expressiva-institucional .cycle-b-result-title {
     grid-column: 1;
     margin: 0;
-    color: #6d28d9;
+    color: var(--primary);
     font-family: "Plus Jakarta Sans", sans-serif;
     font-size: 0.68rem;
     font-weight: 800;
@@ -594,7 +581,7 @@ body.radar-expressiva-institucional .dashboard-list-heading {
     display: grid;
     gap: 9px;
     margin: 0;
-    color: #21162f;
+    color: var(--text-main);
     font-family: Outfit, sans-serif;
     font-size: 1.28rem;
     font-weight: 670;
@@ -607,8 +594,8 @@ body.radar-expressiva-institucional .dashboard-competencia-pill {
     padding: 6px 10px;
     border: 1px solid rgba(109, 40, 217, 0.11);
     border-radius: 8px;
-    background: #eee6fb;
-    color: #5b21b6;
+    background: var(--surface-muted);
+    color: var(--primary);
     font-family: "Plus Jakarta Sans", sans-serif;
     font-size: 0.77rem;
     font-weight: 750;
@@ -624,7 +611,7 @@ body.radar-expressiva-institucional .cycle-b-result-filter-status {
 }
 
 body.radar-expressiva-institucional .cycle-b-result-filter-status label {
-    color: #75687f;
+    color: var(--text-muted);
     font-size: 0.68rem;
     font-weight: 800;
     letter-spacing: 0.075em;
@@ -634,8 +621,8 @@ body.radar-expressiva-institucional .cycle-b-result-filter-status select {
     min-height: 43px;
     border: 1px solid rgba(109, 40, 217, 0.13);
     border-radius: 11px;
-    background: #f4effa;
-    color: #35273f;
+    background: var(--surface-muted);
+    color: var(--text-main);
     font-size: 0.88rem;
     font-weight: 600;
 }
@@ -653,8 +640,8 @@ body.radar-expressiva-institucional table.data-table th {
     height: 46px;
     padding: 12px 15px;
     border-bottom: 1px solid rgba(88, 52, 127, 0.16);
-    background: #f5f0f9;
-    color: #5d5069;
+    background: var(--surface-muted);
+    color: var(--text-muted);
     font-size: 0.77rem;
     font-weight: 800;
     letter-spacing: 0.035em;
@@ -672,7 +659,7 @@ body.radar-expressiva-institucional table.data-table th:nth-child(n + 2) {
 body.radar-expressiva-institucional table.data-table td {
     padding: 17px 15px;
     border-bottom: 1px solid rgba(88, 52, 127, 0.085);
-    color: #30253b;
+    color: var(--text-main);
     font-size: 0.87rem;
     line-height: 1.47;
     vertical-align: middle;
@@ -689,19 +676,19 @@ body.radar-expressiva-institucional table.data-table tbody tr {
 }
 
 body.radar-expressiva-institucional table.data-table tbody tr:hover {
-    background: #f9f5fc;
+    background: var(--surface-muted);
     box-shadow: inset 3px 0 0 rgba(109, 40, 217, 0.55);
 }
 
 body.radar-expressiva-institucional table.data-table td:first-child strong {
-    color: #25192f;
+    color: var(--text-main);
     font-size: 0.91rem;
     font-weight: 750;
     line-height: 1.35;
 }
 
 body.radar-expressiva-institucional table.data-table small {
-    color: #6b6076 !important;
+    color: var(--text-muted) !important;
     font-size: 0.78rem;
     line-height: 1.45;
 }
@@ -713,15 +700,15 @@ body.radar-expressiva-institucional table.data-table .badge {
 
 body.radar-expressiva-institucional table.data-table td > .badge-info {
     border: 1px solid rgba(37, 99, 235, 0.10);
-    background: #edf4ff;
-    color: #2054b3;
+    background: var(--surface-muted);
+    color: var(--info);
 }
 
 body.radar-expressiva-institucional table.data-table th.bonificacao-competencia-col {
     border-right: 1px solid rgba(109, 40, 217, 0.10);
     border-left: 1px solid rgba(109, 40, 217, 0.10);
-    background: #eee5fa;
-    color: #5b21b6;
+    background: var(--surface-muted);
+    color: var(--primary);
 }
 
 body.radar-expressiva-institucional table.data-table td.bonificacao-competencia-cell {
@@ -731,15 +718,15 @@ body.radar-expressiva-institucional table.data-table td.bonificacao-competencia-
 }
 
 body.radar-expressiva-institucional .bonificacao-competencia-cell > div > span:first-child {
-    color: #655a71 !important;
+    color: var(--text-muted) !important;
     font-size: 0.77rem !important;
     font-weight: 600 !important;
 }
 
 body.radar-expressiva-institucional .dashboard-status-badge {
     border: 1px solid rgba(103, 89, 119, 0.10);
-    background: #f1eef4;
-    color: #62576e;
+    background: var(--surface-muted);
+    color: var(--text-muted);
 }
 
 body.radar-expressiva-institucional table.data-table .btn {
@@ -747,8 +734,8 @@ body.radar-expressiva-institucional table.data-table .btn {
     padding: 7px 11px;
     border: 1px solid rgba(109, 40, 217, 0.17);
     border-radius: 9px;
-    background: #f2ebfb;
-    color: #511b8d;
+    background: var(--surface-muted);
+    color: var(--primary);
     font-family: "Plus Jakarta Sans", sans-serif;
     font-size: 0.77rem;
     font-weight: 750;
@@ -756,7 +743,7 @@ body.radar-expressiva-institucional table.data-table .btn {
 }
 
 body.radar-expressiva-institucional table.data-table .btn:hover {
-    border-color: #6d28d9;
+    border-color: var(--primary);
     background: #6d28d9;
     color: #fff;
     box-shadow: 0 8px 18px rgba(76, 29, 149, 0.18);
@@ -766,18 +753,18 @@ body.radar-expressiva-institucional .radar-action-panel {
     position: sticky;
     top: 92px;
     border-top: 4px solid #4c1d95;
-    background: linear-gradient(165deg, #fefcff 0%, #f7f1fb 100%);
+    background: var(--surface-raised);
 }
 
 body.radar-expressiva-institucional .radar-action-panel > .panel-header {
     display: block;
     padding: 23px 22px 18px;
     border-bottom: 1px solid rgba(88, 52, 127, 0.14);
-    background: linear-gradient(165deg, rgba(255, 255, 255, 0.72), rgba(244, 236, 250, 0.68));
+    background: var(--surface-raised);
 }
 
 body.radar-expressiva-institucional .radar-action-panel .panel-header h2 {
-    color: #261830;
+    color: var(--text-main);
     font-size: 1.28rem;
     font-weight: 680;
     letter-spacing: -0.015em;
@@ -786,7 +773,7 @@ body.radar-expressiva-institucional .radar-action-panel .panel-header h2 {
 
 body.radar-expressiva-institucional .radar-action-panel .panel-header p {
     margin-top: 7px;
-    color: #65596f;
+    color: var(--text-muted);
     font-size: 0.84rem;
     line-height: 1.5;
 }
@@ -794,8 +781,8 @@ body.radar-expressiva-institucional .radar-action-panel .panel-header p {
 body.radar-expressiva-institucional .radar-action-panel .panel-header .badge {
     margin-top: 12px;
     border: 1px solid rgba(37, 99, 235, 0.12);
-    background: #edf4ff;
-    color: #2054b3;
+    background: var(--surface-muted);
+    color: var(--info);
     font-size: 0.73rem;
     font-weight: 750;
 }
@@ -812,19 +799,19 @@ body.radar-expressiva-institucional .cycle-b-action-empty {
     border: 1px solid rgba(109, 40, 217, 0.13);
     border-left: 4px solid #8b5cf6;
     border-radius: 13px;
-    background: linear-gradient(145deg, #faf7ff, #f1e9fb);
+    background: var(--surface-raised);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 body.radar-expressiva-institucional .cycle-b-action-empty strong {
-    color: #2d1f38;
+    color: var(--text-main);
     font-size: 0.94rem;
     font-weight: 750;
     line-height: 1.4;
 }
 
 body.radar-expressiva-institucional .cycle-b-action-empty span {
-    color: #62566c;
+    color: var(--text-muted);
     font-size: 0.83rem;
     line-height: 1.52;
 }
@@ -837,14 +824,14 @@ body.radar-expressiva-institucional .cycle-b-action-summary {
 }
 
 body.radar-expressiva-institucional .cycle-b-action-summary strong {
-    color: #2b1e36;
+    color: var(--text-main);
     font-size: 0.94rem;
     font-weight: 760;
     line-height: 1.42;
 }
 
 body.radar-expressiva-institucional .cycle-b-action-summary span {
-    color: #65596f;
+    color: var(--text-muted);
     font-size: 0.82rem;
     line-height: 1.5;
 }
@@ -872,7 +859,7 @@ body.radar-expressiva-institucional .cycle-b-action-view-all:hover {
 body.radar-expressiva-institucional .cycle-b-action-item {
     border: 1px solid rgba(88, 52, 127, 0.14);
     border-radius: 13px;
-    background: rgba(255, 255, 255, 0.82);
+    background: var(--surface-raised);
     box-shadow: 0 5px 14px rgba(53, 32, 80, 0.035);
 }
 
@@ -882,7 +869,7 @@ body.radar-expressiva-institucional .cycle-b-action-content h3 {
 
 body.radar-expressiva-institucional .cycle-b-action-content p,
 body.radar-expressiva-institucional .cycle-b-action-content small {
-    color: #65596f;
+    color: var(--text-muted);
     font-size: 0.81rem;
     line-height: 1.46;
 }
@@ -941,12 +928,12 @@ body.radar-expressiva-institucional .cycle-b-action-content small {
     }
 
     body.radar-expressiva-institucional .cycle-b-dashboard-stats {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     body.radar-expressiva-institucional .cycle-b-dashboard-card {
-        min-height: 174px;
-        gap: 0;
+        min-height: 112px;
+        gap: 4px;
     }
 
     body.radar-expressiva-institucional .cycle-b-overlap-note {

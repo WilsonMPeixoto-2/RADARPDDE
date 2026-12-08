@@ -7,12 +7,16 @@
     /* ==========================================
        TEMA CLARO (PADRÃO) - Lilás Profissional
        ========================================== */
-    --bg-page: #f8f7fc;
+    --bg-page: #f5f4f8;
     --bg-sidebar: #ffffff;
-    --bg-card: rgba(255, 255, 255, 0.8);
-    --bg-card-hover: rgba(247, 245, 253, 0.95);
-    --bg-input: #f1ecf9;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f0edf6;
+    --bg-input: #faf9fc;
     
+    --on-primary: #ffffff;
+    --control-border: #8b8099;
+    --on-danger: #ffffff;
+    --danger-action: #b42318;
     --primary: #7c3aed;
     --primary-hover: #6d28d9;
     --primary-dark: #4c1d95;
@@ -22,13 +26,13 @@
     --accent-plum-light: #6d28d9;
     --accent-lavender: #a78bfa;
     
-    --text-main: #201a30;
-    --text-muted: #6b607e;
+    --text-main: #241f30;
+    --text-muted: #62596f;
     --text-dark: #120e22;
     
-    --border-color: rgba(124, 58, 237, 0.1);
+    --border-color: #ded8e7;
     --border-hover: rgba(124, 58, 237, 0.25);
-    --border-focus: rgba(124, 58, 237, 0.5);
+    --border-focus: #6d28d9;
     
     /* Cores de Status */
     --success: #047857;
@@ -48,6 +52,12 @@
     --bg-gradient: radial-gradient(circle at 10% 20%, rgba(124, 58, 237, 0.04) 0%, transparent 40%),
                    radial-gradient(circle at 90% 80%, rgba(167, 139, 250, 0.03) 0%, transparent 45%);
 
+    /* Function-based pairs, perceptually derived in the browser. */
+    --surface-muted: color-mix(in oklch, var(--bg-sidebar) 96%, var(--primary));
+    --surface-selected: color-mix(in oklch, var(--bg-card) 89%, var(--primary));
+    --surface-raised: var(--bg-card);
+    --focus-color: var(--border-focus);
+
     /* Tipografia e Efeitos */
     --font-heading: 'Outfit', 'Segoe UI', Arial, sans-serif;
     --font-body: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
@@ -62,14 +72,18 @@ body.dark-theme {
     /* ==========================================
        TEMA ESCURO (OPCIONAL) - Lilás Profissional
        ========================================== */
-    --bg-page: #0a0712;
-    --bg-sidebar: #100c1e;
-    --bg-card: rgba(22, 17, 38, 0.7);
-    --bg-card-hover: rgba(33, 26, 56, 0.85);
-    --bg-input: #151026;
+    --bg-page: #18161d;
+    --bg-sidebar: #201d26;
+    --bg-card: #24212c;
+    --bg-card-hover: #302a3b;
+    --bg-input: #201c28;
     
-    --primary: #9d7dfc;
-    --primary-hover: #b49dfd;
+    --on-primary: #251438;
+    --control-border: #82748f;
+    --on-danger: #35171a;
+    --danger-action: #ffaaa5;
+    --primary: #bea5ff;
+    --primary-hover: #d0bcff;
     --primary-dark: #6d3ef7;
     --primary-glow: rgba(157, 125, 252, 0.25);
     
@@ -77,31 +91,36 @@ body.dark-theme {
     --accent-plum-light: #7c3aed;
     --accent-lavender: #d8b4fe;
     
-    --text-main: #f5f3f7;
-    --text-muted: #9f9aa8;
+    --text-main: #f0edf5;
+    --text-muted: #b9b1c6;
     --text-dark: #120e22;
     
-    --border-color: rgba(157, 125, 252, 0.15);
+    --border-color: #494153;
     --border-hover: rgba(157, 125, 252, 0.35);
-    --border-focus: rgba(157, 125, 252, 0.6);
+    --border-focus: #c9b4ff;
     
     /* Cores de Status */
-    --success: #10b981;
+    --success: #8cdaba;
     --success-bg: rgba(16, 185, 129, 0.15);
-    --warning: #f59e0b;
+    --warning: #f7ce86;
     --warning-bg: rgba(245, 158, 11, 0.15);
-    --danger: #f87171;
+    --danger: #ffaaa5;
     --danger-bg: rgba(248, 113, 113, 0.15);
-    --info: #60a5fa;
+    --info: #a2c7ff;
     --info-bg: rgba(96, 165, 250, 0.15);
 
     /* Elementos Específicos */
     --table-header-bg: rgba(28, 22, 43, 0.4);
     --sidebar-active-bg: linear-gradient(90deg, rgba(74, 33, 125, 0.4) 0%, rgba(157, 125, 252, 0.1) 100%);
     --toggle-na-bg: rgba(255, 255, 255, 0.1);
-    --bg-header: rgba(16, 12, 30, 0.85);
+    --bg-header: #201d26;
     --bg-gradient: radial-gradient(circle at 10% 20%, rgba(74, 33, 125, 0.15) 0%, transparent 40%),
                    radial-gradient(circle at 90% 80%, rgba(109, 62, 247, 0.12) 0%, transparent 45%);
+
+    --surface-muted: color-mix(in oklch, var(--bg-sidebar) 96%, var(--primary));
+    --surface-selected: color-mix(in oklch, var(--bg-card) 89%, var(--primary));
+    --surface-raised: var(--bg-card);
+    --focus-color: var(--border-focus);
 
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
     --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.32);
