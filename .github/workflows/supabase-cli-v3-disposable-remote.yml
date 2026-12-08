@@ -123,8 +123,9 @@ jobs:
           const assert = require('node:assert').strict;
           const fs = require('node:fs');
           const result = JSON.parse(fs.readFileSync('artifacts/cli3-remote/integrity-metadata.json', 'utf8'));
-          assert.equal(result.rows.length, 1);
-          const metadata = result.rows[0].integrity_metadata;
+          assert.ok(Array.isArray(result), 'O CLI deve retornar um array de linhas.');
+          assert.equal(result.length, 1);
+          const metadata = result[0].integrity_metadata;
           assert.equal(metadata.transaction_read_only, 'on');
           const expected = fs.readdirSync('supabase/migrations').filter(name => name.endsWith('.sql')).sort().map(name => name.split('_')[0]);
           assert.deepEqual(metadata.migrations.map(item => item.version), expected);

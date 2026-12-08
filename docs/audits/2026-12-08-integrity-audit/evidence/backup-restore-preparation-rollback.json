@@ -1,0 +1,12 @@
+{
+  "observedAt": "2026-12-08T04:17:24.449605+00:00",
+  "scope": "disposable target only",
+  "productionAccessed": false,
+  "preparationSha256": "4b34eb20228a55b4fec9c8cd79eba38c075c9ca1776a58d776d8661871a7b922",
+  "failureInjectedAfterPreparationAndHistoryDrop": true,
+  "exitCode": 1,
+  "schemaPrivilegesUnchanged": true,
+  "defaultPrivilegesUnchanged": true,
+  "historyIdentityAndContentUnchanged": true,
+  "transactionRolledBack": true
+}

@@ -199,9 +199,10 @@ ambiente descartável e os componentes reais: login na aba A, restauração na B
 respostas reais de autorização pausadas, logout pelo botão da aba A, descarte das
 respostas antigas na B e novo login pelo formulário. A pausa ocorre na rede e não
 fabrica autorização, contexto de aplicação ou resposta de banco. A execução
-Chromium/Supabase dessa jornada permanece pendente do CI; sintaxe e lint passaram
-sem erros. O warning de skip do ambiente local é preexistente e não equivale a
-teste executado.
+Chromium/Supabase dessa jornada estava pendente no corte local desta subfrente;
+sintaxe e lint passaram sem erros. O warning de skip do ambiente local é
+preexistente e não equivale a teste executado. A execução real posterior está
+identificada abaixo pelo SHA e job de CI.
 
 ## Limites e verificação integrada ainda necessária
 
@@ -235,8 +236,51 @@ referência integral para a comparação aritmética. Esses números descrevem
 cobertura e não representam novos alertas de corrupção ou valores financeiros
 iguais a zero. Não houve preenchimento artificial de metadados.
 
-Este checkpoint comprova os defeitos e as correções locais do monitor e da sessão. Exige
-revisão, execução CI do candidato, jornada Chromium/Supabase/Auth e consultas autenticadas de
-leitura depois da publicação. Originais das migrations, backup institucional,
+### Complemento posterior: Auth real na CI e consequência da integração Supabase
+
+No HEAD `e4b292d7`, árvore `a20074b7`, o job
+[`147198778744`](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673617/job/147198778744)
+aprovou 19 jornadas com Supabase/Auth reais descartáveis, incluindo logout
+durante a autorização em trânsito, descarte da sessão antiga e novo login pelo
+gate; também passaram as cinco jornadas de login tardio e histórico protegido.
+O [recibo da CI](evidence/pr597-ci-e4b292d7.json) conserva a separação entre esses
+resultados e os jobs institucionais ignorados. O conjunto do PR não foi
+homologado nesse corte porque os gates da CLI e da restauração falharam.
+
+A reconciliação pode destravar etapas posteriores da integração Supabase da
+`main`. A [documentação oficial](https://supabase.com/docs/guides/deployment/branching/github-integration#edge-functions)
+informa que a publicação compara o checksum do bundle e `verify_jwt` com a
+função hospedada, não apenas os arquivos modificados pelo PR. Portanto, a
+ausência de diff em `supabase/functions` neste PR não garante ausência de deploy.
+
+A [comparação integral das fontes](evidence/edge-premerge-source-compatibility.json)
+confirmou `team-account-management` hospedada como versão 415, `ACTIVE`, com
+`verify_jwt=true`. Os dois módulos compartilhados são idênticos à main; o único
+delta de `index.ts` é o pin do SDK **2.119.0 → 2.120.0**, já versionado na
+manutenção anterior. Não foi introduzida outra mudança nessa função pela missão.
+
+O código com 2.120.0 executou o gate real descartável nos jobs `147198778744`
+e `147198778810`: autorização, rejeição de SME, validação de entrada,
+criação/desativação de perfil Inventário, conversão para Controlador reutilizando
+o Auth, vínculos, histórico de perfis e login posterior. Nenhum desses cadastros sintéticos
+foi executado em Production. O preflight de CORS hospedado precisa de conferência
+posterior porque o OPTIONS local é atendido pelo gateway Kong.
+
+Os três arquivos da versão 415 correspondem exatamente ao commit
+`9223f3ede2f97e7f41c8ce120087229aaf5b0c46`, que permite recuperar suas fontes.
+A API forneceu o hash do bundle hospedado, sem fornecer o artefato Brotli;
+uma recompilação futura não tem identidade binária comprovada por esta leitura.
+Não houve alteração manual de função, JWT, secrets, configurações ou permissões.
+A publicação eventual deve ser confirmada diretamente após o merge, incluindo
+versão, fonte, `verify_jwt`, estado e preflight. A cópia da função SQL fiscal
+não é salvaguarda da Edge Function nem backup dos dados de Auth.
+O [recibo de segurança da integração](evidence/integration-publication-safety.json)
+reúne as configurações examinadas, fontes, limites do canal CLI/MCP e condições
+de verificação antes e depois do merge. O estado do toggle de produção não foi
+exposto pelas ferramentas; nenhum toggle ou configuração foi modificado.
+
+Este checkpoint comprova os defeitos e as correções locais do monitor e da sessão,
+além das jornadas reais da árvore identificada. Permanecem os gates da nova
+árvore e as consultas autenticadas de leitura depois da publicação. Originais das migrations, backup institucional,
 catálogo real, documentos fiscais e regularização das ocorrências pertencem às
 demais subfrentes da mesma missão e não são resolvidos por estes testes.

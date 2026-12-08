@@ -116,4 +116,60 @@ test('ensaio de escrita e restauração recusa destinos fora de loopback', async
   ]) {
     assert.throws(() => assertDisposableDatabaseUrl(url), /somente PostgreSQL descartável/);
   }
+  for (const query of [
+    'host=remote.test',
+    'hostaddr=192.0.2.1',
+    'port=5432',
+    'dbname=other',
+    'service=external',
+    'servicefile=/tmp/other'
+  ]) {
+    assert.throws(
+      () => assertDisposableDatabaseUrl(`postgresql://postgres@127.0.0.1:54322/postgres?${query}`),
+      /sobrescrever o destino/
+    );
+  }
+});
+
+test('destino de restauração exige pilha dedicada e distinta mesmo com aliases de loopback', async () => {
+  const { assertDisposableRestoreTarget } = await modulePromise;
+  const source = 'postgresql://postgres@127.0.0.1:54322/postgres';
+  const target = 'postgresql://postgres@127.0.0.1:55322/postgres';
+  assert.doesNotThrow(() => assertDisposableRestoreTarget(source, target));
+  assert.throws(() => assertDisposableRestoreTarget(source, source), /segunda pilha/);
+  assert.throws(
+    () => assertDisposableRestoreTarget('postgresql://other@localhost:55322/postgres', target),
+    /mesmo banco/
+  );
+  assert.throws(
+    () =>
+      assertDisposableRestoreTarget(source, 'postgresql://postgres@127.0.0.1:55322/institutional'),
+    /segunda pilha/
+  );
+  assert.throws(
+    () => assertDisposableRestoreTarget(source, `${target}?port=54322`),
+    /sobrescrever o destino/
+  );
+});
+
+test('diagnóstico identifica concessão extra sem publicar valores ou corpos SQL', async () => {
+  const { schemaCatalogDifferences } = await modulePromise;
+  const source = catalog();
+  const target = structuredClone(source);
+  target.relations[0].privileges.push({ grantee: 'anon', privilege: 'SELECT' });
+  target.functions.push({
+    schema_name: 'radar_private',
+    name: 'synthetic_function',
+    identity_arguments: '',
+    definition_md5: 'a'.repeat(32),
+    unexpected_sql_body: 'SENTINEL_DO_NOT_EXPORT_SQL_BODY'
+  });
+  const delta = schemaCatalogDifferences(source, target);
+  assert.deepEqual(delta.counts, { relations: 1, functions: 1 });
+  assert.equal(delta.changes.length, 2);
+  assert.deepEqual(delta.changes[0].fields, ['privileges']);
+  assert.equal(delta.changes[0].change, 'changed');
+  assert.equal(delta.changes[1].change, 'unexpected');
+  assert.equal(JSON.stringify(delta).includes('SENTINEL_DO_NOT_EXPORT_SQL_BODY'), false);
+  assert.deepEqual(schemaCatalogDifferences(source, source), { counts: {}, changes: [] });
 });

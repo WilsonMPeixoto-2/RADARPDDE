@@ -162,6 +162,30 @@ Opções:
 
 ## 10. Backup/restauração descartáveis
 
+Antes de restaurar o schema na segunda pilha recém-criada, o runner aplica
+`supabase/verification/prepare-disposable-restore.sql` na mesma transação da
+restauração. Ele remove os grants iniciais dos três papéis de API no schema
+`public` e os defaults de tabelas, funções e sequências para `anon` e
+`authenticated`. O dump restaura em seguida os privilégios legítimos da origem.
+Isso impede que permissões previamente revogadas na origem reapareçam por
+herança dos defaults do destino, conforme a
+[orientação oficial sobre migração de privilégios](https://supabase.com/docs/reference/cli/supabase-config#supabase-db-dump).
+
+Essa preparação pertence exclusivamente ao destino novo descartável, protegido
+pelo opt-in, pela porta dedicada `55322` e pela identificação distinta da origem.
+Parâmetros libpq que alterem o endpoint da URL são recusados. Antes de qualquer
+`DROP` ou `REVOKE`, o guard SQL exige ausência de schema privado RADAR e de
+objetos públicos de aplicação. Preparação, remoção do histórico inicial e
+restauração ficam na mesma transação. Não é uma migration nem autoriza alterar
+grants do banco institucional. A comparação integral de schema permanece
+estrita. Em caso de divergência, `evidence.json` identifica objetos, campos e
+hashes diferentes, sem corpos SQL ou dados de registros.
+
+O fingerprint permanente verifica ACL efetiva de schemas, relações e funções;
+não inclui `pg_default_acl`. A prova focal da correção conferiu também os
+defaults antes/depois e preservou grants positivos deliberados da origem. Esse
+resultado específico não amplia implicitamente a cobertura permanente.
+
 ```text
 .github/workflows/backup-restore-disposable.yml
 scripts/verify-supabase-backup-restore.mjs

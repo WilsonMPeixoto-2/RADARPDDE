@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "classification": "Read-only publication-safety review; no deployment, DDL, config change, credential access or institutional export performed",
+  "observed_at_utc": "2026-12-08T04:18:40Z",
+  "repository": "WilsonMPeixoto-2/RADARPDDE",
+  "project_ref": "scnryinorqeucbfkioxo",
+  "reviewed_git": {
+    "main_sha": "5340cc061165e4726ddaa982c920b1173e6949dc",
+    "main_protected_flag": false,
+    "local_candidate_sha": "879d3d8721a34517749fbaba0d862e62bb3487b1",
+    "ci_pr597_head": "e4b292d74f4571ae171dec1629cc339407ca13ae",
+    "ci_pr597_merge_sha": "988ee402659763ed1c672bbe053e588cc59b516b",
+    "ci_pr597_tree": "a20074b71370070ccace8ca62727635e6e6138e7",
+    "evidence_scope": "Results belong to the identified commits; final replacement candidate must pass its own applicable gates."
+  },
+  "native_main_integration": {
+    "branch_observation": [
+      {
+        "id": "6ca10766-6b40-4d81-b0e3-d7ad66ce534d",
+        "project_ref": "scnryinorqeucbfkioxo",
+        "parent_project_ref": "scnryinorqeucbfkioxo",
+        "git_branch": "main",
+        "is_default": true,
+        "status": "MIGRATIONS_FAILED",
+        "persistent": false
+      }
+    ],
+    "main_check": {
+      "id": 147158748596,
+      "name": "Supabase Preview",
+      "head_sha": "5340cc061165e4726ddaa982c920b1173e6949dc",
+      "conclusion": "failure",
+      "summary": "```\nRemote migration versions not found in local migrations directory.\n```",
+      "details_url": "https://supabase.com/dashboard/project/scnryinorqeucbfkioxo"
+    },
+    "confirmed": "Supabase native integration is associated with institutional main and has reached migration reconciliation on main.",
+    "not_exposed": "The current Deploy to production toggle and complete branch deployment step logs were not exposed by the available tools. No dashboard/CUA access was used.",
+    "documented_behavior": "With Deploy to production enabled, a push or merge into the configured production branch applies pending migration files, deploys declared Edge Functions and Storage buckets. GitHub production deployments are available on every plan; preview branching is independent.",
+    "pipeline_dependency": "A failed migrate step skips dependent seed/deploy steps. Reconciliation of all historical versions can therefore unblock a previously deferred Edge deployment.",
+    "edge_change_detection": "Every declared function is bundled, Brotli-compressed using stable settings and compared by SHA-256 plus verify_jwt with the function actually deployed. An unchanged PR diff alone does not prevent a deferred deployment.",
+    "merge_interpretation": "Treat main merge as a potential production deployment boundary. PR597 contains historical files already applied and should have zero pending database migrations after exact reconciliation, but may publish the previously versioned Edge SDK update. The separate fiscal candidate additionally introduces one new fiscal function migration."
+  },
+  "repository_config": {
+    "path": "supabase/config.toml",
+    "identical_between_reviewed_main_and_candidate": true,
+    "alternative_config_jsonc_tracked": false,
+    "remotes_declared": false,
+    "vault_entries_declared": false,
+    "edge_runtime_secrets_declared": false,
+    "storage_enabled": false,
+    "storage_buckets_declared": false,
+    "functions": [
+      {
+        "slug": "team-account-management",
+        "verify_jwt": true
+      }
+    ],
+    "db_seed": {
+      "enabled": true,
+      "sql_paths": [
+        "./seed.sql"
+      ],
+      "scope": "Local/disposable configuration. Official native production integration ignores seed, API and Auth settings by default. No production remote override is declared."
+    },
+    "credentials_or_secret_values_read": false,
+    "no_configuration_mutation": true
+  },
+  "edge_before_merge": {
+    "source": "Supabase MCP list_edge_functions and get_edge_function, independent direct read",
+    "id": "954eb169-c131-4770-9b7f-b8bfdb3e365a",
+    "slug": "team-account-management",
+    "status": "ACTIVE",
+    "version": 415,
+    "verify_jwt": true,
+    "import_map": false,
+    "ezbr_sha256": "ecb03e8c40d67467d42fc6357cae75110a9984797f73be34d5bfbdd3cd79e954",
+    "updated_at_utc": "2026-11-27T12:14:31.897Z",
+    "source_comparison_file": "edge-premerge-source-compatibility.json",
+    "source_comparison": "All three returned files were compared in full. Both _shared files match main, candidate and PR597 exactly. The index differs only at the pinned SDK import: hosted 2.119.0 versus versioned 2.120.0.",
+    "source_hashes": {
+      "functions/team-account-management/index.ts": "96034b0aed01b31764d93a84ce728c3778395a97b679c17461bb676a1256b92e",
+      "functions/_shared/team-account-domain.mjs": "8319f6847f68343d6b72e48c01e7d4952d205d3e61a509fe1afb75f83f03ebac",
+      "functions/_shared/cors-policy.mjs": "e12ae732f4be60529b855c300e1a72ba362cbacbba3e8b5595a647c1160462d5"
+    },
+    "inferred_next_effect": "If native deployment proceeds, the different pinned SDK is expected to produce a different bundle and publish this already-versioned update. Actual deployment must be read back, not inferred from merge or green CI."
+  },
+  "edge_recovery": {
+    "exact_source_commit": "9223f3ede2f97e7f41c8ce120087229aaf5b0c46",
+    "all_three_source_files_equal_to_v415": true,
+    "jwt_setting_to_preserve": true,
+    "exact_compressed_binary_retrieved": false,
+    "binary_checksum_available": true,
+    "local_rebundle_or_remote_rollback_tested": false,
+    "existing_mechanisms": [
+      "CLI 3.5 nominal functions deploy for team-account-management only",
+      "Supabase MCP deploy_edge_function using the preserved three source files and verify_jwt=true"
+    ],
+    "recovery_scope": "A new deployment can restore the exact prior source and JWT policy. No promise that a rebuilt artifact has the identical v415 binary checksum; only the original compressed bundle checksum was obtained, not its bytes.",
+    "constraints": [
+      "No --prune, --no-verify-jwt, secret changes, grants changes, migrations or generic disposable post-apply workflow",
+      "Re-read current deployed source/version before compensation and test the source in isolated environment",
+      "A code rollback does not undo Auth or database operations performed while newer code was active",
+      "Any following native main deployment may reapply main's newer source unless the regression is reconciled in the approved source history"
+    ],
+    "institutional_data_backup": false
+  },
+  "edge_ci_evidence": [
+    {
+      "run_id": 47983673617,
+      "job_id": 147198778744,
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673617/job/147198778744",
+      "head_sha": "e4b292d74f4571ae171dec1629cc339407ca13ae",
+      "step": "Validar identidades e Edge Function",
+      "command": "npm run check:team-account-function",
+      "result": "completed successfully in job log",
+      "success_timestamp_utc": "2026-12-08T04:06:32.7994083Z"
+    },
+    {
+      "run_id": 47983673645,
+      "job_id": 147198778810,
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673645/job/147198778810",
+      "head_sha": "e4b292d74f4571ae171dec1629cc339407ca13ae",
+      "step": "Validar autorização da Edge Function de Gestão de Equipe",
+      "command": "npm run check:team-account-function",
+      "result": "completed successfully in job log",
+      "success_timestamp_utc": "2026-12-08T04:07:34.2427907Z"
+    }
+  ],
+  "edge_ci_coverage": {
+    "script": "scripts/check-team-account-function.mjs",
+    "checked": [
+      "Local real Auth sign-in and HTTP invocation",
+      "Assistant reaches protected validation; SME role rejected",
+      "Synthetic inventory membership creation and deactivation",
+      "Existing Auth account reused when converted to controller without invitation",
+      "Source controller creation, portfolio transfer and deactivation",
+      "Persisted synthetic profile state, inactive inventory profile history and school controller reassignment",
+      "Login after conversion resolves controller role"
+    ],
+    "local_only_writes": true,
+    "limitations": [
+      "Local Kong answers OPTIONS; production fail-closed origin policy is not proved by local preflight",
+      "These steps do not prove a deployed new production version",
+      "Current full PR gates include separate failures under correction; a successful Edge step does not approve the full candidate"
+    ]
+  },
+  "version_preserving_fiscal_route": {
+    "migration": "20261208030446_permanent_invoice_rpc_link_integrity.sql",
+    "sha256": "6611a554a39c230fbf2e6e69b8bf27f9e0bd38980617fc8a6c6cf9dd29dbfd83",
+    "canonical_runbooks": [
+      "docs/runbooks/SUPABASE_MIGRATION_AND_ROLLBACK.md",
+      "docs/runbooks/SUPABASE_CONNECTION.md"
+    ],
+    "primary_existing_route": "Canonical CLI 3.5 db push --remote with the exact versioned file. Its real disposable proof preserved timestamp 20261208030446 and all 72 previous entries.",
+    "safe_plan_constraints": [
+      "Explicit authorized project and approved SHA/hash",
+      "migration list + dry-run immediately before apply",
+      "Exactly one pending migration, no seeds/roles; use --skip-vault",
+      "No db reset, migration repair, historical renumbering or reapplication"
+    ],
+    "current_cli_impediment": "No authorized database credentials are available in this runtime; GitHub secret values are not readable and must not be extracted.",
+    "existing_native_alternative": "Native GitHub integration can apply the exact filename on main after gates, but is a deployment pipeline with the documented Edge consequences. Confirm its effective production configuration or obtain authoritative pipeline evidence before treating it as a narrow SQL-only channel.",
+    "excluded_routes": {
+      "apply_migration_mcp": "No explicit migration version parameter; cannot guarantee original timestamp. Do not apply with generated timestamp and repair history.",
+      "remote_post_apply_workflow": "Exclusively disposable; includes synthetic remote pgTAP and Edge deploy. Not a Production channel.",
+      "remote_validation_workflow": "Read-only/preflight, never applies.",
+      "cli_disposable_remote_workflow": "Loopback disposable proof, never Production.",
+      "dispatch": "No workflow_dispatch tool exposed in this runtime."
+    }
+  },
+  "fiscal_function_recovery": {
+    "source": "docs/audits/2026-12-08-integrity-audit/function-recovery/README.md and referenced proof receipts",
+    "target": "radar_private.save_invoice_with_effects_impl(jsonb,jsonb,jsonb,integer,integer,integer,jsonb)",
+    "exact_original_ddl_sha256": "6b4f69dc3774fa56a6b4c6a404e0150e49e40476998e20f6d47f8eaa40deb2f8",
+    "original_definition_md5": "501237c356338518652676642a1402f3",
+    "candidate_definition_md5": "38e175c0ddb411014ceee520c868bb74",
+    "actual_apply_scope": "One CREATE OR REPLACE FUNCTION in a transaction; no data backfill, grants, table/index changes or direct function invocation",
+    "local_proof": "CLI baseline of 72 migrations cloned: 31 tables and six nonempty synthetic memory fixtures; 65/65 pgTAP; legitimate later write; original DDL restored exactly with rows, catalog and properties preserved. Independent 30-table generic clone corroborates definition recovery and candidate reapplication neutrality.",
+    "event_trigger_evidence": "Integrator independently read six active managed triggers; only pgrst_ddl_watch is pertinent and only NOTIFYs schema reload. This reviewer did not perform that remote SQL inspection.",
+    "conclusion": "Proportional recoverability of this function definition is supported, subject to current hash/owner/ACL/config still matching. It does not cover the Edge pipeline nor institutional data recovery.",
+    "institutional_backup_availability": "Not certified",
+    "no_institutional_data_export": true
+  },
+  "pre_merge_and_post_merge_requirements": {
+    "before_merge72": [
+      "All applicable strict gates on final approved commit",
+      "Recognize deferred Edge publication in release scope; keep existing security/config intact",
+      "Exact historical 72 migrations and remote statements reconciled",
+      "Preserve prior Edge source references and current hosted metadata"
+    ],
+    "after_merge72": [
+      "Confirm actual main SHA and Supabase native check/step outcome",
+      "Re-read all 72 migration identities and statement fingerprints; no new fiscal version expected",
+      "Read Edge status,version,verify_jwt,source files and bundle hash; compare with merged source",
+      "Run existing production CORS preflight: allowed origin 200, denied origin 403 with no allow-origin",
+      "Review actual Edge/Auth operational error evidence proportionally; no synthetic account operations in Production",
+      "Verify production integrity and read-only authenticated paths under the mission's separate checks"
+    ],
+    "before_merge73": [
+      "Final fiscal SQL SHA-256 6611a554 plus its current candidate gates",
+      "Confirm exact original function hash/owner/ACL and scoped recovery evidence",
+      "Account for automatic production application at merge",
+      "Retain unresolved institutional data/backup limitations explicitly"
+    ],
+    "no_false_completion": [
+      "Skipped Preview or production jobs are not approval",
+      "No full institutional data backup is asserted",
+      "The two fiscal records are not regularized by deployment-route or source-recovery evidence"
+    ]
+  },
+  "sources": [
+    "https://supabase.com/docs/guides/deployment/branching/github-integration.md",
+    "https://supabase.com/blog/how-a-new-branch-gets-its-config-migrations-and-functions",
+    "https://supabase.com/docs/guides/deployment/branching",
+    "https://supabase.com/docs/guides/functions/deploy",
+    "https://api.github.com/repos/WilsonMPeixoto-2/RADARPDDE/commits/5340cc061165e4726ddaa982c920b1173e6949dc/check-runs?per_page=100",
+    "Supabase MCP list_branches/list_edge_functions/get_edge_function",
+    "Local Supabase CLI3.5.0 --help for db push, migration list and functions deploy",
+    "docs/audits/2026-12-08-integrity-audit/evidence/cli-73-version-proof-6611a554.json"
+  ]
+}

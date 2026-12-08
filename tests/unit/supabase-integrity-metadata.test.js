@@ -5,9 +5,57 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
+const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '../..');
 const workflow = fs.readFileSync(path.join(root, '.github/workflows/supabase-remote-validation.yml'), 'utf8');
+
+function executeCliMetadataProof(payload) {
+  const disposableWorkflow = fs.readFileSync(path.join(root, '.github/workflows/supabase-cli-v3-disposable-remote.yml'), 'utf8');
+  const block = disposableWorkflow.match(/node <<'NODE'\n([\s\S]*?)\n {10}NODE/)?.[1];
+  assert.ok(block, 'a prova CLI precisa executar o consumidor JSON real');
+  const fakeFs = {
+    readFileSync: () => JSON.stringify(payload),
+    readdirSync: () => fs.readdirSync(path.join(root, 'supabase/migrations'))
+  };
+  vm.runInNewContext(block.replace(/^ {10}/gm, ''), {
+    JSON,
+    require: name => {
+      if (name === 'node:assert') return require('node:assert');
+      if (name === 'node:fs') return fakeFs;
+      throw new Error(`Dependência inesperada no consumidor: ${name}`);
+    },
+    console: { log() {} }
+  }, { timeout: 1000 });
+}
+
+function cliMetadataRows() {
+  return [{ integrity_metadata: {
+    transaction_read_only: 'on',
+    migrations: fs.readdirSync(path.join(root, 'supabase/migrations')).filter(name => name.endsWith('.sql')).sort()
+      .map(name => ({ version: name.split('_')[0] })),
+    relations: [{ schema_name: 'radar_private' }]
+  } }];
+}
+
+test('prova CI consome o array de linhas retornado pelo Supabase CLI 3.5', () => {
+  assert.doesNotThrow(() => executeCliMetadataProof(cliMetadataRows()));
+});
+
+test('prova CI rejeita envelope errado, cardinalidade inválida e perda de garantias', () => {
+  const invalid = [{ rows: cliMetadataRows() }, [], [...cliMetadataRows(), ...cliMetadataRows()]];
+  for (const mutation of [
+    metadata => { metadata.transaction_read_only = 'off'; },
+    metadata => { metadata.migrations.pop(); },
+    metadata => { metadata.migrations[0].statements = ['synthetic SQL body']; },
+    metadata => { metadata.relations = []; }
+  ]) {
+    const rows = cliMetadataRows();
+    mutation(rows[0].integrity_metadata);
+    invalid.push(rows);
+  }
+  for (const payload of invalid) assert.throws(() => executeCliMetadataProof(payload));
+});
 
 function executeAuthorizationGuard(projectRef, metadataOnly) {
   const block = workflow.match(/- name: Validar autorização e segredos do ambiente[\s\S]*?run: \|\n([\s\S]*?)(?=\n      - name:)/)?.[1];

@@ -1,0 +1,23 @@
+{
+  "observedAt": "2026-12-08T04:16:47.954518+00:00",
+  "scope": "Independent native PostgreSQL17 disposable source and target; exact CLI3.5 schema dump; no institutional data",
+  "sourceUnchangedByRejectedPreparation": true,
+  "sourceHistoryRowPreserved": true,
+  "schemaRelationSequenceFunctionAndDefaultAclsEqual": true,
+  "strictSchemaFingerprintEqual": true,
+  "schemaFingerprint": "ca5a2038ab730964cf524dfe1d0e8c3761ff2acd2fefda84f2d06d784b5a4383",
+  "legitimatePositiveGrantsPreserved": {
+    "anon_table_select": true,
+    "service_table_access": true,
+    "anon_function_execute": true,
+    "authenticated_table_insert": true,
+    "authenticated_sequence_usage": true,
+    "authenticated_function_execute": true
+  },
+  "preparationSha256": "4b34eb20228a55b4fec9c8cd79eba38c075c9ca1776a58d776d8661871a7b922",
+  "productionAccessed": false,
+  "limitations": [
+    "Does not substitute full two-stack Supabase CI or prove an institutional backup.",
+    "This fixture specifically tests positive source grants and refuses occupied targets; it is not the full RADAR dataset."
+  ]
+}

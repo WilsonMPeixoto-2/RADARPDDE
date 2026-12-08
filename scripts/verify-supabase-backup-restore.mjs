@@ -13,6 +13,10 @@ const METADATA_SQL = readFileSync(
   path.join(ROOT, 'supabase/verification/remote-integrity-metadata.sql'),
   'utf8'
 );
+const RESTORE_PREPARATION_FILE = path.join(
+  ROOT,
+  'supabase/verification/prepare-disposable-restore.sql'
+);
 const OUTPUT_DIR = path.resolve(
   ROOT,
   process.env.RADAR_BACKUP_RESTORE_OUTPUT_DIR || 'artifacts/backup-restore'
@@ -125,7 +129,7 @@ async function fileEvidence(filePath) {
   };
 }
 
-export function fingerprintCatalog(metadata) {
+function selectSchemaCatalog(metadata) {
   const catalog = {};
   for (const key of [
     'schemas',
@@ -140,16 +144,58 @@ export function fingerprintCatalog(metadata) {
     if (!Array.isArray(metadata?.[key])) throw new Error(`Catálogo de schema incompleto: ${key}.`);
     catalog[key] = metadata[key];
   }
-  return sha256(JSON.stringify(catalog));
+  return catalog;
 }
 
-export function schemaFingerprint(dbUrl, query = psqlQuery) {
+export function fingerprintCatalog(metadata) {
+  return sha256(JSON.stringify(selectSchemaCatalog(metadata)));
+}
+
+function readSchemaCatalog(dbUrl, query = psqlQuery) {
   const sql = `BEGIN TRANSACTION READ ONLY;
 SET LOCAL statement_timeout = '30s';
 SET LOCAL lock_timeout = '3s';
 ${METADATA_SQL}
 COMMIT;`;
-  return fingerprintCatalog(JSON.parse(query(dbUrl, sql)));
+  return selectSchemaCatalog(JSON.parse(query(dbUrl, sql)));
+}
+
+export function schemaFingerprint(dbUrl, query = psqlQuery) {
+  return fingerprintCatalog(readSchemaCatalog(dbUrl, query));
+}
+
+export function schemaCatalogDifferences(source, target) {
+  const first = selectSchemaCatalog(source);
+  const last = selectSchemaCatalog(target);
+  const counts = {};
+  const changes = [];
+  const identity = (row) =>
+    Object.fromEntries(
+      ['schema_name', 'relation_name', 'name', 'column_name', 'identity_arguments']
+        .filter((key) => Object.hasOwn(row, key))
+        .map((key) => [key, row[key]])
+    );
+  for (const category of Object.keys(first)) {
+    const before = new Map(first[category].map((row) => [JSON.stringify(identity(row)), row]));
+    const after = new Map(last[category].map((row) => [JSON.stringify(identity(row)), row]));
+    for (const key of new Set([...before.keys(), ...after.keys()])) {
+      const left = before.get(key);
+      const right = after.get(key);
+      if (JSON.stringify(left) === JSON.stringify(right)) continue;
+      counts[category] = (counts[category] || 0) + 1;
+      changes.push({
+        category,
+        object: JSON.parse(key),
+        change: !left ? 'unexpected' : !right ? 'missing' : 'changed',
+        fields: [...new Set([...Object.keys(left || {}), ...Object.keys(right || {})])]
+          .filter((field) => JSON.stringify(left?.[field]) !== JSON.stringify(right?.[field]))
+          .sort(),
+        sourceSha256: left ? sha256(JSON.stringify(left)) : null,
+        targetSha256: right ? sha256(JSON.stringify(right)) : null
+      });
+    }
+  }
+  return { counts, changes };
 }
 
 function deterministicTableEvidence(dbUrl, qualified, query = psqlQuery) {
@@ -206,6 +252,30 @@ export function assertDisposableDatabaseUrl(dbUrl) {
     !['127.0.0.1', 'localhost', '[::1]'].includes(parsed.hostname)
   ) {
     throw new Error('Backup de prova aceita somente PostgreSQL descartável em loopback.');
+  }
+  const endpointOverrides = new Set([
+    'host',
+    'hostaddr',
+    'port',
+    'dbname',
+    'service',
+    'servicefile'
+  ]);
+  if ([...parsed.searchParams.keys()].some((key) => endpointOverrides.has(key.toLowerCase()))) {
+    throw new Error('A URL descartável não pode sobrescrever o destino por parâmetros libpq.');
+  }
+}
+
+export function assertDisposableRestoreTarget(sourceDbUrl, targetDbUrl) {
+  assertDisposableDatabaseUrl(sourceDbUrl);
+  assertDisposableDatabaseUrl(targetDbUrl);
+  const source = new URL(sourceDbUrl);
+  const target = new URL(targetDbUrl);
+  if (target.port !== String(RESTORE_PORTS.db) || target.pathname !== '/postgres') {
+    throw new Error('Destino deve ser a segunda pilha descartável na porta 55322, banco postgres.');
+  }
+  if (source.port === target.port && source.pathname === target.pathname) {
+    throw new Error('Origem e destino da restauração não podem identificar o mesmo banco.');
   }
 }
 
@@ -385,24 +455,18 @@ async function dumpSource(sourceDbUrl) {
   return files;
 }
 
-function restoreBackup(targetDbUrl, files) {
-  psql(
-    targetDbUrl,
-    [
-      '--variable',
-      'ON_ERROR_STOP=1',
-      '--command',
-      'DROP SCHEMA IF EXISTS supabase_migrations CASCADE;'
-    ],
-    { label: 'Preparar histórico vazio no destino' }
-  );
-
+function restoreBackup(sourceDbUrl, targetDbUrl, files) {
+  assertDisposableRestoreTarget(sourceDbUrl, targetDbUrl);
   psql(
     targetDbUrl,
     [
       '--single-transaction',
       '--variable',
       'ON_ERROR_STOP=1',
+      '--file',
+      RESTORE_PREPARATION_FILE,
+      '--command',
+      'DROP SCHEMA IF EXISTS supabase_migrations CASCADE;',
       '--file',
       files.roles,
       '--file',
@@ -449,8 +513,9 @@ async function main() {
     assertDisposableDatabaseUrl(sourceDbUrl);
     const privateFixtureRunId = seedPrivateMemoryEvidence(sourceDbUrl);
     evidence.privateFixture = { runId: privateFixtureRunId, synthetic: true };
+    const sourceSchema = readSchemaCatalog(sourceDbUrl);
     const source = {
-      schemaFingerprint: schemaFingerprint(sourceDbUrl),
+      schemaFingerprint: fingerprintCatalog(sourceSchema),
       dataFingerprint: dataFingerprint(sourceDbUrl),
       authFingerprint: authFingerprint(sourceDbUrl),
       migrationFingerprint: migrationFingerprint(sourceDbUrl)
@@ -471,10 +536,15 @@ async function main() {
       targetStatus.DB_URL ||
       `postgresql://postgres:postgres@127.0.0.1:${RESTORE_PORTS.db}/postgres`;
     assertDisposableDatabaseUrl(targetDbUrl);
-    restoreBackup(targetDbUrl, files);
+    evidence.restorePreparation = {
+      ...(await fileEvidence(RESTORE_PREPARATION_FILE)),
+      scope: 'new-disposable-target-only'
+    };
+    restoreBackup(sourceDbUrl, targetDbUrl, files);
 
+    const targetSchema = readSchemaCatalog(targetDbUrl);
     const target = {
-      schemaFingerprint: schemaFingerprint(targetDbUrl),
+      schemaFingerprint: fingerprintCatalog(targetSchema),
       dataFingerprint: dataFingerprint(targetDbUrl),
       authFingerprint: authFingerprint(targetDbUrl),
       migrationFingerprint: migrationFingerprint(targetDbUrl)
@@ -482,6 +552,7 @@ async function main() {
 
     evidence.source = source;
     evidence.target = target;
+    evidence.schemaDifferences = schemaCatalogDifferences(sourceSchema, targetSchema);
     evidence.comparisons = {
       schema: source.schemaFingerprint === target.schemaFingerprint,
       data: source.dataFingerprint.sha256 === target.dataFingerprint.sha256,

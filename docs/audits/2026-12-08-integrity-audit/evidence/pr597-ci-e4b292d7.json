@@ -1,0 +1,679 @@
+{
+  "schema_version": 1,
+  "classification": "Interim observed CI receipt; not release approval",
+  "observed_at_utc": "2026-12-08 04:11:05 UTC",
+  "repository": "WilsonMPeixoto-2/RADARPDDE",
+  "pr": 597,
+  "head_sha": "e4b292d74f4571ae171dec1629cc339407ca13ae",
+  "head_tree": "a20074b71370070ccace8ca62727635e6e6138e7",
+  "matching_local_commit": "731236aa",
+  "synthetic_merge": {
+    "sha": "988ee402659763ed1c672bbe053e588cc59b516b",
+    "tree": "a20074b71370070ccace8ca62727635e6e6138e7",
+    "parents": [
+      "5340cc061165e4726ddaa982c920b1173e6949dc",
+      "e4b292d74f4571ae171dec1629cc339407ca13ae"
+    ],
+    "tree_equals_head": true,
+    "observed_checkout_job_id": 147198778543
+  },
+  "scope": {
+    "production_database_accessed": false,
+    "github_actions_read_only": true,
+    "workflows_dispatched_or_retried": false,
+    "repository_or_main_mutated": false,
+    "includes_current_pending_work": true
+  },
+  "workflow_counts": {
+    "in_progress": 4,
+    "success": 11,
+    "failure": 2
+  },
+  "check_counts": {
+    "skipped": 5,
+    "success": 23,
+    "in_progress": 5,
+    "failure": 3
+  },
+  "workflows": [
+    {
+      "run_id": 47983673725,
+      "name": "Testes E2E Playwright",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673725",
+      "jobs": [
+        {
+          "job_id": 147198778542,
+          "name": "Desktop homologado",
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673725/job/147198778542",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "run_id": 47983673602,
+      "name": "Integridade contínua dos dados de Production",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673602",
+      "jobs": [
+        {
+          "job_id": 147198778000,
+          "name": "Contratos locais da auditoria",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673602/job/147198778000",
+          "failed_steps": []
+        },
+        {
+          "job_id": 147198890803,
+          "name": "Auditar invariantes agregadas em Production",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673602/job/147198890803",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "run_id": 47983673676,
+      "name": "Ciclos funcionais reais com Supabase",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673676",
+      "jobs": [
+        {
+          "job_id": 147198778176,
+          "name": "Criar editar converter excluir avaliar e reanalisar",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673676/job/147198778176",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "run_id": 47983673617,
+      "name": "Homologação integral pré-production",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673617",
+      "jobs": [
+        {
+          "job_id": 147198778500,
+          "name": "Lighthouse CI desktop",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673617/job/147198778500",
+          "failed_steps": []
+        },
+        {
+          "job_id": 147198778676,
+          "name": "Backup e restauração descartáveis",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673617/job/147198778676",
+          "failed_steps": [
+            "Executar backup, restauração e comparação"
+          ]
+        },
+        {
+          "job_id": 147198778744,
+          "name": "Supabase local, Auth, RLS e pgTAP",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673617/job/147198778744",
+          "failed_steps": []
+        },
+        {
+          "job_id": 147198778751,
+          "name": "Migrations em PostgreSQL limpo",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673617/job/147198778751",
+          "failed_steps": []
+        },
+        {
+          "job_id": 147198778771,
+          "name": "Dependências e segurança",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673617/job/147198778771",
+          "failed_steps": []
+        },
+        {
+          "job_id": 147198778772,
+          "name": "Excel SME, OOXML e rota pública local",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673617/job/147198778772",
+          "failed_steps": []
+        },
+        {
+          "job_id": 147198778774,
+          "name": "Prontidão completa",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673617/job/147198778774",
+          "failed_steps": []
+        },
+        {
+          "job_id": 147198778776,
+          "name": "Playwright completo desktop",
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673617/job/147198778776",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "run_id": 47983673638,
+      "name": "Uso real operacional com volume semelhante a Production",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673638",
+      "jobs": [
+        {
+          "job_id": 147198778815,
+          "name": "Seis sessões reais (candidate)",
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673638/job/147198778815",
+          "failed_steps": []
+        },
+        {
+          "job_id": 147198779249,
+          "name": "Seis sessões reais (baseline)",
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673638/job/147198779249",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "run_id": 47983673645,
+      "name": "Supabase readiness",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673645",
+      "jobs": [
+        {
+          "job_id": 147198778390,
+          "name": "readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673645/job/147198778390",
+          "failed_steps": []
+        },
+        {
+          "job_id": 147198778810,
+          "name": "supabase-local",
+          "status": "in_progress",
+          "conclusion": null,
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673645/job/147198778810",
+          "failed_steps": []
+        },
+        {
+          "job_id": 147198778831,
+          "name": "migration-smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673645/job/147198778831",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "run_id": 47983673723,
+      "name": "CodeQL",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673723",
+      "jobs": [
+        {
+          "job_id": 147198777593,
+          "name": "CodeQL — javascript-typescript",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673723/job/147198777593",
+          "failed_steps": []
+        },
+        {
+          "job_id": 147198777947,
+          "name": "CodeQL — actions",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673723/job/147198777947",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "run_id": 47983673669,
+      "name": "Smoke autenticado real em Production",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673669",
+      "jobs": [
+        {
+          "job_id": 147198778912,
+          "name": "Contratos do smoke autenticado",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673669/job/147198778912",
+          "failed_steps": []
+        },
+        {
+          "job_id": 147199097255,
+          "name": "Credenciais de Production pendentes",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673669/job/147199097255",
+          "failed_steps": []
+        },
+        {
+          "job_id": 147199097606,
+          "name": "Contas reais x leitura autorizada",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673669/job/147199097606",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "run_id": 47983673728,
+      "name": "Saúde das dependências",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673728",
+      "jobs": [
+        {
+          "job_id": 147198778305,
+          "name": "Vulnerabilidades, integridade e inventário",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673728/job/147198778305",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "run_id": 47983673698,
+      "name": "Validar RADAR PDDE",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673698",
+      "jobs": [
+        {
+          "job_id": 147198778543,
+          "name": "Sintaxe, auditoria e testes de domínio",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673698/job/147198778543",
+          "failed_steps": []
+        },
+        {
+          "job_id": 147198781362,
+          "name": "Auth, perfis, RLS e persistência no Preview",
+          "status": "completed",
+          "conclusion": "skipped",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673698/job/147198781362",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "run_id": 47983673733,
+      "name": "Supabase CLI v3 — verificação remota descartável",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673733",
+      "jobs": [
+        {
+          "job_id": 147198778392,
+          "name": "remote-contract",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673733/job/147198778392",
+          "failed_steps": [
+            "Comprovar diagnóstico de metadados pelo CLI em leitura obrigatória"
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": 47983673727,
+      "name": "Compatibilidade controlada Ubuntu 24.04 x 26.04",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673727",
+      "jobs": [
+        {
+          "job_id": 147198778329,
+          "name": "Toolchain e Chromium (ubuntu-26.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673727/job/147198778329",
+          "failed_steps": []
+        },
+        {
+          "job_id": 147198778860,
+          "name": "Toolchain e Chromium (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673727/job/147198778860",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "run_id": 47983673621,
+      "name": "Lighthouse CI",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673621",
+      "jobs": [
+        {
+          "job_id": 147198777929,
+          "name": "Baseline desktop",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673621/job/147198777929",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "run_id": 47983673629,
+      "name": "Regressão visual desktop",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673629",
+      "jobs": [
+        {
+          "job_id": 147198778167,
+          "name": "Histórico, guia e fluxos essenciais",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673629/job/147198778167",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "run_id": 47983673718,
+      "name": "Backup e restauração descartáveis",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673718",
+      "jobs": [
+        {
+          "job_id": 147198779143,
+          "name": "Dump, restauração e equivalência",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673718/job/147198779143",
+          "failed_steps": [
+            "Comprovar backup e restauração na segunda pilha"
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": 47983673731,
+      "name": "Confiabilidade funcional com Supabase real",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673731",
+      "jobs": [
+        {
+          "job_id": 147198778873,
+          "name": "Salvar, recarregar e reler fluxos críticos",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673731/job/147198778873",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "run_id": 47983673707,
+      "name": "Gate remoto de perfis e viewports",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673707",
+      "jobs": [
+        {
+          "job_id": 147198777932,
+          "name": "Perfis × Desktop, Android e iPhone",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673707/job/147198777932",
+          "failed_steps": []
+        }
+      ]
+    }
+  ],
+  "external_checks": [
+    {
+      "id": 147199034160,
+      "name": "CodeQL",
+      "app": "github-advanced-security",
+      "status": "completed",
+      "conclusion": "success",
+      "summary": "[View all branch alerts](/WilsonMPeixoto-2/RADARPDDE/security/code-scanning?query=pr%3A597+tool%3ACodeQL+is%3Aopen).",
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/runs/147199034160"
+    },
+    {
+      "id": 147198798635,
+      "name": "Vercel Preview Comments",
+      "app": "vercel",
+      "status": "completed",
+      "conclusion": "success",
+      "summary": "💬 0 unresolved, 0 resolved.",
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/runs/147198798635"
+    },
+    {
+      "id": 147198753311,
+      "name": "Supabase Preview",
+      "app": "supabase",
+      "status": "completed",
+      "conclusion": "skipped",
+      "summary": "This git branch is not associated with any Supabase Branch. You can open a PR to create a new branch.",
+      "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/runs/147198753311"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "unit",
+      "run_id": 47983673698,
+      "job_id": 147198778543,
+      "artifact_id": 16133826195,
+      "artifact_name": "unit-tests-report",
+      "file": "unit-tests.xml",
+      "testcases": 1643,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "method": "Downloaded exact workflow artifact; parsed every JUnit testcase",
+      "local_source": "/tmp/pr597-unit-tests.xml"
+    },
+    {
+      "kind": "domain",
+      "run_id": 47983673698,
+      "job_id": 147198778543,
+      "tests": 149,
+      "passed": 149,
+      "failed": 0,
+      "skipped": 0,
+      "method": "Job log summary"
+    },
+    {
+      "kind": "integration",
+      "run_id": 47983673698,
+      "job_id": 147198778543,
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "method": "Job log summary"
+    },
+    {
+      "kind": "sql_pgtap",
+      "run_id": 47983673617,
+      "job_id": 147198778744,
+      "files": 49,
+      "assertions": 1097,
+      "result": "PASS",
+      "new_suites_explicitly_present": [
+        "pdde-financial-memory.test.sql",
+        "pdde-operational-evidence.test.sql"
+      ],
+      "log_timestamp_utc": "2026-12-08T04:06:23.6711577Z"
+    },
+    {
+      "kind": "frontend_auth_rls_performance",
+      "run_id": 47983673617,
+      "job_id": 147198778744,
+      "passed": 19,
+      "skipped": 0,
+      "failed": 0,
+      "new_case_explicitly_present": "logout em outra aba invalida autorização em trânsito e permite novo login pelo gate",
+      "new_case_log_timestamp_utc": "2026-12-08T04:07:02.6895490Z",
+      "result_log_timestamp_utc": "2026-12-08T04:07:40.2362756Z"
+    },
+    {
+      "kind": "late_login_protected_history",
+      "run_id": 47983673617,
+      "job_id": 147198778744,
+      "passed": 5,
+      "skipped": 0,
+      "failed": 0,
+      "result_log_timestamp_utc": "2026-12-08T04:08:35.3646905Z"
+    },
+    {
+      "kind": "functional_reliability_real_local_supabase",
+      "run_id": 47983673731,
+      "job_id": 147198778873,
+      "passed": 2,
+      "skipped": 0,
+      "failed": 0,
+      "result_log_timestamp_utc": "2026-12-08T04:06:59.3735333Z"
+    },
+    {
+      "kind": "integrity_monitor_sql_contract",
+      "run_id": 47983673645,
+      "job_id": 147198778831,
+      "cases": 16,
+      "passed": 16,
+      "production_accessed": false
+    },
+    {
+      "kind": "financial_memory_concurrency",
+      "run_id": 47983673645,
+      "job_id": 147198778810,
+      "step": "Provar revisões financeiras concorrentes e replay sem duplicação",
+      "step_conclusion": "success",
+      "whole_job_status": "still_in_progress_at_receipt"
+    }
+  ],
+  "failures": [
+    {
+      "classification": "CI parser contract",
+      "run_id": 47983673733,
+      "job_id": 147198778392,
+      "step": "Comprovar diagnóstico de metadados pelo CLI em leitura obrigatória",
+      "error": "TypeError: Cannot read properties of undefined (reading 'length') at result.rows.length",
+      "sql_query_succeeded": true,
+      "actual_output": "Array of one row: [{integrity_metadata:{...}}]",
+      "artifact_id": 16133467013,
+      "local_source": "/tmp/pr597-integrity-metadata.json",
+      "proposed_fix": "Require Array.isArray(result), require result.length === 1, read result[0].integrity_metadata; preserve all remaining checks",
+      "counterproof": {
+        "executed_on_exact_failed_run_artifact": true,
+        "passed": true,
+        "rows": 1,
+        "migrations": 72,
+        "transaction_read_only": "on",
+        "radar_private_relations": 8,
+        "original_statements_exposed": false
+      },
+      "subsequent_step_skipped": "Validar migrations e tipos com alvo remoto explicitamente local",
+      "external_followup": "Integrator reports local fix 1d45016a with regression tests; not part of this head or receipt"
+    },
+    {
+      "classification": "Unresolved catalog difference after disposable restore",
+      "run_id": 47983673617,
+      "job_id": 147198778676,
+      "error": "Restauração divergente: {\"schema\":false,\"data\":true,\"auth\":true,\"migrations\":true}",
+      "product_or_test_cause": "not established by this reviewer",
+      "independent_reproduction": {
+        "run_id": 47983673718,
+        "job_id": 147198779143,
+        "artifact_id": 16132479230,
+        "same_comparison_result": true
+      },
+      "local_sources": [
+        "/tmp/pr597-backup-proof/evidence.json",
+        "/tmp/pr597-backup-proof/diagnostic.txt",
+        "/tmp/pr597-backup-proof/full-job-147198779143.log",
+        "/tmp/pr597-backup-proof/full-job-147198778676.log"
+      ],
+      "further_private_fingerprint_mutation_probes": "not reached",
+      "assigned_investigation": "migration_integrity"
+    }
+  ],
+  "skipped_limitations": [
+    {
+      "check_id": 147198753311,
+      "name": "Supabase Preview",
+      "summary": "This git branch is not associated with any Supabase Branch. You can open a PR to create a new branch.",
+      "meaning": "No preview branch or migration validation demonstrated by this skipped check"
+    },
+    {
+      "check_id": 147198890803,
+      "name": "Auditar invariantes agregadas em Production",
+      "reason": "pull_request event excludes institutional query",
+      "meaning": "Green workflow is local monitor contracts only"
+    },
+    {
+      "check_id": 147199097606,
+      "name": "Contas reais x leitura autorizada",
+      "reason": "pull_request event excludes institutional smoke",
+      "meaning": "Green workflow is local smoke contracts only"
+    },
+    {
+      "check_id": 147199097255,
+      "name": "Credenciais de Production pendentes",
+      "reason": "pull_request event excludes this provisioning notice"
+    },
+    {
+      "check_id": 147198781362,
+      "name": "Auth, perfis, RLS e persistência no Preview",
+      "reason": "conditional branch qa/supabase-preview-gate-run does not match",
+      "meaning": "No preview CRUD was run"
+    }
+  ],
+  "coverage_limits": [
+    "Default PR checkout is synthetic merge 988ee402 with exactly the candidate tree; explicit head checkout CLI job differs in SHA but not tree.",
+    "The operational-volume baseline job intentionally tests the baseline and is not independent proof of candidate behavior.",
+    "Private memory pgTAP suites ran; disposable backup data/Auth/history equivalence passed but catalog equivalence failed.",
+    "Production artifacts, institutional backup custody and real Auth are not certified by synthetic local tests.",
+    "The browser read-only guard test is included in the general desktop suite; that suite remained in progress at this receipt, so no CI success is claimed for it yet.",
+    "No pass is attributed to the unpublished correction or to a later PR598/candidate73."
+  ],
+  "sources": {
+    "runs": "https://api.github.com/repos/WilsonMPeixoto-2/RADARPDDE/actions/runs?head_sha=e4b292d74f4571ae171dec1629cc339407ca13ae&event=pull_request&per_page=100",
+    "checks": "https://api.github.com/repos/WilsonMPeixoto-2/RADARPDDE/commits/e4b292d74f4571ae171dec1629cc339407ca13ae/check-runs?per_page=100",
+    "head_commit": "https://api.github.com/repos/WilsonMPeixoto-2/RADARPDDE/git/commits/e4b292d74f4571ae171dec1629cc339407ca13ae",
+    "synthetic_merge": "https://api.github.com/repos/WilsonMPeixoto-2/RADARPDDE/git/commits/988ee402659763ed1c672bbe053e588cc59b516b"
+  },
+  "workflow_snapshot_at_utc": "2026-12-08 04:10:50 UTC",
+  "check_snapshot_at_utc": "2026-12-08 04:11:05 UTC"
+}

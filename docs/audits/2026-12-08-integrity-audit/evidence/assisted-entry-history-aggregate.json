@@ -1,0 +1,28 @@
+{
+  "observedOn": "2026-12-08",
+  "source": "Supabase Production; administrative READ ONLY transaction; audit_events",
+  "scope": "registered_invoices INSERT/UPDATE only",
+  "cuts": [
+    {
+      "timezone": "America/Sao_Paulo",
+      "startInclusive": "2026-11-16T00:00:00-03:00",
+      "endExclusive": "2026-11-19T00:00:00-03:00",
+      "operations": 512,
+      "withoutActor": 154,
+      "withoutActorAndRequest": 154,
+      "withActor": 358
+    },
+    {
+      "timezone": "UTC",
+      "startInclusive": "2026-11-16T00:00:00Z",
+      "endExclusive": "2026-11-19T00:00:00Z",
+      "operations": 510,
+      "withoutActor": 152,
+      "withoutActorAndRequest": 152,
+      "withActor": 358
+    }
+  ],
+  "interpretation": "Compatible with the owner hypothesis of incomplete assisted/administrative entries. Null audit attribution does not identify the actor or exact execution channel and is not by itself proof of that cause.",
+  "mutations": false,
+  "restrictedRowsPublished": false
+}

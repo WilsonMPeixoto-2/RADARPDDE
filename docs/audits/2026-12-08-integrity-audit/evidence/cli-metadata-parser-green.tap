@@ -1,0 +1,13 @@
+✔ prova CI consome o array de linhas retornado pelo Supabase CLI 3.5 (4.014794ms)
+✔ prova CI rejeita envelope errado, cardinalidade inválida e perda de garantias (21.24717ms)
+✔ diagnóstico institucional aceita somente o projeto explicitamente autorizado (13.044966ms)
+✔ modo normal mantém o preflight experimental e o dry-run; diagnóstico não autoriza aplicação (3.469688ms)
+✔ coleta de metadados usa uma instrução preparada e não serializa SQL original (0.517035ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 124.135376

@@ -47,16 +47,16 @@ Foram também preparadas correções para uma corrida de restauração de sessã
 
 ## Candidata de reconciliação — PR #597
 
-A candidata local destinada ao [PR #597](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/597) reúne as 72 migrations, a recuperação seletiva do #587, o comparador de backup privado, o monitor estrito e a correção de sessão. **O HEAD remoto `e9d12c93ee023af30bf709ce8501508087c3a0ac` contém somente o checkpoint inicial e sua referência em CURRENT_STAGE.** O conjunto técnico ainda não foi enviado. A migration fiscal nova será tratada em candidata separada, após os controles pertinentes à alteração institucional.
+A candidata publicada no [PR #597](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/597) reúne as 72 migrations, a recuperação seletiva do #587, o comparador de backup privado, o monitor estrito e a correção de sessão. O conjunto técnico foi enviado no HEAD `e4b292d74f4571ae171dec1629cc339407ca13ae`, após a autorização expressa do proprietário. Sua árvore `a20074b71370070ccace8ca62727635e6e6138e7` é exatamente igual à composição local `731236aa` e ao merge sintético `988ee402`. O checkpoint anterior `e9d12c93` continha somente documentação inicial. A migration fiscal nova será tratada em candidata separada, após os controles pertinentes à alteração institucional.
 
 - [Reconciliação, catálogo e backup](migration-backup-review.md): originais iguais ao histórico; reconstrução estrutural com zero divergência nos objetos da aplicação e classificação explícita das diferenças gerenciadas.
-- [Conexão, sessão e monitor](connection-monitor-review.md) e [revisão independente](independent-connection-review.md): defeitos reproduzidos e provas antes/depois; navegador/Auth completos aguardam CI da composição.
+- [Conexão, sessão e monitor](connection-monitor-review.md) e [revisão independente](independent-connection-review.md): defeitos reproduzidos e provas antes/depois; a primeira CI da composição aprovou as jornadas em navegador com Auth real descartável, conforme o recibo abaixo. A leitura autenticada institucional permanece sem prova atual.
 - [Leitura inicial de produção](evidence/production-readonly-baseline.json): dez consultas complementares sem ocorrências; seis tabelas de memória com 8.686 registros. Digest serve para comparação de preservação, não como backup.
 - Manifesto e smoke não autenticado do domínio oficial confirmaram `5340cc06`, 54 assets e bloqueio anônimo HTTP401. Não certificam a jornada autenticada.
 
 As evidências de subfrentes identificam os commits locais examinados e hashes dos arquivos. Quando a candidata remota consolidada tiver SHA diferente, sua homologação deve constar separadamente; não atribuir-lhe automaticamente os testes de outra árvore.
 
-Este checkpoint não declara correção dos dados, aplicação de nova migration, merge ou publicação desta missão. Essas ações serão registradas somente após confirmação direta.
+Este checkpoint não declara correção dos dados, aplicação de nova migration, merge ou publicação em Production desta missão. Essas ações serão registradas somente após confirmação direta.
 
 ## Validação composta e impedimentos atuais
 
@@ -88,7 +88,62 @@ aguarda os gates de Supabase/Auth/CI e não foi aplicada institucionalmente.
 | Documentos institucionais | Links originais das duas escolas recuperados da memória privada. O conector SharePoint atual não abriu os links; no navegador foi confirmada a exigência de autenticação Rioeduca. Nenhum documento fiscal original foi presumido lido. |
 | Backup institucional atual | Disponibilidade, custódia e restauração de um backup adequado ao ato institucional ainda não confirmadas. A prova descartável de recuperação de função tem alcance limitado ao objeto e não substitui backup dos dados. |
 
-A atualização do corpo do PR registra os impedimentos sem transportar os
-runbooks bloqueados. Os detalhes institucionais permanecem nas fontes privadas
-autorizadas; não devem ser copiados para logs públicos para superar a falta de
-acesso documental.
+A atualização do corpo do PR registra os impedimentos e a publicação técnica
+autorizada. Os detalhes institucionais desnecessários à revisão permanecem nas
+fontes privadas autorizadas; não foram copiados para logs públicos para superar
+a falta de acesso documental.
+
+## Direcionamento causal confirmado pelo proprietário
+
+Em 08/12 o proprietário pediu priorizar a hipótese de lançamentos históricos
+incompletos durante o trabalho de vários agentes no Drive e no Supabase,
+preservando as correções comprovadas e evitando reformular fluxos canônicos
+funcionais. A consulta administrativa somente leitura confirmou o agregado
+informado: **154 de 512** INSERT/UPDATE de notas entre 16 e 18/11 sem
+`actor_user_id` nem `request_id`, usando `America/Sao_Paulo`. O mesmo recorte
+nominal em UTC contém 152 de 510; explicitar o fuso evita contradição aparente.
+[Evidência agregada](evidence/assisted-entry-history-aggregate.json).
+
+Nas duas ocorrências investigadas, o histórico privado distingue a conversão
+de uma despesa a identificar para permanente sem vínculo e a inserção de outra
+já permanente sem vínculo. Não foram recuperados eventos correspondentes de
+criação/exclusão do patrimônio no recorte examinado. Ausência de autor ou
+recibo não identifica o executor nem prova, sozinha, SQL direto. A coluna de
+autor também possui FK com `ON DELETE SET NULL`, limite que impede tratar o
+valor atual nulo como prova isolada da identidade original.
+
+O fluxo fiscal usual examinado prepara o efeito patrimonial e usa a RPC
+atômica. A correção candidata preservada limita-se às entradas malformadas
+efetivamente reproduzidas nessa autoridade. DML administrativo, métodos
+genéricos e importação têm outro alcance; não foram acrescentadas constraints
+genéricas nem mudanças de permissões para tentar regularizar o legado. A
+regularização das ocorrências depende de evidência documental suficiente.
+
+## Primeira homologação remota e correções dos gates
+
+O [recibo observado da CI](evidence/pr597-ci-e4b292d7.json) conserva os resultados
+da árvore `a20074b7`, seus IDs e URLs. No corte de 08/12 às 04:11 UTC havia 11
+workflows aprovados, dois com falha e quatro em andamento; o arquivo é uma
+posição histórica, não aprovação da release. Os jobs verdes comprovam 1.643
+unitários, 149 testes de domínio, oito integrações, **1.097 asserções SQL em 49
+arquivos**, 19 jornadas de frontend/Auth/RLS/performance, cinco de login tardio
+e histórico protegido, duas de confiabilidade real e 16 contratos SQL. Os
+jobs de leitura institucional e Supabase Preview ficaram `skipped` e não foram
+contabilizados como validação de produção.
+
+Dois defeitos de homologação impediram a integração dessa candidata:
+
+1. O consumidor JSON da prova CLI esperava `result.rows`, mas o Supabase CLI
+   3.5 retorna um array. O SQL remoto descartável havia concluído em leitura
+   obrigatória, com as 72 versões. A correção local `1d45016a` executa o bloco
+   real do YAML em testes, aceita o array e rejeita envelopes, cardinalidades
+   ou garantias incorretas: RED com duas falhas, GREEN com cinco testes aprovados.
+2. A comparação estrita do backup detectou diferença de catálogo, embora dados,
+   Auth e migrations fossem iguais. A reprodução identificou privilégios
+   padrão adicionais herdados no destino novo durante a restauração. A
+   correção pertence somente ao ensaio descartável e conserva a comparação
+   de ACL; a prova e a revisão ficam no [relatório de migrations e backup](migration-backup-review.md).
+
+A nova árvore precisa passar novamente pelos gates aplicáveis. Nenhum retry
+da árvore que falhou foi usado para encobrir essas causas, e as provas locais
+dos reparos não foram atribuídas ao HEAD `e4b292d7`.

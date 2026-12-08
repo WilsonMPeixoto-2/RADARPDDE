@@ -85,8 +85,13 @@ confirmou `transaction_read_only=on`, retornou as cinco tabelas privadas e não
 incluiu a linha sintética sentinela nem o SQL original. O consumidor `psql` do
 backup envolve a mesma consulta em sua própria transação somente leitura.
 
-`--output-format json` mantém a resposta JSON na saída padrão; metadados estão
-em `rows[0].integrity_metadata`. Avisos do CLI devem ser classificados conforme o
+`--output-format json` mantém a resposta JSON na saída padrão; o CLI retorna um
+array de linhas e os metadados estão em `[0].integrity_metadata`. O primeiro CI
+da candidata `e4b292d7` executou a consulta, mas reprovou o consumidor que esperava
+indevidamente um envelope `rows`. O artifact real permitiu corrigir o parser;
+o teste de regressão executa o bloco do workflow e preserva as contraprovas de
+cardinalidade, leitura obrigatória, versões completas e ausência de SQL original.
+Avisos do CLI devem ser classificados conforme o
 alvo real: o alerta de uma tabela sintética local não é achado de produção.
 
 Os SQL recuperados foram revisados integralmente antes do versionamento: são
@@ -304,6 +309,74 @@ juntos: **13/13 testes aprovados**, sem skips. A prova PostgreSQL foi executada
 separadamente do dump/restauração de duas pilhas: ela demonstra detecção e
 reversibilidade das cinco falhas, mas não deve ser apresentada como execução
 concluída do gate completo de Supabase.
+
+### Falha de fidelidade da restauração revelada pelo CI
+
+Os dois gates sobre `e4b292d74f4571ae171dec1629cc339407ca13ae` recusaram a
+equivalência de schema, embora dados, Auth e histórico de migrations
+coincidissem: [pré-produção, run 47983673617](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673617)
+e [backup independente, run 47983673718](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47983673718).
+Os artefatos preservaram hashes, sem o catálogo antes/depois; portanto não se
+atribui retroativamente uma lista exata de objetos aos dois jobs.
+
+A investigação reproduziu um defeito real do procedimento de restauração. A
+migration histórica `20260714180621` revoga defaults e privilégios excessivos de
+`anon`/`authenticated` na origem. Uma pilha Supabase nova contém concessões
+iniciais, que voltavam a ser herdadas pelos objetos criados durante a
+restauração. O dump não emite necessariamente uma revogação para um grant que
+não existe na origem. A
+[documentação oficial de `db dump`](https://supabase.com/docs/reference/cli/supabase-config#supabase-db-dump)
+explica esse comportamento e orienta remover defaults antes de restaurar.
+
+A reprodução utilizou PostgreSQL 17.12, o script de dump emitido pelo CLI
+3.5.0 e destinos com os defaults públicos do bootstrap Supabase. O caso sem
+esses defaults passou, demonstrando a limitação de um harness genérico. Com
+eles, a restauração antiga acrescentou grants em **um schema, 22 relações e 57
+funções**, sem diferenças nos demais campos ou nos dados. Os defaults explícitos
+do proprietário `postgres`, presentes no Supabase, também foram reproduzidos;
+a primeira tentativa de comparar defaults expôs essa diferença do harness,
+que foi corrigida somente no clone sintético de origem.
+
+O reparo prepara exclusivamente a segunda pilha recém-criada: remove os grants
+iniciais dos papéis de API em `public` e os defaults de tabelas, funções e
+sequências de `anon`/`authenticated`, antes do schema do backup, na mesma
+transação. O dump repõe os grants legítimos da origem. O opt-in e os bloqueios
+de destino continuam: a porta da segunda pilha é exigida, a origem não pode ser
+o destino e parâmetros libpq não podem redirecionar a URL. O guard SQL recusa
+objetos de aplicação existentes antes de qualquer `DROP`/`REVOKE`; a remoção do
+histórico inicial também passou à mesma transação. **Nenhum grant, dado ou schema
+de produção foi alterado.**
+
+O [receipt RED/GREEN](evidence/backup-restore-default-privileges.json) registra:
+
+- RED: schema divergente exclusivamente por ACL, dados iguais;
+- GREEN: catálogo integral, dados e defaults equivalentes;
+- cinco contraprovas privadas detectadas e revertidas, incluindo grant e dados;
+- 15 testes unitários focais aprovados, sem skips; o novo diagnóstico falhava
+  antes da implementação.
+
+A [revisão independente](evidence/independent-backup-positive-grants.json) provou
+a recusa de alvo ocupado sem modificar ACL ou histórico e a preservação de
+grants positivos deliberados de `anon`, `authenticated` e `service_role` em
+tabela, sequência e função, incluindo defaults parciais. A
+[contraprova transacional](evidence/backup-restore-preparation-rollback.json)
+injetou falha depois da preparação e remoção do histórico; o rollback recuperou
+integralmente os privilégios, defaults e conteúdo do histórico inicial.
+
+Uma execução local foi interrompida pela revisão automática por tentativa de
+telemetria PostHog do CLI. A conclusão utilizou somente os dumps sintéticos já
+gerados, PostgreSQL local e telemetria explicitamente desativada. A tentativa
+interrompida e sua retomada sobre alvo parcial não são resultados aprovados; a
+prova final usou destinos novos. Os workflows já desabilitam telemetria.
+
+O algoritmo e os campos do fingerprint não foram flexibilizados. O diagnóstico
+agora preserva no próprio `evidence.json` a identidade dos objetos divergentes,
+os campos e hashes, sem valores de registros ou corpos SQL. A repetição dos
+gates completos de duas pilhas no SHA integrado permanece necessária para
+confirmar a correção e detectar eventual diferença adicional da plataforma.
+O fingerprint permanente cobre ACL efetiva de objetos, mas não
+`pg_default_acl`: a igualdade de defaults foi conferida separadamente nesta
+prova, sem criar agora outro inventário estrutural amplo.
 
 ## 5. Condições que ainda exigem evidência
 
