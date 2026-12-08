@@ -1,5 +1,7 @@
 # Atualização atual de ferramentas para RADAR e Radar Intelligence
 
+> **Fechamento autorizado em 07/12/2026:** a [revisão final da manutenção](2026-12-07-maintenance-closure/README.md) registra a composição com o #594 já integrado e o último patch MSW 3.0.10, publicado após a preparação inicial. As provas abaixo conservam seus SHAs originais. O proprietário determinou encerrar as atualizações e a preparação já realizada; possibilidades futuras de Intelligence não constituem uma fila de desenvolvimento aprovada.
+
 **Classe:** auditoria e checkpoint de manutenção; não cria regra funcional.
 **Data:** 07/12/2026, horário de Brasília.
 **Estado deste checkpoint:** implementação e provas locais concluídas; gates remotos finais em acompanhamento; ainda não integrado em `main` nem publicado em Production.
