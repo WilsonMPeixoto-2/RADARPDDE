@@ -35,6 +35,7 @@ async function openLocatorFixture(page) {
 test('localiza a despesa pelo contexto correto sem filtrar documentos nem alterar totais', async ({ page }) => {
   const { schoolId } = await openLocatorFixture(page);
   const query = page.getByRole('searchbox', { name: 'Localizar documento ou despesa neste mês', exact: true });
+  await expect(page.locator('#prontuario-document-scope')).toHaveText('Nesta escola · Agosto/2026');
   const rows = page.locator('#prontuario-verif-rows > tr');
   const count = await rows.count();
   const results = page.locator('#prontuario-document-results');

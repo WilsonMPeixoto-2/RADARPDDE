@@ -2783,7 +2783,7 @@ textarea.form-control {
     border-radius: 8px;
     padding: 8px 34px 8px 12px;
     background: var(--primary);
-    color: #fff;
+    color: var(--on-primary);
     font-size: 1rem;
     font-weight: 800;
     cursor: pointer;

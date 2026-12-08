@@ -56,8 +56,39 @@ async function attachScreen(page, testInfo, name) {
     await document.fonts.ready;
     document.querySelector('main.content-area')?.scrollTo(0, 0);
     window.scrollTo(0, 0);
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   });
   await page.mouse.move(0, 0);
+  const geometry = await page.evaluate(() => {
+    const measure = selector => {
+      const element = document.querySelector(selector);
+      if (!element) return null;
+      const rect = element.getBoundingClientRect();
+      const style = getComputedStyle(element);
+      return {
+        top: rect.top, left: rect.left, width: rect.width, height: rect.height,
+        position: style.position, visibility: style.visibility, display: style.display,
+        overflowY: style.overflowY, opacity: style.opacity
+      };
+    };
+    return {
+      viewport: { width: innerWidth, height: innerHeight },
+      scroll: { x: scrollX, y: scrollY },
+      bodyClass: document.body.className,
+      sidebar: measure('aside.sidebar'),
+      header: measure('header.top-header'),
+      content: measure('main.content-area'),
+      heading: measure('#main-container h1'),
+      viewTransitionInFlight: window.__radarViewTransitionsController?.isTransitionInFlight?.() || false
+    };
+  });
+  await testInfo.attach(`${name}-geometry`, {
+    body: JSON.stringify(geometry, null, 2), contentType: 'application/json'
+  });
+  // toBeVisible sozinho também aprova conteúdo abaixo da primeira tela.
+  await expect(page.locator('header.top-header')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('#main-container h1')).toBeInViewport();
+  if (geometry.viewport.width <= 900) expect(geometry.sidebar.position).toBe('fixed');
   const screenshotPath = testInfo.outputPath(`${name}.png`);
   await page.screenshot({ path: screenshotPath, fullPage: false, animations: 'disabled' });
   await testInfo.attach(name, { path: screenshotPath, contentType: 'image/png' });
@@ -71,6 +102,7 @@ for (const layout of [
     test.setTimeout(90_000);
     await page.setViewportSize(layout.viewport);
     await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+    await page.clock.setFixedTime(new Date('2026-12-08T12:00:00Z'));
     const pageErrors = [];
     const unexpectedRemoteRequests = [];
     page.on('pageerror', error => pageErrors.push(error.message));
@@ -144,6 +176,7 @@ for (const layout of [
       await expect(page.locator('#global-competence-select')).toHaveValue('2026-11');
       const query = page.getByRole('searchbox', { name: 'Localizar documento ou despesa neste mês', exact: true });
       await expect(query).toBeVisible();
+      await expect(page.locator('#prontuario-document-scope')).toHaveText('Nesta escola · Novembro/2026');
       await attachScreen(page, testInfo, `preview-${layout.name}-${theme.name}-prontuario`);
       await query.fill('DEMO-1001');
       const result = page.locator('#prontuario-document-results').getByRole('button');
@@ -169,7 +202,13 @@ for (const layout of [
     await form.getByLabel('Diretor(a) Geral', { exact: true }).fill(director);
     await form.getByLabel('Telefone da Unidade', { exact: true }).fill('0000000000');
     await form.getByRole('button', { name: 'Salvar Alterações', exact: true }).click();
-    await expect(form).toBeHidden();
+    // O modal canônico fecha com opacidade zero, sem sair do layout. Verificar
+    // também o bloqueio de interação e a retirada da árvore acessível.
+    await expect(form).not.toHaveClass(/\bshow\b/);
+    await expect(form).toHaveAttribute('aria-hidden', 'true');
+    await expect(form).toHaveAttribute('inert', '');
+    await expect(form).toHaveCSS('opacity', '0');
+    await expect(form).toHaveCSS('pointer-events', 'none');
     await page.reload({ waitUntil: 'domcontentloaded' });
     await expect(banner).toContainText('Prévia com dados fictícios');
     await expect(page).toHaveURL(/\/escolas\/demo-escola-01$/);

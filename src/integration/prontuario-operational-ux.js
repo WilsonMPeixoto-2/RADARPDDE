@@ -191,8 +191,8 @@
         }
         select.value = programs.some(entry => entry.node.dataset.programHeader === selected) ? selected : '';
         form.querySelector('[data-program-jump]').disabled = !select.value;
-        const label = text(root.document.querySelector('.comp-sub-tab.active')?.textContent)
-            || root.RadarCompetencia?.formatCompetencia?.(getActiveCompetenceKey()) || getActiveCompetenceKey();
+        const competenceKey = getActiveCompetenceKey();
+        const label = root.RadarCompetencia?.formatCompetencia?.(competenceKey) || competenceKey;
         form.querySelector('#prontuario-document-scope').textContent = `Nesta escola · ${label}`;
         const terms = searchText(locatorState.query).split(/\s+/).filter(Boolean);
         const matches = terms.length ? entries.filter(entry => terms.every(term =>

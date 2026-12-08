@@ -92,3 +92,34 @@ Além dos rótulos/geometrias antigos já descritos, a execução permitiu ident
 As expectativas antigas remanescentes passaram a conferir “Todas as competências”, o recorte do próprio Painel por rótulo/seleção, e a nova organização de título/ações sem sobreposição. As verificações de quantidade de escolas, reanálise, largura, altura e contraste continuam presentes.
 
 A comparação automatizada de volume operacional teve execução favorável da candidata, mas o baseline não inicializou o ambiente descartável por limite do registry e porta Docker ocupada. Não foi aberta uma frente de infraestrutura para esse impedimento do runner, nem atribuído resultado favorável à comparação sem baseline.
+
+
+## Segunda candidata — 697374d
+
+Commit **`697374d173005d33d53fc5d676d2feb18184439c`**, árvore `1cc390611df593e2a5d6144cc3952376c3fe5d92`. Os 20 blobs alterados desde `f9ed669d` foram conferidos no remoto. O commit intermediário `a2b2143c` foi preparado no mesmo lote e não recebeu homologação independente.
+
+- [Vercel](https://vercel.com/wilson-m-peixotos-projects/radarpdde-fix/DHvYQZ3ffqb2Kdza4tJFgWUea4xj): `success` para este SHA; o endereço estável da branch continua o mesmo. O acesso direto do agente continua na proteção de login Vercel.
+- [Readiness](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48102311848): **três jobs aprovados**, incluindo **1.665/1.665 unitários, 8/8 integrações**, auditoria funcional, verificações canônicas e jornadas aplicáveis no backend descartável.
+- Geometria: **3/3 jornadas de orientação operacional aprovadas sem repetição**, incluindo seção fiscal e ações dentro dos limites de 1440×900, tema escuro e celular. A compactação corrigiu a perda de espaço observada na primeira candidata.
+- [Visual](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48102311960): **16 aprovados e cinco falhos**. As três comparações de imagem remanescentes são diferenças intencionais de Pendências, Prontuário e drawer; o erro de limite vertical não reapareceu. As duas jornadas novas do build real percorreram Painel, Carteira e localizador em ambos os temas, mas pararam em uma expectativa incorreta de fechamento de modal, descrita abaixo. A persistência após reload ainda não é aprovação desta execução.
+- [Posição](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48102312429): houve uma diferença de 47 px na primeira tentativa e um timeout posterior, em outra etapa, na repetição do cenário fiscal. O mesmo fluxo passou na candidata anterior e voltou a passar, sem retry, no desktop independente deste mesmo SHA. A oscilação fica registrada; não há prova de regressão determinística que justifique alterar novamente o fluxo fiscal.
+- [Desktop completo](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48102312156): **301 aprovados, quatro falhos, 101 ignorados e nenhum flaky**, em 12,9 minutos. As quatro falhas são dois goldens antigos e as duas expectativas do modal. Passaram as três jornadas novas de navegação, o localizador, a separação de filtros, o ciclo de pendências e a largura do Prontuário, inclusive com a dica aberta. Ignorados não foram contados como aprovados.
+
+### Revisão das imagens e ajustes finais
+
+As imagens reais e os diffs dos três goldens foram examinados antes da atualização. O Prontuário mantém identificação à esquerda e ações separadas; Pendências mantém título/retorno e exportação em grupos legíveis; o drawer conserva conteúdo e estados, com alteração do contexto visual ao fundo. O limite de diferença de 1% não foi ampliado.
+
+As seis imagens desktop da demonstração e as três imagens móveis escuras também foram abertas. A inspeção encontrou dois detalhes concretos: o rótulo de mês do localizador incorporava o contador da aba (`Nov1`) e o seletor de competência da Carteira mantinha branco sobre o destaque claro do modo escuro. O primeiro passa a usar o formatador da competência canônica; o segundo passa a usar o par `--primary`/`--on-primary`, com verificação de contraste no navegador para os dois temas.
+
+A captura móvel clara produziu três imagens uniformes e não foi aceita como homologação visual. O trace comprovou um defeito de layout preexistente na base `7941e9da`: `sidebar-prontuario-polish.css` aplicava `position:relative` e `overflow:clip` à sidebar clara em qualquer largura. O menu fechado ficava invisível, mas ocupava aproximadamente uma tela antes do conteúdo. O navegador rolava 958 px para alcançar os controles, por isso os cliques passavam e as capturas no início ficavam vazias. A regra foi limitada ao desktop a partir de 901 px, preservando `fixed` e a rolagem canônica no móvel. A jornada passa a exigir cabeçalho e título dentro do viewport, além da posição fixa do menu móvel, e anexa as medidas. Nenhum CSS de teste esconde a falha.
+
+O modal de edição **já havia fechado corretamente**: captura, ausência de `show`, `aria-hidden=true` e `inert` confirmam o fechamento. O CSS canônico mantém `display:flex`, com opacidade zero e bloqueio do ponteiro; `toBeHidden()` não representa esse contrato. O teste passa a conferir os cinco sinais de fechamento e mantém a verificação posterior de reload e dos valores salvos. Não houve mudança no formulário, nas regras de cadastro ou na persistência para esse ajuste.
+
+A main foi novamente conferida em `7941e9daff28ba58e0fbad22ebe85b1c16b9ac4c`, sem integração desta frente.
+
+
+### Próximo lote de validação
+
+O lote seguinte reúne os três goldens revisados, a correção do menu móvel claro, os rótulos da competência, o contraste do seletor e o contrato correto de fechamento do modal. A data do navegador do cenário demonstrativo foi fixada em 08/12/2026, mantendo os timers ativos, para que a preferência inicial pelo mês anterior não torne o teste dependente do calendário de futuras execuções.
+
+Stylelint, lint do novo teste, sintaxe, whitespace, descoberta das duas jornadas e continuidade passaram localmente. A execução do navegador do lote seguinte continua dependente da CI. As aprovações de `697374d` acima não foram atribuídas antecipadamente a outro SHA.

@@ -6,15 +6,22 @@
 
 /* Sidebar institucional escura e viva */
 body:not(.dark-theme) aside.sidebar {
-    position: relative;
     isolation: isolate;
-    overflow: clip;
     background:
         radial-gradient(circle at 18% 3%, rgba(167, 139, 250, 0.24), transparent 31%),
         radial-gradient(circle at 112% 54%, rgba(124, 58, 237, 0.22), transparent 42%),
         linear-gradient(180deg, #2a0f5f 0%, #201044 44%, #160b35 100%);
     border-right-color: rgba(196, 181, 253, 0.13);
     box-shadow: 10px 0 34px rgba(28, 12, 60, 0.16);
+}
+
+/* O menu móvel deve manter position:fixed e sua rolagem canônica. Colocá-lo
+   no fluxo reserva uma tela vazia antes do conteúdo, mesmo quando está fechado. */
+@media (min-width: 901px) {
+    body:not(.dark-theme) aside.sidebar {
+        position: relative;
+        overflow: clip;
+    }
 }
 
 /* O Dashboard possui tema próprio. Esta regra deliberada evita a combinação híbrida
