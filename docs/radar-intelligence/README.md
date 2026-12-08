@@ -4,6 +4,8 @@
 
 A orientação mais recente é **encerrar esta manutenção e a preparação já realizada**. A integração e suas provas estão no [fechamento da etapa](../audits/2026-12-07-maintenance-closure/README.md). As ideias futuras não constituem plano formal nem fila de execução aprovada.
 
+**Estudo de produto de 08/12/2026:** a [reflexão e proposta de desenvolvimento](development/2026-12-08-product-proposal/README.md) preserva a análise do esboço do proprietário, a pesquisa de fontes atuais, o texto integral e o documento Word entregue. É material exploratório autorizado para versionamento; não transforma sugestões em implementação aprovada.
+
 ## O que esta frente reúne
 
 Radar Intelligence é a evolução da análise documental e das consultas realizadas pelos agentes no próprio RADAR PDDE. O trabalho já existe nas pastas de auditoria, continuidade, relatórios e aprendizados: localizar originais, ler peças de diferentes tipos, cruzar evidências, registrar conclusões e operações autorizadas, conferir o resultado e deixar uma retomada utilizável por outro agente.
