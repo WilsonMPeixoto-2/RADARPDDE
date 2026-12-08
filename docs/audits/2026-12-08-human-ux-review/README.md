@@ -214,6 +214,94 @@ A reflexão anterior e o Word original do Intelligence estão preservados em [de
 
 Para continuar, recuperar este estudo, o catálogo de superfícies e as decisões transversais; escolher uma jornada reconhecida pelo proprietário; conferir a situação então vigente da main e da interface; somente depois especificar uma mudança. As sugestões não devem ser convertidas automaticamente em ordens, bugs comprovados ou uma fila aprovada de desenvolvimento.
 
+## 8. Complemento — referência SEIRIO para a linguagem visual do RADAR
+
+**Data:** 08/12/2026. **Natureza:** estudo comparativo e proposta, sem implementação. O proprietário forneceu uma análise de outro agente e o repositório do SEIRIO como referência. As ideias foram confrontadas com o código publicado e com a base já existente do RADAR; não foram tratadas como ordens de portabilidade.
+
+### 8.1. Referência examinada e fatos confirmados
+
+O `AGENTS.md` da `master` do SEIRIO informa que essa branch é referência pública/documental. A comparação utiliza a edição **Plus 1.5.5**, tag `v3.9.5-rio.essencial-1.5.5`, commit **`fc2fe4fb9fe2470af6f3ec17f4a62426fa20a444`**, confirmada no catálogo e na release publicada em 07/12/2026. Isso evita atribuir ao produto publicado apenas o conteúdo mais antigo da branch padrão. [S01][S02]
+
+| Capacidade confirmada | Aplicação possível no RADAR |
+| --- | --- |
+| Conversão sRGB/OKLCH e redução de croma para trazer cores ao gamut sRGB | Derivar famílias coerentes de superfícies e realces, preservando a identidade roxa |
+| Geração por função: superfície, texto, borda, destaque e estado | Tornar previsível a aparência da mesma ação em telas diferentes |
+| Pares de texto/fundo e cores semânticas próprias por modo | Manter legibilidade de ações, avisos e situações em claro e escuro |
+| Contraste avaliado sobre camadas e misturas de seleção/realce | Verificar o componente em seu contexto, não somente duas cores isoladas |
+| Separação entre funções de cor e aplicação aos componentes | Aproveitar partes pequenas sem importar a infraestrutura inteira da extensão |
+
+O código confirma 18 paletas de identidade, fundos independentes e geração de tokens. No fundo personalizado, o modo escuro limita a luminosidade OKLCH a 0,27 e o croma a 0,05; o claro estabelece luminosidade mínima de 0,88. Há metas internas de contraste de 10,5:1, 5,5:1 e 4,5:1 para níveis de texto em cenários delimitados. São escolhas desse produto, não requisitos universais nem promessa de acessibilidade de todas as suas telas. [S03][S04]
+
+A tabela de cores compartilhada pelo proprietário corresponde aos tokens básicos inspecionados em `base.css`. A geração dinâmica pode produzir valores distintos: por isso, copiar somente os hexadecimais não reproduz o resultado do motor e da cascata. [S04][S05]
+
+### 8.2. O que os números dos testes demonstram
+
+A matriz principal contém **351 combinações**: 18 paletas mais nove cores livres extremas, cruzadas com 13 configurações de fundo/modo. O teste usa Chromium, estilos calculados e composição das cores de fundo dos ancestrais. Seus limites são **4,5:1 para os textos selecionados e 3:1 para borda/foco**. Os mínimos divulgados de aproximadamente 5,01:1 e 4,51:1 são resultados históricos observados, não os limites configurados de aprovação. [S06][S09]
+
+As **650 combinações** referem-se a matrizes unitárias de famílias específicas, como Grade, diálogos e Projetos, com verificações de renderização complementares. Não representam 650 jornadas completas adicionais no navegador. [S07]
+
+A matriz de 351 usa uma página representativa, seletores definidos e transições desativadas. Ela não certifica todos os elementos, gradientes, imagens ou intervalos de animação do produto. Nenhuma dessas baterias foi executada novamente nesta comparação. O resultado reutilizável é a metodologia, não a importação automática dessas quantidades.
+
+### 8.3. O RADAR já tem parte dessa base
+
+O RADAR já centraliza cores de superfícies, textos, bordas e estados em variáveis CSS, com valores próprios para claro/escuro. O polimento visual também utiliza `color-mix`, espaçamentos e foco compartilhados. [C22][C23]
+
+O teste de regressão do Prontuário escuro **já calcula contraste com cores efetivas e composição de transparências dos ancestrais**, em um conjunto delimitado de elementos, exigindo 4,5:1. A oportunidade é estender essa disciplina quando os componentes forem trabalhados. Não seria correto apresentar a ideia como ausência total de tokens ou de testes no RADAR. [C24]
+
+A melhoria pode começar com as duas apresentações oficiais existentes. Não há necessidade demonstrada de um seletor com dezenas de paletas, novas dependências ou um motor executado a cada interação do usuário.
+
+### 8.4. Aplicação proporcional recomendada
+
+1. **Completar pares por função visual.** Definir em conjunto fundo e texto das ações, dos estados e das superfícies. Um valor chamado “roxo principal” não descreve sozinho como deve ser usado.
+2. **Calibrar o peso das superfícies.** Página discreta, área de trabalho clara, filtros reconhecíveis, seleção evidente e ação principal destacada. Branco em cartões continua sendo uma opção legítima; o próprio SEIRIO o utiliza. A proposta é organizar a hierarquia, não proibir uma cor.
+3. **Preservar significado entre telas.** Bonificação, avaliação técnica e pendência continuam dimensões distintas. Texto, posição e forma devem acompanhar a cor. [C02]
+4. **Aplicar à jornada já recomendada.** Carteira → escola → registro → próxima escola permite julgar o acabamento junto à localização dos dados, à clareza dos filtros e à continuidade do trabalho. A melhoria cromática não substitui as propostas U01–U04.
+5. **Verificar os estados efetivamente usados.** Reaproveitar os testes existentes para as superfícies modificadas, nos dois modos: ação principal/secundária, campo, aviso, linha selecionada e foco. Acrescentar cobertura conforme as mudanças reais, sem multiplicar combinações sem utilidade.
+6. **Usar OKLCH onde simplificar a manutenção.** Uma adoção inicial pode gerar tokens durante o desenvolvimento, mantendo valores estáveis no produto. Personalização livre em runtime só se justifica se trouxer benefício reconhecido pelo usuário.
+
+As sete camadas sugeridas na reflexão original são responsabilidades úteis, mas não precisam virar sete pacotes ou serviços. Poucas funções de cor, tokens documentados e testes existentes podem atender ao primeiro recorte.
+
+Sincronização de extensões, iframes e Shadow DOM, assim como recoloração reversível de documentos, atendem a contextos específicos do SEIRIO. Não há justificativa para transplantá-las integralmente ao RADAR nesta etapa. Uma futura visualização documental do Intelligence deverá ser avaliada quando existir uma necessidade definida.
+
+### 8.5. Qualificações e decisão sugerida
+
+OKLCH ajuda a controlar relações perceptuais; sua luminosidade não é a mesma grandeza da luminância relativa usada na fórmula WCAG. O contraste deve continuar sendo calculado separadamente. WCAG AA estabelece 4,5:1 para texto normal e 3:1 para texto grande, com exceções definidas; informações visuais necessárias à identificação de controles e estados têm critério próprio de 3:1 contra cores adjacentes. [R05][R06][R07]
+
+A matemática permite medir e proteger parte da legibilidade. **Beleza, clareza e facilidade de uso ainda exigem julgamento de composição, tipografia, densidade, espaçamento, conteúdo e jornada.** Uma tela pode passar no contraste e continuar confusa. A aceitação deve combinar testes proporcionais e uso humano da tela.
+
+A recomendação é incorporar os princípios de superfície, função visual e validação ao próximo refinamento de usabilidade escolhido pelo proprietário. O motor completo de personalização permanece uma possibilidade, sem prioridade automática. Antes de qualquer reutilização literal, deve-se conferir a licença AGPL-3.0 declarada pelo projeto e preservar os créditos e obrigações aplicáveis. [S08]
+
+**Estado desta entrega:** comparação documental, referências fixadas e recomendações anexadas ao estudo existente. Nenhum código do SEIRIO foi copiado para a aplicação; nenhum tema, dependência ou comportamento do RADAR foi alterado. Este complemento não aprova uma nova frente de implementação.
+
+### Fontes do complemento
+
+- [S01 — Catálogo de releases do SEIRIO][S01].
+- [S02 — Release Plus 1.5.5][S02].
+- [S03 — Motor de cores: paleta.ts][S03].
+- [S04 — Geração de tokens: tokens.ts][S04].
+- [S05 — Base visual compartilhada: base.css][S05].
+- [S06 — Matriz principal de contraste no Chromium][S06].
+- [S07 — Matrizes complementares e alcance de validação][S07].
+- [S08 — Licença declarada do SEIRIO][S08].
+- [S09 — Resultados históricos de validação publicados][S09].
+
+[S01]: https://github.com/WilsonMPeixoto-2/SEIRIO/blob/fcad2287b8ab5a787c2f5e29e89d86d6206fa7f5/docs/RELEASES.json
+[S02]: https://github.com/WilsonMPeixoto-2/SEIRIO/releases/tag/v3.9.5-rio.essencial-1.5.5
+[S03]: https://github.com/WilsonMPeixoto-2/SEIRIO/blob/fc2fe4fb9fe2470af6f3ec17f4a62426fa20a444/sei-comum/src/tema/paleta.ts
+[S04]: https://github.com/WilsonMPeixoto-2/SEIRIO/blob/fc2fe4fb9fe2470af6f3ec17f4a62426fa20a444/sei-comum/src/tema/tokens.ts
+[S05]: https://github.com/WilsonMPeixoto-2/SEIRIO/blob/fc2fe4fb9fe2470af6f3ec17f4a62426fa20a444/sei-comum/src/ui/base.css
+[S06]: https://github.com/WilsonMPeixoto-2/SEIRIO/blob/fc2fe4fb9fe2470af6f3ec17f4a62426fa20a444/essencial/test_essencial.py#L1040-L1217
+[S07]: https://github.com/WilsonMPeixoto-2/SEIRIO/blob/fc2fe4fb9fe2470af6f3ec17f4a62426fa20a444/docs/continuity/SEI_RIO_ESSENCIAL_1_4_2_REVISAO_COMPLEMENTAR.md#L43-L70
+[S08]: https://github.com/WilsonMPeixoto-2/SEIRIO/blob/fcad2287b8ab5a787c2f5e29e89d86d6206fa7f5/LICENSE.txt
+[S09]: https://github.com/WilsonMPeixoto-2/SEIRIO/blob/fcad2287b8ab5a787c2f5e29e89d86d6206fa7f5/README.md#validação-automatizada
+[C22]: https://github.com/WilsonMPeixoto-2/RADARPDDE/blob/7941e9daff28ba58e0fbad22ebe85b1c16b9ac4c/styles.css#L6-L108
+[C23]: https://github.com/WilsonMPeixoto-2/RADARPDDE/blob/7941e9daff28ba58e0fbad22ebe85b1c16b9ac4c/src/styles/global-visual-polish.css#L7-L47
+[C24]: https://github.com/WilsonMPeixoto-2/RADARPDDE/blob/7941e9daff28ba58e0fbad22ebe85b1c16b9ac4c/tests/e2e/prontuario-dark-contrast-regression.spec.js#L27-L76
+[R05]: https://www.w3.org/TR/2026/CRD-css-color-4-20261029/
+[R06]: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+[R07]: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+
+
 ## Fontes do código e dos contratos
 
 Os links abaixo fixam a base examinada e permitem recuperar o raciocínio mesmo que a main evolua.
