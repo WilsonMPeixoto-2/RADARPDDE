@@ -1,0 +1,110 @@
+{
+  "observedAt": "2026-12-08T03:52:23.244402+00:00",
+  "independentlyVerifiedAt": "2026-12-08T03:53:25.231014+00:00",
+  "scope": "Incremental CLI application after a fresh disposable reconstruction of 72 migrations; separate recovery clone retained. No production access.",
+  "cliVersion": "3.5.0",
+  "postgresVersion": "PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "file": "20261208030446_permanent_invoice_rpc_link_integrity.sql",
+  "fileSha256": "6611a554a39c230fbf2e6e69b8bf27f9e0bd38980617fc8a6c6cf9dd29dbfd83",
+  "sourceMigrationCommit": "e76bd4b56a29b33a272e8d60b8313238368d397b",
+  "candidateSourceCommit": "7dc5c19a4a3d7cb96b0f1cfad658f159814e1e5e",
+  "executedTemporaryFileEqualsSourceGitBlob": true,
+  "beforeCount": 72,
+  "afterCount": 73,
+  "newVersion": "20261208030446",
+  "priorVersionsAndStatementFingerprintsUnchanged": true,
+  "skipVault": true,
+  "migrationRepairUsed": false,
+  "productionAccessed": false,
+  "operations": [
+    {
+      "stage": "dry73",
+      "dryRun": true,
+      "migrations": [
+        "20261208030446_permanent_invoice_rpc_link_integrity.sql"
+      ],
+      "seeds": [],
+      "roles": [],
+      "upToDate": false,
+      "loopbackTargetVerified": true
+    },
+    {
+      "stage": "apply73",
+      "dryRun": false,
+      "migrations": [
+        "20261208030446_permanent_invoice_rpc_link_integrity.sql"
+      ],
+      "seeds": [],
+      "roles": [],
+      "upToDate": false,
+      "loopbackTargetVerified": true
+    },
+    {
+      "stage": "dry-final",
+      "dryRun": true,
+      "migrations": [],
+      "seeds": [],
+      "roles": [],
+      "upToDate": true,
+      "loopbackTargetVerified": true
+    }
+  ],
+  "subsequentDryRunUpToDate": true,
+  "structuralDelta": {
+    "changedFunction": [
+      "radar_private",
+      "save_invoice_with_effects_impl",
+      "p_invoice jsonb, p_asset jsonb, p_verification_patch jsonb, p_expected_invoice_version integer, p_expected_asset_version integer, p_expected_verification_version integer, p_administrative_log jsonb"
+    ],
+    "changedFields": [
+      "definition_md5"
+    ],
+    "beforeDefinitionMd5": "501237c356338518652676642a1402f3",
+    "afterDefinitionMd5": "38e175c0ddb411014ceee520c868bb74",
+    "otherApplicationObjectsUnchanged": true,
+    "allFunctionPrivilegesUnchanged": true
+  },
+  "sourceArtifacts": [
+    {
+      "file": "radar-candidate73-build.py",
+      "sha256": "215fa9d8b6f998ff39dd27b25de431d761484b4df074f1866c0175bed9ff1982"
+    },
+    {
+      "file": "radar-candidate73-reconstruction.json",
+      "sha256": "f147eab4fb4210af0beaacdebb407d1044de8ea387b0bcde224bc67eaeb23b6d"
+    },
+    {
+      "file": "radar-candidate73-dry73.stdout",
+      "sha256": "d90c6c84b9b4d9122efeeb44fb260895a4599cd28248fb77ce1018ca85b2ebc2"
+    },
+    {
+      "file": "radar-candidate73-apply73.stdout",
+      "sha256": "6e7584e2d5d26aed34761e0ad44b6cf0f6c062cc86d7f8e6e465484edc162eea"
+    },
+    {
+      "file": "radar-candidate73-dry-final.stdout",
+      "sha256": "5c667fad40f85d0c7d6ab864554730b0f6bcb313c462f73d7631a1874ad0d9bc"
+    },
+    {
+      "file": "radar-candidate73-catalog-before.json",
+      "sha256": "811cb1f86557b40bc01c0339fba686f6d86bdc9534bbabc144867e2b656ee09c"
+    },
+    {
+      "file": "radar-candidate73-catalog-after.json",
+      "sha256": "e330d2ccd64e7e1ebd8d5b052587831a308444b709e5dcf3d32d4478cb837d98"
+    }
+  ],
+  "verificationScriptSha256": "c68266db309869ad0b96d6216ec5486f674b5f1ac2207a1a096cf1bd35c0cb0a",
+  "historicalProof": {
+    "file": "cli-73-version-proof.json",
+    "fileSha256Tested": "3357b2702c1a66467d90a94b318d38048589e4ac119c835ef151d3531f3d003d",
+    "status": "Superseded candidate; preserved as history, not evidence for this SQL."
+  },
+  "limitations": [
+    "Generic PostgreSQL17 with canonical Auth/Realtime dependency harness, not their HTTP services.",
+    "pg_jsonschema is the canonical bootstrap compatibility function; real extension validation remains a full Supabase gate.",
+    "No production migration or institutional row was applied, fetched, copied or modified.",
+    "This receipt verifies CLI version preservation and observed application catalog delta, not final functional review, CI gates, current production backup or authorization for an exceptional remote history change.",
+    "A later change to the SQL invalidates attribution of this result to that changed SQL."
+  ]
+}

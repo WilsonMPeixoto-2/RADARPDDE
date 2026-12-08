@@ -428,6 +428,34 @@ A revisão fiscal posterior encontrou bloqueadores na candidata e exige uma nova
 prova da versão corrigida antes de qualquer aplicação; o resultado acima não é
 homologação de um SQL posterior nem autorização para aplicar a versão superada.
 
+#### Prova renovada para o SQL corrigido `6611a554`
+
+A frente fiscal executou a reconstrução de 72 migrations com o CLI 3.5.0 real,
+preservou um clone de recuperação desse estado e realizou a aplicação
+incremental da versão `20261208030446`. O arquivo efetivamente lido pelo CLI foi
+conferido independentemente contra o blob do commit
+`e76bd4b56a29b33a272e8d60b8313238368d397b`: SHA-256
+`6611a554a39c230fbf2e6e69b8bf27f9e0bd38980617fc8a6c6cf9dd29dbfd83`.
+O [novo receipt](evidence/cli-73-version-proof-6611a554.json) registra essa prova
+e os hashes dos resultados examinados; o receipt do SQL `3357b270` foi mantido
+sem alterações como histórico da candidata superada.
+
+Os JSON reais de dry-run e aplicação contêm exatamente um arquivo e listas
+vazias de seeds e roles, com alvo PostgreSQL em loopback. O dry-run posterior
+retorna `upToDate=true`, sem migrations pendentes. As 72 versões anteriores,
+nomes e fingerprints de comandos permaneceram iguais, e a 73ª foi registrada
+com o timestamp original. O script de execução usa `--skip-vault`; não executa
+repair nem acessa produção.
+
+A comparação independente dos catálogos antes/depois confirmou somente
+`definition_md5` de `radar_private.save_invoice_with_effects_impl` alterado:
+`501237c356338518652676642a1402f3` para
+`38e175c0ddb411014ceee520c868bb74`. Assinatura, ACL, demais funções, schemas,
+relações, colunas, constraints, índices, triggers e políticas permaneceram
+iguais. Isso renova a prova de aplicação e preservação de identidade para o SQL
+corrigido específico; revisão funcional final, gates do candidato, backup
+institucional e verificações da publicação continuam tendo evidência própria.
+
 Uma aplicação institucional posterior deve usar o arquivo/SHA aprovado e o
 mecanismo oficial que preserva seu timestamp, após os gates e a confirmação do
 backup pertinente. O workflow `supabase-remote-post-apply.yml` existente é

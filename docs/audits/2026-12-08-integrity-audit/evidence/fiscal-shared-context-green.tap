@@ -1,0 +1,42 @@
+1..40
+00000000-0000-0000-0000-000000000308
+ok 1 - no-patch RPC rejects a verification from another school
+ok 2 - rejected school context leaves no invoice
+ok 3 - no-patch RPC rejects a verification from another competence
+ok 4 - rejected competence leaves no invoice
+ok 5 - no-patch RPC rejects a verification from another program
+ok 6 - rejected program leaves no invoice
+ok 7 - patch RPC also rejects a verification from another program
+ok 8 - rejected patch does not contaminate another program analysis
+ok 9 - an existing linked asset must belong to the actual invoice context
+ok 10 - rejected foreign-school asset link leaves no invoice
+ok 11 - asset payload cannot create a different competence from its invoice
+ok 12 - invalid asset context rolls back the asset created earlier in the RPC
+ok 13 - asset payload cannot silently associate a different fiscal number
+ok 14 - invalid fiscal identity rolls back the new asset
+ok 15 - matching verification and asset contexts remain a valid atomic creation
+ok 16 - analysis can retain an existing matching asset without an asset rewrite
+ok 17 - sharing a valid fiscal asset across programs is not turned into a blanket one-to-one constraint
+ok 18 - editing an existing asset cannot move its competence away from the linked invoice
+ok 19 - rejected context edit restores the existing asset and its version
+ok 20 - rejected asset edit also restores the invoice version
+ok 21 - v2 applies the same verification context boundary
+ok 22 - invalid verification context leaves no idempotency receipt
+ok 23 - shared asset cannot be renamed through one invoice leaving the other program inconsistent
+ok 24 - rejected shared-context edit preserves the asset fiscal number
+ok 25 - rejected shared-context edit preserves the edited invoice fiscal number
+ok 26 - all invoices sharing the asset remain fiscally coherent
+ok 27 - moving one invoice and its shared asset cannot strand another program in the old competence
+ok 28 - shared-context rejection restores the asset competence
+ok 29 - shared-context rejection restores the edited invoice competence
+ok 30 - an existing shared asset cannot migrate to a different school through invoice editing
+ok 31 - rejected school change preserves the existing shared asset
+ok 32 - shared assets still permit non-context notes and amount updates
+ok 33 - legitimate non-context changes persist on the shared asset
+ok 34 - a shared asset does not force each program invoice to equal the asset amount
+ok 35 - a separate single-invoice asset can still be created
+ok 36 - a fiscal number can be corrected jointly when no other invoice is made inconsistent
+ok 37 - the legitimate fiscal correction persists on both records
+ok 38 - a single invoice and asset may move together to a matching verification competence
+ok 39 - legitimate competence correction preserves the relational context
+ok 40 - another program may keep its shared link after a legitimate asset-only change

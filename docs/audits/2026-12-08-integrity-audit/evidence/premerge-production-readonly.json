@@ -1,0 +1,426 @@
+{
+  "memory": [
+    {
+      "row_count": 5,
+      "table_name": "pdde_evidence_runs",
+      "content_digest": "abdfc52dd1123c8161c7d30d16e99236"
+    },
+    {
+      "row_count": 2,
+      "table_name": "pdde_financial_memory",
+      "content_digest": "32e40f13b22cd624b102f1098a534d9f"
+    },
+    {
+      "row_count": 24,
+      "table_name": "pdde_mail_dispatches",
+      "content_digest": "62f1f0c8f9372e73878a064c85b1cf56"
+    },
+    {
+      "row_count": 1536,
+      "table_name": "pdde_pendency_snapshots",
+      "content_digest": "857884c5933999d2d31bbe1e177d9d0c"
+    },
+    {
+      "row_count": 6780,
+      "table_name": "pdde_quality_amounts",
+      "content_digest": "44df28c18a2c41554cd4f9ee6022a436"
+    },
+    {
+      "row_count": 339,
+      "table_name": "pdde_quality_sources",
+      "content_digest": "75d358299f092e21a4413362e42eb319"
+    }
+  ],
+  "integrity": {
+    "checks": {
+      "active_inventory_without_user_id": 0,
+      "active_controllers_sharing_user_id": 0,
+      "active_controllers_without_user_id": 0,
+      "inventory_profile_user_id_mismatch": 0,
+      "controller_profile_user_id_mismatch": 0,
+      "users_with_multiple_active_profiles": 0,
+      "linked_invoice_asset_context_mismatch": 0,
+      "active_user_profiles_without_auth_user": 0,
+      "canceled_pendencies_without_canceled_at": 0,
+      "inventory_profiles_without_valid_member": 0,
+      "permanent_invoices_without_linked_asset": 2,
+      "resolved_pendencies_without_resolved_at": 0,
+      "active_inventory_members_sharing_user_id": 0,
+      "active_schools_without_active_controller": 0,
+      "active_user_profiles_with_inactive_profile": 0,
+      "controller_profiles_without_valid_controller": 0,
+      "active_school_programs_with_inactive_endpoint": 0,
+      "inventoried_assets_missing_inventory_metadata": 0,
+      "open_pendencies_on_inactive_school_or_program": 0,
+      "non_inventoried_assets_with_inventory_metadata": 0
+    },
+    "status": "issues_detected",
+    "totalIssues": 2,
+    "schemaVersion": 1
+  },
+  "migrations": [
+    {
+      "name": "core_schema",
+      "version": "202607130001",
+      "statements_md5": "f45a3927bf2e19edb634c1f9c9fc1389"
+    },
+    {
+      "name": "auth_and_rls",
+      "version": "202607130002",
+      "statements_md5": "6a73c67620ad1936e8f4a15bce0b611f"
+    },
+    {
+      "name": "audit_and_import",
+      "version": "202607130003",
+      "statements_md5": "f67b101e4bb2fe3307fdd65e1910f185"
+    },
+    {
+      "name": "competence_bonus_deadline",
+      "version": "202607130004",
+      "statements_md5": "9139d5c115fdad84a9e49d02d06937ab"
+    },
+    {
+      "name": "operational_context",
+      "version": "202607130005",
+      "statements_md5": "10ddaff76d6208ab90a3f14fac662151"
+    },
+    {
+      "name": "authorization_hardening",
+      "version": "202607130006",
+      "statements_md5": "235d92bf84f95e90551fc68ff8e72ddc"
+    },
+    {
+      "name": "configuration_audit_coverage",
+      "version": "202607130007",
+      "statements_md5": "d87813aeb0bdeae718ede330a555e151"
+    },
+    {
+      "name": "atomic_invoice_operations",
+      "version": "202607130008",
+      "statements_md5": "7e6ab5192bc32cc2b91d545881015c74"
+    },
+    {
+      "name": "verification_payload",
+      "version": "202607140009",
+      "statements_md5": "df94a31c8488f9b2d5de7a51308a8556"
+    },
+    {
+      "name": "preconnection_auth_and_api_grants",
+      "version": "20260714180621",
+      "statements_md5": "81fd55f07cefc4d6d54c75ca00cb3478"
+    },
+    {
+      "name": "preconnection_transactions_and_json_contracts",
+      "version": "20260714220136",
+      "statements_md5": "9d48a45519ee97c2291c09bbf119d88d"
+    },
+    {
+      "name": "preconnection_reversible_import",
+      "version": "20260714220146",
+      "statements_md5": "75cddd3f372284e20ca6282e52ee6881"
+    },
+    {
+      "name": "team_management_auth_alignment",
+      "version": "202607190001",
+      "statements_md5": "0f894cf8559c5540e94e724157fde63e"
+    },
+    {
+      "name": "activation_basic_hardening",
+      "version": "20260720030046",
+      "statements_md5": "44e61e7859180cf5b899147e0c2a0680"
+    },
+    {
+      "name": "performance_and_rls_hardening",
+      "version": "20260720193000",
+      "statements_md5": "b4a2e979f3aad98ce3c09054892e84dc"
+    },
+    {
+      "name": "controller_collaborative_cre_access",
+      "version": "20260721090000",
+      "statements_md5": "7a0cbac9e8b6deb364f6d3fa258850b1"
+    },
+    {
+      "name": "inventory_cre_read_access",
+      "version": "20260721152515",
+      "statements_md5": "a4a634b06cc5645754daad4d2aee0cb2"
+    },
+    {
+      "name": "inventory_capital_section_scope",
+      "version": "20260721152634",
+      "statements_md5": "1c53b02509015ac74decd6f319090dc6"
+    },
+    {
+      "name": "inventory_capital_section_inline_scope",
+      "version": "20260721153758",
+      "statements_md5": "ba7ade39fab43e5da1abc5009e215ad6"
+    },
+    {
+      "name": "inventory_generic_asset_scope_by_cre",
+      "version": "20260721160056",
+      "statements_md5": "b13ff1e563f1302f0c901c60ee6b5eaa"
+    },
+    {
+      "name": "atomic_verification_operations",
+      "version": "202607220001",
+      "statements_md5": "2c9b92cafbb7f0d3ec00455fa31a2050"
+    },
+    {
+      "name": "atomic_operational_commands",
+      "version": "202607220002",
+      "statements_md5": "ef8aec3b7cc879dfdb06f83b863e32cb"
+    },
+    {
+      "name": "enable_pgtap_remote_validation",
+      "version": "202607230001",
+      "statements_md5": "e770bdcdd7da0208120efce3b9faa3f1"
+    },
+    {
+      "name": "security_and_rls_hardening",
+      "version": "20260723043129",
+      "statements_md5": "3932409c02188000bdb68b804b973c45"
+    },
+    {
+      "name": "sme_access_governance",
+      "version": "20260728182226",
+      "statements_md5": "39942d75bc02faf50acf24adfa22f890"
+    },
+    {
+      "name": "production_integrity_monitor",
+      "version": "202608040001",
+      "statements_md5": "9e922b84811b24d6c1ecb457b6ad2687"
+    },
+    {
+      "name": "school_assignment_authorization",
+      "version": "202608050001",
+      "statements_md5": "27bd243fa3d07f4afe70a10dd3470842"
+    },
+    {
+      "name": "team_auth_legacy_repair",
+      "version": "202608060001",
+      "statements_md5": "4020eea7e09b5a46568fb67ad460b452"
+    },
+    {
+      "name": "functional_integrity_remediation",
+      "version": "202608060002",
+      "statements_md5": "1d5fb1034ac9f7b7886b1d981c74e558"
+    },
+    {
+      "name": "school_institutional_identity",
+      "version": "202608060003",
+      "statements_md5": "04e26ba7a300aaf1db8e648be8daf834"
+    },
+    {
+      "name": "restrict_pendency_reanalysis_roles",
+      "version": "20260809165500",
+      "statements_md5": "dedaa32cd3761a9b2560ce37326fed97"
+    },
+    {
+      "name": "individualize_service_invoice_advisory",
+      "version": "20260811181312",
+      "statements_md5": "d64b7d22cf685da71c4473d0dcb51eef"
+    },
+    {
+      "name": "require_empty_controller_portfolio_before_deactivation",
+      "version": "20260811190712",
+      "statements_md5": "4fcf1a7fe10551fb7a91c21a07323215"
+    },
+    {
+      "name": "unidentified_expense",
+      "version": "20260816205046",
+      "statements_md5": "cfbf3816d43c6b32c22dc2235d32ce71"
+    },
+    {
+      "name": "atomic_pendency_open_analysis",
+      "version": "20260816214535",
+      "statements_md5": "9326b1f3b4a73d55625aa1c73c609cb0"
+    },
+    {
+      "name": "invoice_asset_transition_integrity",
+      "version": "20260822040642",
+      "statements_md5": "825cd022fd8134ae385d79c5ed5381f9"
+    },
+    {
+      "name": "invoice_bonus_result_clear_semantics",
+      "version": "20260823003500",
+      "statements_md5": "ed55ed41b24da5a7d4dfddf774a5bc29"
+    },
+    {
+      "name": "pendency_attempt_availability",
+      "version": "20260823010000",
+      "statements_md5": "9e7a2db2a2f95c2b9624b5f143f31e1d"
+    },
+    {
+      "name": "service_advisory_pendency_invoice",
+      "version": "20260823032000",
+      "statements_md5": "9eabd82e81eb373c075d45c9be187c38"
+    },
+    {
+      "name": "service_advisory_corrective_submission",
+      "version": "20260823045000",
+      "statements_md5": "228ddcf0f621353b20b6b3d487733755"
+    },
+    {
+      "name": "delete_invoice_bonus_result_clear_semantics",
+      "version": "20260823050000",
+      "statements_md5": "f75de7d904abd2cb11944fa3f26acd6f"
+    },
+    {
+      "name": "internet_bill_expense_type",
+      "version": "20260827130000",
+      "statements_md5": "41d3b0384c21623e6f5632cf4bff269d"
+    },
+    {
+      "name": "invoice_document_analysis_pendency",
+      "version": "20260828023000",
+      "statements_md5": "17235fde33079e0dce26c5cc6c531bb6"
+    },
+    {
+      "name": "payload_row_version_boundary",
+      "version": "20260830223000",
+      "statements_md5": "27d8fe9c188c48f5c5dc27a86c60df7e"
+    },
+    {
+      "name": "corrective_submission_integrity",
+      "version": "20260903175000",
+      "statements_md5": "bceba4665003562153a14bec0a95b3ad"
+    },
+    {
+      "name": "functional_reliability_inventory_sync",
+      "version": "20260904040000",
+      "statements_md5": "99fbe256969ea824eb65e33601a289fc"
+    },
+    {
+      "name": "inventory_terminal_state",
+      "version": "20260905231000",
+      "statements_md5": "93bc6b2b6ff1148805d6d1d0e7b9a212"
+    },
+    {
+      "name": "team_account_optimistic_concurrency",
+      "version": "20260906062000",
+      "statements_md5": "05da8fab76a452137f5179bd0808f3e6"
+    },
+    {
+      "name": "invoice_save_idempotency",
+      "version": "20260906065000",
+      "statements_md5": "8ef2cb95a78529a28d3226861b8040fe"
+    },
+    {
+      "name": "pendency_reanalysis_server_invariants",
+      "version": "20260906072000",
+      "statements_md5": "a9264c1d45dcfd9969106b07a22b9b0f"
+    },
+    {
+      "name": "evaluation_retification_atomic_cancel",
+      "version": "20260910201500",
+      "statements_md5": "0f3b534e97d6aae7b9ae8059161bb676"
+    },
+    {
+      "name": "administrative_log_cursor_index",
+      "version": "20260917011723",
+      "statements_md5": "89c2db687eb8758f9cc744f2388e3466"
+    },
+    {
+      "name": "rls_set_based_access",
+      "version": "20260919234500",
+      "statements_md5": "66a3425375ebe0206cf1ba1b57fceded"
+    },
+    {
+      "name": "realtime_operational_invalidation",
+      "version": "20260920013656",
+      "statements_md5": "01e6b921e25fd2dfa2f387d0257193e5"
+    },
+    {
+      "name": "fix_permanent_identification_asset_description",
+      "version": "20260922234500",
+      "statements_md5": "c78f485ba6245fa6f0d5810e9c7cccd3"
+    },
+    {
+      "name": "read_operational_context",
+      "version": "20260929143215",
+      "statements_md5": "8039f17ed70ea29cb6b523d639db1cf9"
+    },
+    {
+      "name": "expense_bonification_independence",
+      "version": "20260929213000",
+      "statements_md5": "d46c96ea4a00b2f8f7ee77dae84c6830"
+    },
+    {
+      "name": "expense_verification_field_ownership",
+      "version": "20260930003000",
+      "statements_md5": "52f7ff015043b651555617fbb175aeab"
+    },
+    {
+      "name": "read_school_operational_context",
+      "version": "20261004132755",
+      "statements_md5": "ab82a2298d9799a20c0e177ba353b0fa"
+    },
+    {
+      "name": "realtime_school_invalidation_context",
+      "version": "20261004210000",
+      "statements_md5": "4a67203b3df1536aa08af72512924900"
+    },
+    {
+      "name": "inventory_terminal_delete_protection",
+      "version": "20261011193500",
+      "statements_md5": "2ba5d07787e44f2f9a4f79142def44e6"
+    },
+    {
+      "name": "quality_provisional_movements",
+      "version": "20261024120000",
+      "statements_md5": "6a6d660088c8dee61b9e34c117aa138e"
+    },
+    {
+      "name": "operational_correction_contract",
+      "version": "20261114000100",
+      "statements_md5": "e82aa1a0d62b9e25e9803d79d3c9aad9"
+    },
+    {
+      "name": "operational_correction_followup",
+      "version": "20261121000100",
+      "statements_md5": "b8794a1f644ea4181474235b34b89898"
+    },
+    {
+      "name": "correct_fiscal_bonification",
+      "version": "20261121000200",
+      "statements_md5": "b6394a70b97f46e86fff94fb6cea8577"
+    },
+    {
+      "name": "t4_delete_program_context",
+      "version": "20261123000100",
+      "statements_md5": "880d3ad11bbdce5fd09fef937a36728a"
+    },
+    {
+      "name": "t4_clear_item_history",
+      "version": "20261123000200",
+      "statements_md5": "c18fe2858ec40224a0c9489f2e1b6fc9"
+    },
+    {
+      "name": "extend_bonification_correction",
+      "version": "20261124000100",
+      "statements_md5": "4a3b5bd85645a2fa141948d2a853a5b7"
+    },
+    {
+      "name": "t5_granular_history_inventory",
+      "version": "20261125064516",
+      "statements_md5": "5bca1e74c7bfa3217a50d4d04880b082"
+    },
+    {
+      "name": "pdde_operational_evidence",
+      "version": "20261203193122",
+      "statements_md5": "954258b31f660fa61b34ecd7b1875d3c"
+    },
+    {
+      "name": "pdde_evidence_nullable_program",
+      "version": "20261203194118",
+      "statements_md5": "51d08287cfa633143652a1ea11b4f4f0"
+    },
+    {
+      "name": "pdde_financial_memory",
+      "version": "20261205013707",
+      "statements_md5": "1b3809edc29275a66e152dd47546a8a5"
+    }
+  ],
+  "observed_at": "2026-12-08T04:28:36.403267+00:00",
+  "transaction_read_only": "on",
+  "fiscal_function_definition_md5": "501237c356338518652676642a1402f3"
+}

@@ -1,0 +1,26 @@
+1..25
+not ok 1 - v1 rejects a new permanent invoice without its asset
+not ok 2 - rejected v1 does not persist the invoice
+not ok 3 - rejection also rolls back a monthly context created earlier in the same RPC
+not ok 4 - rejection leaves no false administrative log
+not ok 5 - v2 cannot bypass the same transactional boundary
+not ok 6 - rejected v2 does not persist the invoice
+not ok 7 - rejected v2 rolls back its idempotency receipt
+ok 8 - consumption can be created without an asset
+not ok 9 - classification cannot become permanent without the corresponding asset
+not ok 10 - rejected classification preserves the prior expense
+ok 11 - the legitimate atomic permanent creation remains available
+ok 12 - legitimate permanent invoice is linked
+not ok 13 - omitting the link cannot unlink a permanent invoice or delete its asset
+not ok 14 - rejected unlink preserves the canonical link
+not ok 15 - rejected unlink preserves the derived asset
+not ok 16 - technical analysis can preserve an existing link without rewriting the asset
+ok 17 - legitimate reclassification to consumption still removes the derived asset atomically
+ok 18 - legitimate reclassification removed its derived asset
+ok 19 - legitimate reclassification persisted the new type
+ok 20 - legacy orphan remains editable without fabricating an asset
+ok 21 - legacy orphan remains visible to integrity monitoring until documented regularization
+ok 22 - documented legacy regularization can create and link the asset in the same RPC
+ok 23 - legacy regularization preserves the invoice identity
+ok 24 - a repeated legitimate v2 intention remains idempotent
+ok 25 - idempotent replay leaves exactly one linked invoice/asset pair

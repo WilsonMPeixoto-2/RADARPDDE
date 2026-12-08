@@ -1,0 +1,23 @@
+{
+  "candidate_migration_sha256": "6611a554a39c230fbf2e6e69b8bf27f9e0bd38980617fc8a6c6cf9dd29dbfd83",
+  "function_md5": "38e175c0ddb411014ceee520c868bb74",
+  "variant": "wrapper-fixed-6611",
+  "inventory_waited_on_lock": true,
+  "invoice_exit": 0,
+  "inventory_exit": 3,
+  "invoice_deadlock": false,
+  "inventory_deadlock": false,
+  "invoice_error": "",
+  "inventory_error": "ERROR:  P0001: OPTIMISTIC_CONFLICT: verifications/04.99.404::2036-04::LOCK_REVIEW\nCONTEXT:  PL/pgSQL function save_asset_with_verification_and_log(jsonb,integer,jsonb,integer,jsonb) line 85 at RAISE\nLOCATION:  exec_stmt_raise, pl_exec.c:3913\n",
+  "state": {
+    "invoice_description": "Despesa sintética",
+    "asset_status": "Não encaminhada",
+    "mismatches": 0
+  },
+  "after_explicit_retry": {
+    "asset_status": "Encaminhada",
+    "invoice_analysis": "Incorreto",
+    "pendency_count": 1,
+    "inventory_log_count": 1
+  }
+}

@@ -98,7 +98,9 @@
     "auth": {
       "unit": [
         "tests/unit/auth-bootstrap.test.js",
-        "tests/unit/auth-database-gate.test.js"
+        "tests/unit/auth-database-gate.test.js",
+        "tests/unit/session-concurrency.test.js",
+        "tests/unit/auth-startup-performance.test.js"
       ],
       "e2e": [
         "tests/e2e/supabase-auth-local.spec.js"
@@ -329,7 +331,9 @@
         "supabase/tests/database/functional-integrity-remediation.test.sql",
         "supabase/tests/database/invoice-document-analysis-pendency.test.sql",
         "supabase/tests/database/service-advisory-corrective-submission.test.sql",
-        "supabase/tests/database/service-advisory-pendency-atomic.test.sql"
+        "supabase/tests/database/service-advisory-pendency-atomic.test.sql",
+        "supabase/tests/database/permanent-invoice-link-boundary.test.sql",
+        "supabase/tests/database/invoice-context-boundary.test.sql"
       ],
       "production": []
     },
@@ -350,7 +354,9 @@
         "supabase/tests/database/inventory-capital-rls.test.sql",
         "supabase/tests/database/rls.test.sql",
         "supabase/tests/database/functional-integrity-remediation.test.sql",
-        "supabase/tests/database/inventory-terminal-state.test.sql"
+        "supabase/tests/database/inventory-terminal-state.test.sql",
+        "supabase/tests/database/permanent-invoice-link-boundary.test.sql",
+        "supabase/tests/database/invoice-context-boundary.test.sql"
       ],
       "production": []
     },

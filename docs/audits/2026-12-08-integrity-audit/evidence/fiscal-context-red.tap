@@ -1,0 +1,23 @@
+1..22
+not ok 1 - no-patch RPC rejects a verification from another school
+not ok 2 - rejected school context leaves no invoice
+not ok 3 - no-patch RPC rejects a verification from another competence
+not ok 4 - rejected competence leaves no invoice
+not ok 5 - no-patch RPC rejects a verification from another program
+not ok 6 - rejected program leaves no invoice
+not ok 7 - patch RPC also rejects a verification from another program
+not ok 8 - rejected patch does not contaminate another program analysis
+not ok 9 - an existing linked asset must belong to the actual invoice context
+not ok 10 - rejected foreign-school asset link leaves no invoice
+not ok 11 - asset payload cannot create a different competence from its invoice
+not ok 12 - invalid asset context rolls back the asset created earlier in the RPC
+not ok 13 - asset payload cannot silently associate a different fiscal number
+not ok 14 - invalid fiscal identity rolls back the new asset
+ok 15 - matching verification and asset contexts remain a valid atomic creation
+ok 16 - analysis can retain an existing matching asset without an asset rewrite
+ok 17 - sharing a valid fiscal asset across programs is not turned into a blanket one-to-one constraint
+not ok 18 - editing an existing asset cannot move its competence away from the linked invoice
+not ok 19 - rejected context edit restores the existing asset and its version
+not ok 20 - rejected asset edit also restores the invoice version
+not ok 21 - v2 applies the same verification context boundary
+not ok 22 - invalid verification context leaves no idempotency receipt

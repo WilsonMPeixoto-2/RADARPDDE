@@ -1,0 +1,48 @@
+{
+  "check": "fiscal-function-definition-recovery",
+  "environment": "PostgreSQL17 local disposable, wholly synthetic data",
+  "scope": "one function definition only; not an institutional data backup",
+  "source_commit": "28c87674",
+  "generic_pg_limitations": [
+    "No managed migration history",
+    "No Auth HTTP/PostgREST/Realtime",
+    "No hosted DDL event-trigger proof",
+    "Schema-usage grants only in disposable pgTAP harness"
+  ],
+  "original_ddl_sha256": "6b4f69dc3774fa56a6b4c6a404e0150e49e40476998e20f6d47f8eaa40deb2f8",
+  "candidate_migration_sha256": "3357b2702c1a66467d90a94b318d38048589e4ac119c835ef151d3531f3d003d",
+  "original_and_restored_definition_md5": "501237c356338518652676642a1402f3",
+  "candidate_definition_md5": "1c9f5682921e5201da0baa38a8b14cab",
+  "original_matches_remote_observed_md5": true,
+  "candidate_changed_only_target_function_body": true,
+  "function_oid_owner_acl_signature_config_and_properties_preserved": true,
+  "candidate_preserved_all_rows": true,
+  "row_digest_tables": 24,
+  "row_digest_schemas": [
+    "auth",
+    "public",
+    "radar_private"
+  ],
+  "original_catalog_sha256": "1eace49a03786972c4794b76fa957447694c28fd835fb54c0d7ee6c094cef979",
+  "restored_catalog_sha256": "1eace49a03786972c4794b76fa957447694c28fd835fb54c0d7ee6c094cef979",
+  "before_and_after_candidate_data_sha256": "2888274cb4b2d86398bbbbb2f6fd037ec383d213c3028a221daa0dce32aa9450",
+  "post_write_and_after_restore_data_sha256": "5688869640aed73b643519b3dfd0b66fd7dccf9bf42deb41e19452b097f8cff4",
+  "valid_write_after_candidate_persisted": true,
+  "restoration_preserved_valid_post_change_write": true,
+  "original_function_and_all_catalog_metadata_restored": true,
+  "regression_tests": [
+    {
+      "suite": "permanent-invoice-link-boundary.test.sql",
+      "passed": 25,
+      "failed": 0
+    },
+    {
+      "suite": "invoice-context-boundary.test.sql",
+      "passed": 22,
+      "failed": 0
+    }
+  ],
+  "production_written": false,
+  "institutional_backup_availability_verified": false,
+  "institutional_data_recovery_verified": false
+}

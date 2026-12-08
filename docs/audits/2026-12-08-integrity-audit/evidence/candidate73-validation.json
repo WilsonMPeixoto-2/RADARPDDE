@@ -1,0 +1,303 @@
+{
+  "observedAt": "2026-12-08T03:53:15.070835+00:00",
+  "sourceCommit": "f10720329e4ebe023163fe5307f87ea2272c802b",
+  "fiscalMigrationSha256": "6611a554a39c230fbf2e6e69b8bf27f9e0bd38980617fc8a6c6cf9dd29dbfd83",
+  "environment": "fresh PostgreSQL17.12, 73 migrations applied by CLI3.5.0, six private memory tables, synthetic Auth/Realtime dependencies",
+  "pgtap": [
+    {
+      "suite": "invoice-rpc",
+      "sha256": "84d39d3bf1948c6fda5ebf5727fe19bb3c421aec39c64fb4e231011708c12c49",
+      "exit": 0,
+      "assertions": 15,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "invoice-asset-transition",
+      "sha256": "4c91463eae2ccf1dc4cf9e8619c666be95bb3590b7061c8758c710400130e382",
+      "exit": 0,
+      "assertions": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "invoice-idempotency",
+      "sha256": "87843e82b4a081330d660a7145128287c0887ab7383e873d963a8bee9758d955",
+      "exit": 0,
+      "assertions": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "invoice-document-analysis-pendency",
+      "sha256": "7435ad40258007d43e4dec9ccf929262d3db3820b48b73d661314df294e76da2",
+      "exit": 0,
+      "assertions": 32,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "corrective-submission-integrity",
+      "sha256": "c564c67f24f5b3a897f492f3f0b0f8ddc1e6789fc4bae4b2e2ffa0e99e727c90",
+      "exit": 0,
+      "assertions": 19,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "expense-bonification-independence",
+      "sha256": "40077a99ed4094a39116cf00e33518ddfcc12c793e3a1d850a5f124f571c24d3",
+      "exit": 0,
+      "assertions": 13,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "expense-verification-ownership",
+      "sha256": "73a84345d8a33a12d685ee9d3c555e84c5e0caac2cbc0c49e87f7db9cc96083c",
+      "exit": 0,
+      "assertions": 18,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "first-expense-authority",
+      "sha256": "1da2d6047e0adc276833428f881a55d810f02f72a5a7e6a8a9603d6493a1de06",
+      "exit": 0,
+      "assertions": 14,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "inventory-terminal-state",
+      "sha256": "fb24645d3bddfb263759962edcc0c20e44f3782f6785cb87e1eeaffeb20651bd",
+      "exit": 0,
+      "assertions": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "inventory-terminal-delete",
+      "sha256": "6554090ab4a65a1ff0dbe1a202989f400827c90787c2068f3e74e612428e6cc5",
+      "exit": 0,
+      "assertions": 18,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "operational-correction",
+      "sha256": "837315967ca50b453dfbcf066ae277612b670287b66005de0d81e5089515afad",
+      "exit": 0,
+      "assertions": 93,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "context-correction-r2",
+      "sha256": "2f24a08049223b228428e93b005d3e1fa554f4a2bd6a5e6a5162e295b3a98474",
+      "exit": 0,
+      "assertions": 33,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "bonification-correction-r2",
+      "sha256": "c5f5e7cd7487fb81312ba31c9c98b6ab56367c770cc965e374625a4c9c32cfd1",
+      "exit": 0,
+      "assertions": 30,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "permanent-invoice-link-boundary",
+      "sha256": "9d8fc4fc3ebd9905953ce90bdeeeeaf78fd03cd264d5ff1a42bfd3abf590119f",
+      "exit": 0,
+      "assertions": 25,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "quality-provisional-movements",
+      "sha256": "4fe76feda1a8a122ca8f880412a8b8742ea56cedae294d57a8ab7a4dc1ee1e1d",
+      "exit": 0,
+      "assertions": 22,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "unidentified-expense",
+      "sha256": "f3796108c117bfe2218231f1175e03e321d99b4b1e393ecc4a9cd7d82ce98885",
+      "exit": 0,
+      "assertions": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "service-advisory-corrective-submission",
+      "sha256": "2afc565a867d544a4e3e0beff97b99d091ddedf0de02579501d72d0bd2d9ab82",
+      "exit": 0,
+      "assertions": 17,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "invoice-bonus-result-clear",
+      "sha256": "53d5e62783e17e3da9cacc07ecf44214a3c4dfeeec9faba961ade19599c36ea6",
+      "exit": 0,
+      "assertions": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "invoice-context-boundary",
+      "sha256": "a2a1322640cf6ca3215b52622c5101de68aee48b48a41321e564562ab82917e0",
+      "exit": 0,
+      "assertions": 40,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "pdde-operational-evidence",
+      "sha256": "24a841459f24689e40f6cbebb716d086524467e58a0ec29a638c66a32de3ba85",
+      "exit": 0,
+      "assertions": 42,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "pdde-financial-memory",
+      "sha256": "de28914c87dc7b25851b1235be7d5be7d23a92ca12b213ec483e1f533e054a8a",
+      "exit": 0,
+      "assertions": 48,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "security-hardening",
+      "sha256": "320f912e7d233f3a80bd7fa4e17df4b9508b2bbc024edb22b3ec2d0e76866153",
+      "exit": 0,
+      "assertions": 23,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "totalAssertions": 540,
+  "failed": 0,
+  "skipped": 0,
+  "fiscalConcurrency": [
+    {
+      "script": "permanent-link-concurrency-proof.py",
+      "sha256": "d243b97455e8e6929f59acc88a4cdda107dc008867b40f7f2f1128e344b34e44",
+      "exit": 0,
+      "evidence": [
+        {
+          "scenario": "two real sessions, same absent invoice, controlled INSERT barrier",
+          "valid_committed": true,
+          "malformed_rejected": true,
+          "linked_pairs": 1,
+          "orphans": 0,
+          "valid_logs": 1,
+          "invalid_logs": 0,
+          "receipts": 1
+        },
+        {
+          "scenario": "concurrent verification context change",
+          "stale_context_rejected": true,
+          "invoices": 0,
+          "receipts": 0
+        },
+        {
+          "scenario": "explicit context refresh after rejection",
+          "corrected_intent_committed": true
+        }
+      ]
+    },
+    {
+      "script": "shared-asset-concurrency-proof.py",
+      "sha256": "9550a390b6bcfde472d267db8b3e0e9338d10c4f79e7fc6d601b96829ee8b67f",
+      "exit": 0,
+      "evidence": [
+        {
+          "scenario": "context mutation owns the asset before stale attachment",
+          "mutation_committed": true,
+          "stale_attachment_rejected": true,
+          "no_deadlock": true,
+          "invoices": 1,
+          "mismatches": 0,
+          "asset_number": "SYNTH-NEW",
+          "receipts": 1,
+          "logs": 1
+        },
+        {
+          "scenario": "explicit refreshed attachment",
+          "committed": true,
+          "mismatches": 0
+        },
+        {
+          "scenario": "attachment commits before context mutation acquires the asset",
+          "attachment_committed": true,
+          "incompatible_mutation_rejected": true,
+          "no_deadlock": true,
+          "invoices": 2,
+          "mismatches": 0,
+          "asset_number": "SYNTH-OLD",
+          "receipts": 1,
+          "logs": 1
+        },
+        {
+          "scenario": "legitimate notes update after rejected identity change",
+          "committed": true,
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "script": "invoice-inventory-lock-proof.py",
+      "sha256": "161e8726d7510cd303477b3c9eed201747929368a9314692a37e3e0e52a39005",
+      "exit": 0,
+      "evidence": {
+        "variant": "current candidate",
+        "inventory_waited_on_lock": false,
+        "invoice_exit": 0,
+        "inventory_exit": 0,
+        "invoice_deadlock": false,
+        "inventory_deadlock": false,
+        "invoice_error": "",
+        "inventory_error": "",
+        "state": {
+          "invoice_description": "Despesa sintética editada",
+          "asset_status": "Encaminhada",
+          "mismatches": 0
+        }
+      }
+    }
+  ],
+  "financialMemoryConcurrency": {
+    "scope": "local-disposable-only",
+    "productionAccessed": false,
+    "scenarios": [
+      {
+        "scenario": "same-request-replay",
+        "bothSessionsObservedWaiting": true,
+        "successfulResponses": 2,
+        "rejectedResponses": 0,
+        "persistedRevisions": 1
+      },
+      {
+        "scenario": "different-request-conflict",
+        "bothSessionsObservedWaiting": true,
+        "successfulResponses": 1,
+        "rejectedResponses": 1,
+        "persistedRevisions": 1
+      }
+    ],
+    "observedAt": "2026-12-08T03:53:15.054Z",
+    "cleanupVerified": true
+  },
+  "fullPostApplyContract": {
+    "exit": 3,
+    "approved": false,
+    "externalHarnessLimitation": "pg_jsonschema extension unavailable in generic PostgreSQL; canonical check was executed unchanged and failed explicitly"
+  },
+  "productionAccessed": false
+}

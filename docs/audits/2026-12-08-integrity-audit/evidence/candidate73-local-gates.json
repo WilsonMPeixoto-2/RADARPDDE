@@ -1,0 +1,74 @@
+{
+  "sourceCommit": "f10720329e4ebe023163fe5307f87ea2272c802b",
+  "subsequentChangesAtExecution": "Independent CLI receipt documentation only",
+  "focalUnitTests": {
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "reporter": "tap"
+  },
+  "gates": [
+    {
+      "command": [
+        "node",
+        "scripts/check-supabase-readiness.js"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "node",
+        "scripts/check-supabase-final-alignment-current.js"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "node",
+        "scripts/check-functional-contract-matrix.mjs"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "node",
+        "scripts/check-prontuario-continuity.mjs"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "node",
+        "scripts/check-prontuario-impact.mjs",
+        "--check"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "node",
+        "scripts/check-generated-artifacts.js"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "node",
+        "scripts/audit-functional-persistence.js"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.database-types.json",
+        "--noEmit"
+      ],
+      "exit": 0
+    }
+  ],
+  "fullReadinessRerun": false,
+  "reason": "The full readiness on fde2fc3c remains historical; this composition changed SQL and strict inventory contracts, verified by SQL suites and targeted gates."
+}
