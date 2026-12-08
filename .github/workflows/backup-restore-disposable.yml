@@ -43,7 +43,7 @@ jobs:
         run: |
           set -euo pipefail
           current="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
-          reservation='54320-54323'
+          reservation='54320-54323,55320-55322'
           if [[ -n "$current" ]]; then
             reservation="${current},${reservation}"
           fi
@@ -100,6 +100,14 @@ jobs:
 
       - name: Comprovar backup e restauração na segunda pilha
         run: npm run test:backup-restore
+
+      - name: Diagnosticar portas locais em caso de falha
+        if: ${{ failure() && !cancelled() }}
+        shell: bash
+        run: |
+          sysctl net.ipv4.ip_local_port_range net.ipv4.ip_local_reserved_ports || true
+          ss -tanp '( sport = :54320 or sport = :54321 or sport = :54322 or sport = :55320 or sport = :55321 or sport = :55322 )' || true
+          docker ps --format '{{.Names}} {{.Ports}}' || true
 
       - name: Gerar diagnóstico estrutural em caso de falha
         if: ${{ failure() && !cancelled() }}

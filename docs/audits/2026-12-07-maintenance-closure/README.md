@@ -75,6 +75,14 @@ nos logs versionados ao lado dos JSONs. O CI automático do novo HEAD do #595
 deve ser concluído antes de integrar: os 30/30 anteriores não são atribuídos
 retroativamente ao patch novo.
 
+## Correção necessária no CI antes da integração
+
+A rodada do HEAD `dae1d38d` encontrou uma colisão de porta ao iniciar a segunda
+pilha do teste de backup. A [correção delimitada de reserva de portas](backup-port-correction.md)
+completa a proteção dos dois jobs, preserva a falha e suas limitações causais,
+e acrescenta diagnóstico de ocupação em caso de recorrência. Nenhum gate foi
+relaxado. O novo HEAD recebe validação própria antes da integração.
+
 ## Encerramento e continuidade
 
 Integrar os PRs em sequência, preservando ancestralidade, e conferir publicação

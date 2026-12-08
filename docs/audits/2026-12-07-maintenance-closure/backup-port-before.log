@@ -1,0 +1,86 @@
+✖ comprovar: reserva origem e restauração preservando portas vazias (7.081414ms)
+✖ comprovar: reserva origem e restauração preservando portas 41000-41002,62000 (3.750538ms)
+✖ backup-restore: reserva origem e restauração preservando portas vazias (0.35135ms)
+✖ backup-restore: reserva origem e restauração preservando portas 41000-41002,62000 (0.326654ms)
+✔ backup e restauração usam duas pilhas Supabase descartáveis e comparam integridade (1.525951ms)
+✔ bloqueadores não exigem recurso pago de proteção contra senhas vazadas (2.290574ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 2
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 134.346997
+
+✖ failing tests:
+
+test at tests/unit/backup-restore-gate-contract.test.js:18:5
+✖ comprovar: reserva origem e restauração preservando portas vazias (7.081414ms)
+  AssertionError [ERR_ASSERTION]: porta local necessária 55320 não foi reservada
+      at TestContext.<anonymous> (/tmp/radar-maintenance-close/tests/unit/backup-restore-gate-contract.test.js:54:18)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/unit/backup-restore-gate-contract.test.js:18:5
+✖ comprovar: reserva origem e restauração preservando portas 41000-41002,62000 (3.750538ms)
+  AssertionError [ERR_ASSERTION]: porta local necessária 55320 não foi reservada
+      at TestContext.<anonymous> (/tmp/radar-maintenance-close/tests/unit/backup-restore-gate-contract.test.js:54:18)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/unit/backup-restore-gate-contract.test.js:18:5
+✖ backup-restore: reserva origem e restauração preservando portas vazias (0.35135ms)
+  AssertionError [ERR_ASSERTION]: .github/workflows/preproduction-full-validation.yml: falta reserva anterior ao startup
+      at TestContext.<anonymous> (/tmp/radar-maintenance-close/tests/unit/backup-restore-gate-contract.test.js:25:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/unit/backup-restore-gate-contract.test.js:18:5
+✖ backup-restore: reserva origem e restauração preservando portas 41000-41002,62000 (0.326654ms)
+  AssertionError [ERR_ASSERTION]: .github/workflows/preproduction-full-validation.yml: falta reserva anterior ao startup
+      at TestContext.<anonymous> (/tmp/radar-maintenance-close/tests/unit/backup-restore-gate-contract.test.js:25:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
