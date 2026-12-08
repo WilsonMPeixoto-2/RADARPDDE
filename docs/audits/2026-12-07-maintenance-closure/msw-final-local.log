@@ -1,0 +1,105 @@
+$ node --version
+v24.23.0
+
+
+$ npm --version
+11.21.3
+
+
+$ node --test tests/unit/msw-remote-failures.test.js tests/unit/tooling-contract.test.js tests/unit/production-data-integrity-workflow.test.js tests/unit/production-system-workflow.test.js tests/unit/workflow-references.test.js
+[MSW] Error: intercepted a request without a matching request handler:
+
+  • GET http://127.0.0.1:35385/unhandled-probe
+
+If you still wish to intercept this unhandled request, please create a request handler for it.
+Read more: https://mswjs.io/docs/http/intercepting-requests
+✔ requisição sem handler não alcança transporte real disponível (68.983492ms)
+✔ 500 remoto restaura o estado local e não confirma interface falsa (5506.672561ms)
+✔ timeout remoto restaura a mutação otimista (11.184236ms)
+✔ conflito de row_version é tratado como falha e preserva o estado anterior (3.260879ms)
+✔ resposta autoritativa incompleta força reconciliação remota antes de estabilizar o estado (4468.719794ms)
+✔ auditoria executa a cada seis horas e manualmente (1.015945ms)
+✔ pull request executa somente contratos locais sem receber secrets (0.291532ms)
+✔ consulta Production com os secrets administrativos já existentes e permissões mínimas (0.429556ms)
+✔ workflow instala somente a árvore fixada, não persiste credenciais e sempre publica resumo (0.367174ms)
+✔ SQL periódico falha em contrato inválido ou inconsistência sem alterar dados (0.69556ms)
+✔ monitor de Production executa após main, a cada hora e manualmente (1.167829ms)
+✔ monitor usa somente leitura de conteúdo e escrita de incidentes (0.698554ms)
+✔ monitor não instala dependências nem persiste credenciais do checkout (0.406252ms)
+✔ monitor valida sistema inteiro e preflight com ações fixadas por SHA (0.319763ms)
+✔ monitor exige SHA apenas quando o artefato web mudou e evita corrida com deployment automático (0.429056ms)
+✔ monitor gerencia incidentes fora de pull requests sem mascarar o resultado principal (0.46642ms)
+✔ monitor aguarda propagação apenas quando o artefato web mudou e sempre publica resumo (0.369898ms)
+✔ mantém o renderer institucional interno e fixa ExcelJS somente para o produto SME (7.253051ms)
+✔ mantém scripts de segurança, dependências e desempenho como gates úteis (0.494262ms)
+✔ alinha a Edge Function à versão estável fixada do Supabase JS (0.424699ms)
+✔ configura Knip para analisar o projeto híbrido sem falsos positivos de runtime (2.250863ms)
+✔ Lighthouse desktop mede métricas, oportunidades e bloqueia regressões graves (0.26332ms)
+✔ CI homologado permanece restrito ao desktop (0.271883ms)
+✔ Fase C3 usa um único servidor Node canônico e remove http-server da árvore ativa (0.615131ms)
+✔ não mantém workflows temporários de diagnóstico (0.197503ms)
+✔ Vercel limita deploy automático à main e preserva filtro do Dependabot (0.294105ms)
+✔ Dependabot não reabre versões do Supabase CLI já rejeitadas por RLS (0.332121ms)
+✔ Supabase readiness e pré-production toleram apenas falha transitória conhecida do registry (0.408134ms)
+✔ tooling A/B fixa ambiente, qualidade CSS, revisão de dependências e regressão visual (383.756321ms)
+✔ checker de workflows exige SHA imutável para Actions externas (0.258573ms)
+✔ relatórios temporários do Knip profundo são ignorados sem esconder evidências versionadas (0.254096ms)
+✔ inventário das dependências modernas acompanha o manifesto e mantém decisões rastreáveis (1.157004ms)
+✔ aceita scripts, testes, globs, configuração Playwright e ação local existentes (6.515748ms)
+✔ bloqueia arquivo de teste inexistente chamado por node --test (2.604206ms)
+✔ bloqueia npm script inexistente (1.236672ms)
+✔ ignora heredoc, expressões dinâmicas e artefatos gerados em runtime (1.588722ms)
+✔ bloqueia caminhos YAML locais inexistentes ou action sem metadata (1.760457ms)
+✔ bloqueia action externa sem SHA imutável (1.085548ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26293.990281
+
+
+$ npm run check:workflow-references
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> radar-pdde@1.0.0 check:workflow-references
+> node scripts/check-workflow-references.mjs
+
+Workflows verificados: 40; referências locais: 367.
+Todas as referências locais verificáveis estão válidas.
+
+
+$ npm audit --json
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {},
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 87,
+      "dev": 391,
+      "optional": 97,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 477
+    }
+  }
+}
+
+
+$ npm audit signatures --json
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+{
+  "invalid": [],
+  "missing": []
+}

@@ -31,7 +31,7 @@ jobs:
       - name: Configurar Node.js 24
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24'
+          node-version: '24.23.0'
           cache: npm
       - name: Instalar dependências reproduzíveis
         run: npm ci
@@ -98,7 +98,7 @@ jobs:
       - name: Configurar Node.js 24
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24'
+          node-version: '24.23.0'
           cache: npm
       - name: Instalar dependências reproduzíveis
         run: npm ci
@@ -252,7 +252,7 @@ jobs:
       - name: Configurar Node.js 24
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24'
+          node-version: '24.23.0'
           cache: npm
       - name: Instalar dependências reproduzíveis
         run: npm ci
@@ -281,7 +281,7 @@ jobs:
       - name: Configurar Node.js 24
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24'
+          node-version: '24.23.0'
           cache: npm
       - name: Instalar dependências reproduzíveis
         run: npm ci
@@ -315,7 +315,7 @@ jobs:
       - name: Configurar Node.js 24
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24'
+          node-version: '24.23.0'
           cache: npm
       - name: Instalar dependências reproduzíveis
         run: npm ci
@@ -347,7 +347,7 @@ jobs:
       - name: Configurar Node.js 24
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24'
+          node-version: '24.23.0'
           cache: npm
       - name: Instalar dependências reproduzíveis
         run: npm ci
@@ -409,10 +409,22 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Reservar portas locais Supabase fora da faixa efêmera
+        shell: bash
+        run: |
+          set -euo pipefail
+          current="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
+          reservation='54320-54323,55320-55322'
+          if [[ -n "$current" ]]; then
+            reservation="${current},${reservation}"
+          fi
+          sudo sysctl -w "net.ipv4.ip_local_reserved_ports=${reservation}"
+          sysctl -n net.ipv4.ip_local_reserved_ports
+
       - name: Configurar Node.js 24
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24'
+          node-version: '24.23.0'
           cache: npm
       - name: Instalar dependências reproduzíveis
         run: npm ci
@@ -449,6 +461,14 @@ jobs:
           EOF
       - name: Executar backup, restauração e comparação
         run: npm run test:backup-restore
+      - name: Diagnosticar portas locais em caso de falha
+        if: ${{ failure() && !cancelled() }}
+        shell: bash
+        run: |
+          sysctl net.ipv4.ip_local_port_range net.ipv4.ip_local_reserved_ports || true
+          ss -tanp '( sport = :54320 or sport = :54321 or sport = :54322 or sport = :55320 or sport = :55321 or sport = :55322 )' || true
+          docker ps --format '{{.Names}} {{.Ports}}' || true
+
       - name: Encerrar Supabase descartável
         if: always()
         run: npm run supabase:stop || true

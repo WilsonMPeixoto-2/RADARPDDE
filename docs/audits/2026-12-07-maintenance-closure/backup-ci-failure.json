@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-08T02:04:48Z",
+  "repository": "WilsonMPeixoto-2/RADARPDDE",
+  "commit_sha": "dae1d38dcfea3deb8874513a03a0f4c199fa4014",
+  "scope": "Read-only diagnosis of disposable CI harness; no runner commands, reruns, code changes or hosted database access",
+  "failed_job": {
+    "workflow": "Homologação integral pré-production",
+    "run_id": 47966457468,
+    "job_id": 147141398046,
+    "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457468/job/147141398046",
+    "step_number": 9,
+    "step": "Executar backup, restauração e comparação",
+    "job_conclusion": "failure",
+    "terminal_error_at": "2026-12-08T01:56:29.374995Z",
+    "terminal_error": "failed to bind host port 0.0.0.0:55322/tcp: address already in use",
+    "target_container": "supabase_db_radar-pdde-restore",
+    "wrapper_error": "Iniciar segunda pilha Supabase descartável falhou com status 1.",
+    "script_location": "scripts/verify-supabase-backup-restore.mjs:344",
+    "node_version": "24.23.0"
+  },
+  "proven_facts": [
+    "The source stack started on 54321/54322, reset migrations and produced all five logical dumps before the target failed.",
+    "The harness sets a distinct restore project_id and remaps API 54321->55321, DB 54322->55322 and shadow 54320->55320.",
+    "The failed preproduction job has no explicit ip_local_reserved_ports step; its source-start helper also has none.",
+    "The standalone backup workflow explicitly reserves only 54320-54323, not the restore ports; it succeeded on the same candidate SHA.",
+    "Earlier ECR Rate exceeded messages were retried. The terminal exception is host-port bind failure, before restoration/comparison.",
+    "No socket-owner, docker port table, ip_local_port_range or ip_local_reserved_ports diagnostic was captured for this failure."
+  ],
+  "port_map": {
+    "source": {
+      "project_id": "radar-pdde",
+      "api": 54321,
+      "db": 54322,
+      "shadow": 54320
+    },
+    "restore": {
+      "project_id": "radar-pdde-restore",
+      "api": 55321,
+      "db": 55322,
+      "shadow": 55320
+    },
+    "explicit_preproduction_reservation": null,
+    "explicit_standalone_reservation": "54320-54323"
+  },
+  "successful_same_sha_comparison": {
+    "run_id": 47966457470,
+    "job_id": 147141396907,
+    "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457470/job/147141396907",
+    "conclusion": "success",
+    "reservation_step": "success",
+    "restore_equivalence_step": "success"
+  },
+  "inference": {
+    "classification": "Port reservation coverage gap is proven; ephemeral allocation is plausible but the occupying process is unknown.",
+    "not_proven": [
+      "Ephemeral socket actually owned port55322 on this runner",
+      "Which process or container held the port",
+      "Effective kernel ephemeral/reserved ranges on this runner",
+      "Any causal relation to MSW3.0.10"
+    ],
+    "mapping_collision_found": false
+  },
+  "bounded_remediation_proposal": [
+    "Reserve source 54320-54323 and restore 55320-55322 before startup/downloads in both backup jobs, preserving all existing reservations.",
+    "On startup failure, capture sanitized socket and container port diagnostics including 55322; do not terminate unrelated services.",
+    "Do not change Auth/RLS/data/schema or weaken restore equivalence checks to handle this startup failure."
+  ],
+  "primary_system_reference": {
+    "url": "https://docs.kernel.org/networking/ip-sysctl.html",
+    "facts": "Kernel default automatic local-port range is 32768-60999; ip_local_reserved_ports excludes ports from automatic allocation and does not change explicit bindings.",
+    "limit": "These defaults were not read on the failed runner."
+  },
+  "code_sources": [
+    "https://github.com/WilsonMPeixoto-2/RADARPDDE/blob/dae1d38dcfea3deb8874513a03a0f4c199fa4014/scripts/verify-supabase-backup-restore.mjs",
+    "https://github.com/WilsonMPeixoto-2/RADARPDDE/blob/dae1d38dcfea3deb8874513a03a0f4c199fa4014/supabase/config.toml",
+    "https://github.com/WilsonMPeixoto-2/RADARPDDE/blob/dae1d38dcfea3deb8874513a03a0f4c199fa4014/scripts/start-disposable-supabase-ci.sh",
+    "https://github.com/WilsonMPeixoto-2/RADARPDDE/blob/dae1d38dcfea3deb8874513a03a0f4c199fa4014/.github/workflows/preproduction-full-validation.yml",
+    "https://github.com/WilsonMPeixoto-2/RADARPDDE/blob/dae1d38dcfea3deb8874513a03a0f4c199fa4014/.github/workflows/backup-restore-disposable.yml",
+    "https://github.com/WilsonMPeixoto-2/RADARPDDE/blob/dae1d38dcfea3deb8874513a03a0f4c199fa4014/docs/runbooks/CI_TOOLCHAIN_REGISTRY.md"
+  ],
+  "workflow_status_at_observation": {
+    "total": 30,
+    "success": 27,
+    "running": [
+      {
+        "id": 47966457468,
+        "name": "Homologação integral pré-production",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457468"
+      },
+      {
+        "id": 47966457831,
+        "name": "Uso real operacional com volume semelhante a Production",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457831"
+      },
+      {
+        "id": 47966457824,
+        "name": "Testes E2E Playwright",
+        "url": "https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/47966457824"
+      }
+    ],
+    "known_failed_jobs": [
+      147141398046
+    ],
+    "warning": "A workflow still in_progress can already contain a failed job; the preproduction final gate cannot succeed with this job failure."
+  },
+  "institutional_access": false,
+  "changes_made": false,
+  "rerun_requested": false
+}

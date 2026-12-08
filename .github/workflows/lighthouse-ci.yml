@@ -14,6 +14,7 @@ on:
       - 'scripts/serve-radar.mjs'
       - 'scripts/build-vercel.mjs'
       - 'scripts/optimize-public-assets.mjs'
+      - 'tests/tooling/browser-audit-compatibility.test.mjs'
       - 'package.json'
       - 'package-lock.json'
       - 'lighthouserc.cjs'
@@ -33,6 +34,7 @@ on:
       - 'scripts/serve-radar.mjs'
       - 'scripts/build-vercel.mjs'
       - 'scripts/optimize-public-assets.mjs'
+      - 'tests/tooling/browser-audit-compatibility.test.mjs'
       - 'package.json'
       - 'package-lock.json'
       - 'lighthouserc.cjs'
@@ -59,7 +61,7 @@ jobs:
       - name: Configurar Node.js 24
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version: 24.23.0
           cache: npm
           cache-dependency-path: package-lock.json
 
@@ -75,6 +77,9 @@ jobs:
           chrome_path="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
           test -x "${chrome_path}"
           printf 'CHROME_PATH=%s\n' "${chrome_path}" >> "${GITHUB_ENV}"
+
+      - name: Validar integração Puppeteer, Playwright e Lighthouse
+        run: node --test tests/tooling/browser-audit-compatibility.test.mjs
 
       - name: Gerar artefato público otimizado
         run: npm run build:vercel

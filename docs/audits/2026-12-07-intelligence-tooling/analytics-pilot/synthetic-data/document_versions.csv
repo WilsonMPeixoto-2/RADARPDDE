@@ -1,0 +1,6 @@
+drive_id,item_id,version_id,version_sequence,expense_id,sha256
+drive-synthetic-A,item-synthetic-001,1.0,1,e001,ad3fce364f1f143a0fe12a9226217c5f4d5a4be9528b38f4900c2c23e7ba498e
+drive-synthetic-A,item-synthetic-001,2.0,2,e001,20db5cbac4444ea89bb65a83913de471714064d789686a920316351cb1ad6372
+drive-synthetic-A,item-synthetic-002,1.0,1,e001,20db5cbac4444ea89bb65a83913de471714064d789686a920316351cb1ad6372
+drive-synthetic-A,item-synthetic-003,1.0,1,e002,1684fcf4e1df05ba94ff57807a4cbe60e7d637f3dcbe4188778a0b4ced95c2e6
+drive-synthetic-A,item-synthetic-004,1.0,1,e003,95d5a05c373d0f918076b0f797817423741bb639e07834dece6090c327e61beb

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-07T22:38:18.522Z",
+  "variant": "baseline",
+  "stage": "login",
+  "outcome": "failed",
+  "failure": {
+    "name": "Error",
+    "message": "\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCSS\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('#tab-verificacoes')\nExpected: \u001b[32m\"1\"\u001b[39m\nReceived: \u001b[31m\"0\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCSS\" locator('#tab-verificacoes') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#tab-verificacoes')\u001b[22m\n\u001b[2m    13 × locator resolved to <div role=\"tabpanel\" id=\"tab-verificacoes\" class=\"tab-content-panel active\" aria-labelledby=\"prontuario-tab-verificacoes\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n"
+  },
+  "rounds": 400,
+  "samples": [],
+  "gestures": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "fiscalTimings": [],
+  "sustainedFreshness": {
+    "sampleEvery": 10,
+    "samples": []
+  },
+  "faults": {
+    "readLatencyMs": 0,
+    "failObserverRead": false,
+    "failuresInjected": 0,
+    "reconnectProof": {}
+  },
+  "limits": [
+    "Massa sintética calibrada; não clone de Production.",
+    "Seis sessões/quatro Controladores: três escritores, dois observadores escolares e um Dashboard; inclui abas da mesma identidade.",
+    "Esta jornada mede avaliações e CRUD fiscal; não certifica patrimônio, Pendências, horas de uso ou staging.",
+    "Tempos fiscais incluem auto-wait do Playwright, clique, RPC, settle e confirmação visual; excluem leitura remota diagnóstica posterior. Não medem paint, edição do formulário ou confirmação humana real.",
+    "Tempos de funções síncronas são inclusivos e podem se sobrepor; guidanceSchoolEntry observa somente a entrada pública renderSchool, não todo trabalho interno de orientação.",
+    "Frescor durante atividade: amostragem da versão canônica na memória do escritor e observador escolar após gestos, sem esperar convergência nem fazer leituras adicionais. Defasagem em versões, não em milissegundos; o campo visual compara o valor exibido com o estado observado naquele instante.",
+    "Latência e HTTP 500 são induzidos no transporte; dados e Realtime são reais.",
+    "Um socket real é desconectado; snapshot SQL anterior é retido até recovery ser solicitado. UI só converge após a nova resposta global de recovery. A sonda antiga acrescenta uma leitura nas duas variantes."
+  ]
+}

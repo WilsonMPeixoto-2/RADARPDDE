@@ -1,0 +1,3 @@
+npm warn Unknown env config "http-proxy". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+
+up to date in 368ms

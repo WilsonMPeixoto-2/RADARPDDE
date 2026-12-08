@@ -1,0 +1,456 @@
+{
+  "queriedAt": "2026-12-07T22:09:12.927Z",
+  "node": "v24.22.3",
+  "packages": [
+    {
+      "name": "exceljs",
+      "declared": "4.4.0",
+      "error": null,
+      "distTags": {
+        "beta": "0.4.8",
+        "latest": "4.4.0",
+        "prerelease": "4.4.1-prerelease.0"
+      },
+      "engines": {
+        "node": ">=8.3.0"
+      }
+    },
+    {
+      "name": "@eslint/js",
+      "declared": "10.0.1",
+      "error": null,
+      "distTags": {
+        "next": "10.0.0-rc.0",
+        "latest": "10.0.1",
+        "maintenance": "9.39.5"
+      },
+      "engines": {
+        "node": "^20.19.0 || ^22.13.0 || >=24"
+      }
+    },
+    {
+      "name": "@floating-ui/dom",
+      "declared": "1.8.0",
+      "error": null,
+      "distTags": {
+        "latest": "1.8.0"
+      },
+      "engines": null
+    },
+    {
+      "name": "@axe-core/playwright",
+      "declared": "4.14.1",
+      "error": null,
+      "distTags": {
+        "rc": "4.14.2-018a230.0.sha-018a230",
+        "next": "4.14.2-ff3a772.0.sha-ff3a772",
+        "latest": "4.14.1"
+      },
+      "engines": {
+        "node": ">=22.12.0"
+      }
+    },
+    {
+      "name": "acorn",
+      "declared": "8.19.0",
+      "error": null,
+      "distTags": {
+        "latest": "8.19.0"
+      },
+      "engines": {
+        "node": ">=0.4.0"
+      }
+    },
+    {
+      "name": "@supabase/supabase-js",
+      "declared": "2.120.0",
+      "error": null,
+      "distTags": {
+        "rc": "2.100.0-rc.0",
+        "next": "3.0.0-next.29",
+        "beta": "2.112.0-beta.0",
+        "canary": "2.119.0-canary.6",
+        "latest": "2.120.0"
+      },
+      "engines": {
+        "node": ">=22.0.0"
+      }
+    },
+    {
+      "name": "@types/node",
+      "declared": "24.19.4",
+      "error": null,
+      "distTags": {
+        "ts2.0": "12.12.6",
+        "ts2.5": "12.12.6",
+        "ts2.4": "12.12.6",
+        "ts2.3": "12.12.6",
+        "ts2.7": "12.12.6",
+        "ts2.1": "12.12.6",
+        "ts2.6": "12.12.6",
+        "ts2.2": "12.12.6",
+        "ts2.8": "13.13.4",
+        "ts2.9": "14.0.1",
+        "ts3.0": "14.6.0",
+        "ts3.1": "14.10.1",
+        "ts3.2": "14.14.9",
+        "ts3.3": "14.14.20",
+        "ts3.4": "14.14.31",
+        "ts3.5": "15.6.1",
+        "ts3.6": "16.6.2",
+        "ts3.7": "16.11.7",
+        "ts3.8": "17.0.21",
+        "ts3.9": "17.0.41",
+        "ts4.0": "18.7.14",
+        "ts4.1": "18.11.9",
+        "ts4.2": "18.15.3",
+        "ts4.3": "20.6.0",
+        "ts4.4": "20.6.0",
+        "ts4.5": "20.10.0",
+        "ts4.6": "20.11.25",
+        "ts4.7": "20.14.8",
+        "ts4.8": "22.9.0",
+        "ts4.9": "22.9.3",
+        "ts5.0": "22.13.14",
+        "ts5.1": "24.1.0",
+        "ts5.2": "25.5.0",
+        "ts5.3": "25.9.3",
+        "ts5.4": "25.9.3",
+        "ts5.5": "25.9.3",
+        "ts5.9": "26.6.11",
+        "ts7.1": "26.6.11",
+        "ts5.8": "26.6.11",
+        "ts6.0": "26.6.11",
+        "ts7.0": "26.6.11",
+        "latest": "26.6.11",
+        "ts5.6": "26.6.11",
+        "ts5.7": "26.6.11",
+        "old-version": "22.20.7"
+      },
+      "engines": null
+    },
+    {
+      "name": "@playwright/test",
+      "declared": "1.65.2",
+      "error": null,
+      "distTags": {
+        "rc": "1.18.0-rc1",
+        "beta": "1.65.1-beta-1796146691000",
+        "latest": "1.65.2",
+        "next": "1.66.0-alpha-2026-12-06",
+        "next-pending": "1.66.0-alpha-2026-12-07"
+      },
+      "engines": {
+        "node": ">=20"
+      }
+    },
+    {
+      "name": "acorn-walk",
+      "declared": "8.3.5",
+      "error": null,
+      "distTags": {
+        "latest": "8.3.5"
+      },
+      "engines": {
+        "node": ">=0.4.0"
+      }
+    },
+    {
+      "name": "ajv",
+      "declared": "8.20.0",
+      "error": null,
+      "distTags": {
+        "4.x": "4.11.8",
+        "beta": "8.11.1",
+        "latest": "8.20.0",
+        "legacy": "6.15.0"
+      },
+      "engines": null
+    },
+    {
+      "name": "esbuild",
+      "declared": "0.28.2",
+      "error": null,
+      "distTags": {
+        "latest": "0.28.2"
+      },
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    {
+      "name": "dependency-cruiser",
+      "declared": "18.9.0",
+      "error": null,
+      "distTags": {
+        "version-10": "10.9.0",
+        "beta": "18.8.0-beta-2",
+        "latest": "18.9.0"
+      },
+      "engines": {
+        "node": "^22||^24||>=26"
+      }
+    },
+    {
+      "name": "eslint-plugin-playwright",
+      "declared": "2.12.2",
+      "error": null,
+      "distTags": {
+        "latest": "2.12.2"
+      },
+      "engines": {
+        "node": ">=16.9.0"
+      }
+    },
+    {
+      "name": "eslint",
+      "declared": "10.16.0",
+      "error": null,
+      "distTags": {
+        "es6jsx": "0.11.0-alpha.0",
+        "next": "10.0.0-rc.2",
+        "maintenance": "9.39.5",
+        "latest": "10.16.0"
+      },
+      "engines": {
+        "node": "^20.19.0 || ^22.13.0 || >=24"
+      }
+    },
+    {
+      "name": "fast-check",
+      "declared": "4.11.0",
+      "error": null,
+      "distTags": {
+        "legacy": "2.15.1",
+        "next": "5.0.0-beta",
+        "latest": "4.11.0"
+      },
+      "engines": {
+        "node": ">=12.17.0"
+      }
+    },
+    {
+      "name": "eslint-plugin-no-unsanitized",
+      "declared": "4.1.5",
+      "error": null,
+      "distTags": {
+        "latest": "4.1.5"
+      },
+      "engines": null
+    },
+    {
+      "name": "knip",
+      "declared": "6.52.0",
+      "error": null,
+      "distTags": {
+        "latest": "6.53.0"
+      },
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      }
+    },
+    {
+      "name": "fuse.js",
+      "declared": "7.5.0",
+      "error": null,
+      "distTags": {
+        "alpha": "6.1.0-alpha.2",
+        "latest": "7.5.0",
+        "beta": "7.6.0-beta.6"
+      },
+      "engines": {
+        "node": ">=10"
+      }
+    },
+    {
+      "name": "msw",
+      "declared": "3.0.9",
+      "error": null,
+      "distTags": {
+        "beta": "0.0.0-fetch.rc-4",
+        "next": "2.3.0-ws.rc-12",
+        "backport": "1.3.5",
+        "latest": "3.0.9"
+      },
+      "engines": {
+        "node": ">=22.12.0"
+      }
+    },
+    {
+      "name": "lighthouse",
+      "declared": "13.6.0",
+      "error": null,
+      "distTags": {
+        "latest": "13.7.0",
+        "next": "13.7.0-dev.20261204"
+      },
+      "engines": {
+        "node": ">=22.19"
+      }
+    },
+    {
+      "name": "puppeteer-core",
+      "declared": "25.17.0",
+      "error": null,
+      "distTags": {
+        "chrome-70": "1.7.0",
+        "chrome-71": "1.9.0",
+        "chrome-72": "1.11.0",
+        "chrome-73": "1.12.2",
+        "chrome-74": "1.13.0",
+        "chrome-75": "1.15.0",
+        "chrome-76": "1.17.0",
+        "chrome-77": "1.19.0",
+        "chrome-78": "1.20.0",
+        "chrome-79": "2.0.0",
+        "chrome-80": "2.1.0",
+        "chrome-81": "3.0.0",
+        "chrome-83": "3.1.0",
+        "chrome-84": "5.1.0",
+        "chrome-85": "5.2.1",
+        "chrome-86": "5.3.1",
+        "latest": "26.0.0"
+      },
+      "engines": {
+        "node": ">=22.12.0"
+      }
+    },
+    {
+      "name": "stylelint-config-recommended",
+      "declared": "19.1.0",
+      "error": null,
+      "distTags": {
+        "latest": "19.1.0"
+      },
+      "engines": {
+        "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+      }
+    },
+    {
+      "name": "stylelint",
+      "declared": "18.2.0",
+      "error": null,
+      "distTags": {
+        "latest": "18.2.0"
+      },
+      "engines": {
+        "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+      }
+    },
+    {
+      "name": "prettier",
+      "declared": "3.10.2",
+      "error": null,
+      "distTags": {
+        "next": "4.0.0-alpha.13",
+        "latest": "3.10.2"
+      },
+      "engines": {
+        "node": ">=14"
+      }
+    },
+    {
+      "name": "chrome-devtools-mcp",
+      "declared": null,
+      "error": null,
+      "distTags": {
+        "latest": "1.15.0"
+      },
+      "engines": {
+        "node": "^20.19.0 || ^22.12.0 || >=23"
+      }
+    },
+    {
+      "name": "@playwright/mcp",
+      "declared": null,
+      "error": null,
+      "distTags": {
+        "next": "0.0.79-alpha-1787869812000",
+        "latest": "0.0.86"
+      },
+      "engines": {
+        "node": ">=20"
+      }
+    },
+    {
+      "name": "typescript",
+      "declared": "7.0.2",
+      "error": null,
+      "distTags": {
+        "dev": "3.9.4",
+        "tag-for-publishing-older-releases": "4.1.6",
+        "insiders": "4.6.2-insiders.20220225",
+        "latest": "7.0.2",
+        "beta": "7.1.0-beta",
+        "rc": "7.1.1-rc",
+        "next": "7.2.0-dev.20261207.1"
+      },
+      "engines": {
+        "node": ">=16.20.0"
+      }
+    },
+    {
+      "name": "supabase",
+      "declared": "3.5.0",
+      "error": null,
+      "distTags": {
+        "hotfix": "1.142.2",
+        "v2.stable": "2.122.1",
+        "latest": "3.5.0",
+        "beta": "3.6.0-beta.29",
+        "next": "4.0.0-next.100"
+      },
+      "engines": null
+    },
+    {
+      "name": "node",
+      "declared": null,
+      "error": null,
+      "distTags": {
+        "v4-lts": "4.9.1",
+        "v6-lts": "6.17.1",
+        "v8-lts": "8.17.0",
+        "v10-lts": "10.24.1",
+        "v12-lts": "12.22.12",
+        "v14-lts": "14.21.3",
+        "v16-lts": "16.20.2",
+        "v18-lts": "18.19.1",
+        "v20-lts": "20.11.1",
+        "latest": "26.14.0"
+      },
+      "engines": {
+        "npm": ">=5.0.0"
+      }
+    },
+    {
+      "name": "npm",
+      "declared": null,
+      "error": null,
+      "distTags": {
+        "latest-1": "1.4.29",
+        "latest-3": "3.10.10",
+        "next-3": "3.10.10",
+        "next-2": "2.15.12",
+        "latest-2": "2.15.12",
+        "next-4": "4.6.1",
+        "latest-4": "4.6.1",
+        "next-5": "5.10.0",
+        "latest-5": "5.10.0",
+        "next-7": "7.24.2",
+        "latest-7": "7.24.2",
+        "next-6": "6.14.18",
+        "latest-6": "6.14.18",
+        "v6.14-next": "6.14.18",
+        "next-8": "8.19.4",
+        "next-9": "9.9.4",
+        "latest": "12.2.3",
+        "next-10": "10.9.11",
+        "next-11": "11.21.3",
+        "next-12": "12.2.3"
+      },
+      "engines": {
+        "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+      }
+    }
+  ]
+}

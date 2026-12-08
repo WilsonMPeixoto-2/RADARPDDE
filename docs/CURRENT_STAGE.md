@@ -2,6 +2,41 @@
 
 # RADAR PDDE — estado atual e continuidade verificável
 
+## Manutenção atual orientada ao Radar Intelligence — 07/12/2026
+
+**Em andamento, ainda não integrada.** O proprietário pediu consulta nova às
+versões disponíveis, correções proativas e avaliação de novas ferramentas com
+base nas atividades recentes de análise de dados, documentos versionados e
+cruzamentos complexos do Radar Intelligence. Pediu também salvar o trabalho no
+GitHub remoto. Branch `chore/intelligence-tooling-refresh-20261207` sobre
+`main@272ffbbd`; [checkpoint único desta manutenção](audits/2026-12-07-intelligence-tooling-refresh.md).
+Knip 6.53.0, Lighthouse 13.7.0 e Puppeteer Core 26.0.0 instalados na candidata,
+lockfile gerado por npm 11 real, contratos reconciliados e auditoria sem
+vulnerabilidades. MCPs Playwright 0.0.86/Chrome DevTools 1.15.0 e guias oficiais
+incorporados; Node 24.23.0/npm 11.21.3 fixados. No código consolidado
+`3e5273fb`, readiness local aprovado com 1.617 unitários e oito integrações;
+116 assinaturas verificadas, nenhuma inválida/ausente. Protocolo dos quatro
+MCPs aprovado. Smoke Chromium/Puppeteer/Lighthouse e piso Lighthouse desktop
+aprovados no CI; demais gates do [PR #595](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/595)
+acompanhados por SHA no checkpoint. Piloto isolado DuckDB 2.0.1 acrescenta prova
+reproduzível de consultas cruzadas, precisão decimal, CSV/Parquet e manifesto
+de versões e hashes com dados sintéticos. Releases atuais de Actions também
+conferidas; setup-node 7.2.0 permanece no PR #594 independente, com 30/30
+workflows aprovados no HEAD `35d9f66b`. A identificação do ambiente específico
+e dos artefatos recentes de Radar Intelligence continua pendente de fonte.
+Não confundir piloto com atualização desse ambiente, nem validação com
+integração ou publicação. Nenhuma operação institucional decorre desta
+atualização de ferramentas.
+
+Na continuação do CI em `a1bf4778`, o baseline do comparativo de volume falhou
+na opacidade do painel durante login, antes dos gestos medidos. Correção
+delimitada da preparação do harness e diagnóstico por sessão registrados no
+checkpoint; não altera produto, baseline histórico, carga nem pisos. Nova
+prova comparativa requerida no HEAD corrigido. O inventário foi ampliado com
+sete bibliotecas Python de planilhas/PDF, versões atuais e requisitos de
+migração, sem alterar o runtime compartilhado ou presumir a stack de
+Intelligence.
+
 ## Direção de evolução — gestão analítica e inteligência operacional (29/11/2026)
 
 O proprietário definiu expressamente o uso dos dados após o lançamento como foco estratégico: consultas cruzadas, gestão em escala de pendências, comunicação, prazos, relatórios e análise de execução financeira. [ADR-057](DECISION_LOG.md#adr-057--gestão-analítica-e-inteligência-operacional-do-radar) registra origem, evidência atual e obrigações G01–G08 planejadas. Próximo ato: elaborar plano específico de aproveitamento do que já existe, priorizar gestão de pendências/consultas e estudar a completude da base financeira. A direção está aprovada; funcionalidades, modelo financeiro, layout, implementação e publicação ainda dependem de planejamento e aprovação específicos. Preservar D024/D025, ADR-054/055/056 e as operações institucionais independentes. Nenhum novo desenvolvimento ou mudança no banco foi realizado nesta etapa.

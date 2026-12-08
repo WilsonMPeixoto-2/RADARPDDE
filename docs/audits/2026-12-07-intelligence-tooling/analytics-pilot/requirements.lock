@@ -1,0 +1,4 @@
+# Python 3.12, Linux x86-64. Exact PyPI wheel for this bounded pilot.
+# duckdb-2.0.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+duckdb==2.0.1 \
+    --hash=sha256:39ffeb136abed770a496e5592a464f18a07b1543e7ddb1ff6453215e179f1647

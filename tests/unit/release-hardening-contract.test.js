@@ -13,14 +13,14 @@ function readJson(relativePath) {
   return JSON.parse(read(relativePath));
 }
 
-test('Node 24 fica fixado no projeto, lockfile e ambientes de desenvolvimento', () => {
+test('Node 24.23.0 fica fixado no desenvolvimento e CI, preservando a linha 24 do projeto', () => {
   const packageJson = readJson('package.json');
   const lockfile = readJson('package-lock.json');
 
   assert.equal(packageJson.engines?.node, '24.x');
   assert.equal(lockfile.packages?.['']?.engines?.node, '24.x');
-  assert.equal(read('.nvmrc').trim(), '24');
-  assert.equal(read('.node-version').trim(), '24');
+  assert.equal(read('.nvmrc').trim(), '24.23.0');
+  assert.equal(read('.node-version').trim(), '24.23.0');
 
   const workflowDir = path.join(ROOT, '.github/workflows');
   const workflowPaths = fs.readdirSync(workflowDir)
@@ -31,7 +31,11 @@ test('Node 24 fica fixado no projeto, lockfile e ambientes de desenvolvimento', 
   assert.ok(setupNodeWorkflows.length >= 10, 'esperava ao menos dez workflows com setup-node');
   for (const workflowPath of setupNodeWorkflows) {
     const source = fs.readFileSync(workflowPath, 'utf8');
-    assert.match(source, /node-version:\s*['"]?24(?:\.x)?['"]?\s*(?:#.*)?$/m, path.basename(workflowPath));
+    const versionInputs = source.split('\n').filter(line => /^\s*node-version:/.test(line));
+    assert.ok(versionInputs.length > 0, path.basename(workflowPath) + ': versão de Node ausente');
+    for (const versionInput of versionInputs) {
+      assert.match(versionInput, /^\s*node-version:\s*['"]?24\.23\.0['"]?\s*(?:#.*)?$/, path.basename(workflowPath));
+    }
     assert.doesNotMatch(source, /node-version:\s*['"]?(?:20|22|26)(?:\.x)?['"]?/m, path.basename(workflowPath));
   }
 });

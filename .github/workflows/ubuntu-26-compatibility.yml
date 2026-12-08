@@ -28,7 +28,7 @@ jobs:
       - name: Node 24 e cache npm
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '24'
+          node-version: '24.23.0'
           cache: npm
           cache-dependency-path: package-lock.json
       - name: Registrar ambiente efetivo e verificar Docker

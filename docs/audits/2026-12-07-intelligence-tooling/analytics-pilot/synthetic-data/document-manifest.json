@@ -1,0 +1,62 @@
+[
+  {
+    "origin": "synthetic://drive-synthetic-A/item-synthetic-001/versions/1.0",
+    "drive_id": "drive-synthetic-A",
+    "item_id": "item-synthetic-001",
+    "version_id": "1.0",
+    "version_sequence": 1,
+    "expense_id": "e001",
+    "path": "synthetic-data/item-synthetic-001-v1.txt",
+    "size_bytes": 38,
+    "sha256": "ad3fce364f1f143a0fe12a9226217c5f4d5a4be9528b38f4900c2c23e7ba498e",
+    "fixture_source": "generated-public-synthetic-data"
+  },
+  {
+    "origin": "synthetic://drive-synthetic-A/item-synthetic-001/versions/2.0",
+    "drive_id": "drive-synthetic-A",
+    "item_id": "item-synthetic-001",
+    "version_id": "2.0",
+    "version_sequence": 2,
+    "expense_id": "e001",
+    "path": "synthetic-data/item-synthetic-001-v2.txt",
+    "size_bytes": 42,
+    "sha256": "20db5cbac4444ea89bb65a83913de471714064d789686a920316351cb1ad6372",
+    "fixture_source": "generated-public-synthetic-data"
+  },
+  {
+    "origin": "synthetic://drive-synthetic-A/item-synthetic-002/versions/1.0",
+    "drive_id": "drive-synthetic-A",
+    "item_id": "item-synthetic-002",
+    "version_id": "1.0",
+    "version_sequence": 1,
+    "expense_id": "e001",
+    "path": "synthetic-data/item-synthetic-002-v1.txt",
+    "size_bytes": 42,
+    "sha256": "20db5cbac4444ea89bb65a83913de471714064d789686a920316351cb1ad6372",
+    "fixture_source": "generated-public-synthetic-data"
+  },
+  {
+    "origin": "synthetic://drive-synthetic-A/item-synthetic-003/versions/1.0",
+    "drive_id": "drive-synthetic-A",
+    "item_id": "item-synthetic-003",
+    "version_id": "1.0",
+    "version_sequence": 1,
+    "expense_id": "e002",
+    "path": "synthetic-data/item-synthetic-003-v1.txt",
+    "size_bytes": 22,
+    "sha256": "1684fcf4e1df05ba94ff57807a4cbe60e7d637f3dcbe4188778a0b4ced95c2e6",
+    "fixture_source": "generated-public-synthetic-data"
+  },
+  {
+    "origin": "synthetic://drive-synthetic-A/item-synthetic-004/versions/1.0",
+    "drive_id": "drive-synthetic-A",
+    "item_id": "item-synthetic-004",
+    "version_id": "1.0",
+    "version_sequence": 1,
+    "expense_id": "e003",
+    "path": "synthetic-data/item-synthetic-004-v1.txt",
+    "size_bytes": 22,
+    "sha256": "95d5a05c373d0f918076b0f797817423741bb639e07834dece6090c327e61beb",
+    "fixture_source": "generated-public-synthetic-data"
+  }
+]
