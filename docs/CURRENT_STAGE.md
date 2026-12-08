@@ -2,15 +2,26 @@
 
 # RADAR PDDE — estado atual e continuidade verificável
 
-## Frente atual — preservação do estudo Intelligence e análise de usabilidade (08/12/2026)
+## Frente atual — implementação conjunta de usabilidade em Preview (08/12/2026)
+
+Após o estudo, o proprietário autorizou implementar todas as propostas de usabilidade
+U01–U09 e a aplicação proporcional dos princípios visuais do SEIRIO em uma versão
+Preview. O [checkpoint da candidata](audits/2026-12-08-human-ux-review/PREVIEW.md)
+concentra escopo, composição, evidências e URL. A branch é
+`feat/human-ux-preview-20261208`, sobre a main reconfirmada `7941e9da` e os documentos
+do PR #599. A publicação será isolada e demonstrativa; esta autorização não inclui
+main/Production nem desenvolvimento do RADAR Intelligence.
+
+## Estudo de origem — preservação do Intelligence e análise de usabilidade (08/12/2026)
 
 O proprietário solicitou preservar remotamente a reflexão e o documento de produto
 do RADAR Intelligence e, em seguida, propor melhorias práticas de experiência humana
 para o RADAR PDDE. O [PR #599](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/599)
 reúne a [reflexão e a proposta, incluindo o Word original](radar-intelligence/development/2026-12-08-product-proposal/README.md)
 e a [análise funcional de usabilidade](audits/2026-12-08-human-ux-review/README.md).
-São estudos exploratórios: as sugestões não foram implementadas e não constituem
-um plano aprovado de desenvolvimento.
+O estudo era exploratório na entrega documental. A autorização posterior acima
+abrange suas propostas de UX para Preview; as ideias de produto do Intelligence
+permanecem exploratórias, sem autorização de implementação nesta frente.
 
 A base de código consultada foi a main `7941e9daff28ba58e0fbad22ebe85b1c16b9ac4c`.
 Houve navegação autenticada de leitura no produto publicado, com escopo e limites
