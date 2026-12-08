@@ -2,6 +2,27 @@
 
 # RADAR PDDE — estado atual e continuidade verificável
 
+## Missão vigente — auditoria e reconciliação de integridade (08/12/2026)
+
+O proprietário autorizou uma nova missão delimitada de investigação, correção,
+reconciliação de migrations, homologação e integração. O [checkpoint da missão](audits/2026-12-08-integrity-audit/README.md)
+concentra estado confirmado, autorização, evidências, testes e impedimentos.
+O Supabase foi consultado diretamente: 72 migrations e duas ocorrências no
+controle de notas permanentes sem patrimônio; os três SQL originais ausentes
+da main foram recuperados. A missão está em execução e ainda não está
+integralmente homologada. A manutenção encerrada abaixo é preservada; esta
+autorização não inicia novas funcionalidades do RADAR Intelligence.
+
+O conjunto técnico foi publicado no [PR #597](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/597),
+HEAD `e4b292d7`; a main ainda está em `5340cc06`. A primeira homologação dessa
+árvore aprovou 1.097 asserções SQL e jornadas autenticadas descartáveis, mas
+encontrou um erro no consumidor JSON da CLI e uma diferença real de privilégios
+na restauração. Ambos estão sendo corrigidos antes da próxima CI. Os recibos,
+limites e estados posteriores pertencem ao checkpoint único acima. A hipótese
+prioritária para as duas ocorrências institucionais é de lançamentos históricos
+incompletos; não se atribui sua autoria ou canal apenas à ausência de usuário
+na auditoria, nem se reabre o fluxo fiscal além dos defeitos reproduzidos.
+
 ## Fechamento das atualizações e da preparação analítica — 07/12/2026
 
 **Atualizações e preparação concluídas nesta entrega.** O proprietário

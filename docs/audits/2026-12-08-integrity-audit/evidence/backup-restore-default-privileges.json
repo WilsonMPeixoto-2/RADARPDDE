@@ -1,0 +1,78 @@
+{
+  "observedAt": "2026-12-08T04:18:23.097278+00:00",
+  "scope": "Native PostgreSQL17 disposable reconstruction using the exact Supabase CLI3.5 dump script; initial public defaults reproduced from official Supabase bootstrap. No production access.",
+  "productionAccessed": false,
+  "baselineCommit": "e4b292d74f4571ae171dec1629cc339407ca13ae",
+  "cliVersion": "3.5.0",
+  "postgresVersion": "PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "red": {
+    "schemaEqual": false,
+    "dataEqual": true,
+    "differences": {
+      "schemas": 1,
+      "relations": 22,
+      "functions": 57
+    },
+    "onlyChangedField": "privileges"
+  },
+  "green": {
+    "schemaEqual": true,
+    "dataEqual": true,
+    "schemaFingerprint": "aa3e98550c2efb27edf61fbecc84d424ac453abf5604acc09ccabe2648931d38",
+    "defaultPrivilegesEqual": true
+  },
+  "privateCounterprobes": [
+    {
+      "name": "private-data",
+      "detected": true,
+      "restored": true
+    },
+    {
+      "name": "private-rls",
+      "detected": true,
+      "restored": true
+    },
+    {
+      "name": "private-grant",
+      "detected": true,
+      "restored": true
+    },
+    {
+      "name": "private-column",
+      "detected": true,
+      "restored": true
+    },
+    {
+      "name": "private-function",
+      "detected": true,
+      "restored": true
+    }
+  ],
+  "files": [
+    {
+      "name": "preparation",
+      "sha256": "4b34eb20228a55b4fec9c8cd79eba38c075c9ca1776a58d776d8661871a7b922"
+    },
+    {
+      "name": "verifier",
+      "sha256": "291fdd7be638d87b5e00f5ef11febee3257a2349b9b8ab077534191011f54b70"
+    },
+    {
+      "name": "schemaDump",
+      "sha256": "dcfc1c0df607c256dc36c2400f369b890698d202597455fc515c943bb9b1fefc"
+    },
+    {
+      "name": "schemaDumpScript",
+      "sha256": "c73228760fb554c903fcd842cdacfbb21cd105a962cf2107373e904fd9c7e856"
+    },
+    {
+      "name": "dataDumpScript",
+      "sha256": "4d0a82c362fab536b9d2bb8700715ff15195eef595f05f694f248123a8c4eee3"
+    }
+  ],
+  "limitations": [
+    "Auth, Realtime and pg_jsonschema use the canonical generic harness; this does not replace the two-stack Supabase CI run.",
+    "No institutional backup or production permission was modified.",
+    "The failed CI artifact did not preserve its catalogs; the defect is reproduced independently and final CI must confirm no additional discrepancy."
+  ]
+}

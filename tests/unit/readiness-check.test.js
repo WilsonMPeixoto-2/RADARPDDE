@@ -180,17 +180,23 @@ test('valida conjunto obrigatório de migrations', () => {
     assert.match(validateMigrationManifest(MIGRATIONS.slice(0, -1)).join(' '), /20260728182226_sme_access_governance\.sql/);
 });
 
+test('rejeita versões duplicadas e nomes inválidos mesmo com todas as migrations históricas presentes', () => {
+    assert.match(validateMigrationManifest([...MIGRATIONS, '202607130001_different_sql.sql']).join(' '), /duplicada.*202607130001/);
+    assert.match(validateMigrationManifest([...MIGRATIONS, 'migration_without_version.sql']).join(' '), /inválido.*migration_without_version/);
+});
+
 test('impede divergência entre a contagem documentada e o diretório de migrations', () => {
     const validRunbook = `
 O conjunto versionado contém atualmente **25** migrations.
-supabase migration list --linked
-supabase db push --linked --dry-run
-supabase db push --linked
+supabase migration list --remote
+supabase db push --remote --dry-run
+supabase db push --remote
 `;
     assert.deepEqual(validateMigrationDocumentation(validRunbook, MIGRATIONS), []);
     assert.match(validateMigrationDocumentation(validRunbook.replace('**25**', '**10**'), MIGRATIONS).join(' '), /declara 10 migrations.*contém 25/i);
     assert.match(validateMigrationDocumentation(`${validRunbook}\nAplicar, nesta ordem:\n`, MIGRATIONS).join(' '), /segunda lista manual/i);
-    assert.match(validateMigrationDocumentation(validRunbook.replace(/^supabase db push --linked$/m, ''), MIGRATIONS).join(' '), /histórico do CLI/i);
+    assert.match(validateMigrationDocumentation(validRunbook.replace(/^supabase db push --remote$/m, ''), MIGRATIONS).join(' '), /histórico do CLI/i);
+    assert.match(validateMigrationDocumentation(validRunbook.replaceAll('--remote', '--linked'), MIGRATIONS).join(' '), /histórico do CLI/i);
 });
 
 test('restringe a Data API ao schema public usado pelo RADAR', () => {
@@ -211,6 +217,17 @@ test('contrato pós-aplicação acompanha a sequência completa do candidato ant
 test('preflight continua separado do histórico pós-aplicação estrito', () => {
     assert.match(validatePostApplyMigrationHistory('do $$ begin raise notice \'CAPABILITY_OK\'; end $$;', MIGRATIONS).join(' '),
         /não declara o histórico/);
+});
+
+test('reconciliação identifica versões e não ignora entradas inválidas no inventário SQL', () => {
+    const files = ['20261203193122_pdde_operational_evidence.sql', '20261203194118_pdde_evidence_nullable_program.sql'];
+    const sql = "v_expected text[] := array['20261203193122','20261205013707'];";
+    const finding = validatePostApplyMigrationHistory(sql, files).join(' ');
+    assert.match(finding, /ausentes.*20261203194118/i);
+    assert.match(finding, /inesperadas.*20261205013707/i);
+    const invalid = "v_expected text[] := array['20261203193122','20261203194118',NULL];";
+    assert.match(validatePostApplyMigrationHistory(invalid, files).join(' '), /inválid/i);
+    assert.match(validatePostApplyMigrationHistory(invalid.replace('NULL', "'not_a_version'"), files).join(' '), /inválid/i);
 });
 
 test('separa preflight não destrutivo de aplicação remota confirmada', () => {

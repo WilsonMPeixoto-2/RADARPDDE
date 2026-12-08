@@ -19,6 +19,7 @@ on:
       - 'scripts/generate-runtime-config.mjs'
       - 'scripts/audit-functional-persistence.js'
       - 'scripts/test-operational-correction-concurrency-local.mjs'
+      - 'scripts/test-pdde-financial-memory-concurrency.mjs'
       - 'supabase/**'
       - 'tests/unit/**'
       - 'tests/integration/**'
@@ -68,6 +69,7 @@ on:
       - 'scripts/generate-runtime-config.mjs'
       - 'scripts/audit-functional-persistence.js'
       - 'scripts/test-operational-correction-concurrency-local.mjs'
+      - 'scripts/test-pdde-financial-memory-concurrency.mjs'
       - 'supabase/**'
       - 'tests/unit/**'
       - 'tests/integration/**'
@@ -199,6 +201,17 @@ jobs:
       - name: Exercitar versão, auditoria, contexto e autorização
         run: psql -v ON_ERROR_STOP=1 -f supabase/tests/smoke.sql
 
+      - name: Configurar Node.js para o contrato SQL do monitor
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24.23.0
+          check-latest: false
+
+      - name: Rejeitar respostas inválidas da auditoria sem alterar o banco descartável
+        env:
+          RADAR_ALLOW_DISPOSABLE_INTEGRITY_TEST: 'true'
+        run: node scripts/test-production-integrity-health.mjs
+
   supabase-local:
     runs-on: ubuntu-26.04
     timeout-minutes: 30
@@ -299,6 +312,11 @@ jobs:
 
       - name: Provar concorrência e idempotência da correção operacional (T2/T3)
         run: node scripts/test-operational-correction-concurrency-local.mjs
+
+      - name: Provar revisões financeiras concorrentes e replay sem duplicação
+        env:
+          RADAR_ALLOW_DISPOSABLE_FINANCIAL_MEMORY_TEST: 'true'
+        run: node scripts/test-pdde-financial-memory-concurrency.mjs
 
       - name: Executar lint de PL/pgSQL
         run: npm run supabase:lint:db

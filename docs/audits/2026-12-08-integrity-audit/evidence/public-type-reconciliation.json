@@ -1,0 +1,29 @@
+{
+  "verifiedAt": "2026-12-08T03:33:42.221684+00:00",
+  "source": "Supabase MCP public type generation from authorized institutional project; no private schema requested",
+  "remoteFileSha256": "cf687b5dacb10ab51afe6758275c0f2e227d30e46c0a8f1ad418b5b20a34e4ea",
+  "candidateFileSha256": "a66515194cd506e2c123b24979687f6fe119dca7720dd6a99b89bf0eb130a054",
+  "onlyChangesFromPriorContract": [
+    {
+      "name": "list_pdde_financial_memory",
+      "exactGeneratedBytes": true,
+      "sha256": "07e9518d71a785e1b2c851888488e5389c914503da6c6ef52706bc5c4caafe88"
+    },
+    {
+      "name": "read_pdde_financial_memory",
+      "exactGeneratedBytes": true,
+      "sha256": "baeb028b092ec30a2abb6144d77a73811f9aac5b991a6e60fb90d76c4031d71a"
+    },
+    {
+      "name": "save_pdde_financial_memory",
+      "exactGeneratedBytes": true,
+      "sha256": "0117d1d9d7cd08a4c04ca0ad6fe84f385de9f4161127b72fbbde2e3664a0da61"
+    }
+  ],
+  "remainingContractUnchanged": true,
+  "excludedDrift": [
+    "24 plpgsql_check2.8/public extension functions confirmed via pg_depend",
+    "Remote generator PostgrestVersion metadata and template formatting"
+  ],
+  "requiredGate": "Pinned CLI public typegen on disposable final candidate"
+}

@@ -1,0 +1,30 @@
+{
+  "source": "root; administrative SQL transaction READ ONLY; aggregate values only",
+  "projectRef": "scnryinorqeucbfkioxo",
+  "observation": {
+    "observed_at": "2026-12-08 03:48:42.354852+00",
+    "coverage_and_integrity": {
+      "amount_rows": 6780,
+      "source_rows": 339,
+      "sources_without_uri": 0,
+      "sources_without_hash": 0,
+      "financial_memory_rows": 2,
+      "amount_rows_not_checked": 0,
+      "groups_without_one_total": 0,
+      "amount_rows_preserving_blank": 1956,
+      "source_field_category_groups": 1356,
+      "memory_revision_sequence_gaps": 0,
+      "groups_with_incomplete_reference": 678,
+      "sources_without_version_timestamp": 13,
+      "groups_with_incomplete_demonstrative": 0,
+      "snapshot_nonpositive_source_versions": 0,
+      "reference_total_mismatches_complete_groups": 0,
+      "demonstrative_total_mismatches_complete_groups": 0
+    }
+  },
+  "interpretation": {
+    "conclusion": "No arithmetic mismatches in complete groups, missing TOTAL records, nonpositive snapshot versions or financial revision sequence gaps were found.",
+    "coverage": "Blank values and missing version timestamps are coverage limitations, not zero or proof of absent documents.",
+    "scope": "Historical persisted memory only; not a new document audit."
+  }
+}

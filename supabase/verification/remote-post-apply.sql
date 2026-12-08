@@ -70,12 +70,17 @@ declare
         '20261123000100',
         '20261123000200',
         '20261124000100',
-        '20261125064516'
+        '20261125064516',
+        '20261203193122',
+        '20261203194118',
+        '20261205013707'
     ];
     v_actual text[];
     v_missing_extensions text[];
     v_version text;
     v_access_definition text;
+    v_memory_table text;
+    v_memory_function text;
 begin
     select coalesce(array_agg(version order by version), array[]::text[])
       into v_actual
@@ -83,6 +88,46 @@ begin
 
     if v_actual is distinct from v_expected then
         raise exception 'MIGRATION_HISTORY_MISMATCH: esperado %, recebido %', v_expected, v_actual;
+    end if;
+
+    foreach v_memory_table in array array[
+        'pdde_evidence_runs', 'pdde_quality_sources', 'pdde_quality_amounts',
+        'pdde_mail_dispatches', 'pdde_pendency_snapshots', 'pdde_financial_memory'
+    ] loop
+        if to_regclass('radar_private.' || v_memory_table) is null
+           or to_regclass('public.' || v_memory_table) is not null then
+            raise exception 'PRIVATE_MEMORY_SCHEMA_MISMATCH: %', v_memory_table;
+        end if;
+        if not (select relrowsecurity from pg_class where oid=to_regclass('radar_private.' || v_memory_table))
+           or exists (select 1 from pg_policies where schemaname='radar_private' and tablename=v_memory_table)
+           or has_table_privilege('anon', 'radar_private.' || v_memory_table, 'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')
+           or has_table_privilege('authenticated', 'radar_private.' || v_memory_table, 'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') then
+            raise exception 'PRIVATE_MEMORY_PERMISSION_MISMATCH: %', v_memory_table;
+        end if;
+        if v_memory_table <> 'pdde_financial_memory'
+           and has_table_privilege('service_role', 'radar_private.' || v_memory_table, 'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') then
+            raise exception 'PRIVATE_EVIDENCE_SERVICE_ROLE_GRANT: %', v_memory_table;
+        end if;
+    end loop;
+
+    foreach v_memory_function in array array[
+        'public.list_pdde_financial_memory(text)',
+        'public.read_pdde_financial_memory(text,text,integer)',
+        'public.save_pdde_financial_memory(text,text,integer,date,date,date,text,jsonb,text)'
+    ] loop
+        if to_regprocedure(v_memory_function) is null then
+            raise exception 'FINANCIAL_MEMORY_RPC_MISSING: %', v_memory_function;
+        end if;
+        if not has_function_privilege('authenticated',v_memory_function,'EXECUTE')
+           or has_function_privilege('anon',v_memory_function,'EXECUTE')
+           or (select prosecdef and proconfig @> array['search_path=pg_catalog, radar_private']
+               from pg_proc where oid=to_regprocedure(v_memory_function)) is not true then
+            raise exception 'FINANCIAL_MEMORY_RPC_CONTRACT_MISMATCH: %', v_memory_function;
+        end if;
+    end loop;
+    if to_regprocedure('radar_private.can_access_pdde_financial_memory(text,boolean)') is null
+       or has_function_privilege('authenticated','radar_private.can_access_pdde_financial_memory(text,boolean)','EXECUTE') then
+        raise exception 'FINANCIAL_MEMORY_PRIVATE_GUARD_MISMATCH';
     end if;
 
     select array_agg(required.name order by required.name)

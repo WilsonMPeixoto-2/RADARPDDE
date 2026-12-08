@@ -1,0 +1,61 @@
+{
+  "observedAt": "2026-12-08T03:32:34.329004+00:00",
+  "scope": "fresh disposable PostgreSQL17.12 and real pgTAP1.3.3",
+  "productionAccessed": false,
+  "suites": [
+    {
+      "file": "supabase/tests/database/pdde-operational-evidence.test.sql",
+      "sha256": "24a841459f24689e40f6cbebb716d086524467e58a0ec29a638c66a32de3ba85",
+      "planned": 42,
+      "passed": 42,
+      "failed": 0
+    },
+    {
+      "file": "supabase/tests/database/pdde-financial-memory.test.sql",
+      "sha256": "de28914c87dc7b25851b1235be7d5be7d23a92ca12b213ec483e1f533e054a8a",
+      "planned": 48,
+      "passed": 48,
+      "failed": 0
+    },
+    {
+      "file": "supabase/tests/database/security-hardening.test.sql",
+      "sha256": "320f912e7d233f3a80bd7fa4e17df4b9508b2bbc024edb22b3ec2d0e76866153",
+      "planned": 23,
+      "passed": 23,
+      "failed": 0
+    }
+  ],
+  "memoryPostApplyProbes": [
+    {
+      "case": "baseline",
+      "expected": "MEMORY_CONTRACT_OK",
+      "matched": true,
+      "rolledBack": true
+    },
+    {
+      "case": "rls",
+      "expected": "PRIVATE_MEMORY_PERMISSION_MISMATCH",
+      "matched": true,
+      "rolledBack": true
+    },
+    {
+      "case": "table-acl",
+      "expected": "PRIVATE_MEMORY_PERMISSION_MISMATCH",
+      "matched": true,
+      "rolledBack": true
+    },
+    {
+      "case": "search-path",
+      "expected": "FINANCIAL_MEMORY_RPC_CONTRACT_MISMATCH",
+      "matched": true,
+      "rolledBack": true
+    },
+    {
+      "case": "private-helper-acl",
+      "expected": "FINANCIAL_MEMORY_PRIVATE_GUARD_MISMATCH",
+      "matched": true,
+      "rolledBack": true
+    }
+  ],
+  "limitation": "Full Supabase service stack and full post-apply capability checks remain CI gates."
+}

@@ -1,0 +1,109 @@
+{
+  "refs": {
+    "main": "5340cc061165e4726ddaa982c920b1173e6949dc",
+    "candidate": "879d3d8721a34517749fbaba0d862e62bb3487b1",
+    "earlier_main": "f0688f16",
+    "ci_pr597_initial": "e4b292d74f4571ae171dec1629cc339407ca13ae"
+  },
+  "files": [
+    {
+      "path": "supabase/functions/team-account-management/index.ts",
+      "remote_bytes": 24969,
+      "remote_sha256": "96034b0aed01b31764d93a84ce728c3778395a97b679c17461bb676a1256b92e",
+      "versions": {
+        "main": {
+          "sha256": "129ecf197bd43802efaba9608e3c6bfc3198db7bb824c8e4d4d363dbfdb1c132",
+          "exact_equal": false,
+          "equal_after_sdk_pin_normalization": true
+        },
+        "candidate": {
+          "sha256": "129ecf197bd43802efaba9608e3c6bfc3198db7bb824c8e4d4d363dbfdb1c132",
+          "exact_equal": false,
+          "equal_after_sdk_pin_normalization": true
+        },
+        "earlier_main": {
+          "sha256": "129ecf197bd43802efaba9608e3c6bfc3198db7bb824c8e4d4d363dbfdb1c132",
+          "exact_equal": false,
+          "equal_after_sdk_pin_normalization": true
+        },
+        "ci_pr597_initial": {
+          "sha256": "129ecf197bd43802efaba9608e3c6bfc3198db7bb824c8e4d4d363dbfdb1c132",
+          "exact_equal_to_current_main": true
+        }
+      },
+      "diff_remote_to_main": "--- remote-v415/supabase/functions/team-account-management/index.ts\n+++ 5340cc061165e4726ddaa982c920b1173e6949dc/supabase/functions/team-account-management/index.ts\n@@ -1,5 +1,5 @@\n import \"jsr:@supabase/functions-js/edge-runtime.d.ts\";\n-import { createClient, type User } from \"npm:@supabase/supabase-js@2.119.0\";\n+import { createClient, type User } from \"npm:@supabase/supabase-js@2.120.0\";\n import {\n   buildInviteMetadata,\n   canCompensateAmbiguousInvite,\n"
+    },
+    {
+      "path": "supabase/functions/_shared/team-account-domain.mjs",
+      "remote_bytes": 5401,
+      "remote_sha256": "8319f6847f68343d6b72e48c01e7d4952d205d3e61a509fe1afb75f83f03ebac",
+      "versions": {
+        "main": {
+          "sha256": "8319f6847f68343d6b72e48c01e7d4952d205d3e61a509fe1afb75f83f03ebac",
+          "exact_equal": true,
+          "equal_after_sdk_pin_normalization": true
+        },
+        "candidate": {
+          "sha256": "8319f6847f68343d6b72e48c01e7d4952d205d3e61a509fe1afb75f83f03ebac",
+          "exact_equal": true,
+          "equal_after_sdk_pin_normalization": true
+        },
+        "earlier_main": {
+          "sha256": "8319f6847f68343d6b72e48c01e7d4952d205d3e61a509fe1afb75f83f03ebac",
+          "exact_equal": true,
+          "equal_after_sdk_pin_normalization": true
+        },
+        "ci_pr597_initial": {
+          "sha256": "8319f6847f68343d6b72e48c01e7d4952d205d3e61a509fe1afb75f83f03ebac",
+          "exact_equal_to_current_main": true
+        }
+      }
+    },
+    {
+      "path": "supabase/functions/_shared/cors-policy.mjs",
+      "remote_bytes": 1711,
+      "remote_sha256": "e12ae732f4be60529b855c300e1a72ba362cbacbba3e8b5595a647c1160462d5",
+      "versions": {
+        "main": {
+          "sha256": "e12ae732f4be60529b855c300e1a72ba362cbacbba3e8b5595a647c1160462d5",
+          "exact_equal": true,
+          "equal_after_sdk_pin_normalization": true
+        },
+        "candidate": {
+          "sha256": "e12ae732f4be60529b855c300e1a72ba362cbacbba3e8b5595a647c1160462d5",
+          "exact_equal": true,
+          "equal_after_sdk_pin_normalization": true
+        },
+        "earlier_main": {
+          "sha256": "e12ae732f4be60529b855c300e1a72ba362cbacbba3e8b5595a647c1160462d5",
+          "exact_equal": true,
+          "equal_after_sdk_pin_normalization": true
+        },
+        "ci_pr597_initial": {
+          "sha256": "e12ae732f4be60529b855c300e1a72ba362cbacbba3e8b5595a647c1160462d5",
+          "exact_equal_to_current_main": true
+        }
+      }
+    }
+  ],
+  "verified_rollback_source": {
+    "rollback_source_commit": "9223f3ede2f97e7f41c8ce120087229aaf5b0c46",
+    "files": [
+      {
+        "path": "supabase/functions/team-account-management/index.ts",
+        "matches_remote_exactly": true,
+        "sha256": "96034b0aed01b31764d93a84ce728c3778395a97b679c17461bb676a1256b92e"
+      },
+      {
+        "path": "supabase/functions/_shared/team-account-domain.mjs",
+        "matches_remote_exactly": true,
+        "sha256": "8319f6847f68343d6b72e48c01e7d4952d205d3e61a509fe1afb75f83f03ebac"
+      },
+      {
+        "path": "supabase/functions/_shared/cors-policy.mjs",
+        "matches_remote_exactly": true,
+        "sha256": "e12ae732f4be60529b855c300e1a72ba362cbacbba3e8b5595a647c1160462d5"
+      }
+    ]
+  }
+}

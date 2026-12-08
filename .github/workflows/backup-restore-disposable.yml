@@ -11,6 +11,7 @@ on:
       - 'scripts/verify-supabase-backup-restore.mjs'
       - 'scripts/lib/sanitize-supabase-role-dump.mjs'
       - 'tests/unit/backup-restore-gate-contract.test.js'
+      - 'tests/unit/supabase-backup-fingerprints.test.js'
       - 'tests/unit/supabase-role-dump-sanitizer.test.js'
       - 'package.json'
       - 'package-lock.json'

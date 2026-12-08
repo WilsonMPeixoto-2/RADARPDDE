@@ -1,7 +1,7 @@
 # Runbook — conexão e operação controlada do Supabase
 
 **Estado:** vigente; Production conectada  
-**Atualizado em:** 18 de outubro de 2026
+**Atualizado em:** 8 de dezembro de 2026
 
 ## 1. Objetivo
 
@@ -13,7 +13,7 @@ Este runbook não autoriza, por si só, migration, importação, alteração de 
 
 Consultar [`../CURRENT_STAGE.md`](../CURRENT_STAGE.md) e revalidar remotamente antes de operação dependente do ambiente.
 
-Por compatibilidade com o verificador de readiness, este runbook mantém um único espelho machine-readable da contagem versionada: O conjunto versionado contém atualmente **69** migrations. As primeiras 68 foram confirmadas institucionalmente na publicação do PR #562; a 68ª é `20261124000100_extend_bonification_correction`, aplicada no [run 45547732347](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/45547732347). A 69ª, `20261125064516_t5_granular_history_inventory`, pertence à candidata T5 e **não foi aplicada institucionalmente** nesta entrega. A ordem vem de `supabase/migrations/`; o estado aplicado vem do histórico remoto. O PR #564 não alterou o banco. Revalidar histórico e checkpoint antes de nova operação: presença no Git não prova aplicação em Production.
+Por compatibilidade com o verificador de readiness, este runbook mantém um único espelho machine-readable da contagem versionada: O conjunto versionado contém atualmente **72** migrations. A [reconciliação de 08/12/2026](../audits/2026-12-08-integrity-audit/migration-backup-review.md) recuperou os SQL originais das versões `20261203193122`, `20261203194118` e `20261205013707` diretamente do histórico administrativo e confirmou a sequência completa de 72 versões. Os dois primeiros arquivos também são idênticos aos originais do PR #587. Essa recuperação versiona o que já estava aplicado, sem reaplicar SQL ou alterar o histórico remoto. A ordem vem de `supabase/migrations/`; o estado aplicado deve ser relido antes de nova intervenção. Migrations corretivas posteriores exigem atualização exata do candidato e evidência própria de aplicação.
 
 Contratos estáveis:
 
@@ -113,19 +113,25 @@ Antes de diagnosticar falha funcional, confirmar:
 
 Não imprimir chaves ou payloads pessoais.
 
+Para investigar o histórico sem exportar SQL ou dados institucionais, o workflow
+canônico `supabase-remote-validation.yml` oferece `integrity_metadata_only=true`
+exclusivamente no projeto RADAR autorizado. O modo usa `--read-only`, timeouts e
+uma consulta preparada única; devolve versões/hashes, catálogo e ACL. A coleta
+não equivale à aprovação do alinhamento e não executa aplicação ou repair.
+
 ## 7. Migrations
 
 ### Consulta/dry-run
 
 ```bash
-supabase migration list --linked
-supabase db push --linked --dry-run
+supabase migration list --remote
+supabase db push --remote --dry-run
 ```
 
 ### Aplicação real
 
 ```bash
-supabase db push --linked
+supabase db push --remote
 ```
 
 A presença do comando não constitui autorização. Aplicação real exige branch/PR, histórico alinhado, reset, pgTAP, lint, tipos, backup/restauração, análise do SQL, reversão e escopo autorizado.
@@ -285,7 +291,17 @@ A exportação deve passar por auditoria inicial via `AuditService` antes do dow
 
 A política vigente permite usar **contas reais autorizadas** no monitor de Production. O workflow `.github/workflows/production-authenticated-read.yml` aceita de uma a cinco contas, uma por perfil, e mantém credenciais fora do repositório e dos artefatos.
 
-A execução agendada permanece somente leitura. A execução manual (`workflow_dispatch`) pode habilitar um único ciclo fiscal reversível com uma conta `controller` ou `federal_assistant` marcada com `allowWrite: true`: criar, editar, reler e excluir uma NF sintética identificada como `TESTE_AUTOMACAO`.
+A execução agendada e a execução manual padrão são somente leitura. O input
+`write_cycle` permanece `false` por padrão. Escrita exige input explicitamente
+`true`, autorização específica e uma conta `controller` ou `federal_assistant`
+marcada com `allowWrite: true`. A missão de integridade de dezembro de 2026 não
+autoriza esse ciclo sintético em Production.
+
+No modo de leitura, o guard bloqueia antes da rede os métodos mutantes, exceto
+operações Auth de token/logout e três RPCs de leitura explicitamente permitidas.
+Service workers são bloqueados para impedir que contornem a interceptação. Os
+erros publicados contêm categorias, sem payloads pessoais. Um smoke aguardando
+provisionamento não comprova que a autenticação foi executada.
 
 O cleanup deve confirmar ausência da NF sintética e retorno dos campos funcionais da verificação ao snapshot anterior. Logs administrativos do ciclo permanecem por desenho e não são apagados.
 
@@ -302,7 +318,10 @@ scripts/verify-supabase-backup-restore.mjs
 RADAR_ALLOW_DISPOSABLE_BACKUP_RESTORE=true npm run test:backup-restore
 ```
 
-O gate usa pilhas descartáveis e não substitui política institucional de retenção/DR.
+O gate usa pilhas descartáveis, compara `public` e `radar_private` com ACL/RLS e
+dados sintéticos e não substitui política institucional de retenção/DR. O
+[runbook de recuperação](SUPABASE_MIGRATION_AND_ROLLBACK.md#10-backuprestauração-descartáveis)
+descreve o alcance e as contraprovas.
 
 ## 17. Diagnóstico funcional por camadas
 

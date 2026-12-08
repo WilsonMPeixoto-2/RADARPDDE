@@ -1,0 +1,155 @@
+✖ SIGNED_OUT invalida autorização pendente e impede ressuscitar a sessão (3.61663ms)
+✖ evento SIGNED_IN enfileirado não inicia autorização depois de SIGNED_OUT (1.271965ms)
+✖ autorização lenta da conta anterior não substitui identidade e escopos da conta nova (1.557248ms)
+✖ refresh de token durante autorização mantém a versão mais recente da mesma sessão (0.666037ms)
+✖ erro tardio de autorização de login anterior não encerra a sessão nova (1.499342ms)
+✔ falha de autorização da sessão atual continua explícita e encerra o login recusado (0.746266ms)
+✖ resultado antigo de getSession é ignorado depois do evento de logout (0.256119ms)
+✖ bootstrap real mantém gate após logout durante leitura e resolve apenas com nova sessão (1.225646ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 1
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 88.772564
+
+✖ failing tests:
+
+test at tests/unit/session-concurrency.test.js:86:1
+✖ SIGNED_OUT invalida autorização pendente e impede ressuscitar a sessão (3.61663ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'authenticated'
+  - 'signed_out'
+  
+      at TestContext.<anonymous> (/tmp/radar-connection-integrity/tests/unit/session-concurrency.test.js:96:12)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'authenticated',
+    expected: 'signed_out',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/unit/session-concurrency.test.js:101:1
+✖ evento SIGNED_IN enfileirado não inicia autorização depois de SIGNED_OUT (1.271965ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (/tmp/radar-connection-integrity/tests/unit/session-concurrency.test.js:110:12)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/unit/session-concurrency.test.js:114:1
+✖ autorização lenta da conta anterior não substitui identidade e escopos da conta nova (1.557248ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'a' !== 'b'
+  
+      at TestContext.<anonymous> (/tmp/radar-connection-integrity/tests/unit/session-concurrency.test.js:125:12)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'a',
+    expected: 'b',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/unit/session-concurrency.test.js:130:1
+✖ refresh de token durante autorização mantém a versão mais recente da mesma sessão (0.666037ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - 2000000000
+  
+      at TestContext.<anonymous> (/tmp/radar-connection-integrity/tests/unit/session-concurrency.test.js:140:12)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 2000000000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/unit/session-concurrency.test.js:144:1
+✖ erro tardio de autorização de login anterior não encerra a sessão nova (1.499342ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + SessionError: Não foi possível carregar o perfil institucional.
+  +     at fail (/tmp/radar-connection-integrity/src/auth/session-service.js:31:15)
+  +     at SessionService.loadAuthorization (/tmp/radar-connection-integrity/src/auth/session-service.js:225:17)
+  +     at async SessionService.establishFresh (/tmp/radar-connection-integrity/src/auth/session-service.js:197:35) {
+  +   cause: {
+  +     code: 'synthetic_failure'
+  +   },
+  +   code: 'AUTHORIZATION_UNAVAILABLE',
+  +   operation: 'loadAuthorization'
+  + }
+  - undefined
+  
+      at TestContext.<anonymous> (/tmp/radar-connection-integrity/tests/unit/session-concurrency.test.js:156:12)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: SessionError: Não foi possível carregar o perfil institucional.
+        at fail (/tmp/radar-connection-integrity/src/auth/session-service.js:31:15)
+        at SessionService.loadAuthorization (/tmp/radar-connection-integrity/src/auth/session-service.js:225:17)
+        at async SessionService.establishFresh (/tmp/radar-connection-integrity/src/auth/session-service.js:197:35) {
+      [cause]: { code: 'synthetic_failure' }
+    },
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/unit/session-concurrency.test.js:176:1
+✖ resultado antigo de getSession é ignorado depois do evento de logout (0.256119ms)
+  Error [SessionError]: O perfil do usuário diverge da autorização efetiva do banco.
+      at fail (/tmp/radar-connection-integrity/src/auth/session-service.js:31:15)
+      at SessionService.loadAuthorization (/tmp/radar-connection-integrity/src/auth/session-service.js:255:17)
+      at async SessionService.establishFresh (/tmp/radar-connection-integrity/src/auth/session-service.js:197:35)
+      at async SessionService.establish (/tmp/radar-connection-integrity/src/auth/session-service.js:189:24)
+      at async TestContext.<anonymous> (/tmp/radar-connection-integrity/tests/unit/session-concurrency.test.js:184:20)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    code: 'AUTHORIZATION_INCONSISTENT',
+    operation: 'loadAuthorization',
+    cause: undefined
+  }
+
+test at tests/unit/session-concurrency.test.js:189:1
+✖ bootstrap real mantém gate após logout durante leitura e resolve apenas com nova sessão (1.225646ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (/tmp/radar-connection-integrity/tests/unit/session-concurrency.test.js:205:12)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,106 @@
+{
+  "check": "production-integrity-health-contract",
+  "sqlSha256": "74284de5a5edf1e1b2f1d68602bc34d0acc961f52bea23d58c53c87eed6e4bd8",
+  "tests": 16,
+  "passed": 16,
+  "failed": 0,
+  "wrapperDefinitionAndAclPreserved": true,
+  "results": [
+    {
+      "name": "healthy_complete",
+      "expected": null,
+      "observed": null,
+      "passed": true
+    },
+    {
+      "name": "checks_absent",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "passed": true
+    },
+    {
+      "name": "checks_null",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "passed": true
+    },
+    {
+      "name": "checks_empty",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "passed": true
+    },
+    {
+      "name": "missing_one_check",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "passed": true
+    },
+    {
+      "name": "unexpected_check",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "passed": true
+    },
+    {
+      "name": "count_negative",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "passed": true
+    },
+    {
+      "name": "count_fractional",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "passed": true
+    },
+    {
+      "name": "count_string",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "passed": true
+    },
+    {
+      "name": "count_null",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "passed": true
+    },
+    {
+      "name": "total_string",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "passed": true
+    },
+    {
+      "name": "schema_string",
+      "expected": "PRODUCTION_INTEGRITY_SCHEMA_INVALID",
+      "observed": "PRODUCTION_INTEGRITY_SCHEMA_INVALID",
+      "passed": true
+    },
+    {
+      "name": "total_contradicts_checks",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "passed": true
+    },
+    {
+      "name": "status_contradicts_total",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "passed": true
+    },
+    {
+      "name": "unsafe_integer",
+      "expected": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "observed": "PRODUCTION_INTEGRITY_CONTRACT_INVALID",
+      "passed": true
+    },
+    {
+      "name": "real_issues_safe_diagnostic",
+      "expected": "PRODUCTION_INTEGRITY_FAILED",
+      "observed": "PRODUCTION_INTEGRITY_FAILED",
+      "passed": true
+    }
+  ]
+}

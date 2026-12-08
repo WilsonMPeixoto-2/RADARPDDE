@@ -1,0 +1,64 @@
+✖ prova CI consome o array de linhas retornado pelo Supabase CLI 3.5 (4.372454ms)
+✖ prova CI rejeita envelope errado, cardinalidade inválida e perda de garantias (3.574682ms)
+✔ diagnóstico institucional aceita somente o projeto explicitamente autorizado (16.62256ms)
+✔ modo normal mantém o preflight experimental e o dry-run; diagnóstico não autoriza aplicação (2.678556ms)
+✔ coleta de metadados usa uma instrução preparada e não serializa SQL original (0.435134ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 3
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 131.43887
+
+✖ failing tests:
+
+test at tests/unit/supabase-integrity-metadata.test.js:41:1
+✖ prova CI consome o array de linhas retornado pelo Supabase CLI 3.5 (4.372454ms)
+  AssertionError [ERR_ASSERTION]: Got unwanted exception.
+  Actual message: "Cannot read properties of undefined (reading 'length')"
+      at TestContext.<anonymous> (/tmp/radar-integrity-integration/tests/unit/supabase-integrity-metadata.test.js:42:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: evalmachine.<anonymous>:4
+    assert.equal(result.rows.length, 1);
+                             ^
+
+    TypeError: Cannot read properties of undefined (reading 'length')
+        at evalmachine.<anonymous>:4:26
+        at Script.runInContext (node:vm:150:12)
+        at Script.runInNewContext (node:vm:155:17)
+        at Object.runInNewContext (node:vm:311:38)
+        at executeCliMetadataProof (/tmp/radar-integrity-integration/tests/unit/supabase-integrity-metadata.test.js:21:6)
+        at /tmp/radar-integrity-integration/tests/unit/supabase-integrity-metadata.test.js:42:29
+        at getActual (node:assert:611:5)
+        at strict.doesNotThrow (node:assert:779:32)
+        at TestContext.<anonymous> (/tmp/radar-integrity-integration/tests/unit/supabase-integrity-metadata.test.js:42:10)
+        at Test.runInAsyncScope (node:internal/test_runner/test:882:14),
+    expected: undefined,
+    operator: 'doesNotThrow',
+    diff: 'simple'
+  }
+
+test at tests/unit/supabase-integrity-metadata.test.js:45:1
+✖ prova CI rejeita envelope errado, cardinalidade inválida e perda de garantias (3.574682ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (/tmp/radar-integrity-integration/tests/unit/supabase-integrity-metadata.test.js:57:41)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }

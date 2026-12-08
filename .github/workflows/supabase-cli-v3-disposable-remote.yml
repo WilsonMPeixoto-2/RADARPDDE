@@ -10,6 +10,7 @@ on:
       - '.github/workflows/supabase-cli-v3-disposable-remote.yml'
       - '.github/workflows/supabase-remote-*.yml'
       - 'tests/unit/supabase-cli-v3-operational-contract.test.js'
+      - 'tests/unit/supabase-integrity-metadata.test.js'
   workflow_dispatch:
 
 permissions:
@@ -108,6 +109,30 @@ jobs:
               exit 1
             fi
           done
+
+      - name: Comprovar diagnóstico de metadados pelo CLI em leitura obrigatória
+        shell: bash
+        env:
+          PGOPTIONS: '-c default_transaction_read_only=on -c statement_timeout=30000 -c lock_timeout=3000'
+        run: |
+          set -euo pipefail
+          npx --no-install supabase db query --remote="$RADAR_LOOPBACK_DB" --read-only --output-format json \
+            --file supabase/verification/remote-integrity-metadata.sql \
+            > artifacts/cli3-remote/integrity-metadata.json
+          node <<'NODE'
+          const assert = require('node:assert').strict;
+          const fs = require('node:fs');
+          const result = JSON.parse(fs.readFileSync('artifacts/cli3-remote/integrity-metadata.json', 'utf8'));
+          assert.ok(Array.isArray(result), 'O CLI deve retornar um array de linhas.');
+          assert.equal(result.length, 1);
+          const metadata = result[0].integrity_metadata;
+          assert.equal(metadata.transaction_read_only, 'on');
+          const expected = fs.readdirSync('supabase/migrations').filter(name => name.endsWith('.sql')).sort().map(name => name.split('_')[0]);
+          assert.deepEqual(metadata.migrations.map(item => item.version), expected);
+          assert.ok(metadata.relations.some(item => item.schema_name === 'radar_private'));
+          assert.ok(metadata.migrations.every(item => !Object.hasOwn(item, 'statements')));
+          console.log('Metadados completos do candidato, sem SQL original, confirmados sob READ ONLY.');
+          NODE
 
       - name: Validar migrations e tipos com alvo remoto explicitamente local
         shell: bash

@@ -12,7 +12,9 @@ const WRITE_PROFILES = Object.freeze([
   'federal_assistant'
 ]);
 const ALLOWED_READ_RPC_PATHS = Object.freeze(new Set([
-  '/rest/v1/rpc/current_app_role'
+  '/rest/v1/rpc/current_app_role',
+  '/rest/v1/rpc/read_operational_context',
+  '/rest/v1/rpc/read_school_operational_context'
 ]));
 
 function text(value) {
@@ -88,8 +90,8 @@ function validateAccountsDocument(document, options = {}) {
 
 function isSuspiciousMutationRequest(method, rawUrl) {
   const normalizedMethod = text(method).toUpperCase();
-  if (['PATCH', 'PUT', 'DELETE'].includes(normalizedMethod)) return true;
-  if (normalizedMethod !== 'POST') return false;
+  if (['GET', 'HEAD', 'OPTIONS'].includes(normalizedMethod)) return false;
+  if (normalizedMethod !== 'POST') return true;
 
   let pathname = '';
   try {
@@ -98,20 +100,31 @@ function isSuspiciousMutationRequest(method, rawUrl) {
     pathname = text(rawUrl).split('?')[0];
   }
 
-  if (pathname.includes('/auth/v1/token')) return false;
-  if (pathname.startsWith('/rest/v1/rpc/')) {
-    return !ALLOWED_READ_RPC_PATHS.has(pathname);
-  }
-  if (pathname.includes('/rest/v1/')) return true;
-  if (pathname.includes('/functions/v1/')) return true;
-  return false;
+  if (['/auth/v1/token', '/auth/v1/logout'].includes(pathname)) return false;
+  return !ALLOWED_READ_RPC_PATHS.has(pathname);
 }
 
 function sanitizeObservedError(value) {
-  return text(value)
-    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[email oculto]')
-    .replace(/Bearer\s+[A-Za-z0-9._~-]+/gi, 'Bearer [token oculto]')
-    .slice(0, 500);
+  // Erros do produto podem conter IDs, valores e texto documental além de e-mail/JWT.
+  // O monitor público conserva somente categorias estáveis, nunca a mensagem original.
+  const knownCode = text(value).match(/\b(?:NETWORK_UNAVAILABLE|SESSION_EXPIRED|PERMISSION_DENIED|AUTHORIZATION_DENIED|AUTHORIZATION_UNAVAILABLE|AUTHORIZATION_INCONSISTENT|PROFILE_MISSING|USER_INACTIVE|MULTIPLE_ACTIVE_PROFILES|OPTIMISTIC_CONFLICT|VALIDATION_FAILED|TRANSACTION_FAILED|REMOTE_UNAVAILABLE|MISSING_REMOTE_CAPABILITY)\b/u)?.[0];
+  return `${knownCode || 'BROWSER_ERROR'}: detalhes restritos omitidos do monitor público.`;
+}
+
+async function installReadOnlyGuard(page, mutations) {
+  await page.route('**/*', async route => {
+    const request = route.request();
+    if (!isSuspiciousMutationRequest(request.method(), request.url())) {
+      return route.continue();
+    }
+    const pathname = new URL(request.url()).pathname;
+    const target = pathname.startsWith('/rest/v1/rpc/') ? '/rest/v1/rpc'
+      : pathname.startsWith('/rest/v1/') ? '/rest/v1'
+        : pathname.startsWith('/functions/v1/') ? '/functions/v1'
+          : '[outro destino]';
+    mutations.push(`${request.method()} ${target}`);
+    return route.abort('blockedbyclient');
+  });
 }
 
 module.exports = Object.freeze({
@@ -120,5 +133,6 @@ module.exports = Object.freeze({
   ALLOWED_READ_RPC_PATHS,
   validateAccountsDocument,
   isSuspiciousMutationRequest,
+  installReadOnlyGuard,
   sanitizeObservedError
 });
