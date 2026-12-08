@@ -1,5 +1,7 @@
 # RADAR PDDE — análise funcional de usabilidade e experiência humana
 
+> **Evolução autorizada após este estudo:** as propostas U01–U09 e a aplicação proporcional dos princípios visuais foram implementadas em Preview no PR #600. Consulte [entrega, evidências e limites](PREVIEW.md). Os trechos abaixo preservam o estado exploratório e as conclusões do estudo original; não descrevem uma aprovação para Production.
+
 **Data:** 08/12/2026.  
 **Classe:** estudo de produto, exploratório e não canônico.  
 **Base de código:** `7941e9daff28ba58e0fbad22ebe85b1c16b9ac4c`, main consultada nesta rodada.  

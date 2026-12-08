@@ -1,0 +1,39 @@
+{
+  "codeCommit": "e10218500574c15e6c084ae6b6f3608cafd9cf97",
+  "workflowRun": 48106084012,
+  "artifact": 16189077438,
+  "source": "Chromium, artefato real Preview/local, dados integralmente fictícios",
+  "capturedViewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "review": "Todas as 12 capturas da execução foram abertas e examinadas; quatro representativas preservadas sem edição.",
+  "files": [
+    {
+      "file": "preview-desktop-claro-carteira.png",
+      "sha256": "3b46af8808cde5ac2854f21a4340ced46355b6d37010a6f5fc5b6cf82d42aab1",
+      "bytes": 316683
+    },
+    {
+      "file": "preview-desktop-escuro-prontuario.png",
+      "sha256": "dd1dd759e44349a0669fd9481133d2a178bb05d84a64a1c00e819492948f9711",
+      "bytes": 202620
+    },
+    {
+      "file": "preview-mobile-claro-painel.png",
+      "sha256": "0979d0cbe61f2584db9736051632015da99ebc117e5cc3e606e262b95c6ae8ef",
+      "bytes": 130704
+    },
+    {
+      "file": "preview-mobile-escuro-prontuario.png",
+      "sha256": "b3c35f3b3aa926c2cbd024f515b9188fea6f4b7fff215584706467d5a8a05ede",
+      "bytes": 69577
+    }
+  ]
+}

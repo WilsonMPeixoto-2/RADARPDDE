@@ -1,5 +1,11 @@
 # Preview de usabilidade do RADAR PDDE — 08/12/2026
 
+## Estado da entrega
+
+**Implementação e publicação de Preview concluídas; avaliação do proprietário pendente.** As nove propostas U01–U09 e a linguagem visual foram reunidas no [PR #600](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/600), que permanece em draft, sem merge. Código funcional validado: **`e10218500574c15e6c084ae6b6f3608cafd9cf97`**. Os commits de encerramento documental posteriores preservam esse código; seus resultados não são confundidos com uma nova execução dos testes.
+
+**[Abrir a Preview](https://radarpdde-fix-git-feat-human-01eccc-wilson-m-peixotos-projects.vercel.app).** O acesso mantém a proteção Vercel existente. A demonstração tem oito escolas fictícias e guarda as alterações no navegador. O estado final, as limitações e as capturas estão na seção de fechamento abaixo; as rodadas intermediárias permanecem como histórico por SHA.
+
 ## Autorização e alcance
 
 Após o estudo e a comparação com o SEIRIO, o proprietário autorizou: **“Vamos implementar todas as suas sugestões de uma vez em uma versão preview.”**
@@ -21,22 +27,22 @@ Fonte das propostas: [estudo funcional e complemento SEIRIO](README.md). Este ar
 
 | Proposta | Entrega pretendida | Estado |
 | --- | --- | --- |
-| U01 | Filtros progressivos e cabeçalhos compactos, preservando contexto e acesso | Implementada; validação navegada pendente |
-| U02 | Localizador de documento/despesa e programa no mês da escola | Implementada; validação navegada pendente |
-| U03 | Sequência das escolas da lista de origem, com posição e retorno | Implementada; validação navegada pendente |
-| U04 | Busca global independente do filtro local, com contexto dos resultados | Implementada; validação navegada pendente |
-| U05 | Providência atual sem filtros equivalentes duplicados; indicador informativo | Implementada; validação navegada pendente |
-| U06 | Tabelas com prioridade operacional e cadastro/contatos acessíveis | Implementada; validação navegada pendente |
-| U07 | Linguagem precisa de antiguidade, ausência de registros e exportação | Implementada; validação navegada pendente |
-| U08 | Histórico e nota levam ao registro atual exato quando resolvível | Implementada; validação navegada pendente |
-| U09 | Indicadores compactos no celular com os mesmos recortes e alvos utilizáveis | Implementada; validação navegada pendente |
-| Visual | Superfícies, textos, ações, foco e estados coerentes nos dois modos | Implementada; validação navegada pendente |
+| U01 | Filtros progressivos e cabeçalhos compactos, preservando contexto e acesso | Implementada e exercitada; avaliação humana pendente |
+| U02 | Localizador de documento/despesa e programa no mês da escola | Implementada e exercitada; avaliação humana pendente |
+| U03 | Sequência das escolas da lista de origem, com posição e retorno | Implementada e exercitada; avaliação humana pendente |
+| U04 | Busca global independente do filtro local, com contexto dos resultados | Implementada e exercitada; avaliação humana pendente |
+| U05 | Providência atual sem filtros equivalentes duplicados; indicador informativo | Implementada e exercitada; avaliação humana pendente |
+| U06 | Tabelas com prioridade operacional e cadastro/contatos acessíveis | Implementada e exercitada; avaliação humana pendente |
+| U07 | Linguagem precisa de antiguidade, ausência de registros e exportação | Implementada e exercitada; avaliação humana pendente |
+| U08 | Histórico e nota levam ao registro atual exato quando resolvível | Implementada e exercitada; avaliação humana pendente |
+| U09 | Indicadores compactos no celular com os mesmos recortes e alvos utilizáveis | Implementada e exercitada; avaliação humana pendente |
+| Visual | Superfícies, textos, ações, foco e estados coerentes nos dois modos | Implementada e exercitada; avaliação humana pendente |
 
 ## Validação e continuidade
 
-Serão usadas as jornadas e os contratos existentes, com regressões focadas nas mudanças de comportamento e inspeção visual das telas preenchidas em 1440×900, desktop mais restrito e celular. A comparação humana considera orientação, hierarquia, legibilidade, encontrabilidade e continuidade. Escritas demonstrativas permanecem no ambiente local isolado.
+Foram usadas as jornadas e os contratos existentes, com regressões focadas nas mudanças de comportamento e inspeção visual das telas preenchidas em 1440×900 e celular, além das verificações desktop existentes. A comparação humana considera orientação, hierarquia, legibilidade, encontrabilidade e continuidade. Escritas demonstrativas permanecem no ambiente local isolado.
 
-Resultados ainda não executados não são aprovação. A inspeção do agente não substitui o aceite do proprietário sobre o Preview. O SHA publicado, a URL, o manifesto, os testes e as limitações serão registrados aqui após verificação efetiva.
+Resultados ainda não executados não são aprovação. A inspeção do agente não substitui o aceite do proprietário sobre o Preview. O SHA funcional publicado, a URL, a verificação do manifesto no build de CI, os testes e as limitações estão registrados na seção final.
 
 ## Primeiro candidato composto
 
@@ -123,3 +129,53 @@ A main foi novamente conferida em `7941e9daff28ba58e0fbad22ebe85b1c16b9ac4c`, se
 O lote seguinte reúne os três goldens revisados, a correção do menu móvel claro, os rótulos da competência, o contraste do seletor e o contrato correto de fechamento do modal. A data do navegador do cenário demonstrativo foi fixada em 08/12/2026, mantendo os timers ativos, para que a preferência inicial pelo mês anterior não torne o teste dependente do calendário de futuras execuções.
 
 Stylelint, lint do novo teste, sintaxe, whitespace, descoberta das duas jornadas e continuidade passaram localmente. A execução do navegador do lote seguinte continua dependente da CI. As aprovações de `697374d` acima não foram atribuídas antecipadamente a outro SHA.
+
+
+## Fechamento da Preview — e102185
+
+A candidata **`e10218500574c15e6c084ae6b6f3608cafd9cf97`**, árvore `c88cb7623c900830fa624705962da8b5dd022b2f`, reúne os reparos e a revisão visual final. Os 11 blobs do lote foram comparados com o remoto, sem divergência.
+
+### Resultados efetivamente executados
+
+| Verificação | Resultado do código e102185 | Evidência |
+| --- | --- | --- |
+| Unitários | 1.665/1.665, nenhum ignorado | [Readiness](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48106084299) |
+| Integração | 8/8 | Mesmo readiness |
+| Readiness e auditoria funcional | Aprovados | Mesmo readiness |
+| Suíte desktop | 306 aprovados, 101 ignorados pelo escopo, zero falhas e zero flaky | [Desktop](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48106084899) |
+| Suíte visual | 21/21, sem falhas nem repetições | [Visual](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48106084012) |
+| Build real Preview | Duas jornadas completas em 1440×900 e 390×844, repetidas nos workflows desktop e visual | Mesmas execuções |
+| Posição do Prontuário | 11/11 e 2/2 jornadas, sem flexibilização dos limites | [Posição](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48106084413) |
+| Contraste essencial | Prontuário escuro e competência da Carteira nos dois temas, mínimo textual 4,5:1 | Desktop |
+| Vercel | `success`, associado ao SHA e à branch | [Deployment](https://vercel.com/wilson-m-peixotos-projects/radarpdde-fix/2jYgp4iMPQzYAYXBSAGaQKevEoJo) |
+
+As contagens de suítes se sobrepõem; não devem ser somadas como testes únicos. Ignorados não são aprovação. Essas provas não constituem certificação integral de acessibilidade ou homologação de Production.
+
+O build demonstrativo foi construído sem configuração herdada do runner, servido por HTTP e exercitado pelo próprio bootstrap. Foram conferidos manifesto, Preview/local, oito identidades fictícias, repositório remoto desligado, filtros regionais, Carteira, escola, localizador por teclado, contexto, temas, uma edição fictícia, reload, preservação da edição e ausência de solicitações remotas inesperadas. A correção do menu móvel foi comprovada com o título/cabeçalho dentro do viewport e sidebar fixa, além da inspeção das imagens.
+
+### Inspeção humana das capturas
+
+As **12 capturas finais** de Painel, Carteira e Prontuário, nos dois temas e nos dois tamanhos, foram abertas e examinadas. A área vazia inicial do celular claro desapareceu; o mês do localizador não incorpora o contador; o seletor da Carteira escura usa texto escuro sobre o destaque claro. Quatro imagens representativas, sem edição, foram preservadas no repositório:
+
+| Superfície | Captura |
+| --- | --- |
+| Carteira, desktop claro | [Abrir imagem](captures/preview-desktop-claro-carteira.png) |
+| Prontuário e resultado de busca, desktop escuro | [Abrir imagem](captures/preview-desktop-escuro-prontuario.png) |
+| Painel, celular claro | [Abrir imagem](captures/preview-mobile-claro-painel.png) |
+| Prontuário, celular escuro | [Abrir imagem](captures/preview-mobile-escuro-prontuario.png) |
+
+[Manifesto das capturas](captures/manifest.json): SHA de código, origem, dimensões e hashes SHA-256. Artifacts de origem: capturas `16189077438`, relatório visual `16190565822`, relatório desktop `16190491226`. Os dados são integralmente fictícios. As imagens foram produzidas pelo build em CI; não são capturas obtidas dentro da sessão protegida da Vercel.
+
+### Limites e impedimentos preservados
+
+- O acesso direto do agente ao domínio Preview permanece na autenticação Vercel. O deployment foi confirmado por status associado ao commit; não se declarou leitura direta de seu manifesto publicado nem navegação autenticada dentro desse deployment. O mesmo build canônico foi exercitado nas jornadas de CI.
+- Dois workflows falharam antes de alcançar a aplicação por `Rate exceeded` do registry e porta Docker `54322` ocupada: [perfis e viewports](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48106084252) e [ciclos com Supabase](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48106084182). Não houve reabertura de infraestrutura nem reexecução para ocultar esses resultados.
+- No corte do fechamento, 18 dos 22 workflows estavam aprovados; homologação integral e volume operacional ainda estavam em execução. O estado vivo continua disponível no PR. Não se afirma aprovação integral de todos os gates institucionais.
+- O cabeçalho móvel permanece denso: em 390 px, o texto do seletor de exercício pode aparecer abreviado pelo espaço disponível. Isso está visível nas capturas e pode ser avaliado pelo proprietário; não foi transformado em outra frente de redesenho.
+- A preferência e o conforto do usuário ainda dependem de sua avaliação. As propostas foram implementadas em conjunto para esse propósito; os testes não substituem essa apreciação.
+
+### Situação final e continuidade
+
+A main permanece na base `7941e9daff28ba58e0fbad22ebe85b1c16b9ac4c`. Não houve merge, publicação de Production, migration, alteração de dependências nem escrita no banco institucional nesta frente. PR #599 continua preservando o estudo e a proposta de Intelligence; PR #600 reúne a implementação de UX sobre esses documentos.
+
+A próxima ação é **o proprietário experimentar a Preview e indicar preferências ou ajustes**, especialmente fluidez da sequência de escolas, encontrabilidade documental, densidade das telas e temas. Uma integração futura exige autorização própria e revalidação dos gates aplicáveis no contexto então vigente. Esta entrega não inicia funcionalidades do RADAR Intelligence nem retoma as missões históricas de integridade.

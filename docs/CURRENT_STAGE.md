@@ -10,7 +10,9 @@ Preview. O [checkpoint da candidata](audits/2026-12-08-human-ux-review/PREVIEW.m
 concentra escopo, composição, evidências e URL. A branch é
 `feat/human-ux-preview-20261208`, sobre a main reconfirmada `7941e9da` e os documentos
 do PR #599. A candidata está no [PR #600](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/600),
-em revisão, com publicação Vercel de Preview confirmada para `697374d1`.
+em avaliação do proprietário. O código funcional `e1021850` teve publicação Vercel
+de Preview confirmada, 21/21 cenários visuais e 306 testes desktop aprovados; os
+limites dos demais gates e as capturas finais estão no checkpoint.
 A prévia é demonstrativa; o acesso à URL exige a autenticação Vercel já configurada.
 As evidências por SHA e os ajustes em homologação estão no checkpoint. Esta
 autorização não inclui main/Production nem desenvolvimento do RADAR Intelligence.
