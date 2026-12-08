@@ -1,6 +1,6 @@
 # Revisão de produto após avaliação do proprietário — 08/12/2026
 
-**Estado: implementação candidata, em homologação.** O proprietário avaliou a
+**Estado: revisão implementada e publicada em Preview; aceite humano pendente.** O proprietário avaliou a
 primeira preview como básica e pouco perceptível, sem evolução suficiente de
 estética, layout, tipografia, cores/contraste ou novas funcionalidades. O aceite
 humano **não ocorreu**. As provas anteriores abaixo preservam seu SHA e não
@@ -9,7 +9,12 @@ homologam esta revisão.
 O escopo vigente continua no PR #600 e na mesma Preview isolada. Não há merge em
 main, publicação Production, migration ou escrita institucional nesta rodada.
 
-## Mudança de direção e capacidades candidatas
+**[Abrir a Preview revisada](https://radarpdde-fix-git-feat-human-01eccc-wilson-m-peixotos-projects.vercel.app).**
+Código funcional final desta revisão: `435a0ae7186dfb4b4e6fb6c7744cb6fd4ef79378`.
+As provas finais e as imagens estão na seção de fechamento desta revisão, antes
+do histórico da primeira entrega. O guia Word anterior descreve a primeira versão.
+
+## Mudança de direção e capacidades implementadas
 
 - Composição nova do shell, navegação, cabeçalhos, Painel, Carteira e Prontuário;
   hierarquia tipográfica, superfícies neutras e fila operacional existente
@@ -56,7 +61,7 @@ as jornadas de build real, capturas, matriz de contraste computado, seleção,
 comparação, recortes e comunicações para homologação. Não se confunde a prova
 matemática dos tokens com contraste efetivo do CSS legado nem certificação WCAG.
 
-## Candidata publicada e inspeção humana — 9a184e06
+## Candidata publicada e inspeção direta — 9a184e06
 
 Código publicado: `9a184e06b6ca5efafe69d65e6fbd8cc73d57828f`, árvore
 `86cc9d5ff8f0de53bdb2338da75a7bcc342157cc`. Vercel confirmou `READY` no deployment
@@ -113,9 +118,94 @@ inclusive no contador de pendências. Foram acrescentadas provas de geometria da
 abas e contraste da competência selecionada. Essas correções não alteram registros,
 regras fiscais ou competências ativas. A próxima candidata terá sua própria prova.
 
+## Fechamento da revisão — código 435a0ae
+
+Código funcional: **`435a0ae7186dfb4b4e6fb6c7744cb6fd4ef79378`**, árvore
+`22bf5fa4a19d2e3b63f9600ecf0ce16ffb275186`. O Vercel confirmou o deployment
+`dpl_DmhV3c9keSfUB8TFCXKEuo8krfkN` como **READY**, com o SHA exato e o alias
+da Preview. URL imutável dessa candidata:
+[radarpdde-4oxj5odim](https://radarpdde-4oxj5odim-wilson-m-peixotos-projects.vercel.app).
+O commit posterior de documentação e capturas não modifica o código funcional.
+O PR #600 permanece aberto, draft e sem merge; main foi reconfirmada em `7941e9da`.
+
+### Provas e inspeção direta
+
+| Verificação | Resultado e alcance |
+| --- | --- |
+| [Visual da candidata 435a0ae](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48153952614) | **29/29 aprovados**, sem falhas, retry, instabilidade ou testes ignorados. Inclui as jornadas de aparência, comparação/recortes e comunicação, além das regressões existentes. |
+| Matriz de aparência dentro do visual | **26 combinações renderizadas**; cenários adicionais de foco e competência ativa em quatro condições. Os critérios verificam os componentes medidos, sem afirmar certificação integral WCAG. |
+| [Readiness da candidata 435a0ae](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48153952679) | **Três jobs aprovados**: readiness, migration-smoke e supabase-local. O principal registra **1.692/1.692 unitários e 8/8 integrações**, sem ignorados. As verificações da pilha descartável são gates existentes, sem nova intervenção no banco institucional. |
+| [E2E desktop amplo de 435a0ae](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48153952695) | **Em execução no corte do fechamento documental**; não contado como aprovado. Usa um worker e timeout total de 35 minutos. A atualização documental pode substituir a execução pelas regras existentes de concorrência do workflow; o estado corrente permanece disponível no run e no PR. |
+| Conferência no navegador conectado | Painel, Carteira, aparência clara/escura, seleção de escolas, comparação, comunicação e Prontuário. Publicação 435a0ae conferida também a **390 × 844**, com mês e ano completos e abas reorganizadas. Viewport restaurada ao final. |
+| Guarda de ambiente | Fixtures do build real confirmam Preview/local, oito escolas fictícias, repositório remoto e conexão Supabase desativados. |
+
+Os **27 testes unitários novos** exercitam motor de cores, comparação/recortes e
+comunicação. O teste de fechamento de diálogo agora aguarda o evento nativo
+assíncrono e continua exigindo restauração do scroll. A nova prova de geometria
+detecta o empilhamento involuntário das abas no desktop. Nenhum limiar de contraste
+foi reduzido para aceitar a revisão.
+
+A candidata anterior `4db2ddf862d8d98b4465fe052e4d897089ffc4cd` também passou
+**29/29**, sem instabilidade, no [run das capturas](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48153117907).
+A única diferença de código de 4db2ddf para 435a0ae é a largura do seletor de
+exercício no celular, de 76 para 90 pixels, para exibir os quatro dígitos no
+navegador conectado. As capturas desktop abaixo permanecem atribuídas ao SHA
+que efetivamente as gerou, embora essa alteração não mude o desktop.
+
+### Capturas do produto funcionando
+
+As seis imagens usam somente dados fictícios. O [manifesto desta revisão](captures/revision-manifest.json)
+registra o SHA-256 de cada PNG, dimensões, run, artifacts, checkout de teste e
+equivalência de árvores. O relatório da CI usou o merge de teste `8cb0b752`, cuja
+árvore é idêntica à candidata 4db2ddf. O campo `commitSha` vazio no manifest do
+builder não foi inventado: a atribuição vem dessas evidências independentes.
+
+| Tela | Imagem |
+| --- | --- |
+| Painel claro e navegação | [Captura do Painel](captures/revision-painel-claro.png) |
+| Prontuário escuro, abas e competência | [Captura do Prontuário](captures/revision-prontuario-escuro.png) |
+| Comparação de escolas no modo claro | [Captura da comparação](captures/revision-comparacao-claro.png) |
+| Preferências de aparência | [Captura da personalização](captures/revision-aparencia.png) |
+| Comunicação para escolas selecionadas | [Captura da comunicação](captures/revision-comunicacao.png) |
+| Comparação de escolas no modo escuro | [Captura da comparação escura](captures/revision-comparacao-escuro.png) |
+
+### Roteiro curto para o proprietário
+
+1. Abra **Aparência** no cabeçalho. Compare Roxo RADAR, Oceano e Petróleo; alterne
+   claro/escuro, tom das superfícies, tamanho de texto e espaçamento. Experimente
+   uma cor livre e recarregue para conferir a preferência salva neste navegador.
+2. Em **Carteira de Escolas**, selecione de duas a quatro escolas e use **Comparar
+   escolas**. Escolha PDDE Básico e outro programa. Compare documentos, despesas
+   cadastradas e providências, inclusive situações sem avaliação ou sem vínculo.
+3. Defina filtros, abra **Recortes salvos** e use **Salvar recorte atual**. Dê um
+   nome, altere os filtros e reaplique o recorte. Confira também renomear e remover.
+4. Com escolas selecionadas, use **Preparar comunicações**. Percorra os rascunhos
+   individuais, marque solicitações, edite o texto, copie uma mensagem ou baixe a
+   rodada em TXT. Nada é enviado nem registrado como contato por essas ações.
+5. Abra um **Prontuário** e avalie a hierarquia visual, as abas, a competência ativa,
+   o localizador e a navegação entre escolas. Repita com texto ampliado e no celular.
+
+### Limites preservados e continuidade
+
+- Esta entrega encerra a implementação da revisão em Preview, com **aceite do
+  proprietário pendente**. Aprovação de testes não substitui avaliação da utilidade
+  e da qualidade visual. Não houve merge, deploy Production ou escrita institucional.
+- Preferências e recortes são locais ao navegador; a comparação admite duas a
+  quatro escolas e os recortes têm limite de seis. Comunicação prepara rascunhos,
+  sem envio ou registro automático de atendimento. Ausência de informação continua
+  distinta de zero, regularidade ou comprovação de pagamento.
+- A fila de próximas ações já existia e foi reposicionada; não é anunciada como
+  funcionalidade nova. A revisão preserva U01–U09 da primeira preview.
+- Observação adjacente: na inspeção, um reload direto na rota de escola não exibiu
+  a aba adicional Histórico cronológico; entrando pela Carteira ela apareceu.
+  O módulo `school-timeline.js` não foi alterado nesta revisão. A observação fica
+  registrada sem atribuir causa ou abrir uma nova frente nesta entrega.
+- O guia Word anterior corresponde à primeira preview. Para esta revisão, o
+  roteiro e as capturas deste checkpoint são a referência atual de avaliação.
+
 ---
 
-# Preview de usabilidade do RADAR PDDE — 08/12/2026
+# Histórico da primeira preview de usabilidade — 08/12/2026
 
 ## Estado da entrega
 

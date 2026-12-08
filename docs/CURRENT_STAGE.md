@@ -8,8 +8,12 @@
 insuficiente em evolução visual e funcional. A frente permanece no PR #600, com
 recomposição perceptível do layout, motor de cores OKLCH e preferências de aparência,
 comparação de escolas, recortes salvos e rodada de comunicações. O [mesmo checkpoint](audits/2026-12-08-human-ux-review/PREVIEW.md)
-registra o alcance, provas e limites da revisão em homologação. A aprovação anterior
-dos testes não equivale a aceite humano; não há autorização para main/Production.
+registra a revisão publicada, suas capturas e provas por SHA. Código funcional
+`435a0ae7186dfb4b4e6fb6c7744cb6fd4ef79378`, Vercel Preview `READY`, 29/29 cenários
+visuais aprovados sem retry, 1.692/1.692 unitários e 8/8 integrações. A inspeção
+direta conferiu desktop e celular. Preferências e recortes são locais; comunicações
+são rascunhos revisáveis. O aceite humano continua pendente; não há autorização
+para main/Production. O fechamento documental posterior preserva esse código.
 
 **Histórico da primeira entrega:**
 
