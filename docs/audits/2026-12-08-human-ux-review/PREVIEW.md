@@ -1,3 +1,67 @@
+# Revisão de produto após avaliação do proprietário — 08/12/2026
+
+**Estado: implementação candidata, em homologação.** O proprietário avaliou a
+primeira preview como básica e pouco perceptível, sem evolução suficiente de
+estética, layout, tipografia, cores/contraste ou novas funcionalidades. O aceite
+humano **não ocorreu**. As provas anteriores abaixo preservam seu SHA e não
+homologam esta revisão.
+
+O escopo vigente continua no PR #600 e na mesma Preview isolada. Não há merge em
+main, publicação Production, migration ou escrita institucional nesta rodada.
+
+## Mudança de direção e capacidades candidatas
+
+- Composição nova do shell, navegação, cabeçalhos, Painel, Carteira e Prontuário;
+  hierarquia tipográfica, superfícies neutras e fila operacional existente
+  priorizada visualmente. Não se anuncia outra central de tarefas.
+- Motor original OKLCH: conversão sRGB, redução de croma para gamut, ajuste de
+  contraste após quantização, tokens de superfícies/textos/ações/estados/foco e
+  navegação. Nenhum código do SEIRIO foi copiado. Referências técnicas: [CSS Color
+  4](https://www.w3.org/TR/css-color-4/), [contraste de texto WCAG
+  2.2](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) e
+  [contraste de controles](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html).
+- Painel Aparência: três cores iniciais, cor livre, três tons de superfícies,
+  claro/escuro, espaçamento e tamanho de texto. Preferências exclusivamente locais.
+- Comparação explícita de duas a quatro escolas, mesma competência e programa,
+  documentos, despesas **cadastradas** e providências separadas. Ausência de
+  informação não equivale a regularidade ou a pagamento zero.
+- Até seis recortes locais nomeados, renomeáveis e removíveis. Guardam critérios
+  e competência; a aplicação recalcula resultados atuais, sem guardar dados
+  institucionais em um banco paralelo.
+- Rodada de comunicações para as escolas selecionadas: reutiliza o gerador
+  individual, inclui somente solicitações devidas à escola, permite revisar,
+  selecionar, copiar e baixar rascunhos em TXT. Copiar não envia mensagem nem
+  registra contato. A releitura antes da cópia/download detecta mudança e exige
+  revisão do texto recomposto. Pendências continuam transversais por competência.
+
+## Evidência inicial e limites
+
+Base remota reconfirmada: main `7941e9da`, candidata anterior `e193918c`.
+Guarda de ativação: Preview + local + repositório não remoto, reutilizando
+`RadarHumanUxPreviewDemo.isAllowed`. Dados demonstrativos existentes preservados.
+Consulta de impactos D020: dez obrigações de UI lidas e preservadas.
+
+Primeira bateria local: 33/33 testes (motor, comparação, comunicação e contratos
+anteriores), seguida de uma prova adicional de semântica documental na comparação.
+Sintaxe, lint dos módulos e Stylelint aprovados no corte inicial. Readiness local
+aprovado: 1.690/1.690 unitários, 8/8 integrações, contratos, continuidade, tipos,
+artefatos gerados e auditoria estrutural. Foram conferidos também 18/18 contratos
+de persistência legada. Essas provas não substituem as jornadas de navegador
+em homologação na CI; o SHA publicado será associado aos respectivos resultados.
+
+O executor local não tem o binário Chromium: `/usr/bin/chromium` é apenas o wrapper
+sem executável. A instalação padrão Playwright recebeu HTTP 403 do CDN. Portanto,
+nenhuma jornada local de navegador foi contada como aprovada. A CI canônica recebeu
+as jornadas de build real, capturas, matriz de contraste computado, seleção,
+comparação, recortes e comunicações para homologação. Não se confunde a prova
+matemática dos tokens com contraste efetivo do CSS legado nem certificação WCAG.
+
+O guia Word anterior descreve a primeira preview. Ele não documenta automaticamente
+as funcionalidades desta revisão. O próximo ato é conferir a CI e as telas
+renderizadas, corrigir a composição necessária e registrar o resultado real.
+
+---
+
 # Preview de usabilidade do RADAR PDDE — 08/12/2026
 
 ## Estado da entrega

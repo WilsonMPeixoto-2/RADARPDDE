@@ -1,0 +1,321 @@
+.school-communication-dialog {
+    width: min(1080px, calc(100vw - 40px));
+    max-width: none;
+    max-height: calc(100dvh - 48px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    color: var(--text-main);
+    background: var(--bg-card);
+    box-shadow: 0 28px 90px rgb(0 0 0 / 24%);
+    overflow: hidden;
+}
+
+.school-communication-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.school-communication-dialog::backdrop {
+    background: rgb(14 18 26 / 52%);
+}
+
+.communication-header,
+.communication-footer {
+    flex: 0 0 auto;
+    padding: 20px 24px;
+    background: var(--bg-card);
+}
+
+.communication-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.communication-header h2 {
+    margin: 0;
+    font-size: calc(var(--radar-base-font-size, 14px) * 1.54286);
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+}
+
+.communication-header p {
+    margin: 6px 0 0;
+    color: var(--text-muted);
+    font-size: calc(var(--radar-base-font-size, 14px) * 0.948571);
+}
+
+.communication-body {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    min-height: 0;
+    overflow: auto;
+}
+
+.communication-school-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 14px;
+    border-right: 1px solid var(--border-color);
+    background: var(--surface-muted);
+}
+
+.communication-school-option {
+    display: grid;
+    gap: 6px;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    text-align: left;
+    color: var(--text-main);
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+}
+
+.communication-school-option:hover {
+    background: var(--bg-card);
+}
+
+.communication-school-option[aria-current="true"] {
+    border-color: var(--primary);
+    background: var(--surface-selected);
+    box-shadow: inset 3px 0 0 var(--primary);
+}
+
+.communication-school-option strong {
+    font-size: calc(var(--radar-base-font-size, 14px) * 0.982857);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.communication-school-option :is(span, small) {
+    color: var(--text-muted);
+    font-size: calc(var(--radar-base-font-size, 14px) * 0.857143);
+}
+
+.communication-school-option .communication-count {
+    color: var(--text-main);
+}
+
+.communication-draft {
+    min-width: 0;
+    padding: 22px 24px;
+}
+
+.communication-draft-heading {
+    display: grid;
+    gap: 7px;
+    margin-bottom: 22px;
+}
+
+.communication-draft-heading h3 {
+    margin: 0;
+    font-size: calc(var(--radar-base-font-size, 14px) * 1.28);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.communication-draft-heading p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: calc(var(--radar-base-font-size, 14px) * 0.914286);
+    overflow-wrap: anywhere;
+}
+
+.communication-draft-heading .btn {
+    justify-self: start;
+    margin-top: 3px;
+}
+
+.communication-item-list {
+    display: grid;
+    gap: 10px;
+    margin: 0 0 22px;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.communication-item-list legend,
+.communication-text-label {
+    margin-bottom: 10px;
+    color: var(--text-main);
+    font-size: calc(var(--radar-base-font-size, 14px) * 1.00571);
+    font-weight: 650;
+}
+
+.communication-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    background: var(--bg-input);
+    cursor: pointer;
+}
+
+.communication-item input {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--primary);
+}
+
+.communication-item > span {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+}
+
+.communication-item :is(small, span span) {
+    color: var(--text-muted);
+    font-size: calc(var(--radar-base-font-size, 14px) * 0.891429);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.communication-item strong {
+    color: var(--text-main);
+    font-size: calc(var(--radar-base-font-size, 14px) * 0.982857);
+    line-height: 1.45;
+}
+
+.communication-text-label {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.communication-draft-help {
+    margin: 0 0 10px;
+    color: var(--text-muted);
+    font-size: calc(var(--radar-base-font-size, 14px) * 0.868571);
+    line-height: 1.5;
+}
+
+.school-communication-dialog .communication-draft-text {
+    width: 100%;
+    min-height: 245px;
+    padding: 15px;
+    border: 1px solid var(--control-border);
+    border-radius: 10px;
+    color: var(--text-main);
+    background: var(--bg-input);
+    font: inherit;
+    font-size: calc(var(--radar-base-font-size, 14px) * 0.96);
+    line-height: 1.6;
+    resize: vertical;
+}
+
+.communication-empty {
+    padding: 22px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--surface-muted);
+}
+
+.communication-empty strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: calc(var(--radar-base-font-size, 14px) * 1.12);
+}
+
+.communication-empty p {
+    margin: 0;
+    color: var(--text-muted);
+    line-height: 1.65;
+}
+
+.communication-footer {
+    border-top: 1px solid var(--border-color);
+}
+
+.communication-feedback {
+    margin: 0;
+    color: var(--text-main);
+    font-size: calc(var(--radar-base-font-size, 14px) * 0.937143);
+    line-height: 1.5;
+}
+
+.communication-feedback:not(:empty) {
+    margin-bottom: 12px;
+}
+
+.communication-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.communication-actions .btn {
+    min-height: 40px;
+    padding: 8px 13px;
+    white-space: normal;
+    font-size: calc(var(--radar-base-font-size, 14px) * 0.937143);
+}
+
+.communication-scope {
+    display: block;
+    margin-top: 12px;
+    color: var(--text-muted);
+    font-size: calc(var(--radar-base-font-size, 14px) * 0.857143);
+    line-height: 1.5;
+}
+
+@media (max-width: 720px) {
+    .school-communication-dialog {
+        width: calc(100vw - 16px);
+        max-height: calc(100dvh - 16px);
+        border-radius: 14px;
+    }
+
+    .communication-header,
+    .communication-footer,
+    .communication-draft {
+        padding: 16px;
+    }
+
+    .communication-header h2 {
+        font-size: calc(var(--radar-base-font-size, 14px) * 1.31429);
+    }
+
+    .communication-body {
+        display: block;
+    }
+
+    .communication-school-list {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(180px, 240px);
+        overflow-x: auto;
+        padding: 12px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .communication-actions {
+        justify-content: stretch;
+    }
+
+    .communication-actions .btn {
+        flex: 1 1 140px;
+    }
+
+    .communication-actions .btn-primary {
+        flex-basis: 100%;
+    }
+
+    .communication-draft-text {
+        min-height: 210px;
+    }
+}

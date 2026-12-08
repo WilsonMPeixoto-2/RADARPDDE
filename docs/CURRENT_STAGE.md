@@ -4,6 +4,15 @@
 
 ## Frente atual — implementação conjunta de usabilidade em Preview (08/12/2026)
 
+**Revisão após avaliação humana:** o proprietário considerou a primeira candidata
+insuficiente em evolução visual e funcional. A frente permanece no PR #600, com
+recomposição perceptível do layout, motor de cores OKLCH e preferências de aparência,
+comparação de escolas, recortes salvos e rodada de comunicações. O [mesmo checkpoint](audits/2026-12-08-human-ux-review/PREVIEW.md)
+registra o alcance, provas e limites da revisão em homologação. A aprovação anterior
+dos testes não equivale a aceite humano; não há autorização para main/Production.
+
+**Histórico da primeira entrega:**
+
 Após o estudo, o proprietário autorizou implementar todas as propostas de usabilidade
 U01–U09 e a aplicação proporcional dos princípios visuais do SEIRIO em uma versão
 Preview. O [checkpoint da candidata](audits/2026-12-08-human-ux-review/PREVIEW.md)
