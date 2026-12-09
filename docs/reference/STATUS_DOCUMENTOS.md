@@ -9,6 +9,10 @@
 
 ### Radar Intelligence — esclarecimento de 07/12/2026
 
+O [estudo de produto de 08/12/2026](../radar-intelligence/development/2026-12-08-product-proposal/README.md) é **exploratório, não canônico**. Preserva reflexão, proposta integral e Word por autorização do proprietário. Não altera regras do produto, permissões, prioridade de implementação ou estado de implantação.
+
+A [análise funcional de experiência humana de 08/12/2026](../audits/2026-12-08-human-ux-review/README.md) também é **estudo não canônico**. Examina o RADAR PDDE operacional, com base de código fixada e alcance da observação autenticada explícito. Suas prioridades são recomendações para decisão do proprietário, não fila de execução aprovada nem declaração de defeitos sistêmicos.
+
 A [complementação da ADR-057](../DECISION_LOG.md#esclarecimento-da-adr-057--radar-intelligence-e-memória-compartilhada) registra o nome e a intenção da frente agêntica existente. [Fontes e preparação](../radar-intelligence/README.md) é um **guia da preparação entregue e de possibilidades preliminares**, não um novo cânone funcional. A orientação de encerramento registra que essas possibilidades não são plano formal nem fila de execução aprovada. O catálogo estruturado é um índice verificável das referências, sem prevalência sobre as fontes. Manifestos de reuso e provas sintéticas não certificam a validade de uma análise institucional.
 
 A hipótese de que seria necessário localizar um repositório separado com esse nome, registrada na revisão inicial de ferramentas de 07/12, está **superada pelo esclarecimento do proprietário e pela leitura do acervo**. As evidências históricas daquela revisão conservam seu alcance técnico. Datas de checkpoints de novembro não anulam as decisões e os aprendizados operacionais de dezembro.
@@ -58,6 +62,10 @@ O [handoff original do Argon (14/11)](../handoff/2026-11-14-prontuario-correcao-
 
 **Classe documental:** Canônico. **Rota temporária e status atualizados em:** 17/11/2026.  
 **Corpo histórico abaixo:** linhas e registros originais de 23/10/2026 e datas anteriores; preservar fatos pretéritos sem usá-los como instruções de retomada.
+
+## Preview de usabilidade — 08/12/2026
+
+O [checkpoint de implementação](../audits/2026-12-08-human-ux-review/PREVIEW.md) acompanha a autorização posterior para implementar U01–U09 em Preview. É registro da candidata, subordinado aos contratos de superfície e ao gate de frontend; não declara publicação em Production nem aprova desenvolvimento do Intelligence.
 
 ## 1. Finalidade e precedência
 

@@ -61,7 +61,16 @@ for (const [email, role] of identities) {
             profileSwitcherHidden: role !== 'technical_admin'
         });
 
-        await page.locator('#auth-logout-button').click();
+        // A revisão visual precisa preservar uma saída operável em todos os
+        // perfis, não apenas um botão existente fora do viewport.
+        await expect(page.locator('body')).toHaveClass(/radar-product-authenticated/);
+        const logout = page.locator('header.top-header #auth-logout-button');
+        await expect(logout).toBeVisible();
+        await expect(logout).toBeInViewport({ ratio: 1 });
+        await page.setViewportSize({ width: 390, height: 844 });
+        await expect(logout).toBeVisible();
+        await expect(logout).toBeInViewport({ ratio: 1 });
+        await logout.click();
         await expect(page.locator('#radar-auth-gate')).toBeVisible();
         await expect(page.locator('#radar-auth-status')).toHaveText('Entre para acessar o RADAR PDDE.');
         await context.close();
@@ -340,4 +349,51 @@ test('Gestão SME consulta a carteira e a equipe, mas não executa escrita opera
     expect(result.inventoryReadable).toBe(true);
     expect(result.inventoryWriteRows).toEqual([]);
     expect(result.inventoryWriteError === null || typeof result.inventoryWriteError === 'string').toBe(true);
+});
+
+
+test('aparência liberada no workspace Supabase real descartável, sem dados fictícios nem ferramentas de cobertura parcial', async ({ page }, testInfo) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await signIn(page, fixtures.find(fixture => fixture.profileId === 'controller' && fixture.active).email);
+    await waitForApplication(page, 'controller');
+    await expect(page.locator('body')).toHaveClass(/radar-appearance-enabled/);
+    await expect(page.locator('#human-ux-preview-banner')).toHaveCount(0);
+    const trigger = page.getByRole('button', { name: 'Personalizar aparência', exact: true });
+    await expect(trigger).toBeVisible();
+    const before = await page.evaluate(() => window.captureRadarMemoryState().schools.map(school => String(school.id)).sort());
+    expect(before.length).toBeGreaterThan(0);
+    expect(before.some(id => id.startsWith('demo-escola-'))).toBe(false);
+    await trigger.click();
+    const panel = page.getByRole('dialog', { name: 'Aparência', exact: true });
+    await expect(panel.locator('.radar-appearance-palette button')).toHaveCount(6);
+    await panel.getByRole('button', { name: 'Lilás', exact: true }).click();
+    await panel.getByRole('button', { name: 'Escuro', exact: true }).click();
+    await expect(panel.getByRole('button', { name: 'Lilás', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await panel.getByRole('button', { name: 'Fechar aparência', exact: true }).click();
+    await page.locator('#nav-escolas').click();
+    await expect(page.locator('.school-filter-panel')).toBeVisible();
+    await expect(page.locator('#school-workbench')).toHaveCount(0);
+    await expect(page.locator('[data-school-communication-open]')).toHaveCount(0);
+    await expect(page.locator('#human-ux-preview-banner')).toHaveCount(0);
+    expect(await page.evaluate(() => window.captureRadarMemoryState().schools.map(school => String(school.id)).sort())).toEqual(before);
+    await testInfo.attach('aparencia-remota-carteira-escura', { body: await page.screenshot({ animations: 'disabled' }), contentType: 'image/png' });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await waitForApplication(page, 'controller');
+    await expect(page.locator('body')).toHaveClass(/radar-appearance-enabled/);
+    await trigger.click();
+    await expect(panel.getByRole('button', { name: 'Lilás', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(panel.getByRole('button', { name: 'Escuro', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(panel).toBeVisible();
+    const geometry = await panel.evaluate(node => {
+        const bounds = node.getBoundingClientRect();
+        return { left: bounds.left, right: bounds.right, width: innerWidth, scroll: node.scrollWidth, client: node.clientWidth };
+    });
+    expect(geometry.left).toBeGreaterThanOrEqual(0);
+    expect(geometry.right).toBeLessThanOrEqual(geometry.width);
+    expect(geometry.scroll).toBeLessThanOrEqual(geometry.client);
+    await testInfo.attach('aparencia-remota-mobile', { body: await page.screenshot({ animations: 'disabled' }), contentType: 'image/png' });
+    await panel.getByRole('button', { name: 'Fechar aparência', exact: true }).click();
+    await expect(page.locator('#human-ux-preview-banner')).toHaveCount(0);
+    expect(await page.evaluate(() => window.RadarApplicationServices.data.repository.capabilities().remote)).toBe(true);
 });

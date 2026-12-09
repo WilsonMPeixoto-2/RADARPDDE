@@ -118,6 +118,15 @@ test.describe('Prontuário — vínculo patrimonial da inventariação', () => {
     await expect(linked.getByText('Impressora · R$ 2.000,00', { exact: true })).toBeVisible();
     await expect(linked.getByText('Encaminhada para inventariação', { exact: true })).toBeVisible();
 
+    await linked.getByRole('button', { name: 'Ver bem vinculado', exact: true }).click();
+    const assetRow = page.locator('#tab-capital [data-asset-id="e2e-asset-impressora-teste-2"]');
+    await expect(assetRow).toBeVisible();
+    await expect(assetRow).toBeFocused();
+    await expect(assetRow).toHaveClass(/prontuario-record-target/);
+    await page.getByRole('button', { name: 'Voltar à nota fiscal', exact: true }).click();
+    await expect(linked).toBeVisible();
+    await expect(linked.getByRole('button', { name: 'Ver bem vinculado', exact: true })).toBeFocused();
+
     await page.evaluate(escolaId => renderProntuario(escolaId), context.escolaId);
     const rerenderedRow = page.locator(
       `#prontuario-verif-rows tr[data-program-id="${context.programaId}"][data-document-key="encampInventario"]`

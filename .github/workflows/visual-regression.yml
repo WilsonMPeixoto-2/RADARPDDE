@@ -13,6 +13,11 @@ on:
       - 'tests/e2e/school-timeline.spec.js'
       - 'tests/e2e/controller-guide.spec.js'
       - 'tests/e2e/document-intelligence-poc.spec.js'
+      - 'tests/e2e/human-ux-preview.spec.js'
+      - 'tests/e2e/school-workbench-preview.spec.js'
+      - 'tests/e2e/school-communication-workbench.spec.js'
+      - 'tests/e2e/radar-appearance-preview.spec.js'
+      - 'tests/support/built-preview.js'
       - 'ops/document-intelligence-poc/**'
       - 'tests/support/unidentified-expense-fixture.js'
       - 'tests/e2e/**-snapshots/**'
@@ -32,6 +37,11 @@ on:
       - 'tests/e2e/school-timeline.spec.js'
       - 'tests/e2e/controller-guide.spec.js'
       - 'tests/e2e/document-intelligence-poc.spec.js'
+      - 'tests/e2e/human-ux-preview.spec.js'
+      - 'tests/e2e/school-workbench-preview.spec.js'
+      - 'tests/e2e/school-communication-workbench.spec.js'
+      - 'tests/e2e/radar-appearance-preview.spec.js'
+      - 'tests/support/built-preview.js'
       - 'ops/document-intelligence-poc/**'
       - 'tests/support/unidentified-expense-fixture.js'
       - 'tests/e2e/**-snapshots/**'
@@ -91,5 +101,7 @@ jobs:
             playwright-report-visual/data/*.png
             playwright-report-visual/data/*.pdf
             playwright-report-visual/data/*.md
+            test-results/**/*.png
+            test-results/**/error-context.md
           retention-days: 14
           if-no-files-found: warn

@@ -134,6 +134,14 @@ test.describe('Prontuário operacional no desktop', () => {
     await expect(page.locator('.prontuario-tablist .tab-button')).toHaveCount(6);
     expect(geometry.actionsInside).toBe(true);
     expect(geometry.tabsInside).toBe(true);
+
+    // A ajuda da ação na borda deve permanecer legível, sem criar rolagem lateral.
+    const details = page.getByRole('button', { name: 'Exibir dados da unidade', exact: true });
+    await details.hover();
+    await expect.poll(() => details.evaluate(element => getComputedStyle(element, '::after').visibility))
+      .toBe('visible');
+    expect(await page.locator('main.content-area').evaluate(element => element.scrollWidth - element.clientWidth))
+      .toBeLessThanOrEqual(1);
   });
 
   test('organiza ações cadastrais e fluxo operacional na ordem aprovada', async ({ page }, testInfo) => {
@@ -141,7 +149,7 @@ test.describe('Prontuário operacional no desktop', () => {
 
     const dataActions = page.locator('.prontuario-data-actions .btn');
     await expect(dataActions).toHaveCount(2);
-    await expect(dataActions.nth(0)).toHaveText('Editar Dados');
+    await expect(dataActions.nth(0)).toHaveText('Editar cadastro');
     await expect(dataActions.nth(1)).toHaveText('Exibir dados da unidade');
 
     const labels = await page.locator('.prontuario-flowbar').evaluate(flowbar => {
@@ -390,7 +398,7 @@ test.describe('Prontuário operacional no desktop', () => {
     const scenarios = [
       { button: 'Registrar contato', modal: '#modal-contato' },
       { button: 'Gerar comunicação', modal: '#modal-cobranca' },
-      { button: 'Editar Dados', modal: '#modal-escola-edit' }
+      { button: 'Editar cadastro da escola', modal: '#modal-escola-edit' }
     ];
 
     for (const scenario of scenarios) {

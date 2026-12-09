@@ -115,7 +115,7 @@
         };
     }
 
-    function createPendencyItem(pendency, schoolsById, invoicesById = new Map()) {
+    function createPendencyItem(pendency, schoolsById, invoicesById = new Map(), programsById = new Map()) {
         const id = String(pendency.id || '').trim();
         const schoolId = String(pendency.escolaId || pendency.schoolId || pendency.school_id || '').trim();
         const competenceKey = String(
@@ -126,6 +126,12 @@
             || ''
         ).trim();
         const school = schoolsById.get(schoolId);
+        const programId = String(pendency.programaId || pendency.program_id || '').trim();
+        const program = programsById.get(programId);
+        const programName = String(program?.name || program?.nome || programId).trim();
+        const competenceLabel = /^\d{4}-\d{2}$/.test(competenceKey)
+            ? `${competenceKey.slice(5)}/${competenceKey.slice(0, 4)}`
+            : competenceKey;
         const invoiceId = String(pendency.registeredInvoiceId || pendency.registered_invoice_id || '').trim();
         const linkedInvoice = invoiceId ? invoicesById.get(invoiceId) : null;
         const invoiceNumber = String(linkedInvoice?.numero || linkedInvoice?.invoice_number || '').trim();
@@ -159,16 +165,21 @@
             pendencyId: id,
             schoolId,
             competenceKey,
+            programId,
             title: displayTitle,
-            subtitle: school
-                ? String(school.denominação || school.denominacao || school.id)
-                : schoolId,
+            subtitle: [
+                school ? String(school.denominação || school.denominacao || school.id) : schoolId,
+                competenceLabel,
+                programName,
+                String(pendency.status || '').trim()
+            ].filter(Boolean).join(' · '),
             keywords: uniqueStrings([
                 id,
                 schoolId,
                 pendency.status,
                 pendency.programaId,
                 pendency.program_id,
+                programName,
                 pendency.item,
                 invoiceNumber,
                 invoiceDescription,
@@ -207,6 +218,8 @@
         )));
         const programs = (Array.isArray(context.programs) ? context.programs : [])
             .filter(program => program && linkedProgramIds.has(String(program.id || '')));
+        const programsById = new Map((Array.isArray(context.programs) ? context.programs : [])
+            .filter(Boolean).map(program => [String(program.id || ''), program]));
         const competencies = (Array.isArray(context.competencies) ? context.competencies : [])
             .filter(competence => competence && (competence.id || competence.value || competence.competencia));
         const pendencies = (Array.isArray(context.pendencies) ? context.pendencies : [])
@@ -220,7 +233,7 @@
             ...modules.map(createModuleItem),
             ...programs.map(program => createProgramItem(program, visibleSchools)),
             ...competencies.map(createCompetenceItem),
-            ...pendencies.map(pendency => createPendencyItem(pendency, schoolsById, invoicesById))
+            ...pendencies.map(pendency => createPendencyItem(pendency, schoolsById, invoicesById, programsById))
         ];
 
         const byId = new Map();

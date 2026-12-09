@@ -126,6 +126,40 @@
         container.appendChild(item);
     }
 
+    function appendCurrentRecordLink(container, event, input) {
+        const target = root.RadarSchoolTimeline.resolveCurrentTarget(event, input);
+        if (!target) return;
+        const allowed = target.entity === 'asset'
+            ? Boolean(document.getElementById('prontuario-tab-capital'))
+            : target.entity === 'invoice'
+                ? Boolean(document.getElementById('prontuario-tab-verificacoes'))
+                : ['controlador', 'assistente', 'technical_admin'].includes(input.accessProfile);
+        if (!allowed) return;
+        const actions = document.createElement('div');
+        actions.className = 'school-timeline-current-link';
+        const button = textElement('button', 'btn btn-secondary btn-sm', target.entity === 'pendency'
+            ? 'Abrir pendência' : target.entity === 'asset' ? 'Ver bem' : 'Ver despesa');
+        button.type = 'button';
+        button.dataset.timelineTarget = target.entity;
+        const note = textElement('span', '', 'Registro atual');
+        button.addEventListener('click', () => {
+            // Revalidate after rendering: a record may have been removed or
+            // replaced by an update while this historical view remained open.
+            const current = root.RadarSchoolTimeline.resolveCurrentTarget(event, timelineInput(input.schoolId));
+            const opened = current && (current.entity === 'pendency'
+                ? root.openPendencyDrawer?.(current.id) === true
+                : root.RadarProntuarioOperationalUx?.openRecord?.(current.entity, current.id, {
+                    origin: button, returnLabel: 'Voltar ao evento no histórico'
+                }) === true);
+            if (!opened) {
+                note.textContent = 'O registro atual não está disponível nesta consulta. O evento histórico foi preservado.';
+                note.setAttribute('role', 'status');
+            }
+        });
+        actions.append(button, note);
+        container.appendChild(actions);
+    }
+
     function buildTimelineItem(event, input) {
         const article = document.createElement('article');
         article.className = 'school-timeline-item';
@@ -159,6 +193,7 @@
         appendMeta(meta, 'Responsável', event.actor || 'Sistema');
         appendMeta(meta, 'Programa', programLabel(input, event.programId));
         content.appendChild(meta);
+        appendCurrentRecordLink(content, event, input);
 
         article.append(marker, content);
         return article;
@@ -177,7 +212,7 @@
         heading.appendChild(textElement(
             'p',
             '',
-            `Movimentações de ${competenceLabel(input)}. Mais recentes primeiro.`
+            `Movimentações de ${competenceLabel(input)}. Mais recentes primeiro. Os atalhos abrem o registro atual.`
         ));
         const count = textElement(
             'span',

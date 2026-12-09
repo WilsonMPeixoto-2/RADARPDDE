@@ -86,6 +86,37 @@ function fixture() {
   };
 }
 
+test('liga eventos somente a identidades atuais únicas da mesma escola e contexto', () => {
+  const input = fixture();
+  const events = timeline.buildSchoolTimeline(input);
+  const invoice = events.find(event => event.sourceEntity === 'invoices');
+  const asset = events.find(event => event.sourceEntity === 'assets');
+  const attempt = events.find(event => event.sourceEntity === 'pendency_attempts');
+  assert.equal(timeline.resolveCurrentTarget(invoice, input).id, 'invoice-1');
+  assert.equal(timeline.resolveCurrentTarget(asset, input).entity, 'asset');
+  assert.equal(timeline.resolveCurrentTarget(attempt, input).id, 'pendency-1');
+  assert.equal(timeline.resolveCurrentTarget(invoice, { ...input, invoices: [] }), null);
+  assert.equal(timeline.resolveCurrentTarget(invoice, { ...input, schoolId: 'outra-escola' }), null);
+  assert.equal(timeline.resolveCurrentTarget(invoice, { ...input, invoices: [
+    { ...input.invoices[0], compKey: '2026-09_BASIC' }
+  ] }), null);
+  assert.equal(timeline.resolveCurrentTarget(invoice, { ...input, invoices: [
+    input.invoices[0], { ...input.invoices[0] }
+  ] }), null);
+});
+
+test('não deduz destino de descrição ou de número da nota em um registro histórico', () => {
+  const input = fixture();
+  assert.equal(timeline.resolveCurrentTarget({
+    sourceEntity: 'administrative_logs', sourceId: 'log-1',
+    description: 'Nota fiscal NF-100 corrigida.', competenceKey: '2026-08'
+  }, input), null);
+  const events = timeline.buildSchoolTimeline(input);
+  const before = JSON.stringify(events);
+  events.forEach(event => timeline.resolveCurrentTarget(event, input));
+  assert.equal(JSON.stringify(events), before, 'navegar não altera o conteúdo do histórico');
+});
+
 test('ordena eventos do mais recente para o mais antigo com desempate estável', () => {
   assert.equal(typeof timeline.buildSchoolTimeline, 'function');
   const events = timeline.buildSchoolTimeline({ ...fixture(), accessProfile: 'controlador' });

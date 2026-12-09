@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const { spawnSync } = require('node:child_process');
 
 const root = path.resolve(__dirname, '../..');
 
@@ -27,9 +28,31 @@ test('Vercel reescreve as rotas canônicas aprovadas para a raiz SPA', () => {
     assert.deepEqual(applicationRewrites.map(item => item.source), expectedSources);
     assert.deepEqual(config.git?.deploymentEnabled, {
         '*': false,
-        main: true
+        main: true,
+        'feat/human-ux-preview-20261208': true
     });
     assert.equal(rewrites.some(item => item.source === '/(.*)'), false);
+});
+
+test('Vercel permite somente main e o Preview humano autorizado, preservando demais branches', () => {
+    const config = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+    const expected = new Map([
+        ['main', 1],
+        ['feat/human-ux-preview-20261208', 1],
+        ['feat/human-ux-preview-20261208-extra', 0],
+        ['feat/other-work', 0],
+        ['dependabot/npm_and_yarn/example-1.0.0', 0],
+        ['', 0]
+    ]);
+
+    for (const [branch, status] of expected) {
+        const result = spawnSync('sh', ['-c', config.ignoreCommand], {
+            env: { ...process.env, VERCEL_GIT_COMMIT_REF: branch },
+            encoding: 'utf8'
+        });
+        assert.ifError(result.error);
+        assert.equal(result.status, status, `Decisão de build incorreta para ${branch || '(sem branch)'}`);
+    }
 });
 
 test('URLs profundas de escola preservam os recursos relativos do index', () => {

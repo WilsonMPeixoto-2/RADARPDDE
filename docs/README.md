@@ -1,8 +1,14 @@
 # Documentação do RADAR PDDE
 
+- [Preview de usabilidade — implementação U01–U09 e linguagem visual](audits/2026-12-08-human-ux-review/PREVIEW.md): candidata autorizada, evidências e URL.
+
 **Auditoria operacional PDDE.** A [entrada da auditoria](auditoria-operacional/README.md) reúne diretrizes, metodologia, missões, relatórios e retomada dos lançamentos institucionais.
 
 **Radar Intelligence — memória e ambiente dos agentes.** [Mapa e preparação](radar-intelligence/README.md) reúne as fontes de continuidade já existentes, o uso de versões e dependências para reaproveitar análises e a preparação analítica isolada. [Esclarecimento do proprietário](DECISION_LOG.md#esclarecimento-da-adr-057--radar-intelligence-e-memória-compartilhada). O estado da entrega fica em [CURRENT_STAGE](CURRENT_STAGE.md); a rota operacional acima continua sendo a entrada para missões institucionais.
+
+**Radar Intelligence — estudo exploratório de produto (08/12/2026).** [Reflexão e proposta](radar-intelligence/development/2026-12-08-product-proposal/README.md), com pesquisa, texto integral e Word original, versionados por solicitação do proprietário. Não é plano de execução aprovado.
+
+**RADAR PDDE — experiência humana (08/12/2026).** [Análise funcional de usabilidade](audits/2026-12-08-human-ux-review/README.md), baseada no código atual e em navegação autenticada: encontrabilidade, continuidade entre escolas, organização de filtros, leitura de tabelas e hierarquia visual. Estudo de propostas; nenhuma alteração funcional foi implementada.
 
 **FRENTE VIGENTE EM 25/11/2026:** [continuidade e protocolo](continuity/prontuario-t0-t6/README.md) · [checkpoint único](continuity/prontuario-t0-t6/CHECKPOINT.md) · [decisões e contribuições](continuity/prontuario-t0-t6/registry.json). T0–T5 estão publicados; o [PR #565](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/565) e o checkpoint registram merge, migration 69 e T5 ativo. A continuidade cobre as lacunas posteriores e a [D023 — registro remoto sistemático e usabilidade humana permanente](continuity/prontuario-t0-t6/D023_CONTINUIDADE_REMOTA_E_USABILIDADE.md), aplicada na política, catálogo, método e gate existentes. Revalidar ambiente quando necessário, sem repetir releases concluídas.
 

@@ -85,7 +85,7 @@ test.describe('Ciclo B — Carteira operacional de Escolas', () => {
     const seeded = await seedCycleBCarteira(page);
 
     const filter = page.locator('#filter-escola-pendencias');
-    await expect(filter).toContainText('Pendência aberta');
+    await expect(filter).toContainText('Providência da escola');
     await expect(filter).toContainText('Aguardando reanálise');
     await expect(filter).toContainText('Sem pendência ativa');
 
@@ -101,7 +101,7 @@ test.describe('Ciclo B — Carteira operacional de Escolas', () => {
     await expect(page.getByText(seeded.regular.name)).toBeVisible();
   });
 
-  test('preserva a tabela aprovada e acrescenta contexto operacional sem remover ações', async ({ page }, testInfo) => {
+  test('organiza a tabela pelo trabalho e conserva cadastro e contatos em detalhes acessíveis', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop-chromium', 'Cenário desktop.');
     await page.goto('/');
     const seeded = await seedCycleBCarteira(page);
@@ -110,16 +110,16 @@ test.describe('Ciclo B — Carteira operacional de Escolas', () => {
       has: page.getByRole('heading', { name: 'Resultado da carteira' })
     });
     const table = resultPanel.locator('table.data-table');
-    await expect(table.getByRole('columnheader', { name: 'Diretor(a) Geral' })).toBeVisible();
-    await expect(table.getByRole('columnheader', { name: 'Controlador Responsável' })).toBeVisible();
-    await expect(table.getByRole('columnheader', { name: 'Pendência / próxima ação' })).toBeVisible();
+    await expect(table.getByRole('columnheader', { name: 'Controlador', exact: true })).toBeVisible();
+    await expect(table.getByRole('columnheader', { name: 'Providência atual' })).toBeVisible();
 
     const search = page.locator('#escola-search-input');
     await search.fill(seeded.awaiting.inep);
     const row = table.locator('tbody tr').filter({ hasText: seeded.awaiting.name });
     await expect(row).toHaveCount(1);
     await expect(row.locator('.school-program-inline')).toContainText('PDDE Básico');
-    await expect(row).toContainText(seeded.awaiting.director);
+    await row.locator('.school-row-details summary').click();
+    await expect(row.locator('.school-row-details')).toContainText(seeded.awaiting.director);
     await expect(row).toContainText('Última movimentação');
     await expect(row).toContainText('Reanalisar Extrato Investimento');
     await expect(row.getByRole('button', { name: 'Abrir Pendências' })).toBeVisible();
@@ -143,23 +143,24 @@ test.describe('Ciclo B — Carteira operacional de Escolas', () => {
     await expect(page.getByRole('tab', { name: /^Aguardando reanálise\b/ })).toHaveAttribute('aria-selected', 'true');
   });
 
-  test('inclui o filtro documental na indicação e na limpeza dos filtros', async ({ page }, testInfo) => {
+  test('reúne providências em um único filtro e mantém indicação e limpeza', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop-chromium', 'Cenário desktop.');
     await page.goto('/');
     await seedCycleBCarteira(page);
 
-    const documentary = page.locator('#filter-escola-documental');
+    const providence = page.getByLabel('Providência atual', { exact: true });
     const clear = page.getByRole('button', { name: 'Limpar filtros' });
     await expect(clear).toBeDisabled();
 
-    await documentary.selectOption('aguardando');
+    await expect(page.locator('#filter-escola-documental')).toHaveCount(0);
+    await providence.selectOption('aguardando');
     await expect(clear).toBeEnabled();
-    await expect(page.locator('.cycle-b-documentary-chip')).toContainText('Aguardando conferência');
+    await expect(page.locator('.cycle-b-providence-chip')).toContainText('Aguardando reanálise');
     await expect(page.getByText('Lista filtrada conforme os critérios selecionados.')).toBeVisible();
 
     await clear.click();
-    await expect(page.locator('#filter-escola-documental')).toHaveValue('all');
-    await expect(page.locator('.cycle-b-documentary-chip')).toHaveCount(0);
+    await expect(providence).toHaveValue('all');
+    await expect(page.locator('.cycle-b-providence-chip')).toHaveCount(0);
     await expect(clear).toBeDisabled();
   });
 

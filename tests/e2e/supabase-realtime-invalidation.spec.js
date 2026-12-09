@@ -409,7 +409,7 @@ test('gravação auditável pela UI aborta leitura do Broadcast sem perder a atu
       .getByRole('link', { name: 'Ver Unidade', exact: true }).click();
     await expect(pageB).toHaveURL(/\/escolas\/ESC-LOCAL(?:[/?#]|$)/);
     await expect(pageB.getByRole('heading', {
-      name: /Unidade Escolar: Escola Local Autorizada/
+      name: /Escola Local Autorizada/
     })).toBeVisible();
     await expectVisibleExtCC(pageB, changed);
     expect(reloads).toBe(0);

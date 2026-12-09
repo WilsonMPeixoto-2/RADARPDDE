@@ -107,7 +107,7 @@ for (const viewport of [
   });
 }
 
-test('Pendências usa nove colunas legíveis e o drawer não reduz a largura da página', async ({ page }, testInfo) => {
+test('Pendências agrupa cinco colunas legíveis e o drawer não reduz a largura da página', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-chromium', 'Cenário exclusivo do desktop.');
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto('/');
@@ -129,16 +129,12 @@ test('Pendências usa nove colunas legíveis e o drawer não reduz a largura da 
     };
   });
 
-  expect(before.headerCount).toBe(9);
+  expect(before.headerCount).toBe(5);
   expect(before.headerTexts).toEqual([
-    'Unidade escolar',
-    'Competência',
-    'Programa e documento',
-    'Erros atuais',
-    'Situação',
-    'Próxima ação',
-    'Última movimentação',
-    'Tentativas',
+    'Escola e competência',
+    'Programa, documento e erros',
+    'Situação e providência',
+    'Acompanhamento',
     'Ações'
   ]);
   expect(before.tableWidth).toBeLessThanOrEqual(before.wrapperWidth + 1);
@@ -169,7 +165,7 @@ test('Pendências usa nove colunas legíveis e o drawer não reduz a largura da 
   expect(after.documentWidth).toBeLessThanOrEqual(after.viewport + 1);
 });
 
-test('4K mantém escala legível, fundo OLED profundo e ausência de overflow global', async ({ page }, testInfo) => {
+test('4K mantém escala legível, paleta escura compartilhada e ausência de overflow global', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop-chromium', 'Cenário exclusivo do desktop.');
   await page.setViewportSize({ width: 3840, height: 2160 });
   await page.goto('/');
@@ -193,7 +189,7 @@ test('4K mantém escala legível, fundo OLED profundo e ausência de overflow gl
   });
 
   expect(metrics.rootFontSize).toBeGreaterThanOrEqual(17);
-  expect(Math.max(...metrics.background)).toBeLessThanOrEqual(10);
+  expect(metrics.background).toEqual([24, 22, 29]);
   expect(metrics.documentWidth).toBeLessThanOrEqual(metrics.viewport + 1);
   expect(metrics.searchHeight).toBeGreaterThanOrEqual(42);
   expect(metrics.profileHeight).toBeGreaterThanOrEqual(42);

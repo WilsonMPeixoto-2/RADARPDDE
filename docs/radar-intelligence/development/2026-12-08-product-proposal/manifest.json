@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-08",
+  "status": "exploratory_proposal",
+  "baseline_commit": "7941e9daff28ba58e0fbad22ebe85b1c16b9ac4c",
+  "files": [
+    {
+      "path": "REFLEXAO.md",
+      "bytes": 15913,
+      "sha256": "f5295e94351d14672c6487d66b2ac69ba1a33eeaad47bc42faffa27d9fb56c47"
+    },
+    {
+      "path": "PROPOSTA_DE_PRODUTO.md",
+      "bytes": 28077,
+      "sha256": "38f9824bcbb6594d751a1d57147a1ecd07a658ffd0742980c2f91f7ba85093dd"
+    },
+    {
+      "path": "RADAR_Intelligence_Proposta_de_Produto_2026-12-08.docx",
+      "bytes": 50549,
+      "sha256": "0da8dd10e861db89ec42bd1a12f45ed1ad7659d5aa0e88fd03639797ddcb483b"
+    }
+  ]
+}

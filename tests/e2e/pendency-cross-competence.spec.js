@@ -86,7 +86,7 @@ test.describe('Pendências Operacionais — passivo transversal', () => {
     expect(await page.evaluate(() => RadarCompetenceContext.getState().activeKey)).toBe('2026-08');
     expect(await page.evaluate(() => RadarTask9PendencyPage.getState().filters.competence)).toBe('');
 
-    await expect(page.locator('#pendency-cross-competence-notice')).toContainText('Visão de todas as competências');
+    await expect(page.locator('#pendency-cross-competence-notice')).toContainText('Todas as competências');
     await expect(page.locator('#pendency-cross-competence-notice')).toContainText('Agosto de 2026');
     await expect(page.locator('#pendency-filter-competence option').first()).toHaveText('Todas as competências');
 

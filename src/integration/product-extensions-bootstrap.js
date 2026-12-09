@@ -25,7 +25,11 @@
         '/src/styles/evaluation-retification-ui.css',
         '/src/styles/sidebar-prontuario-polish.css',
         '/src/styles/global-visual-polish.css',
-        '/src/styles/operational-guidance.css'
+        '/src/styles/operational-guidance.css',
+        '/src/styles/radar-appearance.css',
+        '/src/styles/human-ux-product-revision.css',
+        '/src/styles/school-workbench.css',
+        '/src/styles/school-communication-workbench.css'
     ]);
     const scripts = Object.freeze([
         // Regra crítica: "Incorreto" nunca pode cair no handler-base sem a pendência atômica.
@@ -62,7 +66,13 @@
         '/src/application/operational-correction-client.js',
         '/src/integration/granular-correction-ui.js',
         '/src/integration/operational-correction-dialog.js',
-        '/src/integration/evaluation-retification-ui.js'
+        '/src/integration/evaluation-retification-ui.js',
+        '/src/domain/radar-color-system.js',
+        '/src/integration/radar-appearance.js',
+        '/src/domain/school-workbench.js',
+        '/src/integration/school-workbench.js',
+        '/src/integration/school-communication-workbench.js',
+        '/src/integration/human-ux-product-revision.js'
     ]);
     const criticalScripts = new Set([
         '/src/integration/atomic-analysis-pendency.js',
