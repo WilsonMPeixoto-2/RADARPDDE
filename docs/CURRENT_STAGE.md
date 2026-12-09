@@ -2,6 +2,10 @@
 
 # RADAR PDDE — estado atual e continuidade verificável
 
+## Frente visual delimitada — motor de cores após #600 (09/12/2026)
+
+O proprietário rejeitou a direção cromática do #600, não o painel de aparência. A próxima candidata partirá do código restaurado em Production; escopo exclusivo de cor, contraste e preferências de aparência aprovadas. Nenhum redesign/reorganização, alteração de regras, dados ou permissões. A [decisão permanente de autoridade de design](DECISION_LOG.md#diretriz-do-proprietário--preservação-visual-e-autoridade-de-design-09122026) exige alternativas e aceite humano para decisões estéticas materiais. [Checkpoint desta frente](audits/2026-12-09-color-engine-v2/README.md): investigação e amostras de escolha, sem implementação de runtime ou nova publicação. A integração desta frente depende da conciliação #602 e da confirmação das diferenças por SHA; #601 e #600 são fontes históricas, não candidatas implicitamente aprovadas.
+
 ## Conciliação do rollback visual — 09/12/2026
 
 O domínio oficial `radarpdde-fix.vercel.app` aponta para o deployment Vercel
