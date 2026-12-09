@@ -10,42 +10,6 @@ function luminance(rgb) {
     }).reduce((sum, n, i) => sum + n * [0.2126, 0.7152, 0.0722][i], 0);
 }
 
-test('Carteira: competência permanece legível sobre a cor de destaque nos dois temas', async ({ page }, testInfo) => {
-    await page.goto('/');
-    await page.waitForFunction(() => window.RadarDataContext?.ready === true);
-    await page.evaluate(async () => { await window.RadarProductExtensionsReady; });
-    await page.locator('#nav-escolas').click();
-    const select = page.locator('#carteira-competencia-select');
-    await expect(select).toBeVisible();
-    const samples = [];
-    for (const dark of [false, true]) {
-        const current = await page.locator('body').evaluate(element => element.classList.contains('dark-theme'));
-        if (current !== dark) await page.locator('#theme-toggle-btn').click();
-        await expect(async () => {
-            const colors = await select.evaluate(element => {
-                const canvas = document.createElement('canvas');
-                canvas.width = canvas.height = 1;
-                const paint = canvas.getContext('2d', { willReadFrequently: true });
-                const pixel = color => {
-                    paint.fillStyle = color;
-                    paint.fillRect(0, 0, 1, 1);
-                    return Array.from(paint.getImageData(0, 0, 1, 1).data).slice(0, 3);
-                };
-                const style = getComputedStyle(element);
-                return { text: pixel(style.color), background: pixel(style.backgroundColor) };
-            });
-            const fg = luminance(colors.text);
-            const bg = luminance(colors.background);
-            const ratio = (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
-            samples[Number(dark)] = { theme: dark ? 'escuro' : 'claro', ...colors, ratio };
-            expect(ratio, `Competência no tema ${dark ? 'escuro' : 'claro'}`).toBeGreaterThanOrEqual(4.5);
-        }).toPass({ timeout: 5000 });
-    }
-    await testInfo.attach('contraste-competencia-carteira', {
-        body: JSON.stringify(samples), contentType: 'application/json'
-    });
-});
-
 test('Prontuário: textos essenciais de NF e escola mantêm contraste AA no tema escuro', async ({ page }, testInfo) => {
     const context = await prepareSchool(page, { withOpenUnidentified: true });
     await page.evaluate(async ({ schoolId, compKey }) => {

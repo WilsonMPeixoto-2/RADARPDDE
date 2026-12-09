@@ -170,7 +170,6 @@ test('Dashboard e Carteira convergem por escola em criação, edição, exclusã
     await dashboard.locator('#nav-dashboard').click();
     await dashboard.getByRole('button', { name: 'Todas da CRE', exact: true }).click();
     await wallet.locator('#nav-escolas').click();
-    await wallet.locator('.school-more-filters > summary').click();
     await wallet.locator('#filter-escola-programa').selectOption('BASIC');
     await wallet.locator('#escola-search-input').fill('Escola Local');
     await wallet.getByRole('heading', { name: 'Escolas e Carteiras', exact: true }).click();
