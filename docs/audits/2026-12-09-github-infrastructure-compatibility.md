@@ -15,7 +15,15 @@ Esta auditoria é um registro técnico datado, não uma nova regra funcional.
 - A revisão de dependências restringe o job a `contents: read`, mas seu
   checkout mantinha a credencial em Git sem necessidade para o `curl` posterior.
   Esta PR acrescenta `persist-credentials: false`. A resposta do Dependency
-  Graph vai para `${RUNNER_TEMP}`; o log apresenta apenas o status HTTP.
+  Review vai para `${RUNNER_TEMP}`; o log apresenta apenas o status HTTP.
+- A [CI com base em `main`](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48391224948)
+  encontrou outra falha: a sondagem de SBOM retornou 200, mas o endpoint de
+  comparação de dependências usado pela action retornou 403. A sondagem agora
+  consulta o [endpoint exato de comparação](https://docs.github.com/en/rest/dependency-graph/dependency-review#get-a-diff-of-the-dependencies-between-commits),
+  permitindo o fallback bloqueante `npm audit` quando houver 403. A
+  [documentação oficial](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review)
+  restringe o diff nativo em repositório privado a GitHub Code Security ou
+  GitHub Advanced Security. Um SBOM disponível não comprova essa capacidade.
 - A [CI da reversão](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48380828223)
   no SHA `cdb664b4` expôs uma falha concreta de CodeQL:
   ambas as matrizes analisaram os arquivos, mas a etapa de análise não
