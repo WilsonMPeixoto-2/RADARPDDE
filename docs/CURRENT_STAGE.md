@@ -2,90 +2,19 @@
 
 # RADAR PDDE — estado atual e continuidade verificável
 
-## Frente atual — preparação da publicação da aparência (09/12/2026)
+## Conciliação do rollback visual — 09/12/2026
 
-**Atualização de 09/12:** o proprietário reiterou a autorização de corrigir e
-publicar. A candidata `9ff2487e` aprovou os 28 cenários T2–T5, mas reprovou
-a geometria da primeira tela fiscal autenticada (1440 × 900). A revisão
-delimitada ao Prontuário recupera espaços redundantes, sem reduzir fonte,
-ocultar controles ou relaxar o contrato de primeira tela. O
-[checkpoint único](audits/2026-12-08-human-ux-review/PREVIEW.md) conserva
-a evidência e os critérios. Conferir homologação do novo HEAD e publicação
-real antes de encerrar. Production permanece em `7941e9da` neste corte.
+O domínio oficial `radarpdde-fix.vercel.app` aponta para o deployment Vercel
+`dpl_3hhMqazNhAKm3X1t7DWRxjGFTT49`, construído de
+`7941e9daff28ba58e0fbad22ebe85b1c16b9ac4c` (estado anterior ao PR #600).
+Na conferência, `main` estava em `fdfcd4ce7da2e8787360ccf716142c0528bb430b`,
+merge do PR #600, e o alias automático de `main` ainda apontava para a revisão
+rejeitada. A reversão proposta nesta branch restaura a árvore de código de
+`7941e9da`, preservando os documentos exploratórios independentes do Radar
+Intelligence. Não há autorização de merge ou nova publicação neste registro.
+Verificar novamente os aliases e o SHA de `main` antes de qualquer integração.
 
-O proprietário autorizou publicação em Production da revisão de aparência.
-A candidata `4a2e54e1` teve 16/22 workflows aprovados, mas a ativação remota
-expôs Sair fora do viewport de Gestão SME e uma colisão de nomenclatura na
-auditoria funcional. A correção preserva controles de sessão no cabeçalho
-e distingue configuração técnica de estado institucional. Os resultados
-anteriores não homologam a correção; conferir CI do HEAD e checkpoint.
-O [checkpoint único](audits/2026-12-08-human-ux-review/PREVIEW.md) registra
-a autorização, a separação da ativação visual em workspace remoto autenticado
-da guarda de dados fictícios, e a manutenção das ferramentas de comparação,
-recortes e comunicações exclusivamente em Preview até cobertura remota
-validada. Main segue `7941e9da` neste corte; homologação do novo HEAD e
-confirmação do deployment são pendentes. Nenhuma escrita institucional.
-
-### Histórico da implementação conjunta de usabilidade em Preview (08/12/2026)
-
-**Decisão superveniente do proprietário (08/12):** preservar a identidade roxa/lilás
-e os controles simples de Aparência, substituindo cores livres por tonalidades
-institucionais e aplicando contraste, hierarquia tipográfica e formas coerentes
-nas superfícies reais. A revisão é delimitada ao PR #600/Preview. O
-[checkpoint único](audits/2026-12-08-human-ux-review/PREVIEW.md) contém o escopo,
-implementação e critérios de aceite. Homologação do novo SHA e aceite humano
-não se confundem com as provas históricas abaixo. Sem autorização de main/Production.
-
-
-**Revisão após avaliação humana:** o proprietário considerou a primeira candidata
-insuficiente em evolução visual e funcional. A frente permanece no PR #600, com
-recomposição perceptível do layout, motor de cores OKLCH e preferências de aparência,
-comparação de escolas, recortes salvos e rodada de comunicações. O [mesmo checkpoint](audits/2026-12-08-human-ux-review/PREVIEW.md)
-registra a revisão publicada, suas capturas e provas por SHA. Código funcional
-`435a0ae7186dfb4b4e6fb6c7744cb6fd4ef79378`, Vercel Preview `READY`, 29/29 cenários
-visuais aprovados sem retry, 1.692/1.692 unitários e 8/8 integrações. A inspeção
-direta conferiu desktop e celular. Preferências e recortes são locais; comunicações
-são rascunhos revisáveis. O aceite humano continua pendente; não há autorização
-para main/Production. O fechamento documental posterior preserva esse código.
-
-**Histórico da primeira entrega:**
-
-Após o estudo, o proprietário autorizou implementar todas as propostas de usabilidade
-U01–U09 e a aplicação proporcional dos princípios visuais do SEIRIO em uma versão
-Preview. O [checkpoint da candidata](audits/2026-12-08-human-ux-review/PREVIEW.md)
-concentra escopo, composição, evidências e URL. A branch é
-`feat/human-ux-preview-20261208`, sobre a main reconfirmada `7941e9da` e os documentos
-do PR #599. A candidata está no [PR #600](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/600),
-em avaliação do proprietário. O código funcional `e1021850` teve publicação Vercel
-de Preview confirmada, 21/21 cenários visuais e 306 testes desktop aprovados; os
-limites dos demais gates e as capturas finais estão no checkpoint.
-A prévia é demonstrativa; o acesso à URL exige a autenticação Vercel já configurada.
-As evidências por SHA e os ajustes em homologação estão no checkpoint. Esta
-autorização não inclui main/Production nem desenvolvimento do RADAR Intelligence.
-
-## Estudo de origem — preservação do Intelligence e análise de usabilidade (08/12/2026)
-
-O proprietário solicitou preservar remotamente a reflexão e o documento de produto
-do RADAR Intelligence e, em seguida, propor melhorias práticas de experiência humana
-para o RADAR PDDE. O [PR #599](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/599)
-reúne a [reflexão e a proposta, incluindo o Word original](radar-intelligence/development/2026-12-08-product-proposal/README.md)
-e a [análise funcional de usabilidade](audits/2026-12-08-human-ux-review/README.md).
-O estudo era exploratório na entrega documental. A autorização posterior acima
-abrange suas propostas de UX para Preview; as ideias de produto do Intelligence
-permanecem exploratórias, sem autorização de implementação nesta frente.
-
-A base de código consultada foi a main `7941e9daff28ba58e0fbad22ebe85b1c16b9ac4c`.
-Houve navegação autenticada de leitura no produto publicado, com escopo e limites
-descritos no estudo. Não houve nova auditoria de infraestrutura ou alteração de
-dados institucionais nesta frente. O estado de integração desta entrega documental
-deve ser conferido no PR; ele não representa publicação de funcionalidades novas.
-
-## Registro histórico — auditoria e reconciliação de integridade (08/12/2026)
-
-O bloco a seguir preserva a posição documentada antes das integrações posteriores;
-seus SHAs, contagens e expressões de execução não são o estado atual revalidado.
-O checkpoint da própria missão preserva suas evidências. Esta frente de estudo
-não retoma os casos institucionais ou as investigações que o proprietário encerrou.
+## Missão vigente — auditoria e reconciliação de integridade (08/12/2026)
 
 O proprietário autorizou uma nova missão delimitada de investigação, correção,
 reconciliação de migrations, homologação e integração. O [checkpoint da missão](audits/2026-12-08-integrity-audit/README.md)

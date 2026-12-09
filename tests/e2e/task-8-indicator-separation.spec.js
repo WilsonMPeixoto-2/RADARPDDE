@@ -160,7 +160,6 @@ test.describe('Task 8 — indicadores independentes', () => {
     const context = await seedSeparatedIndicators(page, { withPendency: true });
 
     await page.evaluate(() => switchView('escolas'));
-    await page.locator('.school-more-filters > summary').click();
     await page.locator('#filter-escola-situacao').selectOption('apto');
     const carteiraRow = page.locator('#main-container table.data-table tbody tr')
       .filter({ hasText: context.escolaDesignacao });

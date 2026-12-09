@@ -65,18 +65,6 @@
         };
     }
 
-    function normalizeSchoolSequence(ids) {
-        return [...new Set((Array.isArray(ids) ? ids : []).map(text).filter(Boolean))];
-    }
-
-    function normalizeWalletSelection(selection = {}) {
-        return {
-            query: selection.query == null ? '' : String(selection.query),
-            filters: normalizeFilters(selection.filters),
-            documentaryFilter: text(selection.documentaryFilter) || 'all'
-        };
-    }
-
     function createReturnContext(input = {}) {
         const context = {
             version: 1,
@@ -89,11 +77,6 @@
         };
         const scrollTarget = text(input.scrollTarget);
         if (scrollTarget) context.scrollTarget = scrollTarget;
-        const schoolSequence = normalizeSchoolSequence(input.schoolSequence);
-        if (schoolSequence.length) context.schoolSequence = schoolSequence;
-        if (input.walletSelection && typeof input.walletSelection === 'object') {
-            context.walletSelection = normalizeWalletSelection(input.walletSelection);
-        }
         return context;
     }
 
@@ -215,46 +198,14 @@
 
     function captureContext(root, origin, target, sourceElement = null) {
         const scroll = captureScrollState(root);
-        const schoolSequence = captureSchoolSequence(root, origin);
         return createReturnContext({
             origin,
             target,
             competenceKey: currentCompetence(root),
             scrollTarget: scroll.scrollTarget,
             scrollY: scroll.scrollY,
-            focus: captureFocus(root, sourceElement),
-            schoolSequence: schoolSequence.includes(text(target?.param)) ? schoolSequence : [],
-            walletSelection: origin?.view === 'escolas'
-                ? root?.RadarCycleBCarteira?.getSelectionState?.()
-                : undefined
+            focus: captureFocus(root, sourceElement)
         });
-    }
-
-    function captureSchoolSequence(root, origin) {
-        const view = text(origin?.view);
-        if (!['escolas', 'dashboard', 'competencias'].includes(view)) return [];
-        const selector = view === 'dashboard'
-            ? '#main-container .dash-layout > div:first-child table.data-table tbody tr[data-school-id]'
-            : '#main-container table.data-table tbody tr[data-school-id], #main-container .cycle-b-wallet-mobile-card[data-school-id]';
-        const rows = Array.from(root?.document?.querySelectorAll?.(selector) || []);
-        const ids = normalizeSchoolSequence(rows.filter(row => !row.hidden)
-            .map(row => row.dataset?.schoolId));
-        if (ids.length || view !== 'escolas') return ids;
-        return normalizeSchoolSequence(root?.RadarCycleBCarteira?.getDisplayedSchoolIds?.());
-    }
-
-    function getSchoolSequence(root, schools, currentSchoolId) {
-        const context = readStack(root?.sessionStorage).reverse().find(item => (
-            item.target.view === 'prontuario'
-        ));
-        if (!context?.schoolSequence?.includes(text(currentSchoolId))) return null;
-        // A seleção é estável durante a tarefa, mas nunca amplia o acervo acessível.
-        const accessibleIds = new Set((Array.isArray(schools) ? schools : [])
-            .map(school => text(school?.id)).filter(Boolean));
-        const schoolIds = context.schoolSequence.filter(id => accessibleIds.has(id));
-        const index = schoolIds.indexOf(text(currentSchoolId));
-        if (index < 0) return null;
-        return { schoolIds, index, sourceView: context.origin.view, label: routeLabel(context.origin) };
     }
 
     function isVisibleFocusCandidate(element, root) {
@@ -355,13 +306,12 @@
         return true;
     }
 
-    async function restoreFocus(root, focus, isCurrent = () => true) {
+    async function restoreFocus(root, focus) {
         const document = root?.document;
         const canVerify = Boolean(document && 'activeElement' in document);
         let focused = false;
 
         for (let attempt = 0; attempt < MAX_FOCUS_RESTORE_FRAMES; attempt += 1) {
-            if (!isCurrent()) return false;
             const target = findFocusTarget(root, focus || {});
             if (target && (!canVerify || document.activeElement !== target)) {
                 target.focus?.({ preventScroll: true });
@@ -371,7 +321,6 @@
             await nextFrame(root);
         }
 
-        if (!isCurrent()) return false;
         if (!canVerify) return focused;
         const finalTarget = findFocusTarget(root, focus || {});
         if (finalTarget && document.activeElement !== finalTarget) {
@@ -381,11 +330,10 @@
         return Boolean(finalTarget && document.activeElement === finalTarget);
     }
 
-    async function restoreViewport(root, context, isCurrent) {
-        if (!isCurrent()) return;
+    async function restoreViewport(root, context) {
         restoreScrollState(root, context);
-        await restoreFocus(root, context.focus || {}, isCurrent);
-        if (isCurrent()) restoreScrollState(root, context);
+        await restoreFocus(root, context.focus || {});
+        restoreScrollState(root, context);
     }
 
     function navigate(root, route) {
@@ -399,52 +347,33 @@
     async function returnToOrigin(root) {
         const storage = root?.sessionStorage;
         const context = popReturnContext(storage);
-        const destination = context?.origin || normalizeRoute({ view: 'escolas' });
         root.__radarContextualNavigationRestoring = true;
         try {
             if (context) {
                 restoreCompetence(root, context.competenceKey);
-                if (context.origin.view === 'escolas' && context.walletSelection) {
-                    root.RadarCycleBCarteira?.restoreSelectionState?.(context.walletSelection);
-                }
+                navigate(root, context.origin);
+                await afterRender(root);
+                await restoreViewport(root, context);
+                ensureBackButton(root);
+                return context;
             }
-            navigate(root, destination);
-        } finally {
-            // Apenas a navegação programática deve suprimir a captura. A pessoa
-            // pode abrir outra escola enquanto o foco do retorno se estabiliza.
-            root.__radarContextualNavigationRestoring = false;
-        }
-
-        const restoredRoute = JSON.stringify(currentRoute(root));
-        let interrupted = false;
-        const interrupt = () => { interrupted = true; };
-        const interactionEvents = ['pointerdown', 'keydown', 'input', 'wheel'];
-        const isCurrent = () => !interrupted && JSON.stringify(currentRoute(root)) === restoredRoute;
-        interactionEvents.forEach(name => root.document?.addEventListener?.(name, interrupt, true));
-        try {
+            const fallbackRoute = normalizeRoute({ view: 'escolas' });
+            navigate(root, fallbackRoute);
             await afterRender(root);
-            if (isCurrent()) {
-                if (context) await restoreViewport(root, context, isCurrent);
-                else restoreScrollState(root, {
-                    scrollTarget: contentScrollPort(root) ? 'content-area' : 'window',
-                    scrollY: 0
-                });
-                if (isCurrent()) ensureBackButton(root);
-            }
-            return context || { fallback: true, origin: destination };
+            const fallbackContext = {
+                scrollTarget: contentScrollPort(root) ? 'content-area' : 'window',
+                scrollY: 0
+            };
+            restoreScrollState(root, fallbackContext);
+            ensureBackButton(root);
+            return { fallback: true, origin: fallbackRoute };
         } finally {
-            interactionEvents.forEach(name => root.document?.removeEventListener?.(name, interrupt, true));
+            root.__radarContextualNavigationRestoring = false;
         }
     }
 
     function currentRoute(root) {
         return root?.RadarNavigationHistory?.currentRoute?.(root) || normalizeRoute({ view: 'dashboard' });
-    }
-
-    function captureNavigation(root, target, sourceElement = null) {
-        const origin = currentRoute(root);
-        if (root?.__radarContextualNavigationRestoring || !shouldCaptureTransition(origin, target)) return null;
-        return pushReturnContext(root?.sessionStorage, captureContext(root, origin, target, sourceElement));
     }
 
     function routeLabel(route) {
@@ -516,8 +445,11 @@
 
         const originalSwitchView = root.switchView.bind(root);
         root.switchView = function switchViewWithContext(view, param = null) {
+            const origin = currentRoute(root);
             const target = normalizeRoute({ view, param });
-            captureNavigation(root, target);
+            if (!root.__radarContextualNavigationRestoring && shouldCaptureTransition(origin, target)) {
+                pushReturnContext(root.sessionStorage, captureContext(root, origin, target));
+            }
             const result = originalSwitchView(view, param);
             scheduleEnsure(root);
             return result;
@@ -526,8 +458,10 @@
         root.document.addEventListener('click', event => {
             const anchor = event.target?.closest?.('a[data-radar-route="true"]');
             if (!anchor || root.__radarContextualNavigationRestoring) return;
+            const origin = currentRoute(root);
             const target = targetRouteFromLink(root, anchor);
-            if (target && captureNavigation(root, target, anchor)) {
+            if (target && shouldCaptureTransition(origin, target)) {
+                pushReturnContext(root.sessionStorage, captureContext(root, origin, target, anchor));
                 scheduleEnsure(root);
             }
         }, true);
@@ -558,9 +492,6 @@
         shouldCaptureTransition,
         captureScrollState,
         captureContext,
-        captureNavigation,
-        captureSchoolSequence,
-        getSchoolSequence,
         restoreCompetence,
         restoreScrollState,
         isVisibleFocusCandidate,

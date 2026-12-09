@@ -16,7 +16,6 @@
         'textarea',
         'label',
         '[role="button"]',
-        'summary',
         '[contenteditable="true"]'
     ].join(', ');
     const ADVANCED_FILTER_IDS = Object.freeze([
@@ -54,7 +53,7 @@
     function recordLabel(record) {
         const school = record.querySelector('strong')?.textContent?.trim() || 'Pendência';
         const competenceCell = record.matches('tr')
-            ? record.querySelector('[data-pendency-competence]') || record.querySelector('td:nth-child(2)')
+            ? record.querySelector('td:nth-child(2)')
             : Array.from(record.querySelectorAll('dt')).find(item => item.textContent.trim() === 'Competência')?.nextElementSibling;
         const competence = competenceCell?.textContent?.trim();
         return competence
@@ -122,8 +121,8 @@
             notice.setAttribute('role', 'note');
             notice.innerHTML = `
                 <div>
-                    <strong>Todas as competências</strong>
-                    <span>O filtro desta fila é independente do mês global.</span>
+                    <strong>Visão de todas as competências</strong>
+                    <span>As pendências históricas permanecem nesta fila até sua conclusão. Use o filtro de competência apenas quando quiser restringir a consulta.</span>
                 </div>
                 <div class="pendency-global-context">
                     <span>Competência global</span>
@@ -138,12 +137,12 @@
 
         const intro = header.querySelector('h1 + p');
         if (intro) {
-            intro.textContent = 'Acompanhe providências da escola, reanálises e histórico.';
+            intro.textContent = 'Acompanhe o passivo de pendências de todas as competências, com prioridade para o que ainda exige providência.';
         }
 
         const filterIntro = container.querySelector('.pendency-filter-header p');
         if (filterIntro) {
-            filterIntro.textContent = 'Selecione um recorte ou consulte a fila completa.';
+            filterIntro.textContent = 'Por padrão, nenhuma competência limita esta lista.';
         }
 
         const competenceSelect = container.querySelector('#pendency-filter-competence');

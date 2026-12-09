@@ -10,15 +10,9 @@
             : 'all';
     }
 
-    function activeFilterLabel() {
-        const labels = {
-            all: 'Todas as escolas do recorte',
-            aberta: 'Providência da escola',
-            aguardando: 'Aguardando reanálise',
-            bonus: 'Bonificação não lançada',
-            assets: 'Bens não encaminhados'
-        };
-        return labels[activeFilter()] || labels.all;
+    function pendencyFilterValue() {
+        const filter = activeFilter();
+        return ['aberta', 'aguardando'].includes(filter) ? filter : 'all';
     }
 
     function enhanceResultPanel() {
@@ -51,25 +45,21 @@
             status = document.createElement('div');
             status.className = 'cycle-b-result-filter-status';
             status.innerHTML = `
-                <p class="cycle-b-filter-caption" role="status"><strong>Filtro ativo:</strong> <span data-dashboard-filter-label></span></p>
+                <label for="filter-escola-pendencias">Situação do recorte</label>
+                <select id="filter-escola-pendencias" class="form-control" aria-readonly="true">
+                    <option value="all">Todas</option>
+                    <option value="aberta">Pendência aberta</option>
+                    <option value="aguardando">Aguardando reanálise</option>
+                    <option value="com">Com pendência ativa</option>
+                    <option value="sem">Sem pendência ativa</option>
+                </select>
             `;
             header.appendChild(status);
+            status.querySelector('select').addEventListener('change', event => {
+                event.target.value = pendencyFilterValue();
+            });
         }
-        const label = status.querySelector('[data-dashboard-filter-label]');
-        const nextLabel = activeFilterLabel();
-        if (label.textContent !== nextLabel) label.textContent = nextLabel;
-        const clearButton = status.querySelector('[data-clear-dashboard-filter]');
-        if (activeFilter() === 'all') {
-            clearButton?.remove();
-        } else if (!clearButton) {
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.className = 'btn btn-secondary btn-sm';
-            button.setAttribute('data-clear-dashboard-filter', '');
-            button.textContent = 'Limpar recorte';
-            button.addEventListener('click', () => root.changeCycleBDashboardFilter?.('all'));
-            status.appendChild(button);
-        }
+        status.querySelector('select').value = pendencyFilterValue();
         return true;
     }
 
@@ -82,7 +72,7 @@
         });
         root.addEventListener('resize', enhanceResultPanel);
         root.RadarCycleBDashboardResult = Object.freeze({
-            VERSION: '1.1.1',
+            VERSION: '1.0.0',
             enhance: enhanceResultPanel
         });
         enhanceResultPanel();

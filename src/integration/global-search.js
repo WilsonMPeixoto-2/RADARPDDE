@@ -240,8 +240,7 @@
         container.appendChild(panel);
 
         input.type = 'search';
-        input.placeholder = 'Buscar no RADAR';
-        input.setAttribute('aria-label', 'Buscar no RADAR: escola, programa, competência, pendência ou área');
+        input.placeholder = 'Buscar escola, programa, competência, pendência ou área...';
         input.removeAttribute('title');
         input.setAttribute('role', 'combobox');
         input.setAttribute('aria-autocomplete', 'list');
@@ -341,11 +340,14 @@
         function navigateToResult(result) {
             const destination = destinationForResult(result);
             if (!destination) return false;
-            // A rota autorizada usa o renderer canônico diretamente. Capturar a
-            // origem antes de trocar o mês conserva o retorno à seleção anterior.
-            root.RadarNavigationContext?.captureNavigation?.(root, destination, input);
             close();
             input.value = '';
+            try {
+                escolaSearchQuery = '';
+                searchResultFiltered = null;
+            } catch (_error) {
+                // O módulo permanece funcional mesmo sem os estados legados.
+            }
             return applyExactResultContext(result, destination);
         }
 
@@ -411,6 +413,12 @@
 
         function handleInput(event) {
             const query = event?.target?.value || '';
+            try {
+                escolaSearchQuery = query;
+                searchResultFiltered = null;
+            } catch (_error) {
+                // Compatibilidade com execução isolada e testes.
+            }
             return search(query);
         }
 

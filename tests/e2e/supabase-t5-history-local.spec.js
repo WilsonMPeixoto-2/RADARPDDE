@@ -396,15 +396,6 @@ test('T5 Inventário real: corrige conclusão e exclui bem independente sem pode
     // O seletor de tema pertence à página. Cancelar a prévia mantém o mesmo
     // registro/versão; o botão real muda o tema antes de reabrir a correção.
     await dialog.getByRole('button', { name: 'Cancelar', exact: true }).click();
-    // O contexto aderente do Prontuário não pode ocupar a mesma faixa
-    // do cabeçalho global nem interceptar o botão real de alternância.
-    const themeButton = page.locator('#theme-toggle-btn');
-    await themeButton.scrollIntoViewIfNeeded();
-    await expect(themeButton).toBeInViewport({ ratio: 1 });
-    await expect.poll(async () => page.locator('.prontuario-school-header').evaluate(node => {
-        const header = document.querySelector('header.top-header');
-        return node.getBoundingClientRect().top >= header.getBoundingClientRect().bottom - 1;
-    })).toBe(true);
     await setTheme(page, true);
     dialog = await openCorrection(page, 'correct_inventory', data.id('EDIT'));
     await dialog.locator('#radar-granular-field-status').selectOption('Encaminhada');
