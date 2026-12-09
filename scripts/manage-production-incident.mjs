@@ -212,7 +212,8 @@ function parseArguments(argv) {
 }
 
 function createGitHubApi({ token, apiUrl = 'https://api.github.com', fetchImpl = fetch }) {
-  const credential = requireValue(token, 'GITHUB_TOKEN');
+  if (typeof token !== 'string' || !token.trim()) throw new Error('GITHUB_TOKEN é obrigatório.');
+  const credential = token;
   const baseUrl = new URL(apiUrl);
   if (baseUrl.protocol !== 'https:') throw new Error('GITHUB_API_URL deve usar HTTPS.');
 
@@ -222,7 +223,7 @@ function createGitHubApi({ token, apiUrl = 'https://api.github.com', fetchImpl =
     try {
       response = await fetchImpl(url, {
         method,
-        redirect: 'follow',
+        redirect: 'error',
         signal: AbortSignal.timeout(15_000),
         headers: {
           accept: 'application/vnd.github+json',
@@ -233,10 +234,9 @@ function createGitHubApi({ token, apiUrl = 'https://api.github.com', fetchImpl =
         },
         body: body == null ? undefined : JSON.stringify(body)
       });
-    } catch (error) {
+    } catch {
       const failure = new Error(`Falha de rede ao acessar ${url.pathname}.`);
       failure.code = 'GITHUB_INCIDENT_NETWORK_FAILED';
-      failure.cause = error;
       throw failure;
     }
 
@@ -247,14 +247,20 @@ function createGitHubApi({ token, apiUrl = 'https://api.github.com', fetchImpl =
       throw failure;
     }
     if (response.status === 204) return null;
-    const text = await response.text();
+    let text;
+    try {
+      text = await response.text();
+    } catch {
+      const failure = new Error(`Falha ao ler resposta do GitHub em ${url.pathname}.`);
+      failure.code = 'GITHUB_INCIDENT_RESPONSE_INVALID';
+      throw failure;
+    }
     if (!text) return null;
     try {
       return JSON.parse(text);
-    } catch (error) {
+    } catch {
       const failure = new Error(`GitHub devolveu JSON inválido em ${url.pathname}.`);
       failure.code = 'GITHUB_INCIDENT_RESPONSE_INVALID';
-      failure.cause = error;
       throw failure;
     }
   };

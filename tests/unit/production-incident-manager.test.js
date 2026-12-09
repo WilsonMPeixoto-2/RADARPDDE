@@ -136,3 +136,59 @@ test('comenta e fecha todas as issues automáticas após recuperação', async (
   assert.equal(calls.filter(call => call.pathName.endsWith('/comments')).length, 2);
   assert.equal(calls.filter(call => call.method === 'PATCH' && call.body.state === 'closed').length, 2);
 });
+
+test('encaminha formatos sintéticos clássico e stateless como credenciais opacas', async () => {
+  const { createGitHubApi } = await subject();
+  const prefix = ['gh', 's_'].join('');
+  const fixtures = [
+    prefix + 'c'.repeat(36),
+    prefix + 'app123_' + ['a'.repeat(180), 'b'.repeat(180), 'c'.repeat(180)].join('.')
+  ];
+  for (const token of fixtures) {
+    let request;
+    const api = createGitHubApi({
+      token,
+      fetchImpl: async (_url, options) => {
+        request = options;
+        return { ok: true, status: 200, text: async () => '[]' };
+      }
+    });
+    assert.deepEqual(await api('GET', '/repos/example/example/issues', null), []);
+    assert.equal(request.headers.authorization, `Bearer ${token}`);
+    assert.equal(request.redirect, 'error');
+  }
+});
+
+test('falhas de rede e leitura não expõem a credencial nem a causa bruta', async () => {
+  const { createGitHubApi } = await subject();
+  const token = ['gh', 's_'].join('') + 'synthetic_' + 'x'.repeat(530);
+  for (const fetchImpl of [
+    async () => { throw new Error(`Bearer ${token}`); },
+    async () => ({ ok: true, status: 200, text: async () => { throw new Error(token); } }),
+    async () => ({ ok: true, status: 200, text: async () => token })
+  ]) {
+    const api = createGitHubApi({ token, fetchImpl });
+    await assert.rejects(api('GET', '/repos/example/example/issues', null), error => {
+      assert.doesNotMatch(error.message, /ghs_synthetic_/u);
+      assert.equal(error.cause, undefined);
+      return true;
+    });
+  }
+});
+
+test('401 e 403 falham sem renovar ou ampliar permissões por conta própria', async () => {
+  const { createGitHubApi } = await subject();
+  for (const status of [401, 403]) {
+    let calls = 0;
+    const api = createGitHubApi({
+      token: 'synthetic-credential',
+      fetchImpl: async () => { calls += 1; return { ok: false, status }; }
+    });
+    await assert.rejects(api('GET', '/repos/example/example/issues', null), error => {
+      assert.equal(error.status, status);
+      assert.equal(error.code, 'GITHUB_INCIDENT_API_FAILED');
+      return true;
+    });
+    assert.equal(calls, 1);
+  }
+});
