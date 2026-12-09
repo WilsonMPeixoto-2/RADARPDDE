@@ -1127,3 +1127,48 @@ body.radar-product-preview.radar-expressiva-institucional .cycle-b-dashboard-car
 @media (prefers-reduced-motion: reduce) {
     body.radar-product-preview * { scroll-behavior: auto; }
 }
+
+
+/* Sessão institucional: preservar o Sair e a troca de perfil autorizada no
+ * cabeçalho. Permitir quebra de linha sem comprimir ou ocultar ações críticas.
+ * A composição demonstrativa e seu rodapé permanecem inalterados. */
+body.radar-product-preview.radar-product-authenticated header.top-header {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 68px;
+    overflow: visible;
+}
+
+body.radar-product-preview.radar-product-authenticated .header-actions {
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
+    justify-content: flex-end;
+}
+
+body.radar-product-preview.radar-product-authenticated .header-actions :is(.auth-logout-button, .profile-button) {
+    flex-shrink: 0;
+    min-height: 44px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--control-border);
+    background: var(--bg-card);
+    color: var(--text-main);
+    box-shadow: none;
+}
+
+@media (max-width: 900px) {
+    body.radar-product-preview.radar-product-authenticated .header-actions {
+        justify-content: flex-start;
+        flex: 1 0 100%;
+        gap: 6px;
+    }
+
+    body.radar-product-preview.radar-product-authenticated .global-competence-badge {
+        flex: 1 1 130px;
+        min-width: 100px;
+    }
+
+    body.radar-product-preview.radar-product-authenticated .header-actions .auth-logout-button {
+        min-width: 64px;
+    }
+}

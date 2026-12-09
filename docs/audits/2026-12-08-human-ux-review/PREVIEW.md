@@ -1,3 +1,35 @@
+# Correção após homologação da ativação remota — 09/12/2026
+
+A candidata `4a2e54e11479b72d77d9af347f507a9b2191f837` não foi integrada. Main e Production
+confirmadas em `7941e9da`; 16/22 workflows aprovados, inclusive E2E local,
+regressão visual e comparativo de volume operacional (48223101846).
+A jornada nova de aparência autenticada consta entre as aprovadas, mas
+há duas falhas concretas nos seis workflows negativos:
+
+- **Sessão / Gestão SME:** readiness (job 148027980478) reproduziu o botão
+  Sair fora do viewport mesmo após tentativa de rolagem; teste de troca
+  de perfis (job 148027980363) expirou ao aguardar saída de SME. A revisão
+  movia os controles para o rodapé da sidebar, que no desktop claro possui
+  overflow clip. Correção: conservar Sair e seletor de perfil na posição
+  canônica do cabeçalho institucional, com quebra de linha responsiva e
+  tokens de contraste. A relocação fica somente na demonstração.
+  Regressões reforçadas: todos os cinco perfis ativos com Sair inteiro
+  dentro do viewport desktop e mobile e clique real de encerramento.
+- **Auditoria funcional:** job 148027980429 apontou oito campos técnicos
+  `config.*` sem tradução SQL. O analisador existente classifica todo
+  identificador `config` como estado de configuração institucional.
+  O parâmetro da guarda visual é somente a configuração imutável de
+  runtime; renomeado para `runtimeConfig`, sem mudar critérios da auditoria
+  nem adicionar campos fictícios ao banco.
+
+A autorização de publicação de 09/12 permanece. Nenhuma alteração de banco,
+Auth/RLS, dados, dependências ou critérios de aprovação. Correção no PR #600
+com CI novo necessária; a prova visual independente e a integração ainda
+não foram concluídas. Comparação, recortes e comunicações continuam restritos
+à Preview até comprovar cobertura remota, como na preparação anterior.
+
+---
+
 # Autorização de publicação da aparência — 09/12/2026
 
 O proprietário confirmou a preservação das cores semânticas e autorizou:

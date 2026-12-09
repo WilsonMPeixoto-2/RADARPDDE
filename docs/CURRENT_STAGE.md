@@ -5,6 +5,11 @@
 ## Frente atual — preparação da publicação da aparência (09/12/2026)
 
 O proprietário autorizou publicação em Production da revisão de aparência.
+A candidata `4a2e54e1` teve 16/22 workflows aprovados, mas a ativação remota
+expôs Sair fora do viewport de Gestão SME e uma colisão de nomenclatura na
+auditoria funcional. A correção preserva controles de sessão no cabeçalho
+e distingue configuração técnica de estado institucional. Os resultados
+anteriores não homologam a correção; conferir CI do HEAD e checkpoint.
 O [checkpoint único](audits/2026-12-08-human-ux-review/PREVIEW.md) registra
 a autorização, a separação da ativação visual em workspace remoto autenticado
 da guarda de dados fictícios, e a manutenção das ferramentas de comparação,

@@ -61,7 +61,16 @@ for (const [email, role] of identities) {
             profileSwitcherHidden: role !== 'technical_admin'
         });
 
-        await page.locator('#auth-logout-button').click();
+        // A revisão visual precisa preservar uma saída operável em todos os
+        // perfis, não apenas um botão existente fora do viewport.
+        await expect(page.locator('body')).toHaveClass(/radar-product-authenticated/);
+        const logout = page.locator('header.top-header #auth-logout-button');
+        await expect(logout).toBeVisible();
+        await expect(logout).toBeInViewport({ ratio: 1 });
+        await page.setViewportSize({ width: 390, height: 844 });
+        await expect(logout).toBeVisible();
+        await expect(logout).toBeInViewport({ ratio: 1 });
+        await logout.click();
         await expect(page.locator('#radar-auth-gate')).toBeVisible();
         await expect(page.locator('#radar-auth-status')).toHaveText('Entre para acessar o RADAR PDDE.');
         await context.close();

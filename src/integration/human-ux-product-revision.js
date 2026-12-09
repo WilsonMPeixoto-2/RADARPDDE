@@ -3,19 +3,19 @@
 
     // A autorização da aparência não é autorização de inicialização de dados.
     // O ensaio remoto é restrito ao Supabase descartável já usado pelo CI.
-    function remoteAppearanceAllowed(config = {}, capabilities = {}) {
-        if (capabilities.remote !== true || config.productionBlocked === true
-            || config.activeRepository !== 'supabase'
-            || config.features?.supabaseRepositoryEnabled !== true
-            || config.supabase?.connectionEnabled !== true) return false;
-        if (config.deploymentTarget === 'production') {
-            return config.environment === 'production'
-                && config.dataMode === 'supabase-production'
-                && config.productionActivationApproved === true;
+    function remoteAppearanceAllowed(runtimeConfig = {}, capabilities = {}) {
+        if (capabilities.remote !== true || runtimeConfig.productionBlocked === true
+            || runtimeConfig.activeRepository !== 'supabase'
+            || runtimeConfig.features?.supabaseRepositoryEnabled !== true
+            || runtimeConfig.supabase?.connectionEnabled !== true) return false;
+        if (runtimeConfig.deploymentTarget === 'production') {
+            return runtimeConfig.environment === 'production'
+                && runtimeConfig.dataMode === 'supabase-production'
+                && runtimeConfig.productionActivationApproved === true;
         }
-        if (config.environment !== 'test' || config.dataMode !== 'supabase-preview') return false;
+        if (runtimeConfig.environment !== 'test' || runtimeConfig.dataMode !== 'supabase-preview') return false;
         try {
-            const endpoint = new URL(config.supabase.url);
+            const endpoint = new URL(runtimeConfig.supabase.url);
             return ['http:', 'https:'].includes(endpoint.protocol)
                 && ['localhost', '127.0.0.1'].includes(endpoint.hostname);
         } catch (_invalidEndpoint) {
@@ -90,11 +90,16 @@
             const subtitle = logo.querySelector('.logo-sub');
             if (subtitle) subtitle.textContent = 'Gestão de recursos escolares';
         }
-        const footer = doc.querySelector('.sidebar-footer');
-        const profile = doc.querySelector('.profile-switcher');
-        const logout = doc.getElementById('auth-logout-button');
-        if (footer && profile && profile.parentElement !== footer) footer.appendChild(profile);
-        if (footer && logout && logout.parentElement !== footer) footer.appendChild(logout);
+        // O menu lateral da Gestão SME pode exceder a altura útil. Não mover
+        // os controles de sessão autenticada para uma região sujeita a recorte
+        // nem exigir que o usuário abra o menu móvel para conseguir sair.
+        if (isDemo()) {
+            const footer = doc.querySelector('.sidebar-footer');
+            const profile = doc.querySelector('.profile-switcher');
+            const logout = doc.getElementById('auth-logout-button');
+            if (footer && profile && profile.parentElement !== footer) footer.appendChild(profile);
+            if (footer && logout && logout.parentElement !== footer) footer.appendChild(logout);
+        }
         const actions = doc.querySelector('.header-actions');
         if (actions && !doc.getElementById('radar-appearance-open')) {
             const appearance = make('button', 'btn radar-appearance-open');
@@ -155,6 +160,7 @@
         if (demo && (!root.RadarSchoolWorkbench || !root.RadarSchoolCommunication)) return false;
         if (!root.RadarAppearance.install({ enabled: true })) return false;
         doc.body.classList.add('radar-product-preview');
+        if (!demo) doc.body.classList.add('radar-product-authenticated');
         // O código demonstrativo de comparação usa um snapshot integral local.
         // No remoto, não interpretar arrays parciais como cobertura de despesas
         // ou pendências. As ferramentas mantêm a própria guarda de demonstração.
