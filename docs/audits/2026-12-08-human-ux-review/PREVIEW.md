@@ -1,3 +1,33 @@
+# Complemento de identidade visual — decisão de 08/12/2026
+
+**Autorização:** neste chat do Projeto RADAR PDDE 2.0, o proprietário aprovou a
+personalização rápida existente, determinou conservar a identidade roxa/lilás,
+oferecer apenas variações dessa família com contrastes adaptados e melhorar o
+destaque, formas e tipografia nas superfícies reais. Confirmou: “Exatamente! Faça
+as implementações”. Escopo: revisão na mesma Preview do PR #600; sem autorização
+de merge, Production ou escrita institucional.
+
+**Baseline:** `2e1fc45af029a1be9e324546822f1e6323e3dcd1` (main `7941e9da`).
+Preservar as ferramentas entre escolas, recortes, comunicação, navegação, dados
+demonstrativos e guardas de ativação. A revisão anterior abaixo é histórica no
+que se refere às cores livres; seus testes não homologam o novo commit.
+
+| Obrigação | Implementação / critério de aceite |
+| --- | --- |
+| Identidade | Seis tonalidades institucionais: Roxo RADAR padrão, Lavanda, Lilás, Violeta intenso, Ametista e Roxo profundo. Motor valida uma lista fechada, não apenas controles da UI. Preferências antigas fora da lista retornam ao padrão, mantendo tom, densidade e tamanho. |
+| Aparência simples | Grade de tonalidades nomeadas, sem seletor livre ou campo hexadecimal; manter claro/escuro, superfícies, espaçamento, texto, prévia, restauração, foco e persistência local. |
+| Contraste | Manter OKLCH/gamut e os limites existentes; distinguir tonalidades nos dois modos e preservar a semântica dos estados. |
+| Aplicação real | Abas ativas, cabeçalhos de tabelas, cartões, formulários/localizador, programa/documento e texto de comunicação utilizam os tokens centralizados, com hierarquia e contornos mais perceptíveis. Sem alterações de regras ou controles operacionais. |
+| Provas | Testes unitários do motor, normalização legada, 36 combinações renderizadas, teclado/foco, persistência, desktop e mobile. A CI no SHA resultante e o aceite humano são obrigatórios; não herdar aprovações da candidata anterior. |
+
+**Estado deste commit:** código e contratos de teste preparados para homologação
+remota. O ambiente executor não conseguiu resolver DNS de github.com para clonar
+o repositório; leitura e gravação pelo conector GitHub. Não declarar testes locais
+ou inspeção visual que não ocorreram. Nenhuma dependência, migration, política
+de acesso, dado institucional ou configuração de Production alterada.
+
+---
+
 # Revisão de produto após avaliação do proprietário — 08/12/2026
 
 **Estado: revisão implementada e publicada em Preview; aceite humano pendente.** O proprietário avaliou a

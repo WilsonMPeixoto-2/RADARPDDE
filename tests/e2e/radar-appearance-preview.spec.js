@@ -25,7 +25,7 @@ const appearancePairs = [
   { name: 'Exemplo de apoio', selector: '.radar-appearance-sample > p:not(.radar-appearance-eyebrow)' },
   { name: 'Estados semânticos', selector: '.radar-appearance-sample-badges > span', all: true },
   { name: 'Preferência salva', selector: '[data-appearance-save-state]' },
-  { name: 'Entrada de cor', selector: '#radar-appearance-hex' }
+  { name: 'Rótulos das tonalidades', selector: '.radar-appearance-palette .radar-appearance-option', all: true }
 ];
 
 // Measures the computed CSS used by real DOM controls, not the generator's
@@ -104,23 +104,21 @@ async function settleTheme(page) {
   await expect(page.locator('body')).not.toHaveClass(/radar-theme-changing/);
 }
 
-async function configureAppearance(page, { mode, tone, preset, custom }) {
+const purplePresets = ['Roxo RADAR', 'Lavanda', 'Lilás', 'Violeta intenso', 'Ametista', 'Roxo profundo'];
+
+async function configureAppearance(page, { mode, tone, preset }) {
   await page.getByRole('button', { name: 'Personalizar aparência', exact: true }).click();
   const panel = page.getByRole('dialog', { name: 'Aparência', exact: true });
   await expect(panel).toBeVisible();
   await panel.getByRole('button', { name: mode === 'dark' ? 'Escuro' : 'Claro', exact: true }).click();
   await panel.getByRole('button', { name: { neutral: 'Neutro', cool: 'Frio', warm: 'Acolhedor' }[tone], exact: true }).click();
-  if (preset) await panel.getByRole('button', { name: preset, exact: true }).click();
-  else {
-    await panel.getByRole('textbox', { name: 'Cor de destaque em hexadecimal', exact: true }).fill(custom);
-    await panel.getByRole('textbox', { name: 'Cor de destaque em hexadecimal', exact: true }).press('Enter');
-  }
+  await panel.getByRole('button', { name: preset, exact: true }).click();
   await settleTheme(page);
   return panel;
 }
 
-test('aparência preview: 18 temas e cores extremas mantêm contraste no DOM composto da Carteira e do painel', async ({ page, previewArtifact }, testInfo) => {
-  test.setTimeout(120_000);
+test('aparência preview: 36 combinações de tonalidades institucionais mantêm contraste no DOM da Carteira e do painel', async ({ page, previewArtifact }, testInfo) => {
+  test.setTimeout(180_000);
   await page.setViewportSize({ width: 1440, height: 1000 });
   const diagnostics = await openBuiltPreview(page, previewArtifact);
   await openDestination(page, 'nav-escolas');
@@ -128,8 +126,7 @@ test('aparência preview: 18 temas e cores extremas mantêm contraste no DOM com
   await page.locator('[data-school-workbench-select="demo-escola-01"]').check();
   await expect(page.locator('.school-work-table tr[data-school-id="demo-escola-01"]')).toHaveClass(/school-workbench-selected/);
   const combinations = [];
-  for (const mode of ['light', 'dark']) for (const tone of ['neutral', 'cool', 'warm']) for (const preset of ['Roxo RADAR', 'Oceano', 'Petróleo']) combinations.push({ mode, tone, preset });
-  for (const mode of ['light', 'dark']) for (const custom of ['#ffffff', '#000000', '#ffff00', '#ff00ff']) combinations.push({ mode, tone: 'neutral', custom });
+  for (const mode of ['light', 'dark']) for (const tone of ['neutral', 'cool', 'warm']) for (const preset of purplePresets) combinations.push({ mode, tone, preset });
   const report = [];
   for (const combination of combinations) {
     const label = Object.values(combination).join(' / ');
@@ -161,7 +158,7 @@ test('aparência preview: 18 temas e cores extremas mantêm contraste no DOM com
     expect(parseFloat(focusPairs[0].outlineWidth)).toBeGreaterThanOrEqual(2);
     report.push({ combination, panelPairs, walletPairs: pairs, hoverPairs, focusPairs });
   }
-  await testInfo.attach('contraste-renderizado-26-combinacoes', { body: JSON.stringify(report, null, 2), contentType: 'application/json' });
+  await testInfo.attach('contraste-renderizado-36-combinacoes', { body: JSON.stringify(report, null, 2), contentType: 'application/json' });
   expect(diagnostics.errors).toEqual([]);
   expect(diagnostics.unexpectedRequests).toEqual([]);
 });
@@ -174,7 +171,7 @@ test('aparência preview: preferências persistem, controles modificam a leitura
   const heading = page.locator('#main-container h1');
   const before = { padding: parseFloat(await cell.evaluate(node => getComputedStyle(node).paddingTop)), font: parseFloat(await heading.evaluate(node => getComputedStyle(node).fontSize)) };
   const overflow = await page.locator('body').evaluate(node => node.style.overflow);
-  const panel = await configureAppearance(page, { mode: 'dark', tone: 'warm', preset: 'Petróleo' });
+  const panel = await configureAppearance(page, { mode: 'dark', tone: 'warm', preset: 'Ametista' });
   await panel.getByRole('button', { name: 'Compacto', exact: true }).click();
   await panel.getByRole('button', { name: 'Ampliado', exact: true }).click();
   await settleTheme(page);
@@ -199,7 +196,7 @@ test('aparência preview: preferências persistem, controles modificam a leitura
   await settleTheme(page);
   expect(await page.locator('body').evaluate(node => getComputedStyle(node).backgroundColor)).not.toBe(background);
   await page.getByRole('button', { name: 'Personalizar aparência', exact: true }).click();
-  await expect(panel.getByRole('button', { name: 'Petróleo', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(panel.getByRole('button', { name: 'Ametista', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(panel.getByRole('button', { name: 'Claro', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(panel.getByRole('button', { name: 'Compacto', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await testInfo.attach('aparencia-personalizada', { body: await page.screenshot({ fullPage: false, animations: 'disabled' }), contentType: 'image/png' });
@@ -246,8 +243,8 @@ test('aparência preview: foco no menu e no Painel e competência ativa do Pront
   for (const combination of [
     { mode: 'light', tone: 'neutral', preset: 'Roxo RADAR' },
     { mode: 'dark', tone: 'neutral', preset: 'Roxo RADAR' },
-    { mode: 'light', tone: 'neutral', custom: '#000000' },
-    { mode: 'dark', tone: 'warm', custom: '#ffff00' }
+    { mode: 'light', tone: 'neutral', preset: 'Roxo profundo' },
+    { mode: 'dark', tone: 'warm', preset: 'Lavanda' }
   ]) {
     const panel = await configureAppearance(page, combination);
     await panel.getByRole('button', { name: 'Fechar aparência', exact: true }).click();
@@ -288,6 +285,8 @@ test('aparência preview: foco no menu e no Painel e competência ativa do Pront
     await expect(activeMonth).toBeVisible();
     await expect(activeMonth.locator('.comp-pendency-count')).toBeVisible();
     const monthPairs = await measuredPairs(page, [
+      { name: 'Aba ativa do Prontuário', selector: '.prontuario-flowbar .prontuario-tablist .tab-button.active' },
+      { name: 'Borda da aba ativa', selector: '.prontuario-flowbar .prontuario-tablist .tab-button.active', kind: 'border', minimum: 3 },
       { name: 'Competência ativa do Prontuário', selector: '#tab-verificacoes .comp-sub-tab.active' },
       { name: 'Nome do mês ativo', selector: '#tab-verificacoes .comp-sub-tab.active > span:nth-child(2)' },
       { name: 'Pendências do mês ativo', selector: '#tab-verificacoes .comp-sub-tab.active .comp-pendency-count' }
@@ -297,6 +296,32 @@ test('aparência preview: foco no menu e no Painel e competência ativa do Pront
     await openDestination(page, 'nav-dashboard');
   }
   await testInfo.attach('contraste-foco-menu-painel-e-mes-ativo', { body: JSON.stringify(report, null, 2), contentType: 'application/json' });
+  expect(diagnostics.errors).toEqual([]);
+  expect(diagnostics.unexpectedRequests).toEqual([]);
+});
+
+
+test('aparência preview: versão antiga de cor livre é normalizada e o painel oferece somente a paleta institucional', async ({ page, previewArtifact }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const diagnostics = await openBuiltPreview(page, previewArtifact);
+  await page.evaluate(() => localStorage.setItem('radar_pdde_appearance_v1', JSON.stringify({
+    accent: '#176d9b', tone: 'warm', density: 'compact', textSize: 'large'
+  })));
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(page.locator('body')).toHaveAttribute('data-radar-tone', 'warm');
+  await expect(page.locator('body')).toHaveAttribute('data-radar-density', 'compact');
+  await expect(page.locator('body')).toHaveAttribute('data-radar-text-size', 'large');
+  await page.getByRole('button', { name: 'Personalizar aparência', exact: true }).click();
+  const panel = page.getByRole('dialog', { name: 'Aparência', exact: true });
+  await expect(panel.getByRole('button', { name: 'Roxo RADAR', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(panel.locator('.radar-appearance-palette button')).toHaveCount(6);
+  await expect(panel.locator('input[type="color"], #radar-appearance-hex')).toHaveCount(0);
+  for (const preset of purplePresets) await expect(panel.getByRole('button', { name: preset, exact: true })).toBeVisible();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('radar_pdde_appearance_v1')).accent)).toBe('#7047c8');
+  await panel.getByRole('button', { name: 'Lilás', exact: true }).click();
+  await settleTheme(page);
+  await expect(panel.getByRole('button', { name: 'Lilás', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('radar_pdde_appearance_v1')).accent)).toBe('#9068d1');
   expect(diagnostics.errors).toEqual([]);
   expect(diagnostics.unexpectedRequests).toEqual([]);
 });

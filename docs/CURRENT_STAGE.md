@@ -4,6 +4,15 @@
 
 ## Frente atual — implementação conjunta de usabilidade em Preview (08/12/2026)
 
+**Decisão superveniente do proprietário (08/12):** preservar a identidade roxa/lilás
+e os controles simples de Aparência, substituindo cores livres por tonalidades
+institucionais e aplicando contraste, hierarquia tipográfica e formas coerentes
+nas superfícies reais. A revisão é delimitada ao PR #600/Preview. O
+[checkpoint único](audits/2026-12-08-human-ux-review/PREVIEW.md) contém o escopo,
+implementação e critérios de aceite. Homologação do novo SHA e aceite humano
+não se confundem com as provas históricas abaixo. Sem autorização de main/Production.
+
+
 **Revisão após avaliação humana:** o proprietário considerou a primeira candidata
 insuficiente em evolução visual e funcional. A frente permanece no PR #600, com
 recomposição perceptível do layout, motor de cores OKLCH e preferências de aparência,

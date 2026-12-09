@@ -58,12 +58,6 @@
                 : preferences[node.dataset.appearanceSetting] === node.dataset.appearanceValue;
             node.setAttribute('aria-pressed', String(selected));
         });
-        const color = panel.querySelector('#radar-appearance-color');
-        const hex = panel.querySelector('#radar-appearance-hex');
-        color.value = preferences.accent;
-        if (root.document.activeElement !== hex) hex.value = preferences.accent.toUpperCase();
-        const defaultMatch = root.RadarColorSystem.PRESETS.some(preset => preset.color === preferences.accent);
-        panel.querySelector('[data-appearance-custom-label]').textContent = defaultMatch ? 'Ou escolha sua cor' : 'Cor personalizada';
         panel.querySelector('[data-appearance-save-state]').textContent = persistenceAvailable
             ? 'Suas preferências ficam salvas neste navegador.'
             : 'Preferências aplicadas nesta sessão. O navegador não permitiu salvá-las.';
@@ -113,6 +107,7 @@
 
     function choices(title, setting, values) {
         const section = element('fieldset', 'radar-appearance-section');
+        if (setting === 'accent') section.classList.add('radar-appearance-palette');
         section.append(element('legend', '', title));
         const row = element('div', 'radar-appearance-choices');
         for (const option of values) {
@@ -153,47 +148,11 @@
         closeButton.setAttribute('aria-label', 'Fechar aparência');
         header.append(heading, closeButton);
         panel.append(header);
-        const description = element('p', 'radar-appearance-description', 'Ajuste a leitura, os espaços e as cores para trabalhar com conforto.');
+        const description = element('p', 'radar-appearance-description', 'Ajuste a leitura, os espaços e as tonalidades de roxo e lilás do RADAR para trabalhar com conforto.');
         description.id = 'radar-appearance-description';
         panel.append(description);
         panel.append(choices('Modo de leitura', 'mode', [{ value: 'light', label: 'Claro' }, { value: 'dark', label: 'Escuro' }]));
-        panel.append(choices('Cor de destaque', 'accent', root.RadarColorSystem.PRESETS.map(preset => ({ value: preset.color, label: preset.label, color: preset.color }))));
-        const custom = element('div', 'radar-appearance-custom');
-        const label = element('label', '', 'Ou escolha sua cor');
-        label.htmlFor = 'radar-appearance-color';
-        label.dataset.appearanceCustomLabel = 'true';
-        const colorRow = element('div', 'radar-appearance-color-row');
-        const color = element('input');
-        color.type = 'color';
-        color.id = 'radar-appearance-color';
-        color.addEventListener('input', () => setPreferences({ accent: color.value }));
-        const hex = element('input', 'radar-appearance-hex');
-        hex.type = 'text';
-        hex.id = 'radar-appearance-hex';
-        hex.maxLength = 7;
-        hex.spellcheck = false;
-        hex.setAttribute('aria-label', 'Cor de destaque em hexadecimal');
-        hex.setAttribute('placeholder', '#7047C8');
-        const error = element('p', 'radar-appearance-input-error');
-        error.id = 'radar-appearance-color-error';
-        error.setAttribute('role', 'status');
-        hex.setAttribute('aria-describedby', error.id);
-        const commitColor = () => {
-            const value = root.RadarColorSystem.normalizeHex(hex.value);
-            if (!value) {
-                error.textContent = 'Use uma cor como #7047C8.';
-                hex.setAttribute('aria-invalid', 'true');
-                return;
-            }
-            error.textContent = '';
-            hex.removeAttribute('aria-invalid');
-            setPreferences({ accent: value });
-        };
-        hex.addEventListener('change', commitColor);
-        hex.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); commitColor(); } });
-        colorRow.append(color, hex);
-        custom.append(label, colorRow, error);
-        panel.append(custom);
+        panel.append(choices('Tonalidade do RADAR', 'accent', root.RadarColorSystem.PRESETS.map(preset => ({ value: preset.color, label: preset.label, color: preset.color }))));
         panel.append(choices('Tom das superfícies', 'tone', [
             { value: 'neutral', label: 'Neutro' }, { value: 'cool', label: 'Frio' }, { value: 'warm', label: 'Acolhedor' }
         ]));
@@ -214,7 +173,7 @@
         panel.append(sample);
         const details = element('details', 'radar-appearance-details');
         details.append(element('summary', '', 'Como as cores são ajustadas'));
-        details.append(element('p', '', 'A cor escolhida origina uma paleta em OKLCH. O RADAR ajusta luminosidade e intensidade para manter textos, botões e estados legíveis. A cor final pode ser adaptada ao modo de leitura.'));
+        details.append(element('p', '', 'A tonalidade escolhida mantém a identidade roxa e lilás do RADAR. O motor ajusta luminosidade e intensidade em cada modo de leitura para preservar a legibilidade. As cores dos estados de análise e das pendências continuam independentes.'));
         const measures = element('dl', 'radar-appearance-measures');
         const textRatio = element('dd');
         textRatio.dataset.appearanceContrastMain = 'true';
@@ -266,6 +225,8 @@
         if (installed) return true;
         if (options.enabled !== true || !root?.document?.body || !root.RadarColorSystem) return false;
         preferences = readPreferences();
+        // Normaliza também a persistência legada, sem tocar em dados operacionais.
+        persistPreferences();
         installed = true;
         root.document.body.classList.add('radar-appearance-enabled');
         apply();

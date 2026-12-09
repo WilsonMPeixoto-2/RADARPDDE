@@ -13,8 +13,11 @@
     const DEFAULTS = Object.freeze({ accent: '#7047c8', tone: 'neutral', density: 'comfortable', textSize: 'standard' });
     const PRESETS = Object.freeze([
         Object.freeze({ id: 'radar', label: 'Roxo RADAR', color: '#7047c8' }),
-        Object.freeze({ id: 'ocean', label: 'Oceano', color: '#176d9b' }),
-        Object.freeze({ id: 'petrol', label: 'Petróleo', color: '#14716a' })
+        Object.freeze({ id: 'lavender', label: 'Lavanda', color: '#aa91de' }),
+        Object.freeze({ id: 'lilac', label: 'Lilás', color: '#9068d1' }),
+        Object.freeze({ id: 'violet', label: 'Violeta intenso', color: '#6336b5' }),
+        Object.freeze({ id: 'amethyst', label: 'Ametista', color: '#7946a5' }),
+        Object.freeze({ id: 'deep-purple', label: 'Roxo profundo', color: '#4c287e' })
     ]);
     const clamp = (value, min = 0, max = 1) => Math.max(min, Math.min(max, value));
     const degrees = value => ((value % 360) + 360) % 360;
@@ -29,8 +32,11 @@
 
     function normalizePreferences(value = {}) {
         const input = value && typeof value === 'object' ? value : {};
+        const accent = normalizeHex(input.accent);
         return {
-            accent: normalizeHex(input.accent) || DEFAULTS.accent,
+            // A identidade institucional é um contrato do motor, não só do painel.
+            // Preferências antigas (inclusive cores livres) retornam ao roxo padrão.
+            accent: PRESETS.some(preset => preset.color === accent) ? accent : DEFAULTS.accent,
             tone: ['neutral', 'cool', 'warm'].includes(input.tone) ? input.tone : DEFAULTS.tone,
             density: input.density === 'compact' ? 'compact' : DEFAULTS.density,
             textSize: input.textSize === 'large' ? 'large' : DEFAULTS.textSize
@@ -162,7 +168,13 @@
         const text = readableColor({ l: dark ? 0.95 : 0.25, c: 0.012, h: tone.h }, surfaces, 10.5, direction);
         const secondary = readableColor({ l: dark ? 0.77 : 0.46, c: 0.015, h: tone.h }, surfaces, 5.5, direction);
         const auxiliary = readableColor({ l: dark ? 0.70 : 0.51, c: 0.012, h: tone.h }, surfaces, 4.7, direction);
-        const primary = readableColor({ l: dark ? 0.78 : clamp(seed.l, 0.44, 0.56), c: Math.min(seed.c, dark ? 0.14 : 0.21), h: seed.h }, surfaces, 4.7, direction);
+        // Preservar a diferença perceptual entre as tonalidades, inclusive no escuro.
+        // O padrão mantém a mesma luminosidade; o ajuste final respeita o contraste.
+        const defaultLightness = hexToOklch(DEFAULTS.accent).l;
+        const accentLightness = dark
+            ? clamp(0.78 + (seed.l - defaultLightness) * 0.22, 0.72, 0.84)
+            : clamp(seed.l, 0.40, 0.56);
+        const primary = readableColor({ l: accentLightness, c: Math.min(seed.c, dark ? 0.14 : 0.21), h: seed.h }, surfaces, 4.7, direction);
         const primaryHover = readableColor({ ...hexToOklch(primary), l: hexToOklch(primary).l + (dark ? 0.035 : -0.035) }, surfaces, 4.7, direction);
         const primaryForeground = contrastRatio('#ffffff', primary) >= contrastRatio('#15131b', primary) ? '#ffffff' : '#15131b';
         const focus = readableColor(primary, surfaces, 3.2, direction);
