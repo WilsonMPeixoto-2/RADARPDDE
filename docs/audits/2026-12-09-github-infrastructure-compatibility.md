@@ -16,7 +16,8 @@ Esta auditoria é um registro técnico datado, não uma nova regra funcional.
   checkout mantinha a credencial em Git sem necessidade para o `curl` posterior.
   Esta PR acrescenta `persist-credentials: false`. A resposta do Dependency
   Graph vai para `${RUNNER_TEMP}`; o log apresenta apenas o status HTTP.
-- A CI da reversão no SHA `cdb664b4` expôs uma falha concreta de CodeQL:
+- A [CI da reversão](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48380828223)
+  no SHA `cdb664b4` expôs uma falha concreta de CodeQL:
   ambas as matrizes analisaram os arquivos, mas a etapa de análise não
   conseguiu consultar `GET /repos/{owner}/{repo}/actions/runs/{run_id}`
   (`Resource not accessible by integration`). A
