@@ -135,6 +135,8 @@ O pedido do usuário descreve o objetivo, as regras e as restrições conhecidas
 
 Isso não autoriza inventar regra de negócio, conteúdo institucional, permissão ou fluxo novo. Autoriza e exige julgamento profissional sobre a qualidade integrada do resultado dentro da intenção funcional já definida.
 
+**Limite de autoridade estética — decisão do proprietário de 09/12/2026:** preservar por padrão a identidade, o layout, os ícones, a tipografia, a hierarquia e os componentes não incluídos no escopo. Pedidos vagos de melhoria não autorizam redesign, neutralização cromática ou deslocamento de elementos. Se houver escolha subjetiva ou impacto visual material não explicitamente aprovado, apresentar alternativas concretas e consultar o proprietário antes de implementar de forma abrangente. Separar dimensões de mudança em PRs próprios; registrar escolhas e aprovação humana do SHA visual antes da publicação. O agente pode fazer correções técnicas mínimas e comprovadas dentro do escopo, sem redefinir a direção artística. Ler a [decisão permanente](docs/DECISION_LOG.md#diretriz-do-proprietário--preservação-visual-e-autoridade-de-design-09122026) e o [gate de frontend](docs/reference/FRONTEND_USER_VALIDATION_GATE.md).
+
 **Cumprir literalmente o pedido não basta se o produto renderizado ficar ruim, ambíguo ou difícil de usar.**
 
 Antes de declarar concluída uma alteração de interface, fazer uma passagem deliberadamente de fora para dentro, separada da revisão técnica:
