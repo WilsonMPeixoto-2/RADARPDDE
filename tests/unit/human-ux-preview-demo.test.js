@@ -3,6 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const demo = require('../../src/integration/human-ux-preview-demo.js');
+const { remoteAppearanceAllowed } = require('../../src/integration/human-ux-product-revision.js');
 const pendencies = require('../../src/domain/pendencias.js');
 const verifications = require('../../src/domain/fluxo-operacional.js');
 const bridge = require('../../src/data/state-bridge-metadata.js');
@@ -99,5 +100,37 @@ test('falha de persistência não marca demonstração como pronta nem deixa est
         await assert.rejects(demo.initialize(fixture.root));
         assert.deepEqual(fixture.memory.schools, []);
         assert.equal(fixture.values.has(demo.STORAGE_KEY), false);
+    }
+});
+
+
+test('aparência remota exige produção autorizada ou Supabase descartável de teste; nunca habilita a demonstração', async () => {
+    const production = {
+        deploymentTarget: 'production', environment: 'production', dataMode: 'supabase-production',
+        activeRepository: 'supabase', productionActivationApproved: true, productionBlocked: false,
+        features: { supabaseRepositoryEnabled: true },
+        supabase: { connectionEnabled: true, url: 'https://fixture.supabase.co' }
+    };
+    assert.equal(remoteAppearanceAllowed(production, { remote: true }), true);
+    assert.equal(remoteAppearanceAllowed(production, { remote: false }), false);
+    for (const patch of [
+        { productionActivationApproved: false }, { productionBlocked: true },
+        { environment: 'preview' }, { dataMode: 'local' }, { dataMode: 'supabase-preview' },
+        { activeRepository: 'local' }, { features: {} }, { supabase: { connectionEnabled: false } },
+        { deploymentTarget: 'preview' }
+    ]) assert.equal(remoteAppearanceAllowed({ ...production, ...patch }, { remote: true }), false, JSON.stringify(patch));
+    const local = { ...production, deploymentTarget: 'local', environment: 'test',
+        dataMode: 'supabase-preview', productionActivationApproved: false,
+        supabase: { connectionEnabled: true, url: 'http://127.0.0.1:54321' } };
+    assert.equal(remoteAppearanceAllowed(local, { remote: true }), true);
+    assert.equal(remoteAppearanceAllowed({ ...local, environment: 'preview' }, { remote: true }), false);
+    assert.equal(remoteAppearanceAllowed({ ...local, supabase: { connectionEnabled: true, url: 'https://fixture.supabase.co' } }, { remote: true }), false);
+    for (const config of [production, local]) {
+        const fixture = rootFixture();
+        fixture.root.RADAR_PDDE_CONFIG = config;
+        fixture.root.RadarApplicationServices.data.repository.capabilities = () => ({ remote: true });
+        assert.equal((await demo.initialize(fixture.root)).applied, false);
+        assert.equal(fixture.writes, 0);
+        assert.deepEqual(fixture.memory.schools, []);
     }
 });

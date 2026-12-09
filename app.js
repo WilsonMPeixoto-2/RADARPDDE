@@ -7530,7 +7530,7 @@ function renderEscolas(capturedCompetenceKey = null) {
 
                 <h1>Escolas e Carteiras</h1>
 
-                <p>Localize escolas, compare as situações e continue sua análise.</p>
+                <p>Localize escolas, acompanhe as situações e continue sua análise.</p>
 
             </div>
 

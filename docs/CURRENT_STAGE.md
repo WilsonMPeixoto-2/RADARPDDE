@@ -2,7 +2,17 @@
 
 # RADAR PDDE — estado atual e continuidade verificável
 
-## Frente atual — implementação conjunta de usabilidade em Preview (08/12/2026)
+## Frente atual — preparação da publicação da aparência (09/12/2026)
+
+O proprietário autorizou publicação em Production da revisão de aparência.
+O [checkpoint único](audits/2026-12-08-human-ux-review/PREVIEW.md) registra
+a autorização, a separação da ativação visual em workspace remoto autenticado
+da guarda de dados fictícios, e a manutenção das ferramentas de comparação,
+recortes e comunicações exclusivamente em Preview até cobertura remota
+validada. Main segue `7941e9da` neste corte; homologação do novo HEAD e
+confirmação do deployment são pendentes. Nenhuma escrita institucional.
+
+### Histórico da implementação conjunta de usabilidade em Preview (08/12/2026)
 
 **Decisão superveniente do proprietário (08/12):** preservar a identidade roxa/lilás
 e os controles simples de Aparência, substituindo cores livres por tonalidades

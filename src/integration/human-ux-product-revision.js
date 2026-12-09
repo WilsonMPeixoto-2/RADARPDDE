@@ -1,6 +1,29 @@
 (function installHumanUxProductRevision(root) {
     'use strict';
 
+    // A autorização da aparência não é autorização de inicialização de dados.
+    // O ensaio remoto é restrito ao Supabase descartável já usado pelo CI.
+    function remoteAppearanceAllowed(config = {}, capabilities = {}) {
+        if (capabilities.remote !== true || config.productionBlocked === true
+            || config.activeRepository !== 'supabase'
+            || config.features?.supabaseRepositoryEnabled !== true
+            || config.supabase?.connectionEnabled !== true) return false;
+        if (config.deploymentTarget === 'production') {
+            return config.environment === 'production'
+                && config.dataMode === 'supabase-production'
+                && config.productionActivationApproved === true;
+        }
+        if (config.environment !== 'test' || config.dataMode !== 'supabase-preview') return false;
+        try {
+            const endpoint = new URL(config.supabase.url);
+            return ['http:', 'https:'].includes(endpoint.protocol)
+                && ['localhost', '127.0.0.1'].includes(endpoint.hostname);
+        } catch (_invalidEndpoint) {
+            return false;
+        }
+    }
+
+    if (typeof module === 'object' && module.exports) module.exports = { remoteAppearanceAllowed };
     if (!root?.document) return;
     const doc = root.document;
     let installed = false;
@@ -8,11 +31,23 @@
     let retryTimer = null;
     let attempts = 0;
 
-    function isAllowed() {
+    function repositoryCapabilities() {
+        return root.RadarApplicationServices?.data?.repository?.capabilities?.() || {};
+    }
+
+    function isDemo() {
         return root.RadarHumanUxPreviewDemo?.isAllowed?.(
-            root.RADAR_PDDE_CONFIG,
-            root.RadarApplicationServices?.data?.repository?.capabilities?.() || {}
+            root.RADAR_PDDE_CONFIG, repositoryCapabilities()
         ) === true;
+    }
+
+    function isAllowed() {
+        return isDemo() || remoteAppearanceAllowed(root.RADAR_PDDE_CONFIG, repositoryCapabilities());
+    }
+
+    function workspaceReady() {
+        return isDemo() || (root.RadarDataContext?.ready === true
+            && Boolean(root.RadarAuthContext?.user?.id && root.RadarAuthContext?.authorization?.role));
     }
 
     function make(tag, className, text) {
@@ -74,7 +109,7 @@
     }
 
     function decoratePage() {
-        if (!installed || !isAllowed()) return;
+        if (!installed || !isAllowed() || !workspaceReady()) return;
         const main = doc.getElementById('main-container');
         if (!main) return;
         const school = Boolean(main.querySelector('.prontuario-school-header'));
@@ -93,7 +128,9 @@
             const heading = schoolPanel.querySelector('h2');
             if (heading) heading.textContent = 'Localizar e selecionar escolas';
             const helper = schoolPanel.querySelector('.school-filter-header p');
-            if (helper) helper.textContent = 'Monte um recorte para analisar, comparar ou preparar comunicações.';
+            if (helper) helper.textContent = isDemo()
+                ? 'Monte um recorte para analisar, comparar ou preparar comunicações.'
+                : 'Use os filtros para acompanhar a situação das escolas e continuar sua análise.';
         }
         // A fila existente conserva motivos, relógios, capacidades e destinos.
         // Só a composição muda: trabalho primeiro, cadastro em seguida.
@@ -112,15 +149,19 @@
     }
 
     function install() {
-        if (installed || !isAllowed()) return installed;
-        if (!root.RadarCycleBCarteira || !root.RadarAppearance || !root.RadarSchoolWorkbench
-            || !root.RadarSchoolCommunication) return false;
-        doc.body.classList.add('radar-product-preview');
+        if (installed || !isAllowed() || !workspaceReady()) return installed;
+        if (!root.RadarCycleBCarteira || !root.RadarAppearance) return false;
+        const demo = isDemo();
+        if (demo && (!root.RadarSchoolWorkbench || !root.RadarSchoolCommunication)) return false;
         if (!root.RadarAppearance.install({ enabled: true })) return false;
-        root.RadarSchoolWorkbench.install({ enabled: true });
-        // As ferramentas de trabalho podem não se aplicar ao perfil simulado.
-        // A aparência não depende de uma capacidade de comunicação institucional.
-        root.RadarSchoolCommunication.install({ enabled: true });
+        doc.body.classList.add('radar-product-preview');
+        // O código demonstrativo de comparação usa um snapshot integral local.
+        // No remoto, não interpretar arrays parciais como cobertura de despesas
+        // ou pendências. As ferramentas mantêm a própria guarda de demonstração.
+        if (demo) {
+            root.RadarSchoolWorkbench.install({ enabled: true });
+            root.RadarSchoolCommunication.install({ enabled: true });
+        }
         installed = true;
         decorateShell();
         decoratePage();
@@ -137,12 +178,13 @@
         // A extensão legada da Carteira instala-se após o bootstrap do app.
         // Retry limitado evita perder uma capacidade por ordem de carregamento.
         if (++attempts < 50) retryTimer = root.setTimeout(attemptInstall, 100);
-        else root.console?.error?.('Não foi possível iniciar todos os recursos da Preview.');
+        else root.console?.error?.('Não foi possível iniciar a aparência do RADAR.');
     }
 
     root.RadarHumanUxProductRevision = Object.freeze({ install, isAllowed, refresh: schedule });
     // A composição entra depois do bootstrap real e preserva a fonte dos dados.
     root.addEventListener('radar:application-services-ready', attemptInstall, { once: true });
+    root.addEventListener('radar:auth-resolved', attemptInstall);
     root.setTimeout(() => {
         Promise.resolve(root.RadarProductExtensionsReady).then(attemptInstall);
     }, 0);

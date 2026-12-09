@@ -1,3 +1,39 @@
+# Autorização de publicação da aparência — 09/12/2026
+
+O proprietário confirmou a preservação das cores semânticas e autorizou:
+“Ok, então publique em produção”. Esta autorização supera a restrição anterior
+de publicação **para a revisão visual e de navegação aprovada**. Não implica
+ativar capacidades analíticas ainda demonstrativas.
+
+Baseline `af65d3b7f01a0a7f6888751f2b160100b1166b00` (main `7941e9da`). A Preview está READY.
+21/22 workflows aprovados: regressão visual, E2E e homologação integral verdes.
+O workflow de volume operacional 48208356043 falhou por timeout de 900000 ms
+no job baseline; a candidata de seis sessões passou. Comparação de custo não
+certificada. Não atribuir esse timeout à candidata nem declarar a suíte verde.
+
+**Preparação da release:** separar a autorização de aparência da guarda de
+dados demonstrativos. Ativar a composição somente com configuração Production
+autorizada, repositório Supabase remoto e workspace autenticado/pronto, ou em
+Supabase descartável de teste com endpoint loopback. A guarda original de
+demonstração permanece intacta. A nova comparação de escolas, recortes e
+comunicações continuam somente em Preview local: o DataService remoto carrega
+contextos por competência e não garante que um snapshot genérico represente
+toda a cobertura. Não expor falsas ausências ou totais parciais como completos.
+Esse recorte conservador preserva a autorização e evita antecipar a integração
+do Intelligence. Nenhuma regra fiscal, permissão, migration, configuração
+institucional ou dado foi alterado.
+
+**Gates da candidata:** unidade (guarda positiva e negativa, demo sem escrita
+remota), jornada de autenticação Supabase descartável (desktop/mobile,
+Aparência, persistência local e ausência de demo/novas ferramentas no remoto),
+regressões e CI no novo HEAD. Publicar somente após prova pertinente; não
+reutilizar os resultados de af65d3b7 como homologação da ativação remota.
+Aceite do proprietário para publicação registrado, inspeção visual independente
+da candidata remota ainda necessária. A produção continua em 7941e9da até
+confirmação pelo Vercel.
+
+---
+
 # Complemento de identidade visual — decisão de 08/12/2026
 
 **Autorização:** neste chat do Projeto RADAR PDDE 2.0, o proprietário aprovou a
