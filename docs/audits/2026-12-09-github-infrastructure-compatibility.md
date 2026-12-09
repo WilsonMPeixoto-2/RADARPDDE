@@ -1,0 +1,57 @@
+# Infraestrutura GitHub e Vercel — auditoria de 09/12/2026
+
+**Base:** branch de reversão `cdb664b46dbcd96dd920ace3ed77c4db496cae70`.
+Esta auditoria é um registro técnico datado, não uma nova regra funcional.
+
+## Workflows e credenciais
+
+- Os 40 arquivos em `.github/workflows` foram inspecionados por referências ao
+  token automático, permissões e checkout. Os dois usos diretos são
+  `production-system-smoke.yml` e `dependency-review.yml`.
+- O monitor de Production restringe o job a `contents: read` e `issues: write`,
+  recebe `GITHUB_TOKEN` apenas no passo de incidentes e usa
+  `persist-credentials: false` no checkout. O hardening do consumidor está
+  separado na PR de autenticação.
+- A revisão de dependências restringe o job a `contents: read`, mas seu
+  checkout mantinha a credencial em Git sem necessidade para o `curl` posterior.
+  Esta PR acrescenta `persist-credentials: false`. A resposta do Dependency
+  Graph vai para `${RUNNER_TEMP}`; o log apresenta apenas o status HTTP.
+- O verificador local `node scripts/check-workflow-references.mjs` aprovou 40
+  workflows e 371 referências locais após a alteração. A CI do SHA desta PR
+  ainda é necessária.
+
+## Dependências, SDKs e MCP
+
+- `npm ci` com a versão 11 exigida pelo repositório instalou 385 pacotes e
+  informou **zero vulnerabilidades** para o lockfile atual.
+- `package.json` não contém Octokit nem outro SDK de emissão de GitHub App;
+  adicionar um deles sem consumidor seria manutenção especulativa.
+- `.mcp.json` e `.codex/config.toml` fixam Playwright MCP `0.0.86` e Chrome
+  DevTools MCP `1.15.0`, com remoção de headers de rede nas ferramentas de
+  diagnóstico. `tests/unit/agent-mcp-config.test.js` passou 2/2.
+- A consulta de versões disponíveis no registro npm foi recusada na aprovação
+  do comando. Não há conclusão aqui de que os pacotes fixados sejam os mais
+  recentes. Nenhum lockfile ou pacote foi alterado.
+
+## Vercel e produção
+
+- Projeto `radarpdde-fix`, ID `prj_GfXuUuO3dF2jykpp9QgyqIDsxg4U`.
+  Na consulta, o alias oficial `radarpdde-fix.vercel.app` apontava para o
+  deployment READY `dpl_3hhMqazNhAKm3X1t7DWRxjGFTT49`, SHA
+  `7941e9daff28ba58e0fbad22ebe85b1c16b9ac4c`. O alias automático de
+  `main` apontava para `dpl_ETnrCbwmKeSfmvXCkud4JYrgwH9g`, SHA
+  `fdfcd4ce7da2e8787360ccf716142c0528bb430b`. Revalidar ao decidir merge.
+- `vercel.json` habilita deploy Git apenas de `main`; branches de manutenção
+  não disparam publicação automática. O build de Preview é testado para não
+  usar Supabase Production nem credencial administrativa. Sete testes
+  direcionados de MCP, Preview e headers de segurança passaram.
+- Não foi identificada mudança de Vercel necessária para o formato do token
+  GitHub. As credenciais internas do conector Vercel/GitHub não ficam no
+  repositório e não foram extraídas nem inspecionadas.
+
+## Próximo gate
+
+Confirmar os resultados da CI por SHA, a resolução da PR de reversão, o estado
+dos aliases e a decisão humana antes de integrar qualquer PR ou alterar
+Production. A PR #529 de upgrade de Lighthouse/Puppeteer continua aberta e
+marcada como bloqueada por `picomatch`; esta manutenção não a incorpora.
