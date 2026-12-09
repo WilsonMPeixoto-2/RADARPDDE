@@ -1,3 +1,39 @@
+# Ajuste de camadas e rolagem após CI — 09/12/2026
+
+O HEAD anterior `a394114bbf3655ab18c66f77302e5a7ebb704e08` obteve 21/22 workflows aprovados
+(inclusive homologação integral, regressão visual, E2E e comparativo de volume).
+O job [Supabase local](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48302003808/job/148296481377)
+demonstrou duas falhas de interface, não uma violação de regra patrimonial:
+
+- O cenário T5 expirou no clique de `#theme-toggle-btn`: o cabeçalho
+  aderente do Prontuário (z-index 30) interceptava o cabeçalho global
+  (z-index 9). O teste sequer concluiu a jornada patrimonial.
+- O cartão da fila de orientação autenticada alcançou razão de interseção
+  0,9983373880386353, aquém do contrato de visibilidade integral.
+
+Correção candidata restrita à composição autenticada: impedir encolhimento
+do cabeçalho global, organizar suas camadas no desktop e medir sua altura
+real com ResizeObserver para posicionar o contexto aderente abaixo dele.
+A fila de largura integral não herda mais o sticky da antiga coluna lateral;
+adiciona respiro de rolagem aos cartões e à área de conteúdo do Painel.
+O teste T5 conserva as verificações de domínio e acrescenta a checagem
+geométrica do cabeçalho antes do clique; o contrato de 100% de visibilidade
+da fila permanece intacto.
+
+As duas falhas já são reproduzidas pelos testes existentes. Em Chromium,
+um ensaio reduzido dos seletores e da sobreposição demonstrou que a
+camada escolar interceptava o ponto de clique e que a composição corrigida
+devolvia o clique ao botão. Esse ensaio não substitui a homologação real
+com Supabase descartável. A clonagem direta no executor falhou por DNS;
+alterações feitas por meio do conector GitHub. CI do novo HEAD necessária.
+
+Escopo autorizado: revisão visual e navegação em Production, com os dados
+institucionais existentes. Nenhuma alteração de migration, Auth/RLS,
+regras de negócio, dados ou guarda de demonstração. Não publicar sem
+confirmar os testes pertinentes do novo commit.
+
+---
+
 # Correção após homologação da ativação remota — 09/12/2026
 
 A candidata `4a2e54e11479b72d77d9af347f507a9b2191f837` não foi integrada. Main e Production

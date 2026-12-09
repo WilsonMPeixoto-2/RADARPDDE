@@ -113,6 +113,20 @@
         }
     }
 
+    function installAuthenticatedHeaderGeometry() {
+        const header = doc.querySelector('header.top-header');
+        if (!header?.parentElement) return;
+        const scrollArea = header.parentElement;
+        const update = () => {
+            const height = Math.ceil(header.getBoundingClientRect().height);
+            if (height > 0) scrollArea.style.setProperty('--radar-product-header-height', `${height}px`);
+        };
+        update();
+        if (typeof root.ResizeObserver === 'function') {
+            new root.ResizeObserver(update).observe(header);
+        }
+    }
+
     function decoratePage() {
         if (!installed || !isAllowed() || !workspaceReady()) return;
         const main = doc.getElementById('main-container');
@@ -170,6 +184,7 @@
         }
         installed = true;
         decorateShell();
+        if (!demo) installAuthenticatedHeaderGeometry();
         decoratePage();
         const main = doc.getElementById('main-container');
         if (main) new MutationObserver(schedule).observe(main, { childList: true, subtree: true });

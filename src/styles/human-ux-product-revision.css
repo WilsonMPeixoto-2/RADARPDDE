@@ -1134,6 +1134,7 @@ body.radar-product-preview.radar-expressiva-institucional .cycle-b-dashboard-car
  * A composição demonstrativa e seu rodapé permanecem inalterados. */
 body.radar-product-preview.radar-product-authenticated header.top-header {
     flex-wrap: wrap;
+    flex-shrink: 0;
     height: auto;
     min-height: 68px;
     overflow: visible;
@@ -1171,4 +1172,32 @@ body.radar-product-preview.radar-product-authenticated .header-actions :is(.auth
     body.radar-product-preview.radar-product-authenticated .header-actions .auth-logout-button {
         min-width: 64px;
     }
+}
+
+/* Na composição autenticada, o cabeçalho global e o contexto do Prontuário
+ * são duas camadas distintas. O menu global precisa permanecer clicável;
+ * o contexto escolar permanece aderente abaixo da altura real do cabeçalho. */
+@media (min-width: 901px) {
+    body.radar-product-preview.radar-product-authenticated header.top-header {
+        z-index: 40;
+    }
+
+    body.radar-product-preview.radar-product-authenticated .prontuario-school-header {
+        top: var(--radar-product-header-height, 68px);
+        background: var(--bg-page);
+    }
+
+    body.radar-product-preview.radar-product-authenticated main.content-area:has([data-product-view="dashboard"]) {
+        scroll-padding-block: calc(var(--radar-product-header-height, 68px) + 8px) 8px;
+    }
+}
+
+/* A fila ocupa uma coluna inteira na nova composição. O sticky herdado da
+ * antiga coluna lateral pode impedir a rolagem integral dos cartões. */
+body.radar-product-preview.radar-product-authenticated [data-operational-guidance="dashboard"] {
+    position: static;
+}
+
+body.radar-product-preview.radar-product-authenticated [data-operational-guidance="dashboard"] .operational-guidance-item {
+    scroll-margin-block: 8px;
 }
