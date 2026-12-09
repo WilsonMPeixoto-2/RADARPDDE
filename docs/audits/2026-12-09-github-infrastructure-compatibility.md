@@ -16,6 +16,15 @@ Esta auditoria é um registro técnico datado, não uma nova regra funcional.
   checkout mantinha a credencial em Git sem necessidade para o `curl` posterior.
   Esta PR acrescenta `persist-credentials: false`. A resposta do Dependency
   Graph vai para `${RUNNER_TEMP}`; o log apresenta apenas o status HTTP.
+- A CI da reversão no SHA `cdb664b4` expôs uma falha concreta de CodeQL:
+  ambas as matrizes analisaram os arquivos, mas a etapa de análise não
+  conseguiu consultar `GET /repos/{owner}/{repo}/actions/runs/{run_id}`
+  (`Resource not accessible by integration`). A
+  [documentação oficial do endpoint](https://docs.github.com/en/rest/actions/workflow-runs#get-a-workflow-run)
+  exige permissão de repositório `Actions: read` para token de instalação.
+  `codeql.yml` concedia leitura de conteúdo e escrita de eventos de segurança,
+  mas não `actions: read`. Esta PR acrescenta somente essa leitura e desativa
+  a persistência do token no checkout do CodeQL. A nova CI deve confirmar.
 - O verificador local `node scripts/check-workflow-references.mjs` aprovou 40
   workflows e 371 referências locais após a alteração. A CI do SHA desta PR
   ainda é necessária.
@@ -55,3 +64,6 @@ Confirmar os resultados da CI por SHA, a resolução da PR de reversão, o estad
 dos aliases e a decisão humana antes de integrar qualquer PR ou alterar
 Production. A PR #529 de upgrade de Lighthouse/Puppeteer continua aberta e
 marcada como bloqueada por `picomatch`; esta manutenção não a incorpora.
+O Lighthouse da PR de reversão registrou performance 64% ante o piso de 75%; a
+repetição do job deve distinguir variação de uma falha persistente, sem mudar
+limites ou interface por conveniência.
