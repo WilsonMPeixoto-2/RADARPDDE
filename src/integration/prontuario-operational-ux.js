@@ -22,8 +22,6 @@
     let installed = false;
     let originalRenderProntuario = null;
     let renderedSchoolId = '';
-    let locatorState = { context: '', query: '', programId: '' };
-    let highlightTimer = 0;
 
     function text(value) {
         return value == null ? '' : String(value).trim();
@@ -35,193 +33,6 @@
             currency: 'BRL',
             minimumFractionDigits: 2,
             maximumFractionDigits: 2
-        });
-    }
-
-    function searchText(value) {
-        return text(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
-    }
-
-    function focusRecord(node) {
-        if (!node?.isConnected) return false;
-        for (let parent = node.parentElement; parent; parent = parent.parentElement) {
-            if (parent.tagName === 'DETAILS') parent.open = true;
-        }
-        if (!node.getClientRects().length) return false;
-        root.clearTimeout(highlightTimer);
-        root.document.querySelectorAll('.prontuario-record-target').forEach(item => item.classList.remove('prontuario-record-target'));
-        node.classList.add('prontuario-record-target');
-        if (!node.matches('button, input, select, textarea, a[href], [tabindex]')) node.tabIndex = -1;
-        node.scrollIntoView({ block: 'center', behavior: 'auto' });
-        node.focus({ preventScroll: true });
-        highlightTimer = root.setTimeout(() => node.classList.remove('prontuario-record-target'), 3500);
-        return true;
-    }
-
-    function addRecordReturn(panel, origin, label) {
-        panel.querySelector('[data-prontuario-record-return]')?.remove();
-        if (!origin?.isConnected) return;
-        const originTab = origin.closest('.tab-content-panel')?.id;
-        const button = root.document.createElement('button');
-        button.type = 'button';
-        button.className = 'btn btn-secondary btn-sm prontuario-record-return';
-        button.dataset.prontuarioRecordReturn = 'true';
-        button.textContent = label || 'Voltar ao ponto de origem';
-        button.addEventListener('click', () => {
-            if (!origin.isConnected) {
-                button.remove();
-                return;
-            }
-            if (originTab) root.activateProntuarioTab?.(originTab);
-            focusRecord(origin);
-            button.remove();
-        });
-        panel.prepend(button);
-    }
-
-    function openRecord(entity, id, options = {}) {
-        if (!['asset', 'invoice', 'program'].includes(entity)) return false;
-        const panelId = entity === 'asset' ? 'tab-capital' : 'tab-verificacoes';
-        const panel = root.document.getElementById(panelId);
-        const attribute = entity === 'asset' ? 'assetId' : entity === 'invoice' ? 'invoiceId' : 'programHeader';
-        const selector = entity === 'asset' ? '[data-asset-id]' : entity === 'invoice'
-            ? '[data-invoice-id]' : '[data-program-header]';
-        const matches = Array.from(panel?.querySelectorAll(selector) || [])
-            .filter(node => node.dataset[attribute] === text(id));
-        if (matches.length !== 1 || root.activateProntuarioTab?.(panelId) !== true) return false;
-        addRecordReturn(panel, options.origin, options.returnLabel);
-        return focusRecord(matches[0]);
-    }
-
-    function documentLocatorEntries() {
-        const rows = getVerificationRows();
-        const headers = Array.from(root.document.querySelectorAll('#prontuario-verif-rows [data-program-header]'));
-        const names = new Map(headers.map(node => [text(node.dataset.programHeader),
-            text(node.querySelector('.program-context-name')?.textContent)]));
-        const entries = headers.map(node => ({
-            node, label: names.get(text(node.dataset.programHeader)), meta: 'Programa', kind: 'program'
-        }));
-        rows.forEach(node => {
-            const label = text(node.querySelector('.verification-document-name-cell .verification-document-cell strong')?.textContent
-                || node.querySelector('.invoice-document-panel-title strong')?.textContent);
-            if (label) entries.push({ node, label, meta: names.get(text(node.dataset.programId)), kind: 'document' });
-        });
-        const schoolId = resolveSchoolId();
-        const competence = getActiveCompetenceKey();
-        const invoices = getRegisteredInvoices();
-        root.document.querySelectorAll('#prontuario-verif-rows [data-invoice-id]').forEach(node => {
-            const programId = text(node.closest('[data-program-id]')?.dataset.programId);
-            const invoice = invoices.find(item => text(item.id) === text(node.dataset.invoiceId)
-                && text(item.escolaId) === schoolId && text(item.compKey) === `${competence}_${programId}`);
-            const label = text(node.querySelector('.invoice-document-title-line > strong')?.textContent);
-            if (!label) return;
-            const description = text(invoice?.desc || invoice?.descricao);
-            entries.push({ node, label, kind: 'invoice',
-                meta: [names.get(programId), description, text(node.querySelector('.invoice-document-meta > strong')?.textContent)]
-                    .filter(Boolean).join(' · '), reference: text(invoice?.numero) });
-        });
-        return entries;
-    }
-
-    function installDocumentLocator() {
-        const panel = root.document.getElementById('tab-verificacoes');
-        const rows = root.document.getElementById('prontuario-verif-rows');
-        if (!panel || !rows) return;
-        const context = `${resolveSchoolId()}:${getActiveCompetenceKey()}`;
-        if (locatorState.context !== context) locatorState = { context, query: '', programId: '' };
-        let form = panel.querySelector('[data-document-locator]');
-        if (!form) {
-            form = root.document.createElement('form');
-            form.id = 'prontuario-document-locator';
-            form.className = 'prontuario-document-locator';
-            form.dataset.documentLocator = 'true';
-            form.setAttribute('role', 'search');
-            form.setAttribute('aria-label', 'Localizar neste prontuário');
-            form.innerHTML = '<div class="prontuario-locator-fields"><label><span class="prontuario-locator-label">Localizar documento ou despesa neste mês<small id="prontuario-document-scope"></small></span><input id="prontuario-document-query" type="search" aria-label="Localizar documento ou despesa neste mês" placeholder="Número, referência, descrição ou documento" aria-controls="prontuario-document-results" aria-describedby="prontuario-document-scope prontuario-document-count"></label><label class="prontuario-program-jump">Ir para programa<span><select aria-label="Programa de destino"><option value="">Escolha um programa</option></select><button type="button" class="btn btn-secondary btn-sm" data-program-jump>Ir</button></span></label></div><p id="prontuario-document-count" role="status" aria-live="polite"></p><ul id="prontuario-document-results" hidden></ul>';
-            const query = form.querySelector('input');
-            const select = form.querySelector('select');
-            query.addEventListener('input', () => { locatorState.query = query.value; updateDocumentLocator(form); });
-            query.addEventListener('keydown', event => {
-                if (event.key === 'Escape') {
-                    locatorState.query = ''; query.value = ''; updateDocumentLocator(form);
-                } else if (event.key === 'ArrowDown') {
-                    const first = form.querySelector('li button');
-                    if (first) { event.preventDefault(); first.focus(); }
-                }
-            });
-            form.onsubmit = event => {
-                event.preventDefault();
-                if (root.document.activeElement === query) form.querySelector('li button')?.click();
-            };
-            select.addEventListener('change', () => {
-                locatorState.programId = select.value;
-                form.querySelector('[data-program-jump]').disabled = !select.value;
-            });
-            form.querySelector('[data-program-jump]').addEventListener('click', () => {
-                if (select.value) openRecord('program', select.value, { origin: select, returnLabel: 'Voltar ao localizador' });
-            });
-            form.querySelector('ul').addEventListener('keydown', event => {
-                const buttons = Array.from(form.querySelectorAll('li button'));
-                const index = buttons.indexOf(root.document.activeElement);
-                if (event.key === 'Escape') { event.preventDefault(); query.focus(); }
-                if (index < 0 || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
-                event.preventDefault();
-                const next = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1
-                    : Math.max(0, Math.min(buttons.length - 1, index + (event.key === 'ArrowDown' ? 1 : -1)));
-                buttons[next].focus();
-            });
-            const table = rows.closest('.prontuario-evaluation-table-wrap') || rows.closest('table');
-            table?.insertAdjacentElement('beforebegin', form);
-        }
-        updateDocumentLocator(form);
-    }
-
-    function updateDocumentLocator(form) {
-        const query = form.querySelector('input');
-        if (query.value !== locatorState.query) query.value = locatorState.query;
-        const entries = documentLocatorEntries();
-        const select = form.querySelector('select');
-        const selected = locatorState.programId;
-        const programs = entries.filter(entry => entry.kind === 'program');
-        const signature = programs.map(entry => `${entry.node.dataset.programHeader}:${entry.label}`).join('|');
-        if (select.dataset.options !== signature) {
-            select.replaceChildren(new Option('Escolha um programa', ''));
-            programs.forEach(entry => select.add(new Option(entry.label, entry.node.dataset.programHeader)));
-            select.dataset.options = signature;
-        }
-        select.value = programs.some(entry => entry.node.dataset.programHeader === selected) ? selected : '';
-        form.querySelector('[data-program-jump]').disabled = !select.value;
-        const competenceKey = getActiveCompetenceKey();
-        const label = root.RadarCompetencia?.formatCompetencia?.(competenceKey) || competenceKey;
-        form.querySelector('#prontuario-document-scope').textContent = `Nesta escola · ${label}`;
-        const terms = searchText(locatorState.query).split(/\s+/).filter(Boolean);
-        const matches = terms.length ? entries.filter(entry => terms.every(term =>
-            searchText(`${entry.label} ${entry.meta} ${entry.reference || ''}`).includes(term))) : [];
-        matches.sort((left, right) => Number(right.kind === 'invoice') - Number(left.kind === 'invoice'));
-        const result = form.querySelector('ul');
-        const focused = result.contains(root.document.activeElement) ? root.document.activeElement.dataset.locatorTarget : '';
-        result.replaceChildren();
-        result.hidden = terms.length === 0;
-        form.querySelector('#prontuario-document-count').textContent = !terms.length ? '' : matches.length
-            ? `${matches.length} ${matches.length === 1 ? 'resultado' : 'resultados'}. ${matches.length > 12 ? 'Mostrando os 12 primeiros; refine a busca.' : ''}`.trim()
-            : 'Nenhum resultado neste mês. Confira a referência ou escolha outra competência.';
-        matches.slice(0, 12).forEach(entry => {
-            const item = root.document.createElement('li');
-            const button = root.document.createElement('button');
-            button.type = 'button';
-            const targetKey = [entry.kind, entry.node.dataset.invoiceId || '',
-                entry.node.dataset.programHeader || entry.node.dataset.programId || '',
-                entry.node.dataset.documentKey || ''].join(':');
-            button.dataset.locatorTarget = targetKey;
-            const title = root.document.createElement('strong'); title.textContent = entry.label;
-            const meta = root.document.createElement('span'); meta.textContent = entry.meta || '';
-            button.append(title, meta);
-            button.addEventListener('click', () => {
-                addRecordReturn(form.closest('.tab-content-panel'), query, 'Voltar ao localizador');
-                focusRecord(entry.node);
-            });
-            item.appendChild(button); result.appendChild(item);
-            if (focused === targetKey) button.focus({ preventScroll: true });
         });
     }
 
@@ -362,24 +173,15 @@
                     ? 'Próxima providência: conferir e registrar o encaminhamento para inventariação.'
                     : 'Próxima providência: conferir o cadastro e o vínculo patrimonial desta nota. Não indica perda física do bem.';
             guidance.appendChild(message);
+            if (root.document.getElementById('prontuario-tab-capital') && typeof root.activateProntuarioTab === 'function') {
+                const button = root.document.createElement('button');
+                button.type = 'button';
+                button.className = 'btn btn-secondary btn-sm inventory-document-open-capital';
+                button.textContent = 'Abrir Registro de Capital';
+                button.addEventListener('click', () => root.activateProntuarioTab('tab-capital'));
+                guidance.appendChild(button);
+            }
             entry.appendChild(guidance);
-        }
-        if (root.document.getElementById('prontuario-tab-capital') && typeof root.activateProntuarioTab === 'function') {
-            const button = root.document.createElement('button');
-            button.type = 'button';
-            button.className = 'btn btn-secondary btn-sm inventory-document-open-capital';
-            button.dataset.prontuarioNavigation = 'true';
-            button.textContent = asset ? 'Ver bem vinculado' : 'Abrir Registro de Capital';
-            button.addEventListener('click', () => {
-                if (asset) {
-                    if (!openRecord('asset', assetId, { origin: button, returnLabel: 'Voltar à nota fiscal' })) {
-                        button.textContent = 'Bem indisponível nesta consulta';
-                    }
-                } else if (root.activateProntuarioTab('tab-capital')) {
-                    addRecordReturn(root.document.getElementById('tab-capital'), button, 'Voltar à nota fiscal');
-                }
-            });
-            entry.appendChild(button);
         }
         return entry;
     }
@@ -407,8 +209,7 @@
             return;
         }
 
-        const assetsById = new Map(getAssets().filter(asset => text(asset?.escolaId) === resolvedSchoolId)
-            .map(asset => [text(asset?.id), asset]));
+        const assetsById = new Map(getAssets().map(asset => [text(asset?.id), asset]));
         const panel = existing || root.document.createElement('div');
         panel.className = 'inventory-document-links';
         panel.dataset.inventoryDocumentLinks = 'true';
@@ -708,7 +509,7 @@
         else tabPanel.prepend(notice);
 
         rowsContainer.querySelectorAll('button, input, select, textarea').forEach(control => {
-            if (control.disabled || control.dataset.prontuarioNavigation === 'true') return;
+            if (control.disabled) return;
             control.disabled = true;
             control.dataset.futureCompetenceDisabled = 'true';
             control.setAttribute('aria-disabled', 'true');
@@ -748,7 +549,6 @@
         const rows = getVerificationRows();
         decorateCompetenceTabs(referenceDate);
         if (!rows.length) {
-            installDocumentLocator();
             applyFutureCompetenceReadOnly(referenceDate);
             return false;
         }
@@ -760,7 +560,6 @@
             decorateInventoryLinks(group, resolvedSchoolId);
             applyLateCorrectRestriction(group);
         });
-        installDocumentLocator();
         applyFutureCompetenceReadOnly(referenceDate);
         return true;
     }
@@ -774,11 +573,9 @@
         root.document.addEventListener('click', scheduleVisibleContext);
         originalRenderProntuario = root.renderProntuario;
         root.renderProntuario = function renderProntuarioWithOperationalUx(...args) {
-            const restoreSearchFocus = root.document.activeElement?.id === 'prontuario-document-query';
             renderedSchoolId = text(args[0]) || renderedSchoolId;
             const result = originalRenderProntuario.apply(this, args);
             enhanceProntuario(new Date(), renderedSchoolId);
-            if (restoreSearchFocus) root.document.getElementById('prontuario-document-query')?.focus({ preventScroll: true });
             return result;
         };
         enhanceProntuario(new Date(), resolveSchoolId());
@@ -787,8 +584,7 @@
 
     root.RadarProntuarioOperationalUx = Object.freeze({
         install,
-        enhance: enhanceProntuario,
-        openRecord
+        enhance: enhanceProntuario
     });
 
     install();

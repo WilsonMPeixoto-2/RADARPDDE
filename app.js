@@ -4236,7 +4236,6 @@ let activePendencyDetailId = null; // Pendência destacada na navegação mínim
 
 let activeCompetenciaKey = '2026-05'; // Competência selecionada na visão por competência
 
-let escolaExtraFiltersExpanded = false;
 let searchResultFiltered = null; // Mantido por compatibilidade; a carteira usa escolaSearchQuery + activeEscolaFilters
 
 let escolaSearchQuery = '';
@@ -5581,8 +5580,6 @@ function getEscolaStatusBadgeClass(status) {
 
 
 function syncGlobalSearchInput() {
-    // Global discovery and the Carteira filter own independent queries.
-    if (window.__radarGlobalSearchInstalled) return;
 
     const input = document.getElementById('global-search');
 
@@ -7530,7 +7527,7 @@ function renderEscolas(capturedCompetenceKey = null) {
 
                 <h1>Escolas e Carteiras</h1>
 
-                <p>Localize escolas, acompanhe as situações e continue sua análise.</p>
+                <p>Lista pesquisável de unidades escolares sob jurisdição da Coordenadoria de Educação.</p>
 
             </div>
 
@@ -7555,9 +7552,9 @@ function renderEscolas(capturedCompetenceKey = null) {
 
                 <div>
 
-                    <h2>Encontre sua próxima escola</h2>
+                    <h2>Busca e filtros da carteira</h2>
 
-                    <p>Os filtros se aplicam somente a esta lista.</p>
+                    <p>Pesquise pelo nome da unidade escolar ou pela designação.</p>
 
                 </div>
 
@@ -7571,9 +7568,9 @@ function renderEscolas(capturedCompetenceKey = null) {
 
                 <div class="filter-field filter-field-wide">
 
-                    <label for="escola-search-input">Filtrar escolas desta lista</label>
+                    <label for="escola-search-input">Busca</label>
 
-                    <input type="text" id="escola-search-input" class="form-control" value="${escapeHtml(escolaSearchQuery)}" placeholder="Nome ou código da escola" oninput="updateEscolasSearch(this.value, this.selectionStart, this.selectionEnd)">
+                    <input type="text" id="escola-search-input" class="form-control" value="${escapeHtml(escolaSearchQuery)}" placeholder="Ex.: EM Roraima, Roraima, 04.10.001 ou 0410001" oninput="updateEscolasSearch(this.value, this.selectionStart, this.selectionEnd)">
 
                 </div>
 
@@ -7595,30 +7592,6 @@ function renderEscolas(capturedCompetenceKey = null) {
 
 
 
-                <div class="filter-field">
-
-                    <label for="filter-escola-pendencias">Providência atual</label>
-
-                    <select id="filter-escola-pendencias" class="form-control" onchange="changeEscolaFilter('pendencias', this.value)">
-
-                        ${renderEscolaFilterOptions([
-
-                            { value: 'all', label: 'Todas' },
-
-                            { value: 'com', label: 'Com pendências ativas' },
-
-                            { value: 'sem', label: 'Sem pendências ativas' }
-
-                        ], activeEscolaFilters.pendencias)}
-
-                    </select>
-
-                </div>
-            </div>
-
-            <details class="school-more-filters" ${escolaExtraFiltersExpanded ? 'open' : ''} ontoggle="escolaExtraFiltersExpanded = this.open">
-                <summary>Mais filtros <span class="school-more-filters-count">${['programa', 'situacao', 'inventario', 'ra'].filter(key => activeEscolaFilters[key] !== DEFAULT_ESCOLA_FILTERS[key]).length || ''}</span></summary>
-                <div class="school-filter-grid school-filter-grid-extra">
                 <div class="filter-field">
 
                     <label for="filter-escola-programa">Programa</label>
@@ -7663,7 +7636,25 @@ function renderEscolas(capturedCompetenceKey = null) {
 
 
 
+                <div class="filter-field">
 
+                    <label for="filter-escola-pendencias">Pendências</label>
+
+                    <select id="filter-escola-pendencias" class="form-control" onchange="changeEscolaFilter('pendencias', this.value)">
+
+                        ${renderEscolaFilterOptions([
+
+                            { value: 'all', label: 'Todas' },
+
+                            { value: 'com', label: 'Com pendências ativas' },
+
+                            { value: 'sem', label: 'Sem pendências ativas' }
+
+                        ], activeEscolaFilters.pendencias)}
+
+                    </select>
+
+                </div>
 
 
 
@@ -7706,8 +7697,6 @@ function renderEscolas(capturedCompetenceKey = null) {
             </div>
 
 
-
-            </details>
 
             <div class="school-filter-summary">
 
@@ -7757,7 +7746,7 @@ function renderEscolas(capturedCompetenceKey = null) {
 
             <div class="table-responsive">
 
-                <table class="data-table school-work-table">
+                <table class="data-table">
 
                     <thead>
 
@@ -7765,13 +7754,17 @@ function renderEscolas(capturedCompetenceKey = null) {
 
                             <th>Unidade Escolar</th>
 
-                            <th>Controlador</th>
+                            <th>Identificação</th>
+
+                            <th>Diretor(a) Geral</th>
+
+                            <th>Controlador Responsável</th>
 
                             <th>Bonificação</th>
 
                             <th>Análise técnica</th>
 
-                            <th>Providência atual</th>
+                            <th>Pendência / próxima ação</th>
 
                             <th>Ações</th>
 
@@ -7785,7 +7778,7 @@ function renderEscolas(capturedCompetenceKey = null) {
 
                             <tr>
 
-                                <td colspan="6">
+                                <td colspan="8">
 
                                     <div class="empty-state compact">
 
@@ -7815,7 +7808,7 @@ function renderEscolas(capturedCompetenceKey = null) {
 
                             return `
 
-                                <tr data-school-id="${escapeHtml(e.id)}">
+                                <tr>
 
                                     <td>
 
@@ -7828,22 +7821,19 @@ function renderEscolas(capturedCompetenceKey = null) {
                                             ${op.programas.length > 3 ? `<span>+${op.programas.length - 3}</span>` : ''}
 
                                         </div>
-                                        <details class="school-row-details">
-                                            <summary>Cadastro e contatos</summary>
-                                            <dl>
-                                                <div><dt>Direção</dt><dd>${escapeHtml(e.diretor || 'Não informado')}</dd></div>
-                                                <div><dt>Telefone</dt><dd>${escapeHtml(e.telefone || 'Não informado')}</dd></div>
-                                                <div><dt>E-mail</dt><dd>${escapeHtml(e.email || 'Não informado')}</dd></div>
-                                                <div><dt>INEP</dt><dd>${escapeHtml(e.inep || 'Não informado')}</dd></div>
-                                                <div><dt>CNPJ</dt><dd>${escapeHtml(e.cnpj || 'Não informado')}</dd></div>
-                                                <div><dt>SICI</dt><dd>${escapeHtml(e.sici || 'Não informado')}</dd></div>
-                                            </dl>
-                                        </details>
                                     </td>
+                                    <td>
+
+                                        <strong>INEP:</strong> ${escapeHtml(e.inep)}<br>
+                                        <small><strong>CNPJ:</strong> ${escapeHtml(e.cnpj)}</small><br>
+                                        <small><strong>SICI:</strong> ${escapeHtml(e.sici || 'Não informado')}</small>
+                                    </td>
+
+                                    <td>${escapeHtml(e.diretor)}<br><small style="color:var(--text-muted)">${escapeHtml(e.telefone)}</small></td>
                                     <td>${escapeHtml(op.controladorName)}</td>
-                                    <td data-wallet-bonus><span class="badge ${statusBadge}">${statusLabel}</span></td>
-                                    <td data-wallet-analysis><span class="badge ${op.analiseTecnicaMeta.badgeClass}">${op.analiseTecnicaMeta.label}</span></td>
-                                    <td data-wallet-providence>${pendencySummary}</td>
+                                    <td><span class="badge ${statusBadge}">${statusLabel}</span></td>
+                                    <td><span class="badge ${op.analiseTecnicaMeta.badgeClass}">${op.analiseTecnicaMeta.label}</span></td>
+                                    <td>${pendencySummary}</td>
 
                                     <td>
 
@@ -9703,11 +9693,6 @@ function toggleSchoolRegistrationDetails(button) {
 }
 
 function getNextProntuarioSchool(escolaId) {
-    const selection = window.RadarNavigationContext?.getSchoolSequence?.(window, escolas, escolaId);
-    if (selection) {
-        const nextId = selection.schoolIds[selection.index + 1];
-        return escolas.find(school => school.id === nextId) || null;
-    }
     const orderedSchools = [...escolas].sort((a, b) => String(a.designação || a.id || '').localeCompare(
         String(b.designação || b.id || ''),
         'pt-BR',
@@ -9763,19 +9748,21 @@ function renderProntuario(escolaId) {
     container.innerHTML = `
         <div class="page-header prontuario-school-header">
             <div class="page-title">
-                <h1>${escapeHtml(esc.denominação)}</h1>
-                <p class="prontuario-school-identity">${escapeHtml(esc.designação)} · ${escapeHtml(ctrl?.name || "Controlador não informado")}</p>
+                <h1>Unidade Escolar: ${escapeHtml(esc.denominação)} (${escapeHtml(esc.designação)})</h1>
+                <p>${accessProfile === 'sme'
+                    ? 'Consulta mensal das informações de bonificação da unidade escolar.'
+                    : 'Acompanhamento e Histórico Unificado da Unidade Escolar'}</p>
                 <p class="prontuario-active-context" data-prontuario-active-context hidden></p>
             </div>
             <div class="prontuario-actions prontuario-data-actions" role="group" aria-label="Dados cadastrais da unidade">
         ${showProntuarioActions ? `
                     <button
                         type="button"
-                        class="btn btn-secondary prontuario-tooltip"
-                        aria-label="Editar cadastro da escola"
+                        class="btn btn-primary prontuario-tooltip"
+                        aria-label="Editar Dados"
                         data-tooltip="Atualizar os dados cadastrais e administrativos da unidade."
                         onclick="openEscolaEditModal('${escapeHtml(esc.id)}')"
-                    >Editar cadastro</button>
+                    >Editar Dados</button>
         ` : ''}
         <button
             type="button"
@@ -9789,10 +9776,8 @@ function renderProntuario(escolaId) {
     </div>
     ${(() => {
         const nextSchool = getNextProntuarioSchool(esc.id);
-        const selection = window.RadarNavigationContext?.getSchoolSequence?.(window, escolas, esc.id);
-        const nextLabel = nextSchool ? `Ir para ${selection ? 'a próxima escola desta lista' : 'a próxima unidade'}: ${escapeHtml(nextSchool.denominação || nextSchool.designação || nextSchool.id)}` : (selection ? 'Última escola desta lista' : 'Última unidade da sequência geral');
-        const buttonLabel = selection ? (nextSchool ? 'Próxima desta lista →' : 'Última desta lista') : 'Próxima unidade →';
-        return `<div class="prontuario-sequence-control">${selection ? `<small class="prontuario-sequence-position">Escola ${selection.index + 1} de ${selection.schoolIds.length} · ${escapeHtml(selection.label || 'Lista de origem')}</small>` : '<small class="prontuario-sequence-position">Sequência geral de escolas</small>'}<button type="button" class="btn btn-secondary prontuario-next-school" onclick="navigateToNextProntuarioSchool('${escapeHtml(esc.id)}')" ${nextSchool ? '' : 'disabled'} aria-label="${nextLabel}">${buttonLabel}</button></div>`;
+        const nextLabel = nextSchool ? `Ir para a próxima unidade: ${escapeHtml(nextSchool.designação || nextSchool.id)}` : 'Última unidade da sequência';
+        return `<button type="button" class="btn btn-secondary prontuario-next-school" onclick="navigateToNextProntuarioSchool('${escapeHtml(esc.id)}')" ${nextSchool ? '' : 'disabled'} aria-label="${nextLabel}">Próxima unidade →</button>`;
     })()}
         </div>
 
@@ -10126,7 +10111,7 @@ function renderProntuario(escolaId) {
                                 </thead>
                                 <tbody>
                                     ${pAtivas.length === 0 ? `
-                                        <tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:32px;">Nenhuma pendência ativa registrada para esta escola.</td></tr>
+                                        <tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:32px;">Nenhuma pendência ativa nesta escola! Tudo regularizado.</td></tr>
                                     ` : pAtivas.map(p => {
                                         const pData = getFormattedPendencyData(p);
                                         const canReanalyse = canReanalysePendency(p);
@@ -14174,7 +14159,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     reanalysisModal.addEventListener('keydown', handleReanalysisKeydown);
     reanalysisResult.addEventListener('change', updateReanalysisErrorVisibility);
     const dataContext = await initializeRadarData();
-    await window.RadarHumanUxPreviewDemo?.initialize?.(window);
     initTheme();
     if (runtimeConfig.supabase?.connectionEnabled === true) {
         window.RadarAuthGate.applyAuthorization(dataContext.authentication);

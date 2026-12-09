@@ -43,7 +43,7 @@ test.describe('Guia do Controlador', () => {
       'Documento ilegível',
       'Adicionar Nota',
       'Gerar comunicação',
-      'Editar cadastro',
+      'Editar Dados',
       'Registrar novo envio',
       'Aguardando reanálise',
       'Registrar Contato',

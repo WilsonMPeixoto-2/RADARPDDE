@@ -1943,7 +1943,7 @@ test.describe('reanálise atômica da pendência documental no desktop', () => {
     await expect(page.locator('[data-tab="pendencias"]')).toHaveClass(/active/);
     await expect(sourceTab).toHaveClass(/active/);
     await expect(sourceTab.locator('tr[data-pendency-ref]')).toHaveCount(0);
-    await expect(sourceTab).toContainText('Nenhuma pendência ativa registrada para esta escola.');
+    await expect(sourceTab).toContainText('Nenhuma pendência ativa nesta escola');
     await expect.poll(() => page.evaluate(() => {
       const focused = document.activeElement;
       return {
@@ -1993,9 +1993,16 @@ test.describe('reanálise atômica da pendência documental no desktop', () => {
 
     await awaitingCard.click();
     await expect(page.getByRole('heading', { name: 'Escolas e Carteiras' })).toBeVisible();
-    await expect(awaitingCard).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('[data-dashboard-filter-label]')).toHaveText('Aguardando reanálise');
-    await expect(page.locator('#filter-escola-pendencias')).toHaveCount(0);
+    const pendenciesFilter = page.locator('#filter-escola-pendencias');
+    await expect(pendenciesFilter.locator('option[value="aberta"]'))
+      .toHaveText('Pendência aberta');
+    await expect(pendenciesFilter.locator('option[value="aguardando"]'))
+      .toHaveText('Aguardando reanálise');
+    await expect(pendenciesFilter.locator('option[value="com"]'))
+      .toHaveText('Com pendência ativa');
+    await expect(pendenciesFilter.locator('option[value="sem"]'))
+      .toHaveText('Sem pendência ativa');
+    await expect(pendenciesFilter).toHaveValue('aguardando');
     const schoolsResult = page.locator('.panel-card').filter({
       has: page.getByRole('heading', { name: 'Resultado da carteira', exact: true })
     });

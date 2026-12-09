@@ -2,20 +2,6 @@
     overflow: hidden;
 }
 
-.school-timeline-current-link {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px 12px;
-    margin-top: 10px;
-}
-
-.school-timeline-current-link > span {
-    color: var(--text-muted);
-    font-size: 0.8rem;
-    line-height: 1.45;
-}
-
 .school-timeline-header {
     align-items: flex-start;
     gap: 16px;
