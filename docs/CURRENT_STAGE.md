@@ -4,6 +4,15 @@
 
 ## Frente atual — preparação da publicação da aparência (09/12/2026)
 
+**Atualização de 09/12:** o proprietário reiterou a autorização de corrigir e
+publicar. A candidata `9ff2487e` aprovou os 28 cenários T2–T5, mas reprovou
+a geometria da primeira tela fiscal autenticada (1440 × 900). A revisão
+delimitada ao Prontuário recupera espaços redundantes, sem reduzir fonte,
+ocultar controles ou relaxar o contrato de primeira tela. O
+[checkpoint único](audits/2026-12-08-human-ux-review/PREVIEW.md) conserva
+a evidência e os critérios. Conferir homologação do novo HEAD e publicação
+real antes de encerrar. Production permanece em `7941e9da` neste corte.
+
 O proprietário autorizou publicação em Production da revisão de aparência.
 A candidata `4a2e54e1` teve 16/22 workflows aprovados, mas a ativação remota
 expôs Sair fora do viewport de Gestão SME e uma colisão de nomenclatura na

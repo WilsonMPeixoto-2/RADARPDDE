@@ -1201,3 +1201,61 @@ body.radar-product-preview.radar-product-authenticated [data-operational-guidanc
 body.radar-product-preview.radar-product-authenticated [data-operational-guidance="dashboard"] .operational-guidance-item {
     scroll-margin-block: 8px;
 }
+
+
+/* Prontuário autenticado: preservar a densidade de trabalho já homologada.
+ * O contrato fiscal é a primeira tela em 1440 × 900, com os controles de
+ * bonificação completos. Espaços repetidos não devem empurrar a análise
+ * para baixo. Manter a tipografia configurável, controles e quebra natural
+ * de rótulos; não impor altura fixa nem ocultar conteúdo. */
+@media (min-width: 1100px) {
+    body.radar-product-preview.radar-product-authenticated #main-container[data-product-view="school"] {
+        padding-block-start: 12px;
+    }
+
+    body.radar-product-preview.radar-product-authenticated #main-container .prontuario-school-header {
+        padding-block: 4px;
+        row-gap: 4px;
+        margin-block-end: 8px;
+    }
+
+    body.radar-product-preview.radar-product-authenticated .prontuario-school-header .page-title p {
+        margin-block-start: 3px;
+    }
+
+    body.radar-product-preview.radar-product-authenticated #operational-school-guidance {
+        margin-block: 0 8px;
+    }
+
+    body.radar-product-preview.radar-product-authenticated #operational-school-guidance .operational-guidance-header {
+        padding: 4px 10px;
+    }
+
+    body.radar-product-preview.radar-product-authenticated #main-container .prontuario-flowbar.has-operational-actions {
+        gap: 6px;
+        margin-block-end: 8px;
+        padding-block-end: 0;
+    }
+
+    body.radar-product-preview.radar-product-authenticated #tab-verificacoes > .panel-card {
+        padding-block-start: 0;
+    }
+
+    body.radar-product-preview.radar-product-authenticated #tab-verificacoes > .panel-card > .panel-header {
+        padding-block: 6px;
+        margin-block-end: 4px;
+    }
+
+    body.radar-product-preview.radar-product-authenticated #tab-verificacoes .comp-tabs-container {
+        padding-block: 6px !important;
+    }
+
+    body.radar-product-preview.radar-product-authenticated #tab-verificacoes .prontuario-document-locator {
+        margin-block: 0;
+        padding-block: 6px;
+    }
+
+    body.radar-product-preview.radar-product-authenticated #tab-verificacoes .quality-provisional-panel.is-compact {
+        margin-block: 4px;
+    }
+}

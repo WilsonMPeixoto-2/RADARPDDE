@@ -137,7 +137,10 @@
         const view = school ? 'school' : wallet ? 'wallet' : dashboard ? 'dashboard' : 'other';
         if (main.dataset.productView !== view) main.dataset.productView = view;
         const title = main.querySelector('.page-title');
-        if (title && !title.querySelector('.product-page-eyebrow')) {
+        // A identificação da unidade e a navegação já dão contexto ao
+        // Prontuário institucional. Não acrescentar uma terceira faixa acima
+        // da análise fiscal; manter a composição demonstrativa e demais telas.
+        if (title && (!school || isDemo()) && !title.querySelector('.product-page-eyebrow')) {
             const text = school ? 'Prontuário da unidade' : wallet ? 'Gestão da carteira' : dashboard ? 'Visão de trabalho' : 'RADAR PDDE';
             title.prepend(make('span', 'product-page-eyebrow', text));
         }

@@ -1,3 +1,46 @@
+# Preservação da primeira tela fiscal — 09/12/2026
+
+O proprietário autorizou expressamente nesta conversa: “Faça as correções e
+publicação”. A release continua no escopo visual e de navegação, sem alteração
+institucional. Última candidata `9ff2487e10d73dc1f07da25042ad18b5291bb578`, Preview READY às 10h14 BRT,
+Production e main em `7941e9da`. No corte consultado, 19/22 workflows
+aprovados, dois em execução e Supabase readiness reprovado.
+
+**Evidência:** [job 148323907950](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48309880138/job/148323907950)
+aprovou 19 jornadas Auth, quatro jornadas complementares e todas as 28
+jornadas T2–T5, incluindo Inventário. Na orientação autenticada sem piloto,
+a primeira tela 1440 × 900 mostrou o título fiscal com limite inferior
+928,28125 px e os três controles com 957,484375 px. Falha repetida no retry.
+A fila já passou pela verificação de visibilidade integral. Não houve
+indício de alteração de domínio ou perda de dados nesse resultado.
+
+**Correção candidata:** somente no Prontuário autenticado em desktop a
+partir de 1100 px, recompor margens e padding redundantes: topo da página,
+cabeçalho escolar, faixa de orientação, navegação, cabeçalho mensal,
+competências e localizador. O rótulo editorial adicional da Preview não é
+injetado no cabeçalho escolar institucional, que já possui identidade e
+navegação de contexto. Preservar escala tipográfica escolhida, tokens,
+dimensões de controles, quebras naturais e todos os estados/ações. A
+remoção desse rótulo também vale no Prontuário móvel autenticado; o
+restante da composição mobile e a demonstração são preservados. A geometria
+do cabeçalho aderente permanece medida; as correções de sessão e fila não
+são revertidas.
+
+Os testes existentes de primeira tela, rolagem inicial zero e visibilidade
+integral de título e bonificação continuam obrigatórios, sem tolerância
+adicional. A evidência JSON da mesma jornada passa a registrar também os
+retângulos do cabeçalho global, cabeçalho da escola, navegação, régua de
+competências e localizador, para diagnóstico objetivo em vez de ajustes
+cegos. Não confundir proposta de redução de espaços com resultado medido:
+a homologação do novo HEAD deve comprová-la. O executor voltou a testar
+o acesso direto ao GitHub por Git e confirmou falha DNS; a alteração é
+versionada pelo conector. Sem afirmação de inspeção autenticada local ou
+aprovação visual do novo commit antes da evidência. Nenhuma migration,
+dependência, política, regra fiscal ou dado alterado. Ferramentas de
+comparação, recortes e comunicação continuam exclusivamente demonstrativas.
+
+---
+
 # Ajuste de camadas e rolagem após CI — 09/12/2026
 
 O HEAD anterior `a394114bbf3655ab18c66f77302e5a7ebb704e08` obteve 21/22 workflows aprovados
