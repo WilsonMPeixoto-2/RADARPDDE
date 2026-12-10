@@ -5,14 +5,17 @@
     if (root?.document) root.RadarColorV2 = api;
 }(typeof window !== 'undefined' ? window : globalThis, function createEngine() {
     'use strict';
-    // Exploratory anchors. Original does not run a replacement palette.
+    // V2 anchors and additional proposals for the synthetic V3 Preview.
     const PRESETS = Object.freeze([
         { id: 'original', label: 'Original RADAR', color: '#7c3aed' },
         { id: 'lavender', label: 'Lavanda luminosa', color: '#7352ad' },
         { id: 'amethyst', label: 'Ametista', color: '#8e35ac' },
         { id: 'deep', label: 'Roxo profundo', color: '#4c287e' },
         { id: 'indigo', label: 'Indigo violaceo', color: '#4f46c9' },
-        { id: 'orchid', label: 'Orquidea', color: '#a21caf' }
+        { id: 'orchid', label: 'Orquidea', color: '#a21caf' },
+        { id: 'blue-lilac', label: 'Lilás azulado', color: '#636fba', experimental: true },
+        { id: 'imperial-violet', label: 'Violeta imperial', color: '#4b27b4', experimental: true },
+        { id: 'mauve', label: 'Roxo malva', color: '#965a83', experimental: true }
     ].map(Object.freeze));
     const DEFAULTS = Object.freeze({ accent: 'original', temperature: 0, density: 'comfortable', textSize: 'standard' });
     const TEMPERATURE_LIMIT = 100;

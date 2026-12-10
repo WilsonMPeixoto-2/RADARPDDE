@@ -275,6 +275,19 @@ body.radar-appearance-enabled[data-radar-density="compact"] table.data-table :is
     box-shadow: 0 0 0 1px var(--control-border);
 }
 
+.radar-appearance-proposals {
+    margin-top: 8px;
+}
+
+.radar-appearance-proposals summary {
+    padding-block: 8px;
+    color: var(--text-main);
+    font-size: calc(var(--radar-base-font-size, 14px) * 0.928571);
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
 .radar-appearance-sample {
     padding: 17px;
     border: 1px solid var(--border-color);

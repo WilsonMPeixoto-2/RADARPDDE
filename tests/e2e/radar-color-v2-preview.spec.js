@@ -37,7 +37,7 @@ test('real preview keeps the old composition, distinct accents, semantic icons a
   const panel = page.locator('#radar-appearance-panel');
   await page.locator('#radar-appearance-trigger').click();
   await expect(panel).toBeVisible();
-  await expect(panel.locator('[data-appearance-setting="accent"]')).toHaveCount(6);
+  await expect(panel.locator('[data-appearance-setting="accent"]:visible')).toHaveCount(6);
   await panel.locator('[data-appearance-value="orchid"]').click();
   await panel.getByRole('slider', { name: 'Temperatura das superfícies' }).fill('100');
   await panel.getByRole('button',{name:'Fechar aparência'}).click();
@@ -204,6 +204,47 @@ test('temperature batches a burst before the first paint and commits the final v
     final: '81',
     stored: 81
   });
+});
+
+test('the preview proposals can be compared and are selected again after reload', async ({ page, previewArtifact, isMobile }) => {
+  test.setTimeout(90000);
+  if (isMobile) await page.setViewportSize({ width: 320, height: 740 });
+  const audit = await openBuiltPreview(page, previewArtifact);
+  const trigger = page.getByRole('button', { name: 'Aparência', exact: true });
+  const panel = page.getByRole('dialog', { name: 'Aparência', exact: true });
+  const proposals = panel.locator('.radar-appearance-proposals');
+  const summary = proposals.locator('summary');
+  const active = panel.locator('[data-appearance-setting="accent"][aria-pressed="true"]');
+  await trigger.click();
+  await expect(summary).toHaveText('Tons em avaliação');
+  await expect(proposals).not.toHaveAttribute('open');
+  await expect(panel.locator('[data-appearance-setting="accent"]:visible')).toHaveCount(6);
+  if (isMobile) await summary.tap();
+  else await summary.press('Enter');
+  await expect(proposals).toHaveAttribute('open');
+  await expect(panel.locator('[data-appearance-setting="accent"]:visible')).toHaveCount(9);
+  const options = proposals.getByRole('button');
+  await expect(options).toHaveText(['Lilás azulado', 'Violeta imperial', 'Roxo malva']);
+  expect(await panel.evaluate(node => node.scrollWidth === node.clientWidth)).toBe(true);
+  const rendered = new Set();
+  for (const option of await options.all()) {
+    await option.click();
+    await expect(option).toHaveAttribute('aria-pressed', 'true');
+    await expect(active).toHaveCount(1);
+    rendered.add(await page.locator('body').evaluate(body => getComputedStyle(body).getPropertyValue('--primary').trim()));
+  }
+  expect(rendered.size).toBe(3);
+  await page.reload();
+  await trigger.click();
+  await expect(proposals).toHaveAttribute('open');
+  await expect(active).toHaveText('Roxo malva');
+  await panel.getByRole('button', { name: 'Restaurar aparência padrão' }).click();
+  await expect(active).toHaveText('Original RADAR');
+  await panel.getByRole('button', { name: 'Fechar aparência' }).click();
+  await trigger.click();
+  await expect(proposals).not.toHaveAttribute('open');
+  expect(audit.errors).toEqual([]);
+  expect(audit.unexpectedRequests).toEqual([]);
 });
 
 test('temperature follows a pointer drag before the preference is saved', async ({ page, previewArtifact, isMobile }) => {

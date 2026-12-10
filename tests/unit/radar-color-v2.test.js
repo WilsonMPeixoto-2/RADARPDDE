@@ -16,6 +16,21 @@ test('each institutional preset has a visibly distinct brand accent', () => {
   }
   for(const c of colors) assert.ok(engine.contrast('#ffffff',c)>=4.5, c);
 });
+test('the three preview proposals are distinguishable in the light and dark accent roles', () => {
+  const proposals = engine.PRESETS.filter(preset => preset.experimental);
+  assert.deepEqual(proposals.map(preset => preset.id), ['blue-lilac', 'imperial-violet', 'mauve']);
+  assert.equal(engine.PRESETS.filter(preset => !preset.experimental).length, 6);
+  for (const source of ['#6d28d9', '#9d7dfc']) {
+    for (const proposal of proposals) {
+      const color = engine.transform(source, { accent: proposal.id });
+      for (const other of engine.PRESETS) {
+        if (proposal === other) continue;
+        const neighbor = engine.transform(source, { accent: other.id });
+        assert.ok(engine.distance(color, neighbor) >= 0.035, `${source}: ${proposal.id} ${color} vs ${other.id} ${neighbor}`);
+      }
+    }
+  }
+});
 test('warm and cool surfaces are distinct but warm is not yellow', () => {
   for(const color of ['#ffffff','#f8f7fc','#f1ecf9']) {
     const warm=engine.transform(color,{tone:'warm'},'surface');

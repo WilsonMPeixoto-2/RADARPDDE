@@ -92,7 +92,7 @@
         });
         updateTemperatureControl();
         updateSaveState();
-        if (panel.querySelector('details').open) updateContrast();
+        if (panel.querySelector('.radar-appearance-details').open) updateContrast();
     }
 
     function updateContrast() {
@@ -187,10 +187,7 @@
         apply();
     }
 
-    function choices(title, setting, values) {
-        const section = element('fieldset', 'radar-appearance-section');
-        if (setting === 'accent') section.classList.add('radar-appearance-palette');
-        section.append(element('legend', '', title));
+    function choiceRow(setting, values) {
         const row = element('div', 'radar-appearance-choices');
         for (const option of values) {
             const node = button(option.label, () => setting === 'mode'
@@ -206,8 +203,32 @@
             }
             row.append(node);
         }
-        section.append(row);
+        return row;
+    }
+
+    function choices(title, setting, values) {
+        const section = element('fieldset', 'radar-appearance-section');
+        section.append(element('legend', '', title), choiceRow(setting, values));
         return section;
+    }
+
+    function paletteControl() {
+        const labels = { indigo: 'Índigo violáceo', orchid: 'Orquídea' };
+        const accents = root.RadarColorV2.PRESETS.map(preset => ({
+            value: preset.id,
+            label: labels[preset.id] || preset.label,
+            color: preset.color,
+            experimental: preset.experimental
+        }));
+        const palette = choices('Tonalidade do RADAR', 'accent', accents.filter(accent => !accent.experimental));
+        palette.classList.add('radar-appearance-palette');
+        const proposals = element('details', 'radar-appearance-proposals');
+        proposals.append(
+            element('summary', '', 'Tons em avaliação'),
+            choiceRow('accent', accents.filter(accent => accent.experimental))
+        );
+        palette.append(proposals);
+        return palette;
     }
 
     function temperatureControl() {
@@ -263,7 +284,7 @@
         description.id = 'radar-appearance-description';
         panel.append(description);
         panel.append(choices('Modo de leitura', 'mode', [{ value: 'light', label: 'Claro' }, { value: 'dark', label: 'Escuro' }]));
-        panel.append(choices('Tonalidade do RADAR', 'accent', root.RadarColorV2.PRESETS.map(preset => ({ value: preset.id, label: ({indigo:'Índigo violáceo',orchid:'Orquídea'}[preset.id] || preset.label), color: preset.color }))));
+        panel.append(paletteControl());
         panel.append(temperatureControl());
         panel.append(choices('Espaçamento', 'density', [
             { value: 'comfortable', label: 'Confortável' }, { value: 'compact', label: 'Compacto' }
@@ -320,6 +341,9 @@
         if (panel.open) return true;
         restoreFocus = root.document.activeElement;
         oldOverflow = root.document.body.style.overflow;
+        panel.querySelector('.radar-appearance-proposals').open = root.RadarColorV2.PRESETS.some(
+            preset => preset.id === preferences.accent && preset.experimental
+        );
         updateTemperatureControl();
         panel.showModal();
         root.document.body.style.overflow = 'hidden';

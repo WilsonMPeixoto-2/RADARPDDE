@@ -80,3 +80,19 @@ As capturas usam a mesma fixture, o mesmo viewport e temperatura no centro. A ú
 A comparação de um ponto da barra lateral, no recorte a 6 × 310 px, também mostra diferenças mais discretas no modo escuro. Lilás azulado e Roxo malva se distinguem nos acentos nos dois modos. Violeta imperial fica próximo de Roxo profundo na Carteira escura. A distância orienta a revisão visual e as três propostas aguardam avaliação do proprietário.
 
 Na verificação complementar APCA, os rótulos selecionados das propostas (13 px, peso 600) ficaram entre +66,6 e +69,7 no claro e entre −41,1 e −53,5 no escuro. O sinal representa a polaridade da leitura. A conformidade das amostras continua avaliada pela WCAG 2.2. A etapa de homologação integral em outros navegadores e a publicação do Preview externo continuam pendentes.
+
+## Tons em avaliação no Preview
+
+Na continuação pedida neste chat, os três tons passaram a ser selecionáveis em **Aparência → Tons em avaliação**, no Preview isolado. O painel exibe primeiro as seis tonalidades de referência. A seção abre ao reentrar no painel quando uma proposta está selecionada. Escolher uma tonalidade mantém a temperatura e o modo. Restaurar a aparência seleciona Original RADAR, mantém o modo e volta a recolher as propostas na próxima abertura.
+
+O Violeta imperial passou de `#5727b0` para `#4b27b4`. No acento da Carteira escura, a distância perceptual em relação ao Roxo profundo subiu de 0,021 para 0,040 em ΔE OK. As capturas mostram as nove opções na aplicação com a mesma fixture, temperatura zero e viewport de 1.440 × 900. [Dashboard claro](imagens-v3/tons-em-avaliacao-claro.webp) · [Carteira escura](imagens-v3/tons-em-avaliacao-escuro.webp) · [Painel no WebKit](imagens-v3/painel-webkit-escuro.webp)
+
+| Proposta | Âncora | Acento e vizinho mais próximo no Dashboard claro | Acento e vizinho mais próximo na Carteira escura |
+| --- | --- | --- | --- |
+| Lilás azulado | `#636fba` | `#4a4ce2` · Índigo violáceo · 0,075 | `#7b8cfe` · Índigo violáceo · 0,047 |
+| Violeta imperial | `#4b27b4` | `#4300b0` · Índigo violáceo · 0,064 | `#7468d9` · Roxo profundo · 0,040 |
+| Roxo malva | `#965a83` | `#a90089` · Orquídea · 0,066 | `#da6bbb` · Orquídea · 0,052 |
+
+- O novo teste falhou na referência sem as propostas. Com elas, as nove âncoras e os papéis claro/escuro exercitados cumprem o limiar técnico de 0,035 para as propostas. Nos 18 casos renderizados, os mínimos foram de 5,67:1 na opção ativa, 14,91:1 no título da amostra e 5,02:1 nos três indicadores da amostra. Esses resultados se referem aos pares medidos.
+- O readiness passou com 1.662 testes unitários e 8 de integração. A suíte focada no Chromium 156 passou em 10 execuções e teve 2 pulos previstos de casos desktop. Ela verifica toque a 320 px, teclado, estados, restauração, recarga, geometria e isolamento. Uma jornada complementar no WebKitGTK 2.54.3 confirmou as três opções, modo, navegação, teclado, Escape, foco e restaurações. A janela estreita do MiniBrowser entregou um viewport efetivo de 447 px. A validação de toque foi feita no projeto mobile Chromium.
+- A avaliação humana das novas opções segue aberta. O serviço local com a fixture fictícia está disponível na máquina da nuvem. A publicação de um endereço externo exige acesso ao Preview do projeto ou uma porta HTTP habilitada no ambiente.
