@@ -44,15 +44,39 @@ async function openBuiltPreview(page, previewArtifact) {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(previewArtifact.origin + '/', { waitUntil: 'domcontentloaded' });
   await expect(page).toHaveTitle(/Preview de cores/);
-  await page.evaluate(() => window.RadarProductExtensionsReady);
   await expect(page.locator('body')).toHaveClass(/radar-appearance-enabled/);
+  // A promise read before the dynamic loader exists returns undefined. The
+  // baseline must include every final stylesheet and font, not the first paint.
+  await page.waitForFunction(() => typeof window.RadarProductExtensionsReady?.then === 'function');
+  expect(await page.evaluate(() => window.RadarProductExtensionsReady)).toBe(true);
+  await page.waitForFunction(() => {
+    const links = [...document.querySelectorAll('link[rel="stylesheet"]')];
+    const own = links.filter(link => new URL(link.href).origin === location.origin);
+    return own.some(link => link.href.endsWith('/global-visual-polish.css'))
+      && own.some(link => link.href.endsWith('/painel-controlador-expressiva.css'))
+      && own.every(link => link.sheet)
+      && [...document.querySelectorAll('link[data-radar-nonblocking-style]')].every(link => link.rel === 'stylesheet' && link.sheet)
+      && document.body.classList.contains('radar-expressiva-institucional');
+  });
+  await settleAppearance(page);
   expect(await page.evaluate(() => ({
     target: window.RADAR_PDDE_CONFIG.deploymentTarget,
     mode: window.RADAR_PDDE_CONFIG.dataMode,
     remote: window.RadarApplicationServices.data.repository.capabilities().remote,
     connected: window.RADAR_PDDE_CONFIG.supabase.connectionEnabled
   }))).toEqual({ target: 'preview', mode: 'local', remote: false, connected: false });
+  expect(await page.evaluate(() => {
+    const schools = window.captureRadarMemoryState().schools;
+    return schools.length > 0 && schools.every(school => String(school.id).startsWith('demo-escola-'));
+  })).toBe(true);
   return { errors, unexpectedRequests };
+}
+
+async function settleAppearance(page) {
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
 }
 
 async function openDestination(page, id) {
@@ -61,4 +85,4 @@ async function openDestination(page, id) {
   await target.click();
 }
 
-module.exports = { test, expect, openBuiltPreview, openDestination };
+module.exports = { test, expect, openBuiltPreview, openDestination, settleAppearance };
