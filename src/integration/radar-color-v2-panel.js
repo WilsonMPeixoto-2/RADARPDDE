@@ -16,6 +16,7 @@
     let temperatureInput;
     let temperatureValue;
     let temperatureFrame = null;
+    let temperaturePending = false;
     let temperatureDirty = false;
 
     function element(tag, className, text) {
@@ -121,17 +122,14 @@
 
     function apply() {
         if (!installed) return false;
-        if (temperatureFrame !== null) {
-            root.cancelAnimationFrame(temperatureFrame);
-            temperatureFrame = null;
-        }
+        temperaturePending = false;
         const body = root.document.body;
         root.RadarColorV2Layer.setPreferences(preferences);
         theme = { mode: currentMode(), coverage: root.RadarColorV2Layer.getCoverage() };
-        body.dataset.radarDensity = preferences.density;
-        body.dataset.radarTextSize = preferences.textSize;
-        body.dataset.radarTemperature = preferences.temperature;
-        body.dataset.radarAccent = preferences.accent;
+        if (body.dataset.radarDensity !== preferences.density) body.dataset.radarDensity = preferences.density;
+        if (body.dataset.radarTextSize !== preferences.textSize) body.dataset.radarTextSize = preferences.textSize;
+        if (body.dataset.radarTemperature !== String(preferences.temperature)) body.dataset.radarTemperature = preferences.temperature;
+        if (body.dataset.radarAccent !== preferences.accent) body.dataset.radarAccent = preferences.accent;
         lastDark = theme.mode === 'dark';
         updateControls();
         root.document.dispatchEvent(new root.CustomEvent('radar:appearance-changed', {
@@ -148,11 +146,26 @@
         return { ...preferences };
     }
 
-    function commitTemperature() {
+    function saveTemperature() {
         if (temperatureDirty) {
             persistPreferences();
             updateSaveState();
         }
+    }
+
+    function flushTemperature() {
+        if (!temperaturePending) return;
+        apply();
+        if (temperatureFrame !== null) return;
+        temperatureFrame = root.requestAnimationFrame(() => {
+            temperatureFrame = null;
+            flushTemperature();
+        });
+    }
+
+    function commitTemperature() {
+        flushTemperature();
+        saveTemperature();
     }
 
     function previewTemperature() {
@@ -161,11 +174,10 @@
         preferences = { ...preferences, temperature };
         temperatureDirty = true;
         updateTemperatureControl();
-        if (temperatureFrame !== null) return;
-        temperatureFrame = root.requestAnimationFrame(() => {
-            temperatureFrame = null;
-            apply();
-        });
+        // Coalesce the initial inputs before the browser renders. Subsequent
+        // inputs share the outstanding frame and keep only the latest value.
+        if (!temperaturePending && temperatureFrame === null) root.queueMicrotask(flushTemperature);
+        temperaturePending = true;
     }
 
     function setMode(mode) {
@@ -361,7 +373,7 @@
         // Normaliza também a persistência legada, sem tocar em dados operacionais.
         persistPreferences();
         installed = true;
-        root.addEventListener('pagehide', commitTemperature);
+        root.addEventListener('pagehide', saveTemperature);
         root.document.body.classList.add('radar-appearance-enabled');
         apply();
         root.document.addEventListener('click', event => {

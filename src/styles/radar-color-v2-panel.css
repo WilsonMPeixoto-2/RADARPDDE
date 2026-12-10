@@ -235,7 +235,8 @@ body.radar-appearance-enabled[data-radar-density="compact"] table.data-table :is
     background: var(--surface-selected);
     border: 2px solid var(--primary);
     padding: 7px 12px;
-    color: var(--primary);
+    color: var(--text-main);
+    color: color-mix(in oklab, var(--primary) 80%, var(--text-main));
 }
 
 .radar-appearance-swatch {
@@ -311,9 +312,17 @@ body.radar-appearance-enabled[data-radar-density="compact"] table.data-table :is
     font-weight: 700;
 }
 
-.radar-appearance-sample-badges .is-success { color: var(--success); background: var(--success-bg); }
+.radar-appearance-sample-badges .is-success {
+    background: var(--success-bg);
+    color: var(--text-main);
+    color: color-mix(in oklab, var(--success) 78%, var(--text-main));
+}
 .radar-appearance-sample-badges .is-warning { color: var(--warning); background: var(--warning-bg); }
-.radar-appearance-sample-badges .is-danger { color: var(--danger); background: var(--danger-bg); }
+.radar-appearance-sample-badges .is-danger {
+    background: var(--danger-bg);
+    color: var(--text-main);
+    color: color-mix(in oklab, var(--danger) 78%, var(--text-main));
+}
 
 .radar-appearance-details {
     margin-top: 18px;

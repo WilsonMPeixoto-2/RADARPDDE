@@ -164,3 +164,113 @@ test('Aparência offers continuous temperature with local migration, reload and 
   expect(audit.errors).toEqual([]);
   expect(audit.unexpectedRequests).toEqual([]);
 });
+
+test('temperature batches a burst before the first paint and commits the final value', async ({ page, previewArtifact }) => {
+  await openBuiltPreview(page, previewArtifact);
+  await page.getByRole('button', { name: 'Aparência', exact: true }).click();
+  const slider = page.getByRole('slider', { name: 'Temperatura das superfícies' });
+  const result = await slider.evaluate(async control => {
+    const storageKey = 'radar_pdde_appearance_v2_preview';
+    const applied = [];
+    const onAppearance = event => applied.push(event.detail.temperature);
+    document.addEventListener('radar:appearance-changed', onAppearance);
+    try {
+      const firstPaint = new Promise(resolve => requestAnimationFrame(() => resolve({
+        temperature: document.body.dataset.radarTemperature,
+        applied: [...applied],
+        stored: JSON.parse(localStorage.getItem(storageKey)).temperature
+      })));
+      for (const value of [12, 35, 68]) {
+        control.value = String(value);
+        control.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      const preview = await firstPaint;
+      control.value = '81';
+      control.dispatchEvent(new Event('input', { bubbles: true }));
+      control.dispatchEvent(new Event('change', { bubbles: true }));
+      return {
+        preview,
+        applied,
+        final: document.body.dataset.radarTemperature,
+        stored: JSON.parse(localStorage.getItem(storageKey)).temperature
+      };
+    } finally {
+      document.removeEventListener('radar:appearance-changed', onAppearance);
+    }
+  });
+  expect(result).toEqual({
+    preview: { temperature: '68', applied: [68], stored: 0 },
+    applied: [68, 81],
+    final: '81',
+    stored: 81
+  });
+});
+
+test('temperature follows a pointer drag before the preference is saved', async ({ page, previewArtifact, isMobile }) => {
+  test.skip(isMobile, 'O projeto mobile exercita o toque no teste de preferências.');
+  await openBuiltPreview(page, previewArtifact);
+  await page.getByRole('button', { name: 'Aparência', exact: true }).click();
+  const slider = page.getByRole('slider', { name: 'Temperatura das superfícies' });
+  const track = await slider.boundingBox();
+  const y = track.y + track.height / 2;
+  await page.mouse.move(track.x + track.width / 2, y);
+  await page.mouse.down();
+  try {
+    await page.mouse.move(track.x + track.width * 0.8, y, { steps: 4 });
+    const value = await slider.inputValue();
+    expect(Number(value)).toBeGreaterThan(30);
+    await expect(page.locator('body')).toHaveAttribute('data-radar-temperature', value);
+    expect(await slider.evaluate(() => JSON.parse(localStorage.getItem('radar_pdde_appearance_v2_preview')).temperature)).toBe(0);
+  } finally {
+    await page.mouse.up();
+  }
+  const saved = Number(await slider.inputValue());
+  await expect.poll(() => slider.evaluate(() => JSON.parse(localStorage.getItem('radar_pdde_appearance_v2_preview')).temperature)).toBe(saved);
+});
+
+test('appearance keeps labels and sample states legible in deep purple', async ({ page, previewArtifact }) => {
+  test.setTimeout(60000);
+  await openBuiltPreview(page, previewArtifact);
+  const trigger = page.getByRole('button', { name: 'Aparência', exact: true });
+  const panel = page.getByRole('dialog', { name: 'Aparência', exact: true });
+  const slider = panel.getByRole('slider', { name: 'Temperatura das superfícies' });
+  for (const [mode, destination] of [['Claro', 'nav-dashboard'], ['Escuro', 'nav-escolas']]) {
+    await openDestination(page, destination);
+    await expect(page.locator('#' + destination)).toHaveClass(/\bactive\b/);
+    await trigger.click();
+    await panel.getByRole('button', { name: mode, exact: true }).click();
+    await panel.getByRole('button', { name: 'Roxo profundo', exact: true }).click();
+    for (const temperature of ['-100', '0', '100']) {
+      await slider.fill(temperature);
+      await expect(page.locator('body')).toHaveAttribute('data-radar-temperature', temperature);
+      const entries = await panel.evaluate(dialog => {
+        const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+        const readHex = () => '#' + Array.from(context.getImageData(0, 0, 1, 1).data.slice(0, 3), byte => byte.toString(16).padStart(2, '0')).join('');
+        function paint(cssColor) {
+          context.fillStyle = cssColor;
+          context.fillRect(0, 0, 1, 1);
+        }
+        const selected = dialog.querySelector('[data-appearance-setting="accent"][aria-pressed="true"]');
+        const badges = Array.from(dialog.querySelectorAll('.radar-appearance-sample-badges > span'));
+        return [selected, ...badges].map(node => {
+          const layers = [];
+          for (let layer = node; layer; layer = layer.parentElement) layers.unshift(layer);
+          paint('#ffffff');
+          layers.forEach(layer => {
+            if (layer === dialog) paint(getComputedStyle(dialog, '::backdrop').backgroundColor);
+            paint(getComputedStyle(layer).backgroundColor);
+          });
+          const background = readHex();
+          paint(getComputedStyle(node).color);
+          const foreground = readHex();
+          return [node.textContent, window.RadarColorV2.contrast(foreground, background)];
+        });
+      });
+      for (const [label, contrast] of entries) {
+        expect(contrast, `${label}, ${mode}, temperatura ${temperature}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+    await panel.getByRole('button', { name: 'Fechar aparência' }).click();
+    await expect(panel).toBeHidden();
+  }
+});

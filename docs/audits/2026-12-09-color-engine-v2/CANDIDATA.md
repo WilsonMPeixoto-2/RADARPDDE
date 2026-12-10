@@ -55,3 +55,28 @@ Color.js 0.7.1 (MIT, auditoria npm sem vulnerabilidades reportadas) foi usado fo
 Os resultados foram calculados após quantização comum de oito bits. A mudança de matiz exclui saídas de C menor que 0,015. A aproximação [EdgeSeeker](https://github.com/color-js/apps/tree/0098c11eaa379b477109cf25ac06ec845e38b41b/gamut-mapping/methods/edge-seeker) usou 400 fatias sobre sRGB, mais clipping residual. A redução V2 permanece na candidata pela preservação de luminosidade e matiz frente aos vetores comparados. APCA, P3 e sintaxe de cor relativa continuam experimentos previstos para outra etapa.
 
 Na triagem numérica dos três hex sugeridos, a saída de Violeta imperial repetiu `#5727b0` e a de Roxo malva repetiu `#955e91` no papel de acento. Lilás azulado, proposto como `#7771cf`, saiu `#755bfb` nesse papel para atingir contraste com texto branco. As três propostas continuam fora do seletor enquanto aguardam amostras renderizadas comparáveis e avaliação estética.
+
+## Continuação V3 — fluidez, legibilidade e comparação das nuances
+
+A continuação solicitada neste chat parte de `8380620a` na mesma branch experimental. A barra agora junta o primeiro grupo de eventos em uma única atualização antes da primeira oportunidade de pintura. Durante o arraste, os eventos seguintes compartilham o quadro agendado. Ao soltar ou fechar o painel, o valor pendente é aplicado e gravado. Ao sair da página, a preferência é gravada sem forçar pintura.
+
+### Medições e prova funcional
+
+- No Chromium 156 da nuvem, o ensaio de 19 amostras úteis em 1.440 × 900 disparou dois eventos por iteração e mediu até a leitura da cor computada. Na primeira comparação, mediana e p95 caíram de 168/274 ms para 32/40 ms. Na repetição com o painel final, caíram de 196/383 ms para 47/68 ms. A espera mediana até iniciar a aplicação passou de 165 ms para menos de 1 ms e o intervalo mediano entre iterações caiu de 367 ms para 167 ms nessa repetição. A leitura forçada de estilos ainda custou aproximadamente 46 ms na mediana. A prova caracteriza o navegador deste ambiente e deixa aberta a confirmação de 60 Hz em hardware de referência.
+- RED/GREEN do primeiro grupo de eventos, aplicação e gravação finais e contraste abaixo de 4,5:1 no rótulo Conferido em Roxo profundo claro. O rótulo ativo e os textos Conferido e Pendente da amostra passaram a combinar as cores existentes em OKLab, com a cor de texto do tema como alternativa. As seis famílias da interface mantêm seus valores. A amostra e as opções selecionadas da comparação de nove tonalidades, no centro, atingiram mínimos de 5,02:1 e 5,68:1, respectivamente.
+- `npm run test:readiness` passou com 1.661 testes unitários e 8 de integração. A suíte focada no Chromium passou em 8 execuções, com os 2 pulos mobile previstos para casos desktop. Foram verificadas cor, geometria e restauração exata em 24 casos, combinando Dashboard, Carteira, Competências, Pendências, Inventário e Prontuário com dois modos e dois tamanhos de tela. Os casos de arraste real, toque, teclado e gravação usam o artefato Preview com dados fictícios.
+- Na comparação da interpolação direta do navegador em OKLab com o motor atual, 31 das 42 amostras intermediárias variaram na quantização final. O Delta E OK máximo foi 0,00625. O caminho de temperatura continua a usar a mesma transformação sRGB na implementação principal e na alternativa de compatibilidade. Chromium aceitou sintaxe de cor relativa, registro de propriedades e Display P3. O monitor virtual reportou gamut sRGB. A avaliação de P3 físico segue aberta.
+
+### Nuances renderizadas
+
+As capturas usam a mesma fixture, o mesmo viewport e temperatura no centro. A última linha apresenta as três propostas em uma cópia local do artefato. O Lilás azulado e o Roxo malva receberam ajustes de âncora para ganhar legibilidade e distinção. [Dashboard claro](imagens-v3/comparacao-nuances-v3-claro.webp) · [Carteira escura](imagens-v3/comparacao-nuances-v3-escuro.webp)
+
+| Proposta | Âncora em avaliação | Acento no Dashboard claro e vizinho mais próximo | Acento na Carteira escura e vizinho mais próximo |
+| --- | --- | --- | --- |
+| Lilás azulado | `#636fba` | `#4a4ce2` · Índigo violáceo · ΔE OK 0,075 | `#7b8cfe` · Índigo violáceo · 0,047 |
+| Violeta imperial | `#5727b0` | `#4e00ab` · Roxo profundo · 0,066 | `#8066d7` · Roxo profundo · 0,021 |
+| Roxo malva | `#965a83` | `#a90089` · Orquídea · 0,066 | `#da6bbb` · Orquídea · 0,052 |
+
+A comparação de um ponto da barra lateral, no recorte a 6 × 310 px, também mostra diferenças mais discretas no modo escuro. Lilás azulado e Roxo malva se distinguem nos acentos nos dois modos. Violeta imperial fica próximo de Roxo profundo na Carteira escura. A distância orienta a revisão visual e as três propostas aguardam avaliação do proprietário.
+
+Na verificação complementar APCA, os rótulos selecionados das propostas (13 px, peso 600) ficaram entre +66,6 e +69,7 no claro e entre −41,1 e −53,5 no escuro. O sinal representa a polaridade da leitura. A conformidade das amostras continua avaliada pela WCAG 2.2. A etapa de homologação integral em outros navegadores e a publicação do Preview externo continuam pendentes.
