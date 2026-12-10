@@ -21,3 +21,37 @@ A solicitação explícita de Preview dpl_Gonig6xVucx2xwsrtSeKPTq9ehRp, SHA `64f
 ## Feedback do proprietário e continuidade — 10/12/2026
 
 A V2 `8a89db45b5ad75a936300bdd12287aa0fcef0d3e` foi avaliada pelo proprietário: preservar as seis tonalidades e as transições; revisar a temperatura e o acesso ao painel. [Handoff ilustrado V3 para Codex](HANDOFF_V3_CODEX.md) é a proposta corrente desta frente visual. O Preview V2 é a referência imutável. Em CI, 1.657 unitários e 8 integração passaram; E2E: 297 passaram, 1 flaky (geometria), 101 skipped; cota de artefatos esgotada. Não confundir aceite parcial visual, êxito no retry, build READY ou salvamento de plano com aprovação final. Nenhuma alteração de runtime nesta passagem.
+
+## Primeira implementação V3 — 10/12/2026
+
+A solicitação de iniciar a implementação neste chat usa o [handoff ilustrado](HANDOFF_V3_CODEX.md) e a [especificação tecnológica](ESPECIFICACAO_TECNOLOGICA_V3.md). A candidata `feat/color-engine-v3-preview-20261210` deriva de `bdbe1e97`, cujo código de aplicação coincide com a V2 avaliada em `8a89db45`. O build aceita a branch experimental exata no alvo Preview local, com o Supabase desabilitado e a fixture fictícia. A validação desta etapa ocorreu na nuvem, com o artefato local.
+
+- **Temperatura.** A barra nativa vai de −100 a +100. Preferências V2 Frio, Neutro e Acolhedor são lidas como −100, 0 e +100 no mesmo armazenamento do navegador. O centro reproduz as seis famílias. Os extremos reutilizam o cálculo V2 e os estados intermediários usam o menor caminho de matiz em OKLCH, com mistura dos eixos de OKLab perto dos neutros. A restauração da temperatura preserva a tonalidade e o tema. A restauração geral mantém a escolha de modo claro ou escuro.
+- **Aplicação.** O arraste agrupa alterações por quadro e grava no fim da interação. Variáveis CSS de canais sRGB evitam reescrever cada declaração durante o arraste. O caminho de compatibilidade usa o mesmo cálculo com valores literais. Voltando ao centro, as declarações voltam aos valores V2. Gradientes, alfa, prioridade CSS e papéis semânticos são preservados nos casos verificados.
+- **Cabeçalho.** O texto Aparência acompanha o ícone na posição do acionador V2, junto ao tema. A 640 px os controles podem ocupar outra linha, mantendo a ordem. A 1.280 px o ícone fica acima do rótulo para abrir espaço para os vizinhos. A restrição de espaço da V2 nas larguras de 901 e 1.024 px continua observável. Na Carteira, o painel acompanha o modo escuro. O Painel do Controlador conserva as superfícies claras da camada expressiva da V2.
+
+### Provas nesta etapa
+
+- RED dos testes de migração e valores intermediários na V2. No teste geométrico original, quatro de cinco execuções partiram de itens com 42 px e chegaram a 44 px. O CSS aplicado mantém mínimo de 42 px. O SVG da camada expressiva chega a 30 px, que somam 44 px com padding e borda. A espera agora acompanha as animações finitas dos componentes medidos. A asserção continua exigindo igualdade exata.
+- Comparação em Chromium 156, com as mesmas fontes locais de fallback e a mesma fixture. As 24 combinações de seis tonalidades, dois modos e dois viewports (1.440 × 900 e 390 × 844) coincidiram nas cores computadas e caixas verificadas do Dashboard e menu. A geometria do cabeçalho foi medida à parte.
+- Seis comparações adicionais entre saída com variáveis CSS e saída literal sRGB no Dashboard claro e na Carteira escura, em −65, 0 e +65. Coincidiram fundos, gradientes, bordas, sombras e texto nos elementos amostrados. A jornada Playwright cobre teclado, toque, Escape, foco, persistência após recarga e restaurações.
+- `npm run test:readiness` passou com 1.661 testes unitários e 8 de integração. A suíte focada de aparência no Chromium da máquina passou três vezes em desktop e mobile, com 9 execuções aprovadas e os 3 pulos previstos do teste de geometria exclusivo de desktop. A homologação integral dos navegadores fica para a etapa de publicação do Preview.
+- Capturas da candidata com a barra em posições intermediárias e a fixture fictícia. [Dashboard claro, +65](imagens-v3/captura-v3-painel-claro.png) · [Carteira escura, −65](imagens-v3/captura-v3-carteira-escura.png)
+- O teste do guard recusou um build da branch com destino Production. Permanece habilitado o deploy automático Git somente de `main`, conforme a política existente.
+- A inspeção local mede execução até a leitura de estilo no Chromium de nuvem. Nas trocas de extremo, p50/p95 foram 46/65 ms na V2 e 23/30 ms na V3, 25 amostras por versão. No arraste simulado na V3, com dois eventos por quadro, p50/p95 ficaram em 158/301 ms (40 amostras, incluindo espera por quadro). O último valor aplicado e gravado foi +84. A meta de fluidez fica aberta para medição e refinamento adicionais em dispositivo de referência.
+
+### Experimentos de gamut e de paleta
+
+Color.js 0.7.1 (MIT, auditoria npm sem vulnerabilidades reportadas) foi usado fora das dependências do RADAR. A volta de OKLCH para sRGB preservou os bytes dos 185 hex de referência e a maior divergência de conversão em relação ao oráculo foi 3,8 × 10⁻⁸ em Delta E OK. Para o ensaio de mapeamento, cada amostra gerou três vetores OKLCH: original, C × 1,45 + 0,025, e L × 0,8 com C × 1,3 e h + 36°. Foram acrescentados os 40 cruzamentos de L em 0,01/0,10/0,55/0,95/0,99, C = 0,37 e h em 0/28/84/150/255/293/338/359. Do total de 595 vetores, 178 ficaram fora do gamut sRGB.
+
+| Mapeamento comparado | Delta E OK médio | Mudança média de L | Mudança média de h |
+| --- | ---: | ---: | ---: |
+| Redução de cromaticidade V2 | 0,1091 | 0,00088 | 0,36° |
+| Local MINDE de Color.js | 0,1031 | 0,00854 | 4,87° |
+| EdgeSeeker com clipping residual | 0,1091 | 0,00088 | 0,35° |
+| Ray Trace de Color.js | 0,1090 | 0,00088 | 0,37° |
+| Clipping RGB, como controle | 0,0953 | 0,04999 | 9,04° |
+
+Os resultados foram calculados após quantização comum de oito bits. A mudança de matiz exclui saídas de C menor que 0,015. A aproximação [EdgeSeeker](https://github.com/color-js/apps/tree/0098c11eaa379b477109cf25ac06ec845e38b41b/gamut-mapping/methods/edge-seeker) usou 400 fatias sobre sRGB, mais clipping residual. A redução V2 permanece na candidata pela preservação de luminosidade e matiz frente aos vetores comparados. APCA, P3 e sintaxe de cor relativa continuam experimentos previstos para outra etapa.
+
+Na triagem numérica dos três hex sugeridos, a saída de Violeta imperial repetiu `#5727b0` e a de Roxo malva repetiu `#955e91` no papel de acento. Lilás azulado, proposto como `#7771cf`, saiu `#755bfb` nesse papel para atingir contraste com texto branco. As três propostas continuam fora do seletor enquanto aguardam amostras renderizadas comparáveis e avaliação estética.

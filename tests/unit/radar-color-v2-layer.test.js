@@ -21,3 +21,30 @@ test('preserves geometry and priority, transforms the original gradient and rest
   const count=writes();layer.refresh();assert.equal(writes(),count);
   layer.setPreferences({accent:'deep'});layer.setPreferences({});assert.deepEqual(values,original);
 });
+
+test('between neutral resets the same surface rules reuse color variables', () => {
+  const { root, original, values, writes } = fixture();
+  const variables = new Map();
+  root.CSS = { supports: () => true };
+  root.document.documentElement = { style: {
+    setProperty(name, value) { variables.set(name, value); },
+    removeProperty(name) { variables.delete(name); }
+  } };
+  const layer = createLayer(root, engine);
+  layer.setPreferences({ accent: 'orchid', temperature: 0 });
+  const neutral = { ...values };
+  layer.setPreferences({ accent: 'orchid', temperature: 20 });
+  const { 'background-color': background } = values;
+  assert.match(background, /^rgb\(var\(--radar-appearance-rgb-[\da-f]+\)\)$/);
+  const channels = new Map(variables);
+  const count = writes();
+  layer.setPreferences({ accent: 'orchid', temperature: 70 });
+  assert.equal(values['background-color'], background);
+  assert.equal(writes(), count);
+  assert.notDeepEqual(variables, channels);
+  layer.setPreferences({ accent: 'orchid', temperature: 0 });
+  assert.deepEqual(values, neutral);
+  assert.equal(variables.size, 0);
+  layer.setPreferences({ temperature: 0 });
+  assert.deepEqual(values, original);
+});

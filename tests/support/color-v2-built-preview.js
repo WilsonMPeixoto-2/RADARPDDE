@@ -19,7 +19,7 @@ const test = base.extend({
     let server;
     try {
       const artifact = await buildVercelArtifact({
-        rootDir: projectRoot, outputDir: path.join(temporaryRoot, 'dist'), environment: { VERCEL_ENV: 'preview', VERCEL_GIT_COMMIT_REF: 'feat/color-engine-v2-preview-20261209' }
+        rootDir: projectRoot, outputDir: path.join(temporaryRoot, 'dist'), environment: { VERCEL_ENV: 'preview', VERCEL_GIT_COMMIT_REF: 'feat/color-engine-v3-preview-20261210' }
       });
       server = await startRadarServer({ root: artifact.outputDir, port: 0, host: '127.0.0.1', log: false });
       await use({ origin: `http://127.0.0.1:${server.address().port}`, manifest: artifact.manifest, browserName });
@@ -75,7 +75,19 @@ async function openBuiltPreview(page, previewArtifact) {
 async function settleAppearance(page) {
   await page.evaluate(async () => {
     await document.fonts.ready;
-    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    // Dynamically installed CSS can start geometric transitions even after its
+    // link has loaded, including the dashboard sidebar icon growing to 30px.
+    const nextPaint = () => new Promise(resolve => requestAnimationFrame(resolve));
+    await nextPaint();
+    await nextPaint();
+    const animations = document.getAnimations().filter(animation => {
+      const effect = animation.effect;
+      return animation.playState === 'running'
+        && Number.isFinite(effect?.getComputedTiming().endTime)
+        && effect.target?.closest?.('aside.sidebar, header.top-header, .cycle-b-dashboard-card');
+    });
+    await Promise.allSettled(animations.map(animation => animation.finished));
+    await nextPaint();
   });
 }
 

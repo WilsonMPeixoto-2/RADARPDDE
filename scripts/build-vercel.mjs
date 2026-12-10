@@ -353,7 +353,7 @@ async function injectExcelBootstrapGuard(outputDir) {
 }
 
 
-const COLOR_PREVIEW_BRANCH = 'feat/color-engine-v2-preview-20261209';
+const COLOR_PREVIEW_BRANCH = 'feat/color-engine-v3-preview-20261210';
 
 async function prepareColorPreview(outputDir, runtimeInput, environment, target) {
     if (environment.VERCEL_GIT_COMMIT_REF !== COLOR_PREVIEW_BRANCH) return false;

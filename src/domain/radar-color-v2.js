@@ -14,7 +14,9 @@
         { id: 'indigo', label: 'Indigo violaceo', color: '#4f46c9' },
         { id: 'orchid', label: 'Orquidea', color: '#a21caf' }
     ].map(Object.freeze));
-    const DEFAULTS = Object.freeze({ accent: 'original', tone: 'neutral', density: 'comfortable', textSize: 'standard' });
+    const DEFAULTS = Object.freeze({ accent: 'original', temperature: 0, density: 'comfortable', textSize: 'standard' });
+    const TEMPERATURE_LIMIT = 100;
+    const LEGACY_TEMPERATURES = new Map([['cool', -TEMPERATURE_LIMIT], ['warm', TEMPERATURE_LIMIT]]);
     const clamp = (x, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, x));
     const angle = x => ((x % 360) + 360) % 360;
     const hueDelta = (a, b) => angle(a - b + 180) - 180;
@@ -53,7 +55,19 @@
     function contrast(a,b){const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
     function distance(a,b){const coords=x=>{const p=toLch(x),h=p.h*Math.PI/180;return [p.l,p.c*Math.cos(h),p.c*Math.sin(h)];};const x=coords(a),y=coords(b);return Math.hypot(...x.map((v,i)=>v-y[i]));}
     function normalize(input={}) {
-        return {accent:PRESETS.some(p=>p.id===input.accent)?input.accent:'original',tone:['neutral','cool','warm'].includes(input.tone)?input.tone:'neutral',density:input.density==='compact'?'compact':'comfortable',textSize:input.textSize==='large'?'large':'standard'};
+        const value = input && typeof input === 'object' ? input : {};
+        let temperature = LEGACY_TEMPERATURES.get(value.tone) ?? 0;
+        if (Object.hasOwn(value, 'temperature')) {
+            temperature = Number.isFinite(value.temperature)
+                ? Math.round(clamp(value.temperature, -TEMPERATURE_LIMIT, TEMPERATURE_LIMIT)) || 0
+                : 0;
+        }
+        return {
+            accent: PRESETS.some(preset => preset.id === value.accent) ? value.accent : DEFAULTS.accent,
+            temperature,
+            density: value.density === 'compact' ? 'compact' : DEFAULTS.density,
+            textSize: value.textSize === 'large' ? 'large' : DEFAULTS.textSize
+        };
     }
     // Explicit source inventory; unclassified literals are never recolored.
     const brand = new Set(('7c3aed 5b21b6 6335b5 6d28d9 9d7dfc 4c1d95 a78bfa c4b5fd 252133 58347f 8b5cf6 352050 120e22 d8b4fe 151022 686477 21162f 301e4c 4a217d 211936 f3efff 171226 201a30 100c1e b49dfd 2d2736 191328 b3adbc 3f176f 511b8d 65596f ddd6fe ede9fe 1a142b f7f5fd 6d3ef7 5e566d 403848 51485f f7f3ff c5b4ff 211935 341f56 261a35 20142f f5f1fa 5f546f f8f4fd eee6fb f2ebfb 8b3fc0 2a0f5f 201044 160b35 1c0c3c f5f1fe 3a2d57 221938 e4def7 231b38 2d1c48 f1ecf9 6b607e 0a0712 161126 211a38 151026 9f9aa8 1c162b 05030a faf8ff f5f1ff 41374f 453d54 6b6475 f8f5ff 4f485d f7f2ff 6c36a8 554d62 f6f2ff 675a78 eeeaf5 726b7d 5420a5 ece5ff a09aaa 51495e 383042 352d42 201832 1b142b e7e2ee 19112d 140c20 2b1b43 bdb3cc ddd6e8 f6f3fb f3eef9 6e637d 43156f ede4fb 796d88 81758f 70657f f7f3fc f0eaf8 534762 d8c7f3 35134f 655a72 43364f 655a73 f4eefb f0e8fb b9a6d2 5f526d 685d74 7857a8 664b91 eee9f5 654696 f4eafd 7b2fb2 7b34df 3e165f f5e9ff bca0ff e4d5ff 1d0831 5f536c 725987 5d5269 f6f0fb 75687f f4effa 35273f f5f0f9 5d5069 30253b f9f5fc 25192f 6b6076 eee5fa 655a71 675977 62576e f7f1fb f4ecfa 261830 faf7ff f1e9fb 2d1f38 62566c 2b1e36 35104f 331166 0d061f 4f465f f8f7fc faf9fd f5f3f7 f7f8fb faf8fd fefcff fdfcff f4f2f7 fbf9ff fbfaff f1eef4').split(' ').map(x=>'#'+x));
@@ -102,17 +116,46 @@
         }
         caches.set(accent,map);return map;
     }
-    function colorFor(original,options,role) {
-        let result=palette(options.accent).get(original)||original;
-        if(role==='surface'&&options.tone!=='neutral'&&surfaces.has(original)) {
-            const p=toLch(result), h=options.tone==='warm'?338:255;
-            result=fromLch({l:Math.max(0,p.l-.017),c:p.l<.4?Math.max(.018,p.c):Math.max(.018,Math.min(.032,p.c*.70+.012)),h});
+    let cachedTemperature = 0;
+    const temperedSurfaces = new Map();
+
+    function mixSurface(base, target, weight) {
+        const interpolate = (from, to) => from + (to - from) * weight;
+        const l = interpolate(base.l, target.l);
+        if (base.c >= 0.01) {
+            return {
+                l,
+                c: interpolate(base.c, target.c),
+                h: base.h + hueDelta(target.h, base.h) * weight
+            };
         }
-        return result;
+        // Near a neutral, mix the OKLab axes because hue alone is unstable.
+        const baseHue = base.h * Math.PI / 180;
+        const targetHue = target.h * Math.PI / 180;
+        const a = interpolate(base.c * Math.cos(baseHue), target.c * Math.cos(targetHue));
+        const b = interpolate(base.c * Math.sin(baseHue), target.c * Math.sin(targetHue));
+        return { l, c: Math.hypot(a, b), h: Math.atan2(b, a) * 180 / Math.PI };
     }
-    function transform(value,input={},role='color') {
-        const o=normalize(input);
-        if((o.accent==='original'&&(o.tone==='neutral'||role!=='surface'))||typeof value!=='string'||/\burl\s*\(/i.test(value))return value;
+
+    function temperedColor(baseColor, temperature) {
+        if (temperature !== cachedTemperature) {
+            temperedSurfaces.clear();
+            cachedTemperature = temperature;
+        }
+        if (!temperedSurfaces.has(baseColor)) {
+            const base = toLch(baseColor);
+            const target = {
+                l: Math.max(0, base.l - 0.017),
+                c: base.l < 0.4 ? Math.max(0.018, base.c) : clamp(base.c * 0.7 + 0.012, 0.018, 0.032),
+                h: temperature > 0 ? 338 : 255
+            };
+            temperedSurfaces.set(baseColor, fromLch(mixSurface(base, target, Math.abs(temperature) / TEMPERATURE_LIMIT)));
+        }
+        return temperedSurfaces.get(baseColor);
+    }
+
+    function rewriteColors(value, replace) {
+        if (typeof value !== 'string' || /\burl\s*\(/i.test(value)) return value;
         return value.replace(/#[\da-f]{8}\b|#[\da-f]{6}\b|#[\da-f]{4}\b|#[\da-f]{3}\b|rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}(?:\s*,\s*(?:\d+(?:\.\d+)?|\.\d+))?\s*\)/gi, token=>{
             let original,alpha='',channels;
             if(token[0]==='#') {
@@ -122,10 +165,43 @@
                 channels=token.match(/\d+(?:\.\d+)?|\.\d+/g);if(channels.slice(0,3).some(x=>+x>255))return token;
                 original=hex(channels.slice(0,3).map(x=>+x/255));
             }
-            const next=colorFor(original,o,role);if(next===original)return token;
-            if(!channels)return next+alpha;
-            const parts=rgb(next).map(x=>Math.round(x*255));return channels.length===4?`rgba(${parts.join(', ')}, ${channels[3]})`:`rgb(${parts.join(', ')})`;
+            return replace({ token, original, alpha, channels });
         });
     }
-    return Object.freeze({PRESETS,DEFAULTS,normalize,toLch,fromLch,contrast,distance,transform});
+
+    function formatColor(source, next) {
+        if (next === source.original) return source.token;
+        if (!source.channels) return next + source.alpha;
+        const parts = rgb(next).map(x => Math.round(x * 255)).join(', ');
+        return source.channels.length === 4 ? `rgba(${parts}, ${source.channels[3]})` : `rgb(${parts})`;
+    }
+
+    function transform(value, input = {}, role = 'color') {
+        const { accent, temperature } = normalize(input);
+        const tint = role === 'surface' && temperature !== 0;
+        if (accent === 'original' && !tint) return value;
+        const paletteColors = palette(accent);
+        return rewriteColors(value, source => {
+            const baseColor = paletteColors.get(source.original) || source.original;
+            const next = tint && surfaces.has(source.original) ? temperedColor(baseColor, temperature) : baseColor;
+            return formatColor(source, next);
+        });
+    }
+
+    function bindTemperature(value, accent, registerColor) {
+        const paletteColors = palette(accent);
+        return rewriteColors(value, source => {
+            const baseColor = paletteColors.get(source.original) || source.original;
+            if (!surfaces.has(source.original)) return formatColor(source, baseColor);
+            const channels = `var(${registerColor(baseColor)})`;
+            const alpha = source.channels?.[3] ?? (source.alpha ? parseInt(source.alpha, 16) / 255 : null);
+            return alpha === null ? `rgb(${channels})` : `rgba(${channels}, ${alpha})`;
+        });
+    }
+
+    function temperatureChannels(baseColor, temperature) {
+        return rgb(temperedColor(baseColor, temperature)).map(channel => Math.round(channel * 255)).join(', ');
+    }
+
+    return Object.freeze({PRESETS,DEFAULTS,TEMPERATURE_LIMIT,normalize,toLch,fromLch,contrast,distance,transform,bindTemperature,temperatureChannels});
 }));

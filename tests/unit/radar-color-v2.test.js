@@ -1,5 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fc = require('fast-check');
 const engine = require('../../src/domain/radar-color-v2.js');
 const brand = '#7c3aed';
 const reference = ['#2a0f5f','#201044','#160b35','#7c3aed','#a78bfa','#f8f7fc'];
@@ -51,4 +52,58 @@ test('surface temperature preserves the lightness hierarchy of card, page and in
     const values=['#ffffff','#f8f7fc','#f1ecf9'].map(c=>engine.toLch(engine.transform(c,{tone},'surface')).l);
     assert.ok(values[0]>values[1]+.008 && values[1]>values[2]+.008,`${tone}: ${values}`);
   }
+});
+
+test('migrates temperature preferences without changing the chosen appearance', () => {
+  const existing = { accent: 'orchid', density: 'compact', textSize: 'large' };
+  for (const [tone, temperature] of [['cool', -100], ['neutral', 0], ['warm', 100]]) {
+    assert.deepEqual(engine.normalize({ ...existing, tone }), { ...existing, temperature });
+  }
+  assert.equal(engine.normalize({ tone: 'warm', temperature: 0 }).temperature, 0);
+  assert.equal(engine.normalize({ temperature: -101 }).temperature, -100);
+  assert.equal(engine.normalize({ temperature: 101 }).temperature, 100);
+  for (const temperature of [null, '55', Infinity, NaN]) {
+    assert.equal(engine.normalize({ temperature, tone: 'warm' }).temperature, 0);
+  }
+  assert.deepEqual(engine.normalize(null), engine.DEFAULTS);
+});
+
+test('temperature moves between the V2 endpoints and returns exactly to the center', () => {
+  const paint = temperature => engine.transform('#f8f7fc', { temperature }, 'surface');
+  assert.equal(paint(-100), '#eaf3ff');
+  assert.equal(paint(0), '#f8f7fc');
+  assert.equal(paint(100), '#fbeef6');
+  for (const direction of [-1, 1]) {
+    const steps = [0, 25, 50, 75, 100].map(value => paint(direction * value));
+    assert.equal(new Set(steps).size, steps.length);
+    assert.ok(engine.distance(steps[0], paint(direction)) < 0.004);
+    for (let i = 1; i < steps.length; i++) {
+      assert.ok(engine.distance(steps[i - 1], steps[i]) < 0.015, steps.join(' → '));
+    }
+  }
+});
+
+test('temperature preserves roles, alpha and surface order throughout the range', () => {
+  fc.assert(fc.property(
+    fc.integer({ min: -100, max: 100 }),
+    fc.constantFrom(...engine.PRESETS.map(preset => preset.id)),
+    (temperature, accent) => {
+      const options = { temperature, accent };
+      const [card, page, input] = ['#ffffff', '#f8f7fc', '#f1ecf9']
+        .map(color => engine.toLch(engine.transform(color, options, 'surface')).l);
+      assert.ok(card > page + 0.008 && page > input + 0.008, JSON.stringify(options));
+      for (const [foreground, background] of [['#047857', '#ecf9f5'], ['#b91c1c', '#fef0f0']]) {
+        const fg = engine.transform(foreground, options);
+        const bg = engine.transform(background, options, 'surface');
+        assert.equal(fg, engine.transform(foreground, { accent }));
+        assert.equal(bg, engine.transform(background, { accent }));
+        assert.ok(engine.contrast(fg, bg) >= 4.5);
+      }
+      const gradient = 'linear-gradient(90deg, #f8f7fc66, rgba(241, 236, 249, 0.25) 65%)';
+      assert.match(
+        engine.transform(gradient, options, 'surface'),
+        /^linear-gradient\(90deg, #[\da-f]{6}66, rgba\(\d+, \d+, \d+, 0\.25\) 65%\)$/
+      );
+    }
+  ), { seed: 20261210 });
 });

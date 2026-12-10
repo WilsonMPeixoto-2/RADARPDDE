@@ -7,6 +7,11 @@
     const document = root.document;
     const sheets = new Set();
     const declarations = new Map();
+    const rootStyle = document.documentElement?.style;
+    const supportsVariables = Boolean(rootStyle && root.CSS?.supports?.('color', 'rgb(var(--radar-appearance-rgb))'));
+    const temperatureVariables = new Map();
+    let appliedPreferences;
+    let boundColors = new Map();
     let preferences = engine.normalize();
     let queued = false;
     let started = false;
@@ -38,16 +43,30 @@
         }
     }
     function scan() {
+        let discovered = false;
         for(const sheet of Array.from(document.styleSheets)) {
             if (sheets.has(sheet) || !owns(sheet)) continue;
-            try {walk(sheet.cssRules);sheets.add(sheet);} catch (_error) { /* Sheet not ready or not accessible. */ }
+            try {
+                walk(sheet.cssRules);
+                sheets.add(sheet);
+                discovered = true;
+            } catch (_error) { /* Sheet not ready or not accessible. */ }
         }
+        return discovered;
     }
-    function apply() {
-        scan();
+
+    function paintDeclarations(bindTemperature) {
+        boundColors = new Map();
+        const registerColor = color => {
+            const name = '--radar-appearance-rgb-' + color.slice(1);
+            boundColors.set(name, color);
+            return name;
+        };
         let changed=0;
         for (const [style,entries] of declarations) for(const entry of entries) {
-            const next=engine.transform(entry.value,preferences,entry.role);
+            const next = bindTemperature && entry.role === 'surface'
+                ? engine.bindTemperature(entry.value, preferences.accent, registerColor)
+                : engine.transform(entry.value, preferences, entry.role);
             // The default leaves every original declaration untouched.
             if(entry.applied!==next) {
                 style.setProperty(entry.key,next,entry.priority);
@@ -55,6 +74,37 @@
                 changed++;
             }
         }
+        return changed;
+    }
+
+    function apply() {
+        const discovered = scan();
+        const useBindings = supportsVariables && preferences.temperature !== 0;
+        const accentChanged = appliedPreferences?.accent !== preferences.accent;
+        const previousTemperature = appliedPreferences?.temperature ?? 0;
+        const temperatureChanged = previousTemperature !== preferences.temperature;
+        const previouslyBound = supportsVariables && previousTemperature !== 0;
+        const repaint = discovered || accentChanged || previouslyBound !== useBindings
+            || (temperatureChanged && !useBindings);
+        let changed = repaint ? paintDeclarations(useBindings) : 0;
+        if (supportsVariables && (repaint || temperatureChanged)) {
+            // While dragging, rules keep their references and only the shared
+            // channels change. At zero we restore the exact V2 declarations.
+            for (const name of temperatureVariables.keys()) {
+                if (boundColors.has(name)) continue;
+                rootStyle.removeProperty(name);
+                temperatureVariables.delete(name);
+                changed++;
+            }
+            for (const [name, color] of boundColors) {
+                const channels = engine.temperatureChannels(color, preferences.temperature);
+                if (temperatureVariables.get(name) === channels) continue;
+                rootStyle.setProperty(name, channels);
+                temperatureVariables.set(name, channels);
+                changed++;
+            }
+        }
+        appliedPreferences = preferences;
         return changed;
     }
     function schedule() {

@@ -13,6 +13,10 @@
     let oldOverflow = '';
     let persistenceAvailable = true;
     let lastDark;
+    let temperatureInput;
+    let temperatureValue;
+    let temperatureFrame = null;
+    let temperatureDirty = false;
 
     function element(tag, className, text) {
         const node = root.document.createElement(tag);
@@ -41,6 +45,7 @@
     }
 
     function persistPreferences() {
+        temperatureDirty = false;
         try {
             root.localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences));
             persistenceAvailable = true;
@@ -49,17 +54,47 @@
         }
     }
 
-    function updateControls() {
+    function updateTemperatureControl() {
+        if (!temperatureInput) return;
+        const { temperature } = preferences;
+        const displayed = temperature > 0 ? '+' + temperature : String(temperature);
+        const description = temperature === 0
+            ? 'Original (0)'
+            : `${temperature < 0 ? 'Fria' : 'Acolhedora'} (${displayed})`;
+        if (temperatureInput.valueAsNumber !== temperature) temperatureInput.value = String(temperature);
+        if (temperatureInput.getAttribute('aria-valuetext') !== description) {
+            temperatureInput.setAttribute('aria-valuetext', description);
+        }
+        // Reuse the text node so dragging doesn't trigger document-wide
+        // observers that react to inserted or removed children.
+        if (temperatureValue.data !== displayed) temperatureValue.data = displayed;
+    }
+
+    function updateSaveState() {
         if (!panel) return;
+        const state = panel.querySelector('[data-appearance-save-state]');
+        const message = persistenceAvailable
+            ? 'Suas preferências ficam salvas neste navegador.'
+            : 'Preferências aplicadas nesta sessão. O navegador não permitiu salvá-las.';
+        if (state.textContent !== message) state.textContent = message;
+    }
+
+    function updateControls() {
+        if (!panel?.open) return;
         panel.querySelectorAll('[data-appearance-setting]').forEach(node => {
             const selected = node.dataset.appearanceSetting === 'mode'
                 ? currentMode() === node.dataset.appearanceValue
                 : preferences[node.dataset.appearanceSetting] === node.dataset.appearanceValue;
-            node.setAttribute('aria-pressed', String(selected));
+            if (node.getAttribute('aria-pressed') !== String(selected)) {
+                node.setAttribute('aria-pressed', String(selected));
+            }
         });
-        panel.querySelector('[data-appearance-save-state]').textContent = persistenceAvailable
-            ? 'Suas preferências ficam salvas neste navegador.'
-            : 'Preferências aplicadas nesta sessão. O navegador não permitiu salvá-las.';
+        updateTemperatureControl();
+        updateSaveState();
+        if (panel.querySelector('details').open) updateContrast();
+    }
+
+    function updateContrast() {
         const sample = panel.querySelector('.radar-appearance-sample');
         const heading = sample.querySelector('h3');
         const canvas = root.document.createElement('canvas');
@@ -86,12 +121,16 @@
 
     function apply() {
         if (!installed) return false;
+        if (temperatureFrame !== null) {
+            root.cancelAnimationFrame(temperatureFrame);
+            temperatureFrame = null;
+        }
         const body = root.document.body;
         root.RadarColorV2Layer.setPreferences(preferences);
         theme = { mode: currentMode(), coverage: root.RadarColorV2Layer.getCoverage() };
         body.dataset.radarDensity = preferences.density;
         body.dataset.radarTextSize = preferences.textSize;
-        body.dataset.radarTone = preferences.tone;
+        body.dataset.radarTemperature = preferences.temperature;
         body.dataset.radarAccent = preferences.accent;
         lastDark = theme.mode === 'dark';
         updateControls();
@@ -107,6 +146,26 @@
         persistPreferences();
         apply();
         return { ...preferences };
+    }
+
+    function commitTemperature() {
+        if (temperatureDirty) {
+            persistPreferences();
+            updateSaveState();
+        }
+    }
+
+    function previewTemperature() {
+        const temperature = temperatureInput.valueAsNumber;
+        if (preferences.temperature === temperature) return;
+        preferences = { ...preferences, temperature };
+        temperatureDirty = true;
+        updateTemperatureControl();
+        if (temperatureFrame !== null) return;
+        temperatureFrame = root.requestAnimationFrame(() => {
+            temperatureFrame = null;
+            apply();
+        });
     }
 
     function setMode(mode) {
@@ -139,6 +198,35 @@
         return section;
     }
 
+    function temperatureControl() {
+        const section = element('div', 'radar-appearance-section radar-appearance-temperature');
+        const heading = element('div', 'radar-appearance-temperature-heading');
+        const label = element('label', '', 'Temperatura das superfícies');
+        label.htmlFor = 'radar-appearance-temperature';
+        const value = element('span', 'radar-appearance-temperature-value');
+        value.setAttribute('aria-hidden', 'true');
+        temperatureValue = root.document.createTextNode('');
+        value.append(temperatureValue);
+        heading.append(label, value);
+
+        temperatureInput = element('input', 'radar-appearance-range');
+        temperatureInput.id = label.htmlFor;
+        temperatureInput.type = 'range';
+        const limit = root.RadarColorV2.TEMPERATURE_LIMIT;
+        temperatureInput.min = String(-limit);
+        temperatureInput.max = String(limit);
+        temperatureInput.step = '1';
+        temperatureInput.addEventListener('input', previewTemperature);
+        temperatureInput.addEventListener('change', commitTemperature);
+
+        const scale = element('div', 'radar-appearance-temperature-scale');
+        scale.setAttribute('aria-hidden', 'true');
+        for (const name of ['Fria', 'Original', 'Acolhedora']) scale.append(element('span', '', name));
+        const restore = button('Restaurar temperatura', () => setPreferences({ temperature: 0 }));
+        section.append(heading, temperatureInput, scale, restore);
+        return section;
+    }
+
     function close() {
         if (!panel?.open) return;
         panel.close();
@@ -164,9 +252,7 @@
         panel.append(description);
         panel.append(choices('Modo de leitura', 'mode', [{ value: 'light', label: 'Claro' }, { value: 'dark', label: 'Escuro' }]));
         panel.append(choices('Tonalidade do RADAR', 'accent', root.RadarColorV2.PRESETS.map(preset => ({ value: preset.id, label: ({indigo:'Índigo violáceo',orchid:'Orquídea'}[preset.id] || preset.label), color: preset.color }))));
-        panel.append(choices('Tom das superfícies', 'tone', [
-            { value: 'neutral', label: 'Neutro' }, { value: 'cool', label: 'Frio' }, { value: 'warm', label: 'Acolhedor' }
-        ]));
+        panel.append(temperatureControl());
         panel.append(choices('Espaçamento', 'density', [
             { value: 'comfortable', label: 'Confortável' }, { value: 'compact', label: 'Compacto' }
         ]));
@@ -184,7 +270,7 @@
         panel.append(sample);
         const details = element('details', 'radar-appearance-details');
         details.append(element('summary', '', 'Como as cores são ajustadas'));
-        details.append(element('p', '', 'A tonalidade escolhida transforma as cores originais por família, mantendo gradientes, transparências e destaques. Original RADAR + Neutro restaura as cores anteriores. Acolhedor utiliza subtons rosados e violáceos, sem amarelecer os fundos.'));
+        details.append(element('p', '', 'A tonalidade escolhida ajusta as cores por família e preserva gradientes, transparências e destaques. No centro da barra, cada tonalidade mantém suas cores de referência.'));
         const measures = element('dl', 'radar-appearance-measures');
         const textRatio = element('dd');
         textRatio.dataset.appearanceContrastMain = 'true';
@@ -192,6 +278,9 @@
         buttonRatio.dataset.appearanceContrastButton = 'true';
         measures.append(element('dt', '', 'Texto / amostra'), textRatio, element('dt', '', 'Branco / acento de referência'), buttonRatio);
         details.append(measures, element('p', 'radar-appearance-disclaimer', 'Medição ilustrativa da amostra sobre fundos sólidos e do acento de referência; não mede gradientes nem certifica toda a interface.'));
+        details.addEventListener('toggle', () => {
+            if (details.open && panel.open) updateContrast();
+        });
         panel.append(details);
         const footer = element('footer', 'radar-appearance-footer');
         footer.append(button('Restaurar aparência padrão', reset, 'radar-appearance-reset'));
@@ -206,6 +295,7 @@
             if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) close();
         });
         panel.addEventListener('close', () => {
+            commitTemperature();
             root.document.body.style.overflow = oldOverflow;
             if (restoreFocus?.isConnected) restoreFocus.focus({ preventScroll: true });
         });
@@ -218,9 +308,10 @@
         if (panel.open) return true;
         restoreFocus = root.document.activeElement;
         oldOverflow = root.document.body.style.overflow;
-        updateControls();
+        updateTemperatureControl();
         panel.showModal();
         root.document.body.style.overflow = 'hidden';
+        updateControls();
         panel.querySelector('.radar-appearance-close').focus();
         return true;
     }
@@ -243,7 +334,7 @@
         trigger.id = 'radar-appearance-trigger';
         trigger.dataset.radarAppearanceOpen = 'true';
         trigger.title = 'Aparência (Preview com dados fictícios)';
-        trigger.setAttribute('aria-label', 'Configurar aparência');
+        trigger.setAttribute('aria-haspopup', 'dialog');
         const symbol = root.document.createElementNS('http://www.w3.org/2000/svg','svg');
         symbol.setAttribute('viewBox','0 0 24 24');
         symbol.setAttribute('width','20');
@@ -263,13 +354,14 @@
             dot.setAttribute('fill','currentColor');
             symbol.append(dot);
         }
-        trigger.append(symbol);
+        trigger.append(symbol, element('span', '', 'Aparência'));
         toggle.after(trigger);
         root.RadarColorV2Layer.install();
         preferences = readPreferences();
         // Normaliza também a persistência legada, sem tocar em dados operacionais.
         persistPreferences();
         installed = true;
+        root.addEventListener('pagehide', commitTemperature);
         root.document.body.classList.add('radar-appearance-enabled');
         apply();
         root.document.addEventListener('click', event => {

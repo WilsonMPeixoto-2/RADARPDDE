@@ -91,6 +91,117 @@ body.radar-appearance-enabled[data-radar-density="compact"] table.data-table :is
     display: block;
 }
 
+.header-actions .radar-appearance-open {
+    inline-size: max-content;
+    max-inline-size: none;
+    flex-shrink: 0;
+    gap: 6px;
+    padding-inline: 10px;
+    white-space: nowrap;
+    font-weight: 650;
+}
+
+.radar-appearance-open svg {
+    flex: none;
+}
+
+.radar-appearance-open:focus-visible {
+    outline: 2px solid var(--text-main);
+    outline-offset: 2px;
+}
+
+.radar-appearance-temperature-heading,
+.radar-appearance-temperature-scale {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.radar-appearance-temperature-heading {
+    color: var(--text-main);
+    font-size: calc(var(--radar-base-font-size, 14px) * 0.928571);
+    font-weight: 650;
+}
+
+.radar-appearance-temperature-value {
+    font-variant-numeric: tabular-nums;
+}
+
+.radar-appearance-temperature-scale {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: 10px;
+    color: var(--text-muted);
+    font-size: calc(var(--radar-base-font-size, 14px) * 0.857143);
+}
+
+.radar-appearance-temperature-scale :nth-child(2) { text-align: center; }
+.radar-appearance-temperature-scale :last-child { text-align: end; }
+
+.radar-appearance-range {
+    --radar-track-height: 8px;
+    --radar-thumb-size: 22px;
+    --radar-temperature-track: linear-gradient(90deg, #8299db, #ab8eda, #d892b3);
+    --radar-temperature-border: var(--text-muted);
+    --radar-temperature-thumb: var(--text-main);
+    appearance: none;
+    inline-size: 100%;
+    block-size: 44px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+@supports (background: linear-gradient(90deg in oklab, red, blue)) {
+    .radar-appearance-range {
+        --radar-temperature-track: linear-gradient(90deg in oklab, #8299db, #ab8eda, #d892b3);
+    }
+}
+
+.radar-appearance-range:focus-visible {
+    outline-color: var(--text-main);
+    border-radius: 6px;
+}
+
+.radar-appearance-range::-webkit-slider-runnable-track {
+    box-sizing: border-box;
+    block-size: var(--radar-track-height);
+    border: 1px solid var(--radar-temperature-border);
+    border-radius: 999px;
+    background: var(--radar-temperature-track);
+}
+
+.radar-appearance-range::-moz-range-track {
+    box-sizing: border-box;
+    block-size: var(--radar-track-height);
+    border: 1px solid var(--radar-temperature-border);
+    border-radius: 999px;
+    background: var(--radar-temperature-track);
+}
+
+.radar-appearance-range::-webkit-slider-thumb {
+    box-sizing: border-box;
+    appearance: none;
+    block-size: var(--radar-thumb-size);
+    inline-size: var(--radar-thumb-size);
+    margin-block-start: calc((var(--radar-track-height) - var(--radar-thumb-size)) / 2 - 1px);
+    border: 2px solid var(--bg-card);
+    border-radius: 50%;
+    background: var(--radar-temperature-thumb);
+}
+
+.radar-appearance-range::-moz-range-thumb {
+    box-sizing: border-box;
+    block-size: var(--radar-thumb-size);
+    inline-size: var(--radar-thumb-size);
+    border: 2px solid var(--bg-card);
+    border-radius: 50%;
+    background: var(--radar-temperature-thumb);
+}
+
 .radar-appearance-choices {
     display: flex;
     gap: 7px;
@@ -246,6 +357,48 @@ body.radar-appearance-enabled[data-radar-density="compact"] table.data-table :is
     .radar-appearance-option[aria-pressed="true"] { padding-inline: 9px; }
 }
 
+@media (max-width: 520px) {
+    body.radar-appearance-enabled .header-actions {
+        grid-template-areas:
+            "competence competence competence competence competence"
+            "exercise theme alerts session profile"
+            "appearance appearance appearance appearance appearance";
+    }
+
+    .header-actions .radar-appearance-open {
+        grid-area: appearance;
+        justify-self: start;
+    }
+}
+
+@media (min-width: 521px) and (max-width: 767px) {
+    body.radar-appearance-enabled .header-actions {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+}
+
+@media (min-width: 901px) and (max-width: 1366px) {
+    .header-actions .radar-appearance-open {
+        flex-direction: column;
+        gap: 1px;
+        padding: 3px 5px;
+        font-size: 0.75rem;
+        line-height: 1.15;
+    }
+
+    .radar-appearance-open svg {
+        width: 15px;
+        height: 15px;
+    }
+}
+
 @media (forced-colors: active) {
     .radar-appearance-option[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: 2px; }
+    .radar-appearance-range {
+        --radar-temperature-track: Canvas;
+        --radar-temperature-border: CanvasText;
+        --radar-temperature-thumb: Highlight;
+    }
+    .radar-appearance-range:focus-visible { outline-color: Highlight; }
 }
