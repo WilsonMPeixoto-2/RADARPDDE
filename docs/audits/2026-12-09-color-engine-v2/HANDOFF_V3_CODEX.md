@@ -101,6 +101,8 @@ Usar o mesmo princípio de encontrabilidade: ícone de paleta + texto **Aparênc
 
 ## 6. Engenharia cromática e arquivos de entrada
 
+**Complementação tecnológica aprovada para avaliação/implementação em Preview (10/12/2026):** ler integralmente a [Especificação tecnológica V3](ESPECIFICACAO_TECNOLOGICA_V3.md) antes de iniciar. Ela acrescenta CSS Color 4/5, OKLCH nativo, Relative Color Syntax, color-mix em OKLab/OKLCH, @property, comparação de Local MINDE/EdgeSeeker/Ray Trace, referência independente Color.js, P3 experimental com fallback sRGB, WCAG 2.2 + APCA complementar, benchmarks e gates de adoção. Preservar os valores aprovados no centro da temperatura. Não confundir recurso em rascunho com suporte universal nem impor mudanças estéticas por novidade técnica.
+
 | Técnica | Finalidade |
 | --- | --- |
 | OKLCH e OKLab | Uniformidade perceptual; interpolação e distância comparáveis |
@@ -134,6 +136,8 @@ Leitura inicial de código no SHA da referência:
 - [ ] Novo Preview isolado, sem alteração Production, com link/commit imutável e resumo transparente de diferenças, riscos e limitações. Nenhum merge automático.
 
 ## 8. Sequência de execução pelo Codex
+
+Integrar às etapas abaixo as fases T0–T6 e os critérios de adoção da [especificação tecnológica complementar](ESPECIFICACAO_TECNOLOGICA_V3.md#8-gates-adicionais-e-ordem-de-execução-codex). Os resultados experimentais determinarão a estratégia efetiva de gamut e a adoção dos recursos progressivos; nenhuma biblioteca de runtime é imposta.
 
 | Fase | Ação e evidência |
 | --- | --- |
@@ -173,4 +177,4 @@ Executar conforme ambiente, Docker e dados fictícios; não presumir disponibili
 
 ## 10. Instrução curta para o Codex
 
-> Continue a evolução cromática do RADAR PDDE a partir do commit V2 `8a89db45b5ad75a936300bdd12287aa0fcef0d3e` e deste handoff, leia AGENTS.md e as referências antes de editar. Preserve as seis cores e transições aprovadas, explore as três novas opções sem impor uma decisão estética, substitua Fria/Neutra/Acolhedora por range contínuo com centro fiel, sem amarelecimento, e torne o botão Aparência explícito. Faça TDD, diagnostique a instabilidade geométrica, compare o resultado no navegador em desktop/mobile e claro/escuro, preserve dados, layout e semântica. Salve em branch própria, publique somente Preview local isolado e apresente evidências e diferenças para avaliação humana. Não faça merge ou deploy Production nem altere as frentes independentes. Se uma decisão estética material não estiver definida, apresente alternativas concretas antes de alteração abrangente.
+> Continue a evolução cromática do RADAR PDDE a partir do commit V2 `8a89db45b5ad75a936300bdd12287aa0fcef0d3e` e deste handoff, leia AGENTS.md, as referências e ESPECIFICACAO_TECNOLOGICA_V3.md antes de editar. Incorpore as técnicas modernas com validação diferencial, fallback e benchmark conforme essa especificação. Preserve as seis cores e transições aprovadas, explore as três novas opções sem impor uma decisão estética, substitua Fria/Neutra/Acolhedora por range contínuo com centro fiel, sem amarelecimento, e torne o botão Aparência explícito. Faça TDD, diagnostique a instabilidade geométrica, compare o resultado no navegador em desktop/mobile e claro/escuro, preserve dados, layout e semântica. Salve em branch própria, publique somente Preview local isolado e apresente evidências e diferenças para avaliação humana. Não faça merge ou deploy Production nem altere as frentes independentes. Se uma decisão estética material não estiver definida, apresente alternativas concretas antes de alteração abrangente.
