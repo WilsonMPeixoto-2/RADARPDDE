@@ -1,5 +1,7 @@
 # Revisão isolada do motor de cores e contrastes após PR #600
 
+> **Atualização de 10/12/2026:** este estudo A/B é histórico e as alternativas A/B foram rejeitadas. A V2 foi publicada no PR #606 e recebeu feedback positivo sobre seis tonalidades e transições. A continuidade desta frente é o [handoff V3 ilustrado para Codex](HANDOFF_V3_CODEX.md); consultar também [CANDIDATA](CANDIDATA.md). Não executar o antigo plano A/B como tarefa pendente.
+
 **Natureza:** checkpoint de investigação, alternativas exploratórias e critérios de homologação, subordinado à [decisão permanente do proprietário](../../DECISION_LOG.md#diretriz-do-proprietário--preservação-visual-e-autoridade-de-design-09122026). **Data:** 09/12/2026. **Status:** decisões de escopo confirmadas; variantes de harmonia ainda não aprovadas. Nenhum código de runtime alterado por este checkpoint.
 
 ## Baseline e genealogia
