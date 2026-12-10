@@ -134,8 +134,10 @@ test('Aparência offers continuous temperature with local migration, reload and 
   await expect(page.locator('body')).toHaveAttribute('data-radar-temperature', '37');
   await panel.getByRole('button', { name: 'Lavanda luminosa' }).click();
   await expect(slider).toHaveValue('37');
+  const previousAuditLog = await page.evaluate(() => window.captureRadarMemoryState().logs);
   await panel.getByRole('button', { name: 'Escuro', exact: true }).click();
   await expect(page.locator('body')).toHaveClass(/dark-theme/);
+  await expect(page.locator('#theme-toggle-btn')).toHaveAttribute('aria-label', 'Mudar para tema claro');
   await page.keyboard.press('Escape');
   await expect(panel).toBeHidden();
   await expect(trigger).toBeFocused();
@@ -145,6 +147,7 @@ test('Aparência offers continuous temperature with local migration, reload and 
   await expect(slider).toHaveValue('37');
   await expect(panel.getByRole('button', { name: 'Lavanda luminosa' })).toHaveAttribute('aria-pressed', 'true');
   await expect(panel.getByRole('button', { name: 'Escuro', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => window.captureRadarMemoryState().logs)).toEqual(previousAuditLog);
   const warm = await panel.evaluate(node => getComputedStyle(node).backgroundColor);
   await panel.getByRole('button', { name: 'Restaurar temperatura', exact: true }).click();
   await expect(slider).toHaveValue('0');

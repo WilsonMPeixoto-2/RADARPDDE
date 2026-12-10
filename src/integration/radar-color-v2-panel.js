@@ -5,6 +5,7 @@
 }(typeof window !== 'undefined' ? window : globalThis, function createRadarAppearance(root) {
     'use strict';
     const STORAGE_KEY = 'radar_pdde_appearance_v2_preview';
+    const THEME_STORAGE_KEY = 'radar_pdde_theme';
     let installed = false;
     let preferences;
     let theme;
@@ -12,6 +13,7 @@
     let restoreFocus;
     let oldOverflow = '';
     let persistenceAvailable = true;
+    let themePersistenceAvailable = true;
     let lastDark;
     let temperatureInput;
     let temperatureValue;
@@ -74,7 +76,7 @@
     function updateSaveState() {
         if (!panel) return;
         const state = panel.querySelector('[data-appearance-save-state]');
-        const message = persistenceAvailable
+        const message = persistenceAvailable && themePersistenceAvailable
             ? 'Suas preferências ficam salvas neste navegador.'
             : 'Preferências aplicadas nesta sessão. O navegador não permitiu salvá-las.';
         if (state.textContent !== message) state.textContent = message;
@@ -182,8 +184,17 @@
 
     function setMode(mode) {
         if (!['light', 'dark'].includes(mode) || mode === currentMode()) return;
-        if (typeof root.toggleTheme === 'function') root.toggleTheme();
-        else return;
+        const isDark = mode === 'dark';
+        root.document.body.classList.toggle('dark-theme', isDark);
+        root.updateThemeIcon(isDark);
+        // The header command records an audit event. The Preview panel only
+        // stores the display preference used by the app at startup.
+        try {
+            root.localStorage.setItem(THEME_STORAGE_KEY, mode);
+            themePersistenceAvailable = true;
+        } catch (_error) {
+            themePersistenceAvailable = false;
+        }
         apply();
     }
 

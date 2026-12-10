@@ -96,3 +96,13 @@ O Violeta imperial passou de `#5727b0` para `#4b27b4`. No acento da Carteira esc
 - O novo teste falhou na referência sem as propostas. Com elas, as nove âncoras e os papéis claro/escuro exercitados cumprem o limiar técnico de 0,035 para as propostas. Nos 18 casos renderizados, os mínimos foram de 5,67:1 na opção ativa, 14,91:1 no título da amostra e 5,02:1 nos três indicadores da amostra. Esses resultados se referem aos pares medidos.
 - O readiness passou com 1.662 testes unitários e 8 de integração. A suíte focada no Chromium 156 passou em 10 execuções e teve 2 pulos previstos de casos desktop. Ela verifica toque a 320 px, teclado, estados, restauração, recarga, geometria e isolamento. Uma jornada complementar no WebKitGTK 2.54.3 confirmou as três opções, modo, navegação, teclado, Escape, foco e restaurações. A janela estreita do MiniBrowser entregou um viewport efetivo de 447 px. A validação de toque foi feita no projeto mobile Chromium.
 - A avaliação humana das novas opções segue aberta. O serviço local com a fixture fictícia está disponível na máquina da nuvem. A publicação de um endereço externo exige acesso ao Preview do projeto ou uma porta HTTP habilitada no ambiente.
+
+### Preferência de modo e isolamento
+
+Na revisão de `2cabaf81`, a troca de modo pelo painel acrescentava o evento local **Tema Alterado** ao histórico da fixture. O ensaio RED encontrou dois eventos após recarregar, a partir de um inicial. Com o ajuste, o painel grava a preferência de tema usada na inicialização e atualiza o ícone do cabeçalho. Após recarregar em modo escuro, o ensaio GREEN encontrou o mesmo evento inicial. O teste Playwright verifica a preferência, o ícone e a igualdade do histórico após a recarga. O guard de build recusou a branch experimental em destino Production e em Preview com modo Supabase.
+
+### Testes de renderização adicionais
+
+- A rodada de temperatura, geometria e restauração exata passou em 24 casos, com seis telas, dois modos e dois tamanhos. As amostras aprovadas da V2 continuam com suas âncoras e o centro da escala mantém os valores de referência.
+- O ensaio APCA das três propostas mediu de +66,6 a +69,3 no claro e de −40,9 a −53,5 no escuro. O ensaio em cores forçadas confirmou seleção, foco e contorno da opção ativa. A conformidade dos pares testados segue medida pela WCAG 2.2.
+- O ensaio isolado aplicou CSS P3 a amostras renderizadas somente sob `color-gamut: p3` e `@supports`. O Chromium alternou entre fallback sRGB e a saída P3 emulada e recuperou sRGB ao retirar a folha do ensaio. A candidata usa sRGB. A reprodução física de P3 e a fluidez de 60 Hz em dispositivo de referência aguardam testes em hardware adequado.
