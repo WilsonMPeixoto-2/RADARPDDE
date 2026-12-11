@@ -206,5 +206,5 @@
         return rgb(temperedColor(baseColor, temperature)).map(channel => Math.round(channel * 255)).join(', ');
     }
 
-    return Object.freeze({PRESETS,DEFAULTS,TEMPERATURE_LIMIT,normalize,toLch,fromLch,contrast,distance,transform,bindTemperature,temperatureChannels});
+    return Object.freeze({PRESETS,DEFAULTS,TEMPERATURE_LIMIT,normalize,toLch,fromLch,contrast,distance,transform,bindTemperature,temperatureChannels,compileColors:rewriteColors,formatColor});
 }));

@@ -19,6 +19,10 @@
     const colorsOnly = /^(?:--[\w-]+|color|background(?:-color|-image)?|border(?:-(?:top|right|bottom|left))?(?:-color)?|border-(?:block|inline)(?:-(?:start|end))?-color|outline(?:-color)?|(?:box|text)-shadow|fill|stroke|accent-color|caret-color|scrollbar-color|text-decoration-color|-webkit-text-fill-color|filter)$/;
     const candidate = /#[\da-f]{3,8}\b|rgba?\(/i;
     const surface = /^(?:background(?:-image|-color)?|--bg-(?:page|body|sidebar|card(?:-hover)?|input|header|gradient|hover)|--(?:polish-)?surface(?:-[\w-]+)?)$/;
+    const stableFactory = typeof module !== 'undefined' && module.exports
+        ? require('./radar-color-v3-stable.js').createStableLayer : root.RadarColorStableLayer;
+    const stable = stableFactory?.(root, engine, { owns, colorsOnly, surface });
+    if (stable) return stable;
     function owns(sheet) {
         if (!sheet.href) return false;
         const u = new URL(sheet.href, root.location.href);
