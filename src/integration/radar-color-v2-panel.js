@@ -4,8 +4,8 @@
     if (root?.document && !root.RadarAppearance) root.RadarAppearance = factory(root);
 }(typeof window !== 'undefined' ? window : globalThis, function createRadarAppearance(root) {
     'use strict';
-    const config = root.RADAR_PDDE_CONFIG;
-    const production = config?.deploymentTarget === 'production';
+    const runtimeConfig = root.RADAR_PDDE_CONFIG;
+    const production = runtimeConfig?.deploymentTarget === 'production';
     const STORAGE_KEY = production ? 'radar_pdde_appearance_v4' : 'radar_pdde_appearance_v2_preview';
     const THEME_STORAGE_KEY = 'radar_pdde_theme';
     let installed = false;
@@ -391,14 +391,14 @@
     function canInstall() {
         const context = root.RadarDataContext;
         if (!production) {
-            return root.RadarHumanUxPreviewDemo?.isAllowed(config, context?.capabilities || {}) === true;
+            return root.RadarHumanUxPreviewDemo?.isAllowed(runtimeConfig, context?.capabilities || {}) === true;
         }
         const auth = root.RadarAuthContext;
-        return config.environment === 'production'
-            && config.dataMode === 'supabase-production'
-            && config.activeRepository === 'supabase'
-            && config.productionActivationApproved === true
-            && config.supabase?.connectionEnabled === true
+        return runtimeConfig.environment === 'production'
+            && runtimeConfig.dataMode === 'supabase-production'
+            && runtimeConfig.activeRepository === 'supabase'
+            && runtimeConfig.productionActivationApproved === true
+            && runtimeConfig.supabase?.connectionEnabled === true
             && context?.ready === true && context.capabilities?.remote === true
             && root.RadarAuthGate?.phase === 'authenticated'
             && Boolean(auth?.user?.id && auth.authorization?.role)
