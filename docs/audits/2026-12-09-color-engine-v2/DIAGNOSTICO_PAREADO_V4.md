@@ -72,3 +72,36 @@ Prioridade técnica: reduzir o trabalho de recálculo durante os gestos e medir 
 A aplicação, o Preview aprovado, os limites oficiais de desempenho e a produção não foram modificados por este trabalho. A branch temporária contém a instrumentação e o registro das medições. As etapas de diagnóstico foram concluídas nas duas execuções. O envio dos arquivos brutos falhou nas duas por cota de armazenamento do GitHub. Os números, a atribuição por recurso e as amostras por gesto registradas nos logs foram preservados no arquivo estruturado ao lado deste relatório.
 
 [Execução com Lighthouse e gestos](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48801393698/job/150040072759) · [Repetição dos gestos](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48802606925/job/150044365183) · [Medições extraídas dos logs](MEDICOES_PAREADAS_V4.json) · [Auditoria convencional de 80](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48683786897) · [Auditoria convencional de 66](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48776713869)
+
+
+## Retomada e resultados da correção — 11/12/2026
+
+Retomada autorizada nesta conversa (“VERIFique onde o outro agente parou e continue”). A referência de aparência permanece `551fdef903e5e0617cc1b81987d6b9fe92771227` (runtime aceito de `223d8712`); a correção independente de fluidez é `a7c25600a9fd5ac3e1face42ea003c3a324de5a5` em `fix/v4-fluidez-20261211`. Production permanece restaurada em `7941e9da`; main está em `fdfcd4ce`. Não há autorização nova de merge/Production; não reativar #600. Não alterar composições, tons, geometria, dados ou regras de negócio.
+
+### Resultados recuperados por SHA e job
+
+A execução [48839920422](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48839920422) comparou o mesmo conjunto fictício (SHA-256 idêntico nos dois braços), Chromium 159.0.8154.6. A correção prepara as tabelas de acento no build, adia a primeira vinculação quando a aparência é original, atualiza somente propriedades que mudam e suprime transições enquanto o painel modal recebe os gestos.
+
+| Métrica | V4 de referência | Correção de fluidez |
+| --- | ---: | ---: |
+| Clique até apresentação, mediana de 18 | 500 ms | 288 ms |
+| Clique até evento de aplicação, mediana | 6,2 ms | 3,1 ms |
+| Pior latência de clique | 1.000 ms | 392 ms |
+| Mediana dos intervalos típicos dos 9 arrastos | 183,2 ms | 158,35 ms |
+| Pior intervalo de arrasto | 466,6 ms | 250 ms |
+| Recálculo de estilos nos cliques, acumulado | 1.307 ms | 241 ms |
+| Recálculo de estilos nos arrastos, acumulado | 9.276 ms | 6.952 ms |
+| Recálculos nos arrastos | 543 | 283 |
+| Lighthouse, TBT mediano de 4 navegações | 114,45 ms | 55,09 ms |
+| Lighthouse, LCP mediano | 3.435,05 ms | 3.473,78 ms |
+| Lighthouse, desempenho mediano | 77 | 77 |
+
+Os cliques melhoraram 42,4% nesta execução; o recálculo acumulado nos cliques caiu 81,6%. O arrasto ainda não está fluido; a redução da mediana típica foi 13,6%, e o LCP não melhorou. A comparação de gestos executou os braços em sequência, não em ordem alternada. O runner usa Chromium sem GPU, e a execução não mede o aparelho do proprietário. O job Lighthouse é um coletor de medições, não equivale à aprovação de todos os limites oficiais (uma amostra da correção teve LCP 3.545 ms e nota 71 em outra). [Gestos](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48839920422/job/150176770400) · [Lighthouse pareado](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48839920422/job/150176769898).
+
+[Job funcional](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48839920422/job/150176770434): 1.666/1.666 unitários, 8/8 integrações e 17/17 E2E focais aprovados. O job visual inicial reprovou a igualdade exata de pixels. O [diagnóstico A/A e B/B](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48852458775/job/150221275369) de `88fc4d83b7b0ed3bd12039836bb776ff0e9e6d1b` demonstrou **zero diferenças de estilos computados ou geometria nas 40 comparações** (10 estados/tamanhos × 4 comparações; 850–859 registros visuais por página). Entretanto 9/20 comparações A/B divergiram em pixels, até 49 pixels por comparação (máxima diferença de canal 11/255). Quatro comparações de controle A/A também divergiram; B/B foi estável nas dez. Há discrepâncias A/B mesmo em alguns estados com A/A e B/B estáveis. Portanto, a instabilidade de rasterização da referência é comprovada, mas não explica necessariamente todas as diferenças A/B. Paridade estrita permanece reprovada, sem alteração de critérios.
+
+### Continuidade executada nesta rodada
+
+Mantidos os SHAs da aplicação, correção e ensaio sequencial. Acrescentado apenas um ensaio complementar com quatro contextos de navegador novos por estado (A1/A2, B1/B2), preferências sintéticas previamente persistidas no mesmo formato do painel e confirmação explícita de sua restauração. Isso separa a renderização inicial do histórico de mudanças/transições. Captura de estilos, geometria e raster mantém igualdade exata; quando pixels divergem, registra os elementos e caixas nas coordenadas para orientar a causa. A/As e B/Bs continuam controles obrigatórios. Não há máscara de pixels, tolerância ou reclassificação do teste anterior. O workflow usa checkouts fixos e loopback, com rede externa bloqueada no Chromium e resultados nos logs (a cota de artefatos impede upload). Nenhum novo build ou deploy institucional. A clonagem no executor desta sessão também falhou por DNS; gravação remota pelo conector.
+
+[Instrumento frio](../../../scripts/diagnostico-paridade-v4-fria.mjs) · [workflow dedicado](../../../.github/workflows/diagnostico-paridade-v4-fria.yml). Resultado ainda não disponível no instante deste registro. Próximo passo: comparar a nova prova com o ensaio sequencial, identificar se a divergência está vinculada à rasterização pós-interação, e só então decidir sobre integração em Preview e otimização adicional do arrasto. Não promover a candidata com base apenas nos resultados funcionais.
