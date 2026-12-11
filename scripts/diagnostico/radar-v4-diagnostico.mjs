@@ -48,7 +48,7 @@ function median(values) {
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 }
 
-async function inspect(page, url, active) {
+export async function inspect(page, url, active) {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => document.title.includes('Preview de cores')
     && window.RadarProductExtensionsReady?.then && document.querySelector('.cycle-b-dashboard-card'));
@@ -61,7 +61,7 @@ async function inspect(page, url, active) {
     return {
       mode: [cfg.deploymentTarget, cfg.dataMode, cfg.supabase.connectionEnabled, window.RadarApplicationServices.data.repository.capabilities().remote],
       active: [document.body.classList.contains('radar-appearance-enabled'), Boolean(document.querySelector('#radar-appearance-trigger')),
-        Boolean(window.RadarColorV2Layer?.getCoverage()?.stable), Boolean(document.querySelector('#radar-stable-color-palette'))],
+        Boolean(window.RadarColorV2Layer?.getCoverage()?.stable), Boolean(window.RadarAppearance?.getTheme()?.coverage?.composition)],
       fixture: state
     };
   });
@@ -73,7 +73,7 @@ async function inspect(page, url, active) {
   return digest(state.fixture);
 }
 
-async function collectLoad({ cli, chrome, url, active, prefix, config }) {
+export async function collectLoad({ cli, chrome, url, active, prefix, config }) {
   const file = prefix + '.json';
   const chromeFlags = '--headless --no-sandbox --disable-gpu --disable-dev-shm-usage --no-proxy-server';
   await exec(process.execPath, [cli, url, '--quiet', '--locale=pt-BR', '--no-enable-error-reporting',
@@ -99,7 +99,7 @@ async function collectLoad({ cli, chrome, url, active, prefix, config }) {
   return { metrics, top, browser: report.environment.hostUserAgent, lighthouse: report.lighthouseVersion, benchmarkIndex: report.environment.benchmarkIndex };
 }
 
-async function collectGestures(browser, page, out, mode = 'filmstrip') {
+export async function collectGestures(browser, page, out, mode = 'filmstrip') {
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Performance.enable');
   const counters = async () => Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(m => [m.name, m.value]));

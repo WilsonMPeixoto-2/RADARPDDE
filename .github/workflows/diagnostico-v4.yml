@@ -1,49 +1,64 @@
-name: Diagnóstico pareado do motor de cores V4
+name: Verificar correção de fluidez V4
 on:
   push:
     branches: ['diagnostico/v4-desempenho-20261211']
-    paths:
-      - '.github/workflows/diagnostico-v4.yml'
-      - 'scripts/diagnostico/radar-v4-diagnostico.mjs'
+    paths: ['.github/workflows/diagnostico-v4.yml', 'scripts/diagnostico/**']
 permissions:
   contents: read
 jobs:
-  comparar:
-    name: Repetição dos gestos com contadores do navegador
+  verificar:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [gestos, lighthouse, visual, funcional]
+    name: V4 — ${{ matrix.mode }}
     runs-on: ubuntu-26.04
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
-      - name: Obter instrumento de diagnóstico
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           path: instrumento
           persist-credentials: false
-      - name: Obter aplicação exatamente como auditada
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: 551fdef903e5e0617cc1b81987d6b9fe92771227
-          path: radar
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: a7c25600a9fd5ac3e1face42ea003c3a324de5a5
+          path: candidate
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 24.23.0
           cache: npm
-          cache-dependency-path: radar/package-lock.json
-      - name: Instalar dependências do SHA auditado
-        working-directory: radar
-        run: npm ci
-      - name: Instalar o Chromium do lockfile
-        working-directory: radar
-        run: npx --no-install playwright install --with-deps chromium
-      - name: Comparar as inicializações e rastrear os gestos
-        id: medir
-        working-directory: radar
-        run: node ../instrumento/scripts/diagnostico/radar-v4-diagnostico.mjs --verificar-gestos
-      - name: Preservar evidência bruta
-        if: ${{ always() && steps.medir.outputs.evidence != '' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: diagnostico-v4-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ steps.medir.outputs.evidence }}
-          retention-days: 7
-          if-no-files-found: warn
+          cache-dependency-path: candidate/package-lock.json
+      - name: Instalar dependências idênticas
+        working-directory: candidate
+        run: |
+          cmp package-lock.json ../baseline/package-lock.json
+          npm ci
+          ln -s "$PWD/node_modules" ../baseline/node_modules
+      - name: Instalar navegadores
+        working-directory: candidate
+        run: |
+          if test "${{ matrix.mode }}" = funcional; then
+            npx --no-install playwright install --with-deps chromium webkit
+          else
+            npx --no-install playwright install --with-deps chromium
+          fi
+      - name: Comparar versões
+        if: matrix.mode != 'funcional'
+        working-directory: candidate
+        run: node ../instrumento/scripts/diagnostico/comparar-correcao.mjs "${{ matrix.mode }}"
+      - name: Testes unitários e de integração
+        if: matrix.mode == 'funcional'
+        working-directory: candidate
+        run: |
+          npm run test:unit
+          node --test tests/integration/*.test.js
+      - name: Jornada de aparência no desktop e no celular
+        if: matrix.mode == 'funcional'
+        working-directory: candidate
+        run: npx --no-install playwright test tests/e2e/radar-color-v2-preview.spec.js --retries=0
