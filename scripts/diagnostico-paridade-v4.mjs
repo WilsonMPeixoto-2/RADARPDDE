@@ -126,7 +126,7 @@ try {
   for(const [arm,root] of Object.entries(roots)) {
     const sha=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
     assert.equal(sha,targets[arm],arm);
-    const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'radar-paridade-v4-'));temp.push(tmp);
+    const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'radar-vercel-build-paridade-v4-'));temp.push(tmp);
     const { buildVercelArtifact }=await import(pathToFileURL(path.join(root,'scripts/build-vercel.mjs')));
     const artifact=await buildVercelArtifact({rootDir:root,outputDir:path.join(tmp,'dist'),environment:{VERCEL_ENV:'preview',VERCEL_GIT_COMMIT_REF:'feat/color-engine-v4-preview-20261210'}});
     const server=await startRadarServer({root:artifact.outputDir,host:'127.0.0.1',port:0,log:false});
