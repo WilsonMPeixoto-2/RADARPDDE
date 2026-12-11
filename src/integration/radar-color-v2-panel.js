@@ -39,11 +39,17 @@
         return root.document.body.classList.contains('dark-theme') ? 'dark' : 'light';
     }
 
+    function normalizeAppearance(value) {
+        const normalized = root.RadarColorV2.normalize(value);
+        if (!root.RadarColorV2Layer.getCoverage().composition) delete normalized.composition;
+        return normalized;
+    }
+
     function readPreferences() {
         try {
-            return root.RadarColorV2.normalize(JSON.parse(root.localStorage.getItem(STORAGE_KEY) || '{}'));
+            return normalizeAppearance(JSON.parse(root.localStorage.getItem(STORAGE_KEY) || '{}'));
         } catch (_error) {
-            return root.RadarColorV2.normalize();
+            return normalizeAppearance();
         }
     }
 
@@ -87,7 +93,7 @@
         panel.querySelectorAll('[data-appearance-setting]').forEach(node => {
             const selected = node.dataset.appearanceSetting === 'mode'
                 ? currentMode() === node.dataset.appearanceValue
-                : preferences[node.dataset.appearanceSetting] === node.dataset.appearanceValue;
+                : (preferences[node.dataset.appearanceSetting] ?? (node.dataset.appearanceSetting === 'composition' ? 'faithful' : undefined)) === node.dataset.appearanceValue;
             if (node.getAttribute('aria-pressed') !== String(selected)) {
                 node.setAttribute('aria-pressed', String(selected));
             }
@@ -142,7 +148,7 @@
 
     function setPreferences(patch) {
         if (!installed) return false;
-        preferences = root.RadarColorV2.normalize({ ...preferences, ...patch });
+        preferences = normalizeAppearance({ ...preferences, ...patch });
         persistPreferences();
         apply();
         return { ...preferences };
@@ -297,6 +303,15 @@
         panel.append(choices('Modo de leitura', 'mode', [{ value: 'light', label: 'Claro' }, { value: 'dark', label: 'Escuro' }]));
         panel.append(paletteControl());
         panel.append(temperatureControl());
+        if (root.RadarColorV2Layer.getCoverage().composition) {
+            const composition = choices('Composição cromática', 'composition', [
+                { value: 'faithful', label: 'Fiel à V3' },
+                { value: 'integrated', label: 'Integrada' },
+                { value: 'expressive', label: 'Expressiva' }
+            ]);
+            composition.append(element('p', 'radar-appearance-composition-note', 'Integrada e Expressiva são estudos em avaliação: coordenam fundos, cartões, campos, tabelas e textos sem mudar a organização das telas.'));
+            panel.append(composition);
+        }
         panel.append(choices('Espaçamento', 'density', [
             { value: 'comfortable', label: 'Confortável' }, { value: 'compact', label: 'Compacto' }
         ]));
@@ -314,7 +329,7 @@
         panel.append(sample);
         const details = element('details', 'radar-appearance-details');
         details.append(element('summary', '', 'Como as cores são ajustadas'));
-        details.append(element('p', '', 'A tonalidade escolhida ajusta as cores por família e preserva gradientes, transparências e destaques. No centro da barra, cada tonalidade mantém suas cores de referência.'));
+        details.append(element('p', '', 'A tonalidade escolhida ajusta as cores por família e preserva gradientes, transparências e destaques. Na composição Fiel à V3, o centro mantém as cores de referência. As composições em avaliação coordenam também os papéis estruturais.'));
         const measures = element('dl', 'radar-appearance-measures');
         const textRatio = element('dd');
         textRatio.dataset.appearanceContrastMain = 'true';
@@ -365,7 +380,7 @@
 
     function reset() {
         if (!installed) return false;
-        setPreferences(root.RadarColorV2.DEFAULTS);
+        setPreferences({ ...root.RadarColorV2.DEFAULTS, composition: 'faithful' });
         return true;
     }
 

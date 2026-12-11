@@ -80,3 +80,61 @@ test('late allowed sheets are bound once without repainting existing declaration
     assert.equal(f.writes(), writes + 1);
     assert.equal(f.resolve(late.values['background-color']), engine.transform('#f8f7fc', { accent: 'deep' }, 'surface'));
 });
+
+test('experimental composition coordinates structural surfaces without recoloring status indicators', () => {
+    const f = fixture();
+    const layer = createLayer(f.root, engine);
+    const colors = () => ({
+        primary: f.resolve(f.main.values['--primary']),
+        page: f.resolve(f.main.values['--bg-page']),
+        card: f.resolve(f.main.values['--bg-card']),
+        field: f.resolve(f.main.values['--bg-input']),
+        header: f.resolve(f.table.values['background-color']),
+        gradient: f.resolve(f.card.values['background-image']),
+        success: f.resolve(f.status.values.color),
+        successBackground: f.resolve(f.status.values['background-color'])
+    });
+    layer.setPreferences({ accent: 'orchid' });
+    const faithful = colors();
+    const bound = f.writes();
+    layer.setPreferences({ accent: 'orchid', composition: 'integrated' });
+    const integrated = colors();
+    layer.setPreferences({ accent: 'orchid', composition: 'expressive' });
+    const expressive = colors();
+    for (const key of ['page', 'card', 'field', 'header', 'gradient']) {
+        assert.notEqual(integrated[key], faithful[key], key);
+        assert.notEqual(expressive[key], integrated[key], key);
+    }
+    for (const key of ['primary', 'success', 'successBackground']) {
+        assert.equal(expressive[key], faithful[key], key);
+        assert.equal(integrated[key], faithful[key], key);
+    }
+    assert.ok(engine.distance(faithful.page, expressive.page) > 0.035);
+    assert.equal(f.writes(), bound);
+    assert.equal(f.card.values.padding, '12px');
+    layer.setPreferences({ accent: 'orchid', composition: 'faithful' });
+    assert.deepEqual(colors(), faithful);
+    layer.setPreferences({});
+    assert.equal(f.palette(), '');
+});
+
+test('structural compositions maintain readable foregrounds across the nine presets and both modes', () => {
+    const composer = require('../../src/domain/radar-color-v4-composition.js').createComposer(engine);
+    const examples = [
+        { surfaces: [['canvas', '#f6f3fb'], ['card', '#ffffff'], ['field', '#f3eef9'], ['table', '#f5f0f9'], ['section', '#f6f0fb']], ink: '#21162f', muted: '#6e637d' },
+        { surfaces: [['canvas', '#0a0712'], ['card', '#161126'], ['field', '#151026'], ['table', '#171226'], ['section', '#211936']], ink: '#f5f3f7', muted: '#9f9aa8' }
+    ];
+    for (const preset of engine.PRESETS) for (const composition of ['integrated', 'expressive']) for (const temperature of [-100, 0, 100]) {
+        const preferences = { accent: preset.id, composition, temperature };
+        const paint = (color, role) => composer.compose(color, engine.transform(color, { accent: preset.id }, 'surface'), preferences, role);
+        for (const { surfaces, ink, muted } of examples) for (const [role, color] of surfaces) {
+            const background = paint(color, role);
+            assert.ok(engine.contrast(paint(ink, 'ink'), background) >= 4.5, JSON.stringify({ preferences, role, color, ink }));
+            assert.ok(engine.contrast(paint(muted, 'muted'), background) >= 4.5, JSON.stringify({ preferences, role, color, muted }));
+        }
+    }
+    assert.equal(composer.roleFor('.badge-success', 'background-color', 'surface'), 'surface');
+    assert.equal(composer.roleFor('.cycle-b-dashboard-card[aria-pressed="true"]', 'background-image', 'surface'), 'surface');
+    assert.equal(composer.canCompose('#eaf2ff', 'card'), false);
+    assert.equal(composer.canCompose('#217346', 'card'), false);
+});

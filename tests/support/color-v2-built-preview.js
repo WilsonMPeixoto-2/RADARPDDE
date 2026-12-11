@@ -19,7 +19,7 @@ const test = base.extend({
     let server;
     try {
       const artifact = await buildVercelArtifact({
-        rootDir: projectRoot, outputDir: path.join(temporaryRoot, 'dist'), environment: { VERCEL_ENV: 'preview', VERCEL_GIT_COMMIT_REF: 'feat/color-engine-v3-preview-20261210' }
+        rootDir: projectRoot, outputDir: path.join(temporaryRoot, 'dist'), environment: { VERCEL_ENV: 'preview', VERCEL_GIT_COMMIT_REF: 'feat/color-engine-v4-preview-20261210' }
       });
       server = await startRadarServer({ root: artifact.outputDir, port: 0, host: '127.0.0.1', log: false });
       await use({ origin: `http://127.0.0.1:${server.address().port}`, manifest: artifact.manifest, browserName });

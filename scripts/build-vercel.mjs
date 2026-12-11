@@ -353,7 +353,7 @@ async function injectExcelBootstrapGuard(outputDir) {
 }
 
 
-const COLOR_PREVIEW_BRANCH = 'feat/color-engine-v3-preview-20261210';
+const COLOR_PREVIEW_BRANCH = 'feat/color-engine-v4-preview-20261210';
 
 async function prepareColorPreview(outputDir, runtimeInput, environment, target) {
     if (environment.VERCEL_GIT_COMMIT_REF !== COLOR_PREVIEW_BRANCH) return false;
@@ -388,6 +388,7 @@ async function prepareColorPreview(outputDir, runtimeInput, environment, target)
     const scripts = [
         '/src/integration/human-ux-preview-demo.js',
         '/src/domain/radar-color-v2.js',
+        '/src/domain/radar-color-v4-composition.js',
         '/src/integration/radar-color-v3-stable.js',
         '/src/integration/radar-color-v2-layer.js',
         '/src/integration/radar-color-v2-panel.js'
