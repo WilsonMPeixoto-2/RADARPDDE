@@ -318,3 +318,71 @@ test('appearance keeps labels and sample states legible in deep purple', async (
     await expect(panel).toBeHidden();
   }
 });
+
+
+test('composições estruturais mudam a interface e preservam a geometria e a camada de origem', async ({ page, previewArtifact, isMobile }, testInfo) => {
+  test.setTimeout(90000);
+  if (!isMobile) await page.setViewportSize({ width: 1440, height: 900 });
+  const audit = await openBuiltPreview(page, previewArtifact);
+  const trigger = page.locator('#radar-appearance-trigger');
+  const panel = page.locator('#radar-appearance-panel');
+  const choose = async value => {
+    await trigger.click();
+    await expect(panel).toBeVisible();
+    await panel.locator('[data-appearance-setting="composition"][data-appearance-value="' + value + '"]').click();
+    await panel.getByRole('button', { name: 'Fechar aparência' }).click();
+    await expect(panel).toBeHidden();
+    await settleAppearance(page);
+  };
+  const sample = async () => {
+    await settleAppearance(page);
+    return page.evaluate(() => {
+      const body = getComputedStyle(document.body);
+      const card = document.querySelector('.cycle-b-dashboard-card:not([aria-pressed="true"])');
+      const header = document.querySelector('header.top-header');
+      const field = document.querySelector('.search-bar-container');
+      const color = node => {
+        const style = getComputedStyle(node);
+        return [style.backgroundColor, style.backgroundImage, style.color];
+      };
+      return {
+        page: body.backgroundColor,
+        card: color(card),
+        header: color(header),
+        field: color(field),
+        primary: body.getPropertyValue('--primary').trim(),
+        boxes: [card, header, field].map(node => {
+          const r = node.getBoundingClientRect();
+          return [r.x, r.y, r.width, r.height];
+        }),
+        coverage: window.RadarColorV2Layer.getCoverage()
+      };
+    });
+  };
+  await trigger.click();
+  await panel.locator('[data-appearance-setting="accent"][data-appearance-value="orchid"]').click();
+  await panel.getByRole('button', { name: 'Fechar aparência' }).click();
+  await expect(panel).toBeHidden();
+  const faithful = await sample();
+  expect(faithful.coverage.stable).toBe(true);
+  await choose('integrated');
+  const integrated = await sample();
+  await choose('expressive');
+  const expressive = await sample();
+  for (const key of ['page', 'card', 'header', 'field']) {
+    expect(integrated[key], key).not.toEqual(faithful[key]);
+    expect(expressive[key], key).not.toEqual(integrated[key]);
+  }
+  expect(expressive.primary).toBe(faithful.primary);
+  expect(expressive.boxes).toEqual(faithful.boxes);
+  expect(integrated.boxes).toEqual(faithful.boxes);
+  expect(expressive.coverage.sourceWrites).toBe(faithful.coverage.sourceWrites);
+  await testInfo.attach('composicao-expressiva', { body: await page.screenshot(), contentType: 'image/png' });
+  await choose('faithful');
+  const restored = await sample();
+  for (const key of ['page', 'card', 'header', 'field', 'primary', 'boxes']) {
+    expect(restored[key], key).toEqual(faithful[key]);
+  }
+  expect(audit.errors).toEqual([]);
+  expect(audit.unexpectedRequests).toEqual([]);
+});

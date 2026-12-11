@@ -2,7 +2,11 @@
 
 # RADAR PDDE — estado atual e continuidade verificável
 
-## Handoff cromático V3 — 10/12/2026
+## Continuidade V4 — feedback e candidatos independentes — 10/12/2026
+
+O proprietário aprovou a barra de temperatura da V3, rejeitou a evolução estética pouco perceptível e relatou piscadas/lentidão na troca de opções. Solicitou que o ChatGPT assuma a implementação. Base Codex preservada em f4474814; a correção técnica isolada está no PR #608 (5a51556d). Nesta branch V4, Fiel à V3 conserva a referência, Integrada e Expressiva são propostas reversíveis que coordenam superfícies estruturais e textos em OKLCH; o slider, botão Aparência, âncoras e layout permanecem. [Registro V4](audits/2026-12-09-color-engine-v2/COMPOSICAO_V4.md). CI integral, teste no site publicado e aceite humano ainda pendentes; Production não autorizada.
+
+## Handoff cromático V3 — 10/12/2026 (histórico)
 
 A candidata V3 está na branch `feat/color-engine-v3-preview-20261210`, com a barra de temperatura e o botão Aparência no Preview local fictício. A seção **Tons em avaliação** permite comparar Lilás azulado, Violeta imperial e Roxo malva junto às seis referências. O Violeta imperial foi ajustado para se distinguir melhor de Roxo profundo no modo escuro. As escolhas do painel, incluindo o modo claro ou escuro, ficam nas preferências do navegador. As três propostas aguardam avaliação do proprietário no artefato renderizado. [Registro e comparações](audits/2026-12-09-color-engine-v2/CANDIDATA.md#tons-em-avaliação-no-preview)
 

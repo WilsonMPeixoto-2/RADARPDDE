@@ -39,8 +39,9 @@ body.radar-appearance-enabled[data-radar-density="compact"] table.data-table :is
 }
 
 .radar-appearance-dialog::backdrop {
-    background: #100b2480;
-    backdrop-filter: blur(3px);
+    /* Keep the actual palette visible while the user compares it. */
+    background: #100b2426;
+    backdrop-filter: none;
 }
 
 .radar-appearance-header {
@@ -423,4 +424,11 @@ body.radar-appearance-enabled[data-radar-density="compact"] table.data-table :is
         --radar-temperature-thumb: Highlight;
     }
     .radar-appearance-range:focus-visible { outline-color: Highlight; }
+}
+
+.radar-appearance-composition-note {
+    margin: 8px 0 0;
+    color: var(--text-muted);
+    font-size: calc(var(--radar-base-font-size, 14px) * 0.857143);
+    line-height: 1.5;
 }

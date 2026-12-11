@@ -69,7 +69,8 @@
             accent: PRESETS.some(preset => preset.id === value.accent) ? value.accent : DEFAULTS.accent,
             temperature,
             density: value.density === 'compact' ? 'compact' : DEFAULTS.density,
-            textSize: value.textSize === 'large' ? 'large' : DEFAULTS.textSize
+            textSize: value.textSize === 'large' ? 'large' : DEFAULTS.textSize,
+            ...(['integrated', 'expressive'].includes(value.composition) ? { composition: value.composition } : {})
         };
     }
     // Explicit source inventory; unclassified literals are never recolored.
