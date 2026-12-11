@@ -7,6 +7,7 @@
     const STORAGE_KEY = 'radar_pdde_appearance_v2_preview';
     const THEME_STORAGE_KEY = 'radar_pdde_theme';
     let installed = false;
+    let initialAppearance;
     let preferences;
     let theme;
     let panel;
@@ -47,9 +48,10 @@
 
     function readPreferences() {
         try {
-            return normalizeAppearance(JSON.parse(root.localStorage.getItem(STORAGE_KEY) || '{}'));
+            const saved = root.localStorage.getItem(STORAGE_KEY);
+            return normalizeAppearance(saved === null ? initialAppearance : JSON.parse(saved));
         } catch (_error) {
-            return normalizeAppearance();
+            return normalizeAppearance(initialAppearance);
         }
     }
 
@@ -381,7 +383,7 @@
 
     function reset() {
         if (!installed) return false;
-        setPreferences({ ...root.RadarColorV2.DEFAULTS, composition: 'faithful' });
+        setPreferences(initialAppearance);
         return true;
     }
 
@@ -420,6 +422,7 @@
         trigger.append(symbol, element('span', '', 'Aparência'));
         toggle.after(trigger);
         root.RadarColorV2Layer.install();
+        initialAppearance = { ...root.RadarColorV2.DEFAULTS, composition: 'faithful', ...options.initialAppearance };
         preferences = readPreferences();
         // Normaliza também a persistência legada, sem tocar em dados operacionais.
         persistPreferences();

@@ -354,9 +354,11 @@ async function injectExcelBootstrapGuard(outputDir) {
 
 
 const COLOR_PREVIEW_BRANCH = 'feat/color-engine-v4-preview-20261210';
+const INTEGRATED_PREVIEW_BRANCH = 'preview/v4-integrada-8178b455';
 
 async function prepareColorPreview(outputDir, runtimeInput, environment, target) {
-    if (environment.VERCEL_GIT_COMMIT_REF !== COLOR_PREVIEW_BRANCH) return false;
+    const integrated = environment.VERCEL_GIT_COMMIT_REF === INTEGRATED_PREVIEW_BRANCH;
+    if (!integrated && environment.VERCEL_GIT_COMMIT_REF !== COLOR_PREVIEW_BRANCH) return false;
     if (target !== 'preview' || runtimeInput.environment !== 'preview' || runtimeInput.dataMode !== 'local'
         || runtimeInput.features?.supabaseRepositoryEnabled !== false
         || String(runtimeInput.supabase?.url || '').trim()
@@ -378,7 +380,10 @@ async function prepareColorPreview(outputDir, runtimeInput, environment, target)
     app = app.replace(init, 'const dataContext = await initializeRadarData();\n    if (!window.RadarHumanUxPreviewDemo?.isAllowed(window.RADAR_PDDE_CONFIG, dataContext.capabilities)) throw new Error("Preview não isolado");\n    await window.RadarHumanUxPreviewDemo.initialize(window);\n    initTheme();');
     const profile = "switchProfile('controlador'); // Mantém a simulação de perfis exclusivamente no modo local.";
     if (app.split(profile).length !== 2) throw new Error('Perfil de demonstração não localizado.');
-    app = app.replace(profile, profile + '\n        if (!window.RadarAppearance?.install({enabled:true})) throw new Error("Painel de aparência não inicializado");');
+    const appearance = integrated
+        ? { enabled: true, initialAppearance: { accent: 'orchid', composition: 'integrated' } }
+        : { enabled: true };
+    app = app.replace(profile, profile + '\n        if (!window.RadarAppearance?.install(' + JSON.stringify(appearance) + ')) throw new Error("Painel de aparência não inicializado");');
     await fs.writeFile(appPath, app, 'utf8');
     const indexPath = path.join(outputDir, 'index.html');
     let html = await fs.readFile(indexPath, 'utf8');
