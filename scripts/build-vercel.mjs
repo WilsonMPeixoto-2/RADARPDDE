@@ -388,6 +388,7 @@ async function prepareColorPreview(outputDir, runtimeInput, environment, target)
     const scripts = [
         '/src/integration/human-ux-preview-demo.js',
         '/src/domain/radar-color-v2.js',
+        '/src/integration/radar-color-v3-stable.js',
         '/src/integration/radar-color-v2-layer.js',
         '/src/integration/radar-color-v2-panel.js'
     ].map(src => '<script defer src="' + src + '"></script>').join('\n    ');
