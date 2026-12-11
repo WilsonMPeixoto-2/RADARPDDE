@@ -1,0 +1,1590 @@
+{
+  "aplicacao": "551fdef903e5e0617cc1b81987d6b9fe92771227",
+  "testeInicial": {
+    "execucao": 48801393698,
+    "job": 150040072759,
+    "instrumento": "9bd19caf0273c56e42b77b83e7747e3dc754b588",
+    "ambiente": {
+      "ref": "551fdef903e5e0617cc1b81987d6b9fe92771227",
+      "browserVersion": "159.0.8154.6",
+      "node": "v24.23.0",
+      "escolas": 8,
+      "hashes": {
+        "off": "ee33139cb9f3278c0cb5ce6cf55bf5e2a41610ddf6dae61ac0add90b6b3e23af",
+        "on": "ee33139cb9f3278c0cb5ce6cf55bf5e2a41610ddf6dae61ac0add90b6b3e23af"
+      }
+    },
+    "navegacoes": [
+      {
+        "pair": 1,
+        "arm": "off",
+        "metrics": {
+          "first-contentful-paint": 476.41649867911116,
+          "largest-contentful-paint": 3478.0362070711126,
+          "speed-index": 2100.4278996764497,
+          "total-blocking-time": 235.7494960373328,
+          "cumulative-layout-shift": 0.062025980293976005,
+          "performance": 68
+        },
+        "top": {
+          "unused-javascript": [
+            {
+              "resource": "http://127.0.0.1:34067/app.js",
+              "wastedBytes": 349729
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/integration/task-9-pendencias-page.js",
+              "wastedBytes": 53508
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/application/pendency-service.js",
+              "wastedBytes": 42186
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/integration/operational-correction-dialog.js",
+              "wastedBytes": 39239
+            }
+          ],
+          "unused-css-rules": [
+            {
+              "resource": "http://127.0.0.1:34067/styles.css",
+              "wastedBytes": 64739
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/styles/prontuario-operational-ux.css",
+              "wastedBytes": 58131
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/styles/evaluation-retification-ui.css",
+              "wastedBytes": 29368
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/styles/task-9-pendencias.css",
+              "wastedBytes": 20387
+            }
+          ],
+          "bootup-time": [
+            {
+              "resource": "http://127.0.0.1:34067/",
+              "total": 982
+            },
+            {
+              "resource": "Unattributable",
+              "total": 306
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/integration/task-10-11-pendency-actions.js",
+              "total": 237
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/integration/excel-export-bootstrap-guard.js",
+              "total": 103
+            }
+          ],
+          "long-tasks": [
+            {
+              "resource": "http://127.0.0.1:34067/src/integration/task-10-11-pendency-actions.js",
+              "duration": 159
+            },
+            {
+              "resource": "http://127.0.0.1:34067/",
+              "duration": 112
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/integration/product-extensions-bootstrap.js",
+              "duration": 90
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/domain/json-contracts.js",
+              "duration": 81
+            }
+          ]
+        },
+        "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "lighthouse": "13.7.0",
+        "benchmarkIndex": 1678
+      },
+      {
+        "pair": 1,
+        "arm": "on",
+        "metrics": {
+          "first-contentful-paint": 494.8502048547399,
+          "largest-contentful-paint": 3634.016238599002,
+          "speed-index": 2555.708190199056,
+          "total-blocking-time": 503.7874487863146,
+          "cumulative-layout-shift": 0.027903754031316584,
+          "performance": 53
+        },
+        "top": {
+          "unused-javascript": [
+            {
+              "resource": "http://127.0.0.1:42759/app.js",
+              "wastedBytes": 349729
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/task-9-pendencias-page.js",
+              "wastedBytes": 53508
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/application/pendency-service.js",
+              "wastedBytes": 42186
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/operational-correction-dialog.js",
+              "wastedBytes": 39239
+            }
+          ],
+          "unused-css-rules": [
+            {
+              "resource": "http://127.0.0.1:42759/styles.css",
+              "wastedBytes": 72901
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/styles/prontuario-operational-ux.css",
+              "wastedBytes": 59752
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/styles/evaluation-retification-ui.css",
+              "wastedBytes": 29368
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/styles/task-9-pendencias.css",
+              "wastedBytes": 20387
+            }
+          ],
+          "bootup-time": [
+            {
+              "resource": "http://127.0.0.1:42759/",
+              "total": 1051
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/radar-color-v3-stable.js",
+              "total": 418
+            },
+            {
+              "resource": "Unattributable",
+              "total": 315
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/excel-export-bootstrap-guard.js",
+              "total": 205
+            }
+          ],
+          "long-tasks": [
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/radar-color-v3-stable.js",
+              "duration": 239
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/radar-color-v3-stable.js",
+              "duration": 125
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/product-extensions-bootstrap.js",
+              "duration": 122
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/excel-export-bootstrap-guard.js",
+              "duration": 113
+            }
+          ]
+        },
+        "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "lighthouse": "13.7.0",
+        "benchmarkIndex": 1340
+      },
+      {
+        "pair": 2,
+        "arm": "on",
+        "metrics": {
+          "first-contentful-paint": 493.01401946777537,
+          "largest-contentful-paint": 3546.005855286903,
+          "speed-index": 2055.3717712081498,
+          "total-blocking-time": 294.2464951330561,
+          "cumulative-layout-shift": 0.03907764001984648,
+          "performance": 65
+        },
+        "top": {
+          "unused-javascript": [
+            {
+              "resource": "http://127.0.0.1:42759/app.js",
+              "wastedBytes": 349729
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/task-9-pendencias-page.js",
+              "wastedBytes": 53508
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/application/pendency-service.js",
+              "wastedBytes": 42186
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/operational-correction-dialog.js",
+              "wastedBytes": 39239
+            }
+          ],
+          "unused-css-rules": [
+            {
+              "resource": "http://127.0.0.1:42759/styles.css",
+              "wastedBytes": 72901
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/styles/prontuario-operational-ux.css",
+              "wastedBytes": 59752
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/styles/evaluation-retification-ui.css",
+              "wastedBytes": 29368
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/styles/task-9-pendencias.css",
+              "wastedBytes": 20387
+            }
+          ],
+          "bootup-time": [
+            {
+              "resource": "http://127.0.0.1:42759/",
+              "total": 853
+            },
+            {
+              "resource": "Unattributable",
+              "total": 273
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/radar-color-v3-stable.js",
+              "total": 247
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/excel-export-bootstrap-guard.js",
+              "total": 221
+            }
+          ],
+          "long-tasks": [
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/radar-color-v3-stable.js",
+              "duration": 130
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/excel-export-bootstrap-guard.js",
+              "duration": 123
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/domain/json-contracts.js",
+              "duration": 101
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/product-extensions-bootstrap.js",
+              "duration": 96
+            }
+          ]
+        },
+        "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "lighthouse": "13.7.0",
+        "benchmarkIndex": 970
+      },
+      {
+        "pair": 2,
+        "arm": "off",
+        "metrics": {
+          "first-contentful-paint": 476.91710116578594,
+          "largest-contentful-paint": 3478.888686722258,
+          "speed-index": 2123.4231090865314,
+          "total-blocking-time": 261.9999999999994,
+          "cumulative-layout-shift": 0.042774674840571465,
+          "performance": 66
+        },
+        "top": {
+          "unused-javascript": [
+            {
+              "resource": "http://127.0.0.1:34067/app.js",
+              "wastedBytes": 349729
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/integration/task-9-pendencias-page.js",
+              "wastedBytes": 53508
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/application/pendency-service.js",
+              "wastedBytes": 42186
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/integration/operational-correction-dialog.js",
+              "wastedBytes": 39239
+            }
+          ],
+          "unused-css-rules": [
+            {
+              "resource": "http://127.0.0.1:34067/styles.css",
+              "wastedBytes": 64739
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/styles/prontuario-operational-ux.css",
+              "wastedBytes": 58131
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/styles/evaluation-retification-ui.css",
+              "wastedBytes": 29368
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/styles/task-9-pendencias.css",
+              "wastedBytes": 20387
+            }
+          ],
+          "bootup-time": [
+            {
+              "resource": "http://127.0.0.1:34067/",
+              "total": 799
+            },
+            {
+              "resource": "Unattributable",
+              "total": 373
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/integration/task-10-11-pendency-actions.js",
+              "total": 240
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/integration/excel-export-bootstrap-guard.js",
+              "total": 124
+            }
+          ],
+          "long-tasks": [
+            {
+              "resource": "http://127.0.0.1:34067/src/integration/task-10-11-pendency-actions.js",
+              "duration": 148
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/domain/json-contracts.js",
+              "duration": 108
+            },
+            {
+              "resource": "http://127.0.0.1:34067/",
+              "duration": 91
+            },
+            {
+              "resource": "Unattributable",
+              "duration": 90
+            }
+          ]
+        },
+        "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "lighthouse": "13.7.0",
+        "benchmarkIndex": 1294.5
+      },
+      {
+        "pair": 3,
+        "arm": "off",
+        "metrics": {
+          "first-contentful-paint": 477.2681,
+          "largest-contentful-paint": 3534.9451500000027,
+          "speed-index": 2107.049097748533,
+          "total-blocking-time": 313.26810000000114,
+          "cumulative-layout-shift": 0.06228896757252722,
+          "performance": 63
+        },
+        "top": {
+          "unused-javascript": [
+            {
+              "resource": "http://127.0.0.1:34067/app.js",
+              "wastedBytes": 349729
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/integration/task-9-pendencias-page.js",
+              "wastedBytes": 53508
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/application/pendency-service.js",
+              "wastedBytes": 42186
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/integration/operational-correction-dialog.js",
+              "wastedBytes": 39239
+            }
+          ],
+          "unused-css-rules": [
+            {
+              "resource": "http://127.0.0.1:34067/styles.css",
+              "wastedBytes": 64739
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/styles/prontuario-operational-ux.css",
+              "wastedBytes": 58131
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/styles/evaluation-retification-ui.css",
+              "wastedBytes": 29368
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/styles/task-9-pendencias.css",
+              "wastedBytes": 20387
+            }
+          ],
+          "bootup-time": [
+            {
+              "resource": "http://127.0.0.1:34067/",
+              "total": 879
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/integration/task-10-11-pendency-actions.js",
+              "total": 323
+            },
+            {
+              "resource": "Unattributable",
+              "total": 290
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/integration/view-transitions.js",
+              "total": 142
+            }
+          ],
+          "long-tasks": [
+            {
+              "resource": "http://127.0.0.1:34067/src/integration/task-10-11-pendency-actions.js",
+              "duration": 214
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/integration/product-extensions-bootstrap.js",
+              "duration": 120
+            },
+            {
+              "resource": "http://127.0.0.1:34067/",
+              "duration": 108
+            },
+            {
+              "resource": "http://127.0.0.1:34067/",
+              "duration": 95
+            }
+          ]
+        },
+        "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "lighthouse": "13.7.0",
+        "benchmarkIndex": 1759
+      },
+      {
+        "pair": 3,
+        "arm": "on",
+        "metrics": {
+          "first-contentful-paint": 490.4370334879207,
+          "largest-contentful-paint": 3515.912894642474,
+          "speed-index": 2166.069562116151,
+          "total-blocking-time": 310.5166746521778,
+          "cumulative-layout-shift": 0.06407489735647784,
+          "performance": 63
+        },
+        "top": {
+          "unused-javascript": [
+            {
+              "resource": "http://127.0.0.1:42759/app.js",
+              "wastedBytes": 349729
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/task-9-pendencias-page.js",
+              "wastedBytes": 53508
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/application/pendency-service.js",
+              "wastedBytes": 42186
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/operational-correction-dialog.js",
+              "wastedBytes": 39239
+            }
+          ],
+          "unused-css-rules": [
+            {
+              "resource": "http://127.0.0.1:42759/styles.css",
+              "wastedBytes": 72901
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/styles/prontuario-operational-ux.css",
+              "wastedBytes": 59752
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/styles/evaluation-retification-ui.css",
+              "wastedBytes": 29368
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/styles/task-9-pendencias.css",
+              "wastedBytes": 20387
+            }
+          ],
+          "bootup-time": [
+            {
+              "resource": "http://127.0.0.1:42759/",
+              "total": 927
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/radar-color-v3-stable.js",
+              "total": 284
+            },
+            {
+              "resource": "Unattributable",
+              "total": 243
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/excel-export-bootstrap-guard.js",
+              "total": 185
+            }
+          ],
+          "long-tasks": [
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/radar-color-v3-stable.js",
+              "duration": 176
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/excel-export-bootstrap-guard.js",
+              "duration": 103
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/radar-color-v3-stable.js",
+              "duration": 95
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/domain/json-contracts.js",
+              "duration": 95
+            }
+          ]
+        },
+        "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "lighthouse": "13.7.0",
+        "benchmarkIndex": 1083.5
+      },
+      {
+        "pair": 4,
+        "arm": "on",
+        "metrics": {
+          "first-contentful-paint": 492.63069075434544,
+          "largest-contentful-paint": 3486.2984697097368,
+          "speed-index": 1896.4216051831545,
+          "total-blocking-time": 306.00000000000034,
+          "cumulative-layout-shift": 0.06508464773407174,
+          "performance": 64
+        },
+        "top": {
+          "unused-javascript": [
+            {
+              "resource": "http://127.0.0.1:42759/app.js",
+              "wastedBytes": 349729
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/task-9-pendencias-page.js",
+              "wastedBytes": 53508
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/application/pendency-service.js",
+              "wastedBytes": 42186
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/operational-correction-dialog.js",
+              "wastedBytes": 39239
+            }
+          ],
+          "unused-css-rules": [
+            {
+              "resource": "http://127.0.0.1:42759/styles.css",
+              "wastedBytes": 72901
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/styles/prontuario-operational-ux.css",
+              "wastedBytes": 59752
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/styles/evaluation-retification-ui.css",
+              "wastedBytes": 29368
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/styles/task-9-pendencias.css",
+              "wastedBytes": 20387
+            }
+          ],
+          "bootup-time": [
+            {
+              "resource": "http://127.0.0.1:42759/",
+              "total": 619
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/view-transitions.js",
+              "total": 300
+            },
+            {
+              "resource": "Unattributable",
+              "total": 284
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/excel-export-bootstrap-guard.js",
+              "total": 238
+            }
+          ],
+          "long-tasks": [
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/view-transitions.js",
+              "duration": 156
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/excel-export-bootstrap-guard.js",
+              "duration": 132
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/domain/json-contracts.js",
+              "duration": 100
+            },
+            {
+              "resource": "http://127.0.0.1:42759/src/integration/radar-color-v3-stable.js",
+              "duration": 91
+            }
+          ]
+        },
+        "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "lighthouse": "13.7.0",
+        "benchmarkIndex": 1091.5
+      },
+      {
+        "pair": 4,
+        "arm": "off",
+        "metrics": {
+          "first-contentful-paint": 475.68399939959755,
+          "largest-contentful-paint": 3443.333976884508,
+          "speed-index": 1954.487914914815,
+          "total-blocking-time": 190.00000000000017,
+          "cumulative-layout-shift": 0.042275979235983425,
+          "performance": 72
+        },
+        "top": {
+          "unused-javascript": [
+            {
+              "resource": "http://127.0.0.1:34067/app.js",
+              "wastedBytes": 349729
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/integration/task-9-pendencias-page.js",
+              "wastedBytes": 53508
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/application/pendency-service.js",
+              "wastedBytes": 42186
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/integration/operational-correction-dialog.js",
+              "wastedBytes": 39239
+            }
+          ],
+          "unused-css-rules": [
+            {
+              "resource": "http://127.0.0.1:34067/styles.css",
+              "wastedBytes": 64739
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/styles/prontuario-operational-ux.css",
+              "wastedBytes": 58131
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/styles/evaluation-retification-ui.css",
+              "wastedBytes": 29368
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/styles/task-9-pendencias.css",
+              "wastedBytes": 20387
+            }
+          ],
+          "bootup-time": [
+            {
+              "resource": "http://127.0.0.1:34067/",
+              "total": 740
+            },
+            {
+              "resource": "Unattributable",
+              "total": 256
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/integration/task-10-11-pendency-actions.js",
+              "total": 226
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/integration/product-extensions-bootstrap.js",
+              "total": 101
+            }
+          ],
+          "long-tasks": [
+            {
+              "resource": "http://127.0.0.1:34067/src/integration/task-10-11-pendency-actions.js",
+              "duration": 122
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/integration/product-extensions-bootstrap.js",
+              "duration": 100
+            },
+            {
+              "resource": "http://127.0.0.1:34067/src/domain/json-contracts.js",
+              "duration": 97
+            },
+            {
+              "resource": "http://127.0.0.1:34067/",
+              "duration": 80
+            }
+          ]
+        },
+        "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "lighthouse": "13.7.0",
+        "benchmarkIndex": 1624
+      }
+    ],
+    "resumo": {
+      "first-contentful-paint": {
+        "off": 476.66679992244855,
+        "on": 492.8223551110604,
+        "medianPairedDelta": 16.52180482836866,
+        "minPairedDelta": 13.168933487920697,
+        "maxPairedDelta": 18.433706175628743,
+        "deltas": [
+          18.433706175628743,
+          16.096918301989433,
+          13.168933487920697,
+          16.946691354747884
+        ]
+      },
+      "largest-contentful-paint": {
+        "off": 3478.4624468966854,
+        "on": 3530.9593749646883,
+        "medianPairedDelta": 55.04083069493686,
+        "minPairedDelta": -19.03225535752881,
+        "maxPairedDelta": 155.98003152788942,
+        "deltas": [
+          155.98003152788942,
+          67.117168564645,
+          -19.03225535752881,
+          42.96449282522872
+        ]
+      },
+      "speed-index": {
+        "off": 2103.7384987124915,
+        "on": 2110.7206666621505,
+        "medianPairedDelta": 0.4770773179786829,
+        "minPairedDelta": -68.05133787838167,
+        "maxPairedDelta": 455.28029052260626,
+        "deltas": [
+          455.28029052260626,
+          -68.05133787838167,
+          59.02046436761793,
+          -58.06630973166057
+        ]
+      },
+      "total-blocking-time": {
+        "off": 248.87474801866608,
+        "on": 308.2583373260891,
+        "medianPairedDelta": 74.12324756652845,
+        "minPairedDelta": -2.7514253478233286,
+        "maxPairedDelta": 268.0379527489818,
+        "deltas": [
+          268.0379527489818,
+          32.246495133056726,
+          -2.7514253478233286,
+          116.00000000000017
+        ]
+      },
+      "cumulative-layout-shift": {
+        "off": 0.05240032756727374,
+        "on": 0.05157626868816216,
+        "medianPairedDelta": -0.0009555525183871823,
+        "minPairedDelta": -0.03412222626265942,
+        "maxPairedDelta": 0.022808668498088318,
+        "deltas": [
+          -0.03412222626265942,
+          -0.003697034820724983,
+          0.0017859297839506183,
+          0.022808668498088318
+        ]
+      },
+      "performance": {
+        "off": 67,
+        "on": 63.5,
+        "medianPairedDelta": -4.5,
+        "minPairedDelta": -15,
+        "maxPairedDelta": 0,
+        "deltas": [
+          -15,
+          -1,
+          0,
+          -8
+        ]
+      }
+    },
+    "selecoes": [
+      {
+        "start": 3996,
+        "accent": "orchid",
+        "composition": "faithful",
+        "appliedMs": 4,
+        "eventTimingMs": 424
+      },
+      {
+        "start": 4748.5,
+        "accent": "deep",
+        "composition": "faithful",
+        "appliedMs": 9.100000000034925,
+        "eventTimingMs": 672
+      },
+      {
+        "start": 5709.900000000023,
+        "accent": "original",
+        "composition": "faithful",
+        "appliedMs": 8.599999999976717,
+        "eventTimingMs": 928
+      },
+      {
+        "start": 6866.900000000023,
+        "accent": "orchid",
+        "composition": "faithful",
+        "appliedMs": 9.299999999988358,
+        "eventTimingMs": 776
+      },
+      {
+        "start": 7938.700000000012,
+        "accent": "deep",
+        "composition": "faithful",
+        "appliedMs": 8.299999999988358,
+        "eventTimingMs": 768
+      },
+      {
+        "start": 8803.800000000047,
+        "accent": "original",
+        "composition": "faithful",
+        "appliedMs": 8.099999999976717,
+        "eventTimingMs": 704
+      },
+      {
+        "start": 30834.20000000001,
+        "accent": "orchid",
+        "composition": "integrated",
+        "appliedMs": 8.600000000034925,
+        "eventTimingMs": 560
+      },
+      {
+        "start": 31440,
+        "accent": "deep",
+        "composition": "integrated",
+        "appliedMs": 22.20000000001164,
+        "eventTimingMs": 752
+      },
+      {
+        "start": 32289.800000000047,
+        "accent": "original",
+        "composition": "integrated",
+        "appliedMs": 6,
+        "eventTimingMs": 648
+      },
+      {
+        "start": 33065.30000000005,
+        "accent": "orchid",
+        "composition": "integrated",
+        "appliedMs": 6,
+        "eventTimingMs": 664
+      },
+      {
+        "start": 33768.5,
+        "accent": "deep",
+        "composition": "integrated",
+        "appliedMs": 4.7000000000116415,
+        "eventTimingMs": 704
+      },
+      {
+        "start": 34680.80000000005,
+        "accent": "original",
+        "composition": "integrated",
+        "appliedMs": 11.5,
+        "eventTimingMs": 624
+      },
+      {
+        "start": 56009.80000000005,
+        "accent": "orchid",
+        "composition": "expressive",
+        "appliedMs": 22.5,
+        "eventTimingMs": 648
+      },
+      {
+        "start": 56759.80000000005,
+        "accent": "deep",
+        "composition": "expressive",
+        "appliedMs": 14.099999999976717,
+        "eventTimingMs": 688
+      },
+      {
+        "start": 57571.80000000005,
+        "accent": "original",
+        "composition": "expressive",
+        "appliedMs": 9.5,
+        "eventTimingMs": 592
+      },
+      {
+        "start": 58203.100000000035,
+        "accent": "orchid",
+        "composition": "expressive",
+        "appliedMs": 7.2000000000116415,
+        "eventTimingMs": 752
+      },
+      {
+        "start": 59185.90000000002,
+        "accent": "deep",
+        "composition": "expressive",
+        "appliedMs": 23.20000000001164,
+        "eventTimingMs": 696
+      },
+      {
+        "start": 59916.30000000005,
+        "accent": "original",
+        "composition": "expressive",
+        "appliedMs": 10,
+        "eventTimingMs": 648
+      }
+    ],
+    "arrastos": [
+      {
+        "start": 9846.200000000012,
+        "composition": "faithful",
+        "end": 15970,
+        "frameGapMaxMs": 283.3000000000011,
+        "frameGapMedianMs": 183.40000000000146
+      },
+      {
+        "start": 16119.800000000047,
+        "composition": "faithful",
+        "end": 23113.100000000035,
+        "frameGapMaxMs": 300,
+        "frameGapMedianMs": 249.90000000000146
+      },
+      {
+        "start": 23300.900000000023,
+        "composition": "faithful",
+        "end": 30006.300000000047,
+        "frameGapMaxMs": 283.2999999999993,
+        "frameGapMedianMs": 233.29999999999927
+      },
+      {
+        "start": 35578.70000000001,
+        "composition": "integrated",
+        "end": 41850.100000000035,
+        "frameGapMaxMs": 249.90000000000146,
+        "frameGapMedianMs": 216.59999999999854
+      },
+      {
+        "start": 42033.30000000005,
+        "composition": "integrated",
+        "end": 48618.20000000001,
+        "frameGapMaxMs": 283.3000000000029,
+        "frameGapMedianMs": 216.6999999999971
+      },
+      {
+        "start": 48811.5,
+        "composition": "integrated",
+        "end": 55253.100000000035,
+        "frameGapMaxMs": 366.6999999999971,
+        "frameGapMedianMs": 200.09999999999854
+      },
+      {
+        "start": 60620.5,
+        "composition": "expressive",
+        "end": 67285.90000000002,
+        "frameGapMaxMs": 400,
+        "frameGapMedianMs": 216.59999999999854
+      },
+      {
+        "start": 67467,
+        "composition": "expressive",
+        "end": 74168.30000000005,
+        "frameGapMaxMs": 300,
+        "frameGapMedianMs": 216.6999999999971
+      },
+      {
+        "start": 74398.70000000001,
+        "composition": "expressive",
+        "end": 80987,
+        "frameGapMaxMs": 283.3000000000029,
+        "frameGapMedianMs": 216.6999999999971
+      }
+    ],
+    "resumoDoTrace": {
+      "imagens": 353,
+      "chamadasMaisLongas": [
+        {
+          "ms": 15.288,
+          "script": "/src/integration/radar-color-v2-panel.js",
+          "fn": "",
+          "line": 1
+        },
+        {
+          "ms": 10.758,
+          "script": "/src/integration/radar-color-v2-panel.js",
+          "fn": "",
+          "line": 1
+        },
+        {
+          "ms": 7.541,
+          "script": "/src/integration/radar-color-v2-panel.js",
+          "fn": "",
+          "line": 1
+        },
+        {
+          "ms": 6.386,
+          "script": "/src/integration/radar-color-v2-panel.js",
+          "fn": "",
+          "line": 1
+        },
+        {
+          "ms": 6.038,
+          "script": "/src/integration/radar-color-v2-panel.js",
+          "fn": "flushTemperature",
+          "line": 1
+        },
+        {
+          "ms": 5.909,
+          "script": "/src/integration/radar-color-v2-panel.js",
+          "fn": "flushTemperature",
+          "line": 1
+        }
+      ]
+    }
+  },
+  "repeticao": {
+    "execucao": 48802606925,
+    "job": 150044365183,
+    "instrumento": "f4bb42476de679537ca2e76f002884285c1014c8",
+    "medicoes": {
+      "sem-trace": {
+        "Cadência em repouso": [
+          {
+            "mode": "sem-trace",
+            "medianMs": 16.699999999999818,
+            "maxMs": 133.34400000000005
+          }
+        ],
+        "Custos do navegador": [
+          {
+            "mode": "sem-trace",
+            "composition": "faithful",
+            "clicks": {
+              "TaskDuration": 1177,
+              "ScriptDuration": 21,
+              "LayoutDuration": 5,
+              "RecalcStyleDuration": 378,
+              "LayoutCount": 6,
+              "RecalcStyleCount": 50
+            },
+            "drags": {
+              "TaskDuration": 12453,
+              "ScriptDuration": 130,
+              "LayoutDuration": 55,
+              "RecalcStyleDuration": 4353,
+              "LayoutCount": 93,
+              "RecalcStyleCount": 168
+            }
+          },
+          {
+            "mode": "sem-trace",
+            "composition": "integrated",
+            "clicks": {
+              "TaskDuration": 1107,
+              "ScriptDuration": 21,
+              "LayoutDuration": 2,
+              "RecalcStyleDuration": 369,
+              "LayoutCount": 6,
+              "RecalcStyleCount": 49
+            },
+            "drags": {
+              "TaskDuration": 4627,
+              "ScriptDuration": 166,
+              "LayoutDuration": 36,
+              "RecalcStyleDuration": 2979,
+              "LayoutCount": 95,
+              "RecalcStyleCount": 180
+            }
+          },
+          {
+            "mode": "sem-trace",
+            "composition": "expressive",
+            "clicks": {
+              "TaskDuration": 1021,
+              "ScriptDuration": 24,
+              "LayoutDuration": 2,
+              "RecalcStyleDuration": 462,
+              "LayoutCount": 6,
+              "RecalcStyleCount": 52
+            },
+            "drags": {
+              "TaskDuration": 4612,
+              "ScriptDuration": 185,
+              "LayoutDuration": 44,
+              "RecalcStyleDuration": 2997,
+              "LayoutCount": 124,
+              "RecalcStyleCount": 153
+            }
+          }
+        ],
+        "Seleções medidas": [
+          [
+            {
+              "start": 4069.699999999997,
+              "accent": "orchid",
+              "composition": "faithful",
+              "appliedMs": 3.400000000008731,
+              "eventTimingMs": 336
+            },
+            {
+              "start": 4702.100000000006,
+              "accent": "deep",
+              "composition": "faithful",
+              "appliedMs": 7.19999999999709,
+              "eventTimingMs": 768
+            },
+            {
+              "start": 5505.300000000003,
+              "accent": "original",
+              "composition": "faithful",
+              "appliedMs": 7.69999999999709,
+              "eventTimingMs": 776
+            },
+            {
+              "start": 6399.900000000009,
+              "accent": "orchid",
+              "composition": "faithful",
+              "appliedMs": 2.2999999999883585,
+              "eventTimingMs": 336
+            },
+            {
+              "start": 7161.800000000003,
+              "accent": "deep",
+              "composition": "faithful",
+              "appliedMs": 3.5,
+              "eventTimingMs": 304
+            },
+            {
+              "start": 7835.300000000003,
+              "accent": "original",
+              "composition": "faithful",
+              "appliedMs": 3.6000000000058208,
+              "eventTimingMs": 376
+            },
+            {
+              "start": 37881,
+              "accent": "orchid",
+              "composition": "integrated",
+              "appliedMs": 10.69999999999709,
+              "eventTimingMs": 1120
+            },
+            {
+              "start": 38793.5,
+              "accent": "deep",
+              "composition": "integrated",
+              "appliedMs": 6.69999999999709,
+              "eventTimingMs": 848
+            },
+            {
+              "start": 39661.7,
+              "accent": "original",
+              "composition": "integrated",
+              "appliedMs": 8.700000000011642,
+              "eventTimingMs": 576
+            },
+            {
+              "start": 40415.7,
+              "accent": "orchid",
+              "composition": "integrated",
+              "appliedMs": 4.5,
+              "eventTimingMs": 536
+            },
+            {
+              "start": 40988.100000000006,
+              "accent": "deep",
+              "composition": "integrated",
+              "appliedMs": 4.30000000000291,
+              "eventTimingMs": 552
+            },
+            {
+              "start": 41574.7,
+              "accent": "original",
+              "composition": "integrated",
+              "appliedMs": 4.2000000000116415,
+              "eventTimingMs": 616
+            },
+            {
+              "start": 58620.90000000001,
+              "accent": "orchid",
+              "composition": "expressive",
+              "appliedMs": 13.199999999982538,
+              "eventTimingMs": 648
+            },
+            {
+              "start": 59352.500000000015,
+              "accent": "deep",
+              "composition": "expressive",
+              "appliedMs": 9.799999999988358,
+              "eventTimingMs": 512
+            },
+            {
+              "start": 60035.8,
+              "accent": "original",
+              "composition": "expressive",
+              "appliedMs": 4.2000000000116415,
+              "eventTimingMs": 504
+            },
+            {
+              "start": 60572.90000000001,
+              "accent": "orchid",
+              "composition": "expressive",
+              "appliedMs": 1.3999999999941792,
+              "eventTimingMs": 640
+            },
+            {
+              "start": 61352.500000000015,
+              "accent": "deep",
+              "composition": "expressive",
+              "appliedMs": 7.399999999994179,
+              "eventTimingMs": 496
+            },
+            {
+              "start": 62043.09999999999,
+              "accent": "original",
+              "composition": "expressive",
+              "appliedMs": 5.2000000000116415,
+              "eventTimingMs": 480
+            }
+          ]
+        ],
+        "Arrastos medidos": [
+          [
+            {
+              "start": 8590.300000000003,
+              "composition": "faithful",
+              "end": 17260.100000000006,
+              "frameGapMaxMs": 533.3999999999996,
+              "frameGapMedianMs": 216.59999999999854
+            },
+            {
+              "start": 17494,
+              "composition": "faithful",
+              "end": 28761.300000000003,
+              "frameGapMaxMs": 633.2999999999993,
+              "frameGapMedianMs": 250.04999999999927
+            },
+            {
+              "start": 28970.90000000001,
+              "composition": "faithful",
+              "end": 37172.600000000006,
+              "frameGapMaxMs": 333.3999999999942,
+              "frameGapMedianMs": 199.9499999999989
+            },
+            {
+              "start": 42493.90000000001,
+              "composition": "integrated",
+              "end": 47561.2,
+              "frameGapMaxMs": 300,
+              "frameGapMedianMs": 150.10000000000582
+            },
+            {
+              "start": 47694.90000000001,
+              "composition": "integrated",
+              "end": 52912.5,
+              "frameGapMaxMs": 233.29999999999563,
+              "frameGapMedianMs": 166.6999999999971
+            },
+            {
+              "start": 53043.7,
+              "composition": "integrated",
+              "end": 58203.59999999999,
+              "frameGapMaxMs": 199.90000000000146,
+              "frameGapMedianMs": 166.6999999999971
+            },
+            {
+              "start": 62747.000000000015,
+              "composition": "expressive",
+              "end": 67868.2,
+              "frameGapMaxMs": 200,
+              "frameGapMedianMs": 166.6999999999971
+            },
+            {
+              "start": 68030.8,
+              "composition": "expressive",
+              "end": 73473.00000000001,
+              "frameGapMaxMs": 250.10000000000582,
+              "frameGapMedianMs": 183.3000000000029
+            },
+            {
+              "start": 73679.00000000001,
+              "composition": "expressive",
+              "end": 79097.2,
+              "frameGapMaxMs": 216.6999999999971,
+              "frameGapMedianMs": 183.29999999998836
+            }
+          ]
+        ]
+      },
+      "trace-sem-imagens": {
+        "Cadência em repouso": [
+          {
+            "mode": "trace-sem-imagens",
+            "medianMs": 16.699999999999818,
+            "maxMs": 133.3720000000003
+          }
+        ],
+        "Custos do navegador": [
+          {
+            "mode": "trace-sem-imagens",
+            "composition": "faithful",
+            "clicks": {
+              "TaskDuration": 1194,
+              "ScriptDuration": 19,
+              "LayoutDuration": 4,
+              "RecalcStyleDuration": 418,
+              "LayoutCount": 6,
+              "RecalcStyleCount": 47
+            },
+            "drags": {
+              "TaskDuration": 4884,
+              "ScriptDuration": 130,
+              "LayoutDuration": 56,
+              "RecalcStyleDuration": 3055,
+              "LayoutCount": 93,
+              "RecalcStyleCount": 167
+            }
+          },
+          {
+            "mode": "trace-sem-imagens",
+            "composition": "integrated",
+            "clicks": {
+              "TaskDuration": 1046,
+              "ScriptDuration": 32,
+              "LayoutDuration": 3,
+              "RecalcStyleDuration": 378,
+              "LayoutCount": 6,
+              "RecalcStyleCount": 53
+            },
+            "drags": {
+              "TaskDuration": 4712,
+              "ScriptDuration": 194,
+              "LayoutDuration": 48,
+              "RecalcStyleDuration": 2920,
+              "LayoutCount": 94,
+              "RecalcStyleCount": 177
+            }
+          },
+          {
+            "mode": "trace-sem-imagens",
+            "composition": "expressive",
+            "clicks": {
+              "TaskDuration": 984,
+              "ScriptDuration": 22,
+              "LayoutDuration": 3,
+              "RecalcStyleDuration": 337,
+              "LayoutCount": 6,
+              "RecalcStyleCount": 49
+            },
+            "drags": {
+              "TaskDuration": 4819,
+              "ScriptDuration": 184,
+              "LayoutDuration": 47,
+              "RecalcStyleDuration": 2954,
+              "LayoutCount": 94,
+              "RecalcStyleCount": 175
+            }
+          }
+        ],
+        "Seleções medidas": [
+          [
+            {
+              "start": 3855.2000000000116,
+              "accent": "orchid",
+              "composition": "faithful",
+              "appliedMs": 3.5,
+              "eventTimingMs": 344
+            },
+            {
+              "start": 4269.100000000006,
+              "accent": "deep",
+              "composition": "faithful",
+              "appliedMs": 6.2000000000116415,
+              "eventTimingMs": 808
+            },
+            {
+              "start": 5150.5,
+              "accent": "original",
+              "composition": "faithful",
+              "appliedMs": 7.600000000005821,
+              "eventTimingMs": 736
+            },
+            {
+              "start": 5917.700000000012,
+              "accent": "orchid",
+              "composition": "faithful",
+              "appliedMs": 3.1000000000058208,
+              "eventTimingMs": 664
+            },
+            {
+              "start": 6758.200000000012,
+              "accent": "deep",
+              "composition": "faithful",
+              "appliedMs": 7.7999999999883585,
+              "eventTimingMs": 608
+            },
+            {
+              "start": 7468,
+              "accent": "original",
+              "composition": "faithful",
+              "appliedMs": 7,
+              "eventTimingMs": 552
+            },
+            {
+              "start": 26496.300000000017,
+              "accent": "orchid",
+              "composition": "integrated",
+              "appliedMs": 17.099999999976717,
+              "eventTimingMs": 568
+            },
+            {
+              "start": 27092.800000000017,
+              "accent": "deep",
+              "composition": "integrated",
+              "appliedMs": 16.79999999998836,
+              "eventTimingMs": 648
+            },
+            {
+              "start": 27926.70000000001,
+              "accent": "original",
+              "composition": "integrated",
+              "appliedMs": 4,
+              "eventTimingMs": 544
+            },
+            {
+              "start": 28496.600000000006,
+              "accent": "orchid",
+              "composition": "integrated",
+              "appliedMs": 4.5,
+              "eventTimingMs": 616
+            },
+            {
+              "start": 29430.100000000006,
+              "accent": "deep",
+              "composition": "integrated",
+              "appliedMs": 5.600000000005821,
+              "eventTimingMs": 544
+            },
+            {
+              "start": 29783.399999999994,
+              "accent": "original",
+              "composition": "integrated",
+              "appliedMs": 4.400000000023283,
+              "eventTimingMs": 688
+            },
+            {
+              "start": 47787,
+              "accent": "orchid",
+              "composition": "expressive",
+              "appliedMs": 10.39999999999418,
+              "eventTimingMs": 528
+            },
+            {
+              "start": 48495.20000000001,
+              "accent": "deep",
+              "composition": "expressive",
+              "appliedMs": 14.699999999982538,
+              "eventTimingMs": 544
+            },
+            {
+              "start": 49070.80000000002,
+              "accent": "original",
+              "composition": "expressive",
+              "appliedMs": 3,
+              "eventTimingMs": 624
+            },
+            {
+              "start": 49810.20000000001,
+              "accent": "orchid",
+              "composition": "expressive",
+              "appliedMs": 4.899999999994179,
+              "eventTimingMs": 328
+            },
+            {
+              "start": 50481.600000000006,
+              "accent": "deep",
+              "composition": "expressive",
+              "appliedMs": 4.899999999994179,
+              "eventTimingMs": 464
+            },
+            {
+              "start": 50798.30000000002,
+              "accent": "original",
+              "composition": "expressive",
+              "appliedMs": 4.399999999994179,
+              "eventTimingMs": 584
+            }
+          ]
+        ],
+        "Arrastos medidos": [
+          [
+            {
+              "start": 8331.600000000006,
+              "composition": "faithful",
+              "end": 13448.399999999994,
+              "frameGapMaxMs": 250,
+              "frameGapMedianMs": 166.60000000000036
+            },
+            {
+              "start": 13564.100000000006,
+              "composition": "faithful",
+              "end": 19373.399999999994,
+              "frameGapMaxMs": 283.3000000000029,
+              "frameGapMedianMs": 200
+            },
+            {
+              "start": 19535,
+              "composition": "faithful",
+              "end": 25801.70000000001,
+              "frameGapMaxMs": 333.40000000000146,
+              "frameGapMedianMs": 200.09999999999854
+            },
+            {
+              "start": 30619.20000000001,
+              "composition": "integrated",
+              "end": 35719.5,
+              "frameGapMaxMs": 216.70000000000437,
+              "frameGapMedianMs": 166.64999999999964
+            },
+            {
+              "start": 35873,
+              "composition": "integrated",
+              "end": 41623.70000000001,
+              "frameGapMaxMs": 216.8000000000029,
+              "frameGapMedianMs": 183.3000000000029
+            },
+            {
+              "start": 41754.30000000002,
+              "composition": "integrated",
+              "end": 47174.399999999994,
+              "frameGapMaxMs": 216.70000000000437,
+              "frameGapMedianMs": 183.3000000000029
+            },
+            {
+              "start": 51650.399999999994,
+              "composition": "expressive",
+              "end": 56792.70000000001,
+              "frameGapMaxMs": 200,
+              "frameGapMedianMs": 166.65000000000146
+            },
+            {
+              "start": 56917.600000000006,
+              "composition": "expressive",
+              "end": 62633.100000000006,
+              "frameGapMaxMs": 233.29999999999563,
+              "frameGapMedianMs": 199.90000000000146
+            },
+            {
+              "start": 62792.399999999994,
+              "composition": "expressive",
+              "end": 68369.6,
+              "frameGapMaxMs": 233.40000000000146,
+              "frameGapMedianMs": 183.3000000000029
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "origem": "Medições extraídas dos logs. As duas etapas de medição passaram. O upload dos anexos falhou por cota nas duas execuções."
+}
