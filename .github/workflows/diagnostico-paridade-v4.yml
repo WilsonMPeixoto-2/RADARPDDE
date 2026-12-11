@@ -1,0 +1,43 @@
+name: Diagnóstico de paridade visual V4
+on:
+  push:
+    branches: ['diagnostico/v4-desempenho-20261211']
+    paths: ['.github/workflows/diagnostico-paridade-v4.yml', 'scripts/diagnostico-paridade-v4.mjs']
+permissions:
+  contents: read
+jobs:
+  paridade:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: instrumento
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 551fdef903e5e0617cc1b81987d6b9fe92771227
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: a7c25600a9fd5ac3e1face42ea003c3a324de5a5
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24.23.0
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - name: Instalar dependências idênticas
+        working-directory: candidate
+        run: |
+          cmp package-lock.json ../baseline/package-lock.json
+          npm ci
+          ln -s "$PWD/node_modules" ../baseline/node_modules
+      - name: Instalar Chromium
+        working-directory: candidate
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Comparar estilos, geometria e pixels com controles independentes
+        working-directory: candidate
+        run: node ../instrumento/scripts/diagnostico-paridade-v4.mjs
