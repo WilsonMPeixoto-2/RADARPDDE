@@ -4,7 +4,9 @@
     if (root?.document && !root.RadarAppearance) root.RadarAppearance = factory(root);
 }(typeof window !== 'undefined' ? window : globalThis, function createRadarAppearance(root) {
     'use strict';
-    const STORAGE_KEY = 'radar_pdde_appearance_v2_preview';
+    const config = root.RADAR_PDDE_CONFIG;
+    const production = config?.deploymentTarget === 'production';
+    const STORAGE_KEY = production ? 'radar_pdde_appearance_v4' : 'radar_pdde_appearance_v2_preview';
     const THEME_STORAGE_KEY = 'radar_pdde_theme';
     let installed = false;
     let initialAppearance;
@@ -195,8 +197,7 @@
         const isDark = mode === 'dark';
         root.document.body.classList.toggle('dark-theme', isDark);
         root.updateThemeIcon(isDark);
-        // The header command records an audit event. The Preview panel only
-        // stores the display preference used by the app at startup.
+        // O painel grava apenas a preferência visual local. O comando do cabeçalho é independente.
         try {
             root.localStorage.setItem(THEME_STORAGE_KEY, mode);
             themePersistenceAvailable = true;
@@ -291,7 +292,7 @@
         panel.setAttribute('aria-describedby', 'radar-appearance-description');
         const header = element('header', 'radar-appearance-header');
         const heading = element('div');
-        heading.append(element('p', 'radar-appearance-eyebrow', 'PREVIEW · DADOS FICTÍCIOS'));
+        heading.append(element('p', 'radar-appearance-eyebrow', production ? 'RADAR PDDE' : 'PREVIEW · DADOS FICTÍCIOS'));
         const title = element('h2', '', 'Aparência');
         title.id = 'radar-appearance-title';
         heading.append(title);
@@ -311,7 +312,7 @@
                 { value: 'integrated', label: 'Integrada' },
                 { value: 'expressive', label: 'Expressiva' }
             ]);
-            composition.append(element('p', 'radar-appearance-composition-note', 'Integrada e Expressiva são estudos em avaliação: coordenam fundos, cartões, campos, tabelas e textos sem mudar a organização das telas.'));
+            composition.append(element('p', 'radar-appearance-composition-note', 'Integrada e Expressiva coordenam as cores de fundos, cartões, campos, tabelas e textos sem mudar a organização das telas.'));
             panel.append(composition);
         }
         panel.append(choices('Espaçamento', 'density', [
@@ -331,7 +332,7 @@
         panel.append(sample);
         const details = element('details', 'radar-appearance-details');
         details.append(element('summary', '', 'Como as cores são ajustadas'));
-        details.append(element('p', '', 'A tonalidade escolhida ajusta as cores por família e preserva gradientes, transparências e destaques. Na composição Fiel à V3, o centro mantém as cores de referência. As composições em avaliação coordenam também os papéis estruturais.'));
+        details.append(element('p', '', 'A tonalidade escolhida ajusta as cores por família e preserva gradientes, transparências e destaques. Na composição Fiel à V3, o centro mantém as cores de referência. Integrada e Expressiva também ajustam os fundos e os textos de cada componente.'));
         const measures = element('dl', 'radar-appearance-measures');
         const textRatio = element('dd');
         textRatio.dataset.appearanceContrastMain = 'true';
@@ -387,18 +388,35 @@
         return true;
     }
 
+    function canInstall() {
+        const context = root.RadarDataContext;
+        if (!production) {
+            return root.RadarHumanUxPreviewDemo?.isAllowed(config, context?.capabilities || {}) === true;
+        }
+        const auth = root.RadarAuthContext;
+        return config.environment === 'production'
+            && config.dataMode === 'supabase-production'
+            && config.activeRepository === 'supabase'
+            && config.productionActivationApproved === true
+            && config.supabase?.connectionEnabled === true
+            && context?.ready === true && context.capabilities?.remote === true
+            && root.RadarAuthGate?.phase === 'authenticated'
+            && Boolean(auth?.user?.id && auth.authorization?.role)
+            && auth.user.id === context.authentication?.user?.id
+            && auth.authorization.role === context.authentication?.authorization?.role;
+    }
+
     function install(options = {}) {
         if (installed) return true;
         if (options.enabled !== true || !root?.document?.body || !root.RadarColorV2 || !root.RadarColorV2Layer) return false;
-        const capabilities = root.RadarDataContext?.capabilities || {};
-        if (!root.RadarHumanUxPreviewDemo?.isAllowed(root.RADAR_PDDE_CONFIG, capabilities)) return false;
+        if (!canInstall()) return false;
         const toggle = root.document.getElementById('theme-toggle-btn');
         if (!toggle) return false;
         const trigger = element('button', 'bell-button radar-appearance-open');
         trigger.type = 'button';
         trigger.id = 'radar-appearance-trigger';
         trigger.dataset.radarAppearanceOpen = 'true';
-        trigger.title = 'Aparência (Preview com dados fictícios)';
+        trigger.title = production ? 'Aparência' : 'Aparência (Preview com dados fictícios)';
         trigger.setAttribute('aria-haspopup', 'dialog');
         const symbol = root.document.createElementNS('http://www.w3.org/2000/svg','svg');
         symbol.setAttribute('viewBox','0 0 24 24');

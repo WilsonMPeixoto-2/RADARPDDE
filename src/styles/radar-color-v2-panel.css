@@ -1,4 +1,4 @@
-/* Preview: painel aprovado do #600; nenhuma neutralização global. */
+/* Painel de aparência do RADAR. */
 .radar-appearance-dialog {
     --surface-muted: var(--bg-input);
     --surface-selected: color-mix(in srgb, var(--primary) 13%, var(--bg-page));
@@ -386,6 +386,14 @@ body.radar-appearance-enabled[data-radar-density="compact"] table.data-table :is
             "competence competence competence competence competence"
             "exercise theme alerts session profile"
             "appearance appearance appearance appearance appearance";
+    }
+
+    /* Na área autenticada, reservar espaço para o ano inteiro e para Sair. */
+    body.radar-appearance-enabled[data-auth-role] .header-actions {
+        grid-template-areas:
+            "competence competence competence competence competence"
+            "exercise exercise exercise theme alerts"
+            "appearance appearance appearance session profile";
     }
 
     .header-actions .radar-appearance-open {

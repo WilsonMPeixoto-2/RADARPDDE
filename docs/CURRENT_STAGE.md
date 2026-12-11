@@ -2,7 +2,15 @@
 
 # RADAR PDDE — estado atual e continuidade verificável
 
-## Continuidade V4 — feedback e candidatos independentes — 10/12/2026
+## V4 Integrada — publicação autorizada em 11/12/2026
+
+O proprietário autorizou publicar em produção a edição Integrada + Orquídea da [Preview a519464d](https://github.com/WilsonMPeixoto-2/RADARPDDE/commit/a519464dd8b53e941e751788165ed68ecfc88137). Essa edição reproduz a publicação do Sites identificada no manifesto por `8178b455`. A referência institucional verificada antes da publicação é `7941e9da`. A linhagem da Preview já incorpora a conciliação do rollback do #600 pelo #602. Não repor o redesign anterior.
+
+A produção deve manter a inicialização autenticada do RADAR. Os módulos de aparência são carregados sem a demonstração e a instalação do painel ocorre depois da autorização. As escolhas ficam no navegador. A rota de Preview continua isolada e sem vínculo institucional. Não há migrations, alteração de perfis ou comandos de gravação de dados nesta entrega.
+
+A referência de homologação é a árvore final da PR de publicação. Conferir o SHA resultante na `main`, o destino e o manifesto de `radarpdde-fix.vercel.app` e os testes da implantação antes de considerar concluído o deploy. A reversão de contingência é o deployment `dpl_3hhMqazNhAKm3X1t7DWRxjGFTT49`. As restrições de publicação nos registros históricos abaixo descrevem as etapas anteriores à autorização.
+
+## Continuidade V4 — feedback e candidatos independentes — 10/12/2026 (histórico)
 
 O proprietário aprovou a barra de temperatura da V3, rejeitou a evolução estética pouco perceptível e relatou piscadas/lentidão na troca de opções. Solicitou que o ChatGPT assuma a implementação. Base Codex preservada em f4474814; a correção técnica isolada está no PR #608 (5a51556d). Nesta branch V4, Fiel à V3 conserva a referência, Integrada e Expressiva são propostas reversíveis que coordenam superfícies estruturais e textos em OKLCH; o slider, botão Aparência, âncoras e layout permanecem. [Registro V4](audits/2026-12-09-color-engine-v2/COMPOSICAO_V4.md). Em 11/12/2026 o proprietário aprovou a direção visual do Preview V4 ("Ok agora gostei"), SHA `223d8712abdb276488cadc977c45f9d05f88074f`, e pediu continuidade técnica. Readiness: 1.666 unitários e 8 integrações aprovados; E2E: 303 aprovados, 1 falha no novo teste estrutural, 101 pulos. Diagnóstico: medição de backgroundColor transparente em um fundo com gradientes; corrigido exclusivamente o instrumento de teste para medir a camada de fundo usada em desktop e mobile, com reprodução local em Chromium. A correção não altera o runtime aprovado. CI do novo SHA, homologação integral e autorização de Production continuam pendentes; cota de artefatos esgotada. Consultar o [aceite visual e diagnóstico](audits/2026-12-09-color-engine-v2/COMPOSICAO_V4.md#aceite-visual-do-proprietário--11122026).
 
