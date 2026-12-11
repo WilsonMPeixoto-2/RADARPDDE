@@ -338,6 +338,11 @@ test('composições estruturais mudam a interface e preservam a geometria e a ca
     await settleAppearance(page);
     return page.evaluate(() => {
       const body = getComputedStyle(document.body);
+      // The expressiva body background is a shorthand with two gradients,
+      // so its solid color is transparent. The mobile paint hotfix suppresses
+      // those gradients and paints the content with --bg-page instead.
+      const mobileCanvas = matchMedia('(max-width: 900px)').matches;
+      const canvas = mobileCanvas ? getComputedStyle(document.querySelector('main.content-area')) : body;
       const card = document.querySelector('.cycle-b-dashboard-card:not([aria-pressed="true"])');
       const header = document.querySelector('header.top-header');
       const field = document.querySelector('.search-bar-container');
@@ -346,7 +351,8 @@ test('composições estruturais mudam a interface e preservam a geometria e a ca
         return [style.backgroundColor, style.backgroundImage, style.color];
       };
       return {
-        page: body.backgroundColor,
+        pageLayer: mobileCanvas ? 'content' : 'body',
+        page: { color: canvas.backgroundColor, image: canvas.backgroundImage },
         card: color(card),
         header: color(header),
         field: color(field),
@@ -369,6 +375,23 @@ test('composições estruturais mudam a interface e preservam a geometria e a ca
   const integrated = await sample();
   await choose('expressive');
   const expressive = await sample();
+  const compositions = [faithful, integrated, expressive];
+  // Require a real painted property to differ, not only the declared token.
+  // Keep the existing mobile stability policy and both desktop gradients.
+  expect(compositions.map(item => item.pageLayer)).toEqual(Array(3).fill(faithful.pageLayer));
+  if (faithful.pageLayer === 'body') {
+    for (const item of compositions) {
+      expect(item.page.image).toContain('radial-gradient(');
+      expect(item.page.image).toContain('linear-gradient(');
+    }
+    expect(new Set(compositions.map(item => item.page.image)).size).toBe(3);
+  } else {
+    for (const item of compositions) {
+      expect(item.page.color).toMatch(/^rgb\(/);
+      expect(item.page.image).toBe('none');
+    }
+    expect(new Set(compositions.map(item => item.page.color)).size).toBe(3);
+  }
   for (const key of ['page', 'card', 'header', 'field']) {
     expect(integrated[key], key).not.toEqual(faithful[key]);
     expect(expressive[key], key).not.toEqual(integrated[key]);
@@ -380,7 +403,7 @@ test('composições estruturais mudam a interface e preservam a geometria e a ca
   await testInfo.attach('composicao-expressiva', { body: await page.screenshot(), contentType: 'image/png' });
   await choose('faithful');
   const restored = await sample();
-  for (const key of ['page', 'card', 'header', 'field', 'primary', 'boxes']) {
+  for (const key of ['pageLayer', 'page', 'card', 'header', 'field', 'primary', 'boxes']) {
     expect(restored[key], key).toEqual(faithful[key]);
   }
   expect(audit.errors).toEqual([]);
