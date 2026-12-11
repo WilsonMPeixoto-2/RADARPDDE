@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   comparar:
-    name: Oito navegações e gestos em três composições
+    name: Repetição dos gestos com contadores do navegador
     runs-on: ubuntu-26.04
     timeout-minutes: 25
     steps:
@@ -38,7 +38,7 @@ jobs:
       - name: Comparar as inicializações e rastrear os gestos
         id: medir
         working-directory: radar
-        run: node ../instrumento/scripts/diagnostico/radar-v4-diagnostico.mjs
+        run: node ../instrumento/scripts/diagnostico/radar-v4-diagnostico.mjs --verificar-gestos
       - name: Preservar evidência bruta
         if: ${{ always() && steps.medir.outputs.evidence != '' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

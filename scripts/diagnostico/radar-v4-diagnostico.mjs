@@ -99,12 +99,21 @@ async function collectLoad({ cli, chrome, url, active, prefix, config }) {
   return { metrics, top, browser: report.environment.hostUserAgent, lighthouse: report.lighthouseVersion, benchmarkIndex: report.environment.benchmarkIndex };
 }
 
-async function collectGestures(browser, page, out) {
+async function collectGestures(browser, page, out, mode = 'filmstrip') {
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Performance.enable');
+  const counters = async () => Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(m => [m.name, m.value]));
+  const durations = (before, after) => Object.fromEntries(['TaskDuration','ScriptDuration','LayoutDuration','RecalcStyleDuration','LayoutCount','RecalcStyleCount'].map(name => {
+    assert.ok(Number.isFinite(after[name]) && Number.isFinite(before[name]), name);
+    return [name, Math.round((after[name] - before[name]) * (name.endsWith('Duration') ? 1000 : 1))];
+  }));
+  console.log('Modo dos gestos', mode);
   await page.locator('#radar-appearance-trigger').click();
   const panel = page.locator('#radar-appearance-panel');
   const slider = panel.getByRole('slider');
-  await browser.startTracing(page, { path: path.join(out, 'gestos.trace.json'), screenshots: true,
-    categories: ['devtools.timeline', 'blink.user_timing', 'loading', 'latencyInfo', 'input', 'cc', 'benchmark', 'disabled-by-default-devtools.timeline.frame', 'disabled-by-default-devtools.screenshot'] });
+  const categories = ['devtools.timeline', 'blink.user_timing', 'latencyInfo', 'input', 'cc', 'benchmark', 'disabled-by-default-devtools.timeline.frame'];
+  if (mode === 'filmstrip') categories.push('disabled-by-default-devtools.screenshot');
+  if (mode !== 'sem-trace') await browser.startTracing(page, { path: path.join(out, 'gestos.trace.json'), screenshots: mode === 'filmstrip', categories });
   try {
     await page.evaluate(() => {
       const stats = { clicks: [], updates: [], drags: [], frames: [], inputs: [], selections: [] };
@@ -135,19 +144,28 @@ async function collectGestures(browser, page, out) {
       function frame(t) { stats.frames.push(t); requestAnimationFrame(frame); }
       requestAnimationFrame(frame);
     });
+    const idle = await page.evaluate(() => new Promise(resolve => {
+      const frames = [];
+      function sample(t) { frames.push(t); if (frames.length < 45) requestAnimationFrame(sample); else resolve(frames.slice(1).map((value, i) => value - frames[i])); }
+      requestAnimationFrame(sample);
+    }));
+    console.log('Cadência em repouso', JSON.stringify({ mode, medianMs: median(idle), maxMs: Math.max(...idle) }));
     for (const composition of ['faithful', 'integrated', 'expressive']) {
       const choice = panel.locator('[data-appearance-setting="composition"][data-appearance-value="' + composition + '"]');
       await choice.click();
       assert.equal(await choice.getAttribute('aria-pressed'), 'true');
+      const beforeClicks = await counters();
       for (const accent of ['orchid', 'deep', 'original', 'orchid', 'deep', 'original']) {
         await panel.locator('[data-appearance-setting="accent"][data-appearance-value="' + accent + '"]').click();
         await page.waitForFunction(expected => document.body.dataset.radarAccent === expected, accent);
         await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true)))));
       }
+      const afterClicks = await counters();
       await slider.scrollIntoViewIfNeeded();
       const box = await slider.boundingBox();
       assert.ok(box && box.width > 40);
       const y = box.y + box.height / 2;
+      const beforeDrags = await counters();
       for (const [start, end] of [[.5, .9], [.9, .1], [.1, .75]]) {
         await page.mouse.move(box.x + box.width * start, y);
         await page.mouse.down();
@@ -158,6 +176,7 @@ async function collectGestures(browser, page, out) {
         }, end > .5);
         await page.mouse.up();
       }
+      console.log('Custos do navegador', JSON.stringify({ mode, composition, clicks: durations(beforeClicks, afterClicks), drags: durations(beforeDrags, await counters()) }));
     }
     // Dar oportunidade de entrega às entradas de Event Timing já finalizadas.
     await page.waitForTimeout(300);
@@ -184,7 +203,7 @@ async function collectGestures(browser, page, out) {
     console.log('Seleções medidas', JSON.stringify(stats.selections));
     console.log('Arrastos medidos', JSON.stringify(stats.drags));
     await save(path.join(out, 'gestos.json'), stats);
-  } finally { await browser.stopTracing(); }
+  } finally { if (mode !== 'sem-trace') await browser.stopTracing(); await cdp.detach(); }
 }
 
 async function main() {
@@ -224,6 +243,18 @@ async function main() {
     assert.equal(hashes.off, hashes.on, 'Dados operacionais diferentes nos dois braços');
     const browserVersion = browser.version();
     console.log('Ambiente', JSON.stringify({ ref, browserVersion, node: process.version, escolas: 8, hashes }));
+    if (process.argv.includes('--verificar-gestos')) {
+      for (const mode of ['sem-trace', 'trace-sem-imagens']) {
+        const subdir = path.join(out, mode);
+        await fs.mkdir(subdir);
+        const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
+        page.setDefaultTimeout(30000);
+        assert.equal(await inspect(page, urls.on, true), hashes.on);
+        await collectGestures(browser, page, subdir, mode);
+        await page.close();
+      }
+      return;
+    }
     await browser.close(); browser = null;
     for (let pair = 1; pair <= 4; pair++) {
       for (const arm of pair % 2 ? ['off', 'on'] : ['on', 'off']) {
