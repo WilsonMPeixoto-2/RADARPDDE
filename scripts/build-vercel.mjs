@@ -385,6 +385,13 @@ async function prepareColorPreview(outputDir, runtimeInput, environment, target)
     const mainScript = '<script defer src="app.js"></script>';
     if (html.split(mainScript).length !== 2 || !html.includes('</head>')) throw new Error('Entrada pública do Preview não localizada.');
     html = html.replace('</head>', '    <link rel="stylesheet" href="/src/styles/radar-color-v2-panel.css">\n</head>');
+    const engineFile = path.join(outputDir, 'src/domain/radar-color-v2.js');
+    const { default: engine } = await import('../src/domain/radar-color-v2.js');
+    const source = await fs.readFile(engineFile, 'utf8');
+    const tableMarker = 'const compiledAccents = null;';
+    if (source.split(tableMarker).length !== 2) throw new Error('Tabela de cores do Preview não localizada.');
+    await fs.writeFile(engineFile, source.replace(tableMarker,
+        'const compiledAccents = ' + JSON.stringify(engine.createAccentTable()) + ';'), 'utf8');
     const scripts = [
         '/src/integration/human-ux-preview-demo.js',
         '/src/domain/radar-color-v2.js',

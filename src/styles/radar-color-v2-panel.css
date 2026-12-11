@@ -432,3 +432,13 @@ body.radar-appearance-enabled[data-radar-density="compact"] table.data-table :is
     font-size: calc(var(--radar-base-font-size, 14px) * 0.857143);
     line-height: 1.5;
 }
+
+/* Enquanto o diálogo modal recebe os gestos, a cor selecionada é exibida
+   diretamente. Fora do diálogo permanecem as transições normais da interface. */
+body.radar-appearance-enabled:has(> .radar-appearance-dialog[open]),
+body.radar-appearance-enabled:has(> .radar-appearance-dialog[open]) *,
+body.radar-appearance-enabled:has(> .radar-appearance-dialog[open]) *::before,
+body.radar-appearance-enabled:has(> .radar-appearance-dialog[open]) *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+}

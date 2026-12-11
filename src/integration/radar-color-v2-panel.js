@@ -365,6 +365,7 @@
         if (!installed) return false;
         if (!panel) buildPanel();
         if (panel.open) return true;
+        if (root.RadarColorV2Layer.getCoverage().stable) root.RadarColorV2Layer.refresh();
         restoreFocus = root.document.activeElement;
         oldOverflow = root.document.body.style.overflow;
         panel.querySelector('.radar-appearance-proposals').open = root.RadarColorV2.PRESETS.some(

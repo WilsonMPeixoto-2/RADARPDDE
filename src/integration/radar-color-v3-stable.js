@@ -7,14 +7,8 @@
     const document = root.document;
     if (!document?.head || !document.createElement || !engine.compileColors
         || !root.CSS?.supports?.('color', 'var(--radar-color-probe, #ffffff)')) return null;
-    // One private rule is updated as a unit. No new DOM nodes on interaction.
-    const sheetNode = document.createElement('style');
-    sheetNode.textContent = ':root {}';
-    sheetNode.id = 'radar-stable-color-palette';
-    document.head.append(sheetNode);
-    let paletteStyle;
-    try { paletteStyle = sheetNode.sheet?.cssRules?.[0]?.style; } catch (_error) { /* CSP or unavailable CSSOM. */ }
-    if (!paletteStyle) { sheetNode.remove(); return null; }
+    const paletteStyle = document.documentElement?.style;
+    if (!paletteStyle?.setProperty || !paletteStyle?.removeProperty) return null;
 
     const composerFactory = typeof module !== 'undefined' && module.exports
         ? require('../domain/radar-color-v4-composition.js').createComposer : root.RadarColorComposition;
@@ -26,7 +20,8 @@
     const cache = new Map();
     const cacheLimit = 24;
     let preferences = engine.normalize();
-    let lastCSS = '';
+    let applied = new Map();
+    let prepared = false;
     let sourceWrites = 0;
     let publications = 0;
     let queued = false;
@@ -35,11 +30,10 @@
     function sourceEntry(color, role, baseRole) {
         const key = baseRole + ':' + role + ':' + color;
         if (sourceColors.has(key)) return sourceColors.get(key);
-        const neutral = new Map(engine.PRESETS.map(preset => [preset.id, engine.transform(color, { accent: preset.id }, baseRole)]));
-        const variable = [...neutral.values()].some(value => value !== color);
-        const thermal = baseRole === 'surface' && [-100, 100].some(temperature => engine.transform(color, { temperature }, baseRole) !== color);
+        const variable = engine.hasAccent(color);
+        const thermal = baseRole === 'surface' && engine.hasTemperature(color);
         const composable = composer?.canCompose(color, role) === true;
-        const entry = { color, role, baseRole, neutral, variable, thermal, composable };
+        const entry = { color, baseRole, role, variable, thermal, composable };
         sourceColors.set(key, entry);
         return entry;
     }
@@ -99,10 +93,10 @@
         const key = accent + ':' + temperature + ':' + composition;
         if (cache.has(key)) return cache.get(key);
         const calculated = new Map();
-        const css = [];
+        const values = new Map();
         for (const { name, source, entry } of tokens.values()) {
             if (!calculated.has(entry)) {
-                const neutral = entry.neutral.get(accent);
+                const neutral = engine.resolveAccent(entry.color, accent);
                 const color = entry.composable && composition !== 'faithful'
                     ? composer.compose(entry.color, neutral, preferences, entry.role)
                     : temperature && entry.thermal
@@ -110,26 +104,33 @@
                 calculated.set(entry, color);
             }
             const next = engine.formatColor(source, calculated.get(entry));
-            if (next !== source.token) css.push(name + ':' + next + ';');
+            if (next !== source.token) values.set(name, next);
         }
-        const output = css.join('');
-        cache.set(key, output);
+        cache.set(key, values);
         if (cache.size > cacheLimit) cache.delete(cache.keys().next().value);
-        return output;
+        return values;
     }
 
     function apply() {
+        prepared = true;
         scan();
-        const css = renderPalette();
-        if (css === lastCSS) return 0;
-        paletteStyle.cssText = css;
-        lastCSS = css;
+        const next = renderPalette();
+        if (next === applied) return 0;
+        let changed = false;
+        for (const name of applied.keys()) {
+            if (!next.has(name)) { paletteStyle.removeProperty(name); changed = true; }
+        }
+        for (const [name, value] of next) {
+            if (applied.get(name) !== value) { paletteStyle.setProperty(name, value); changed = true; }
+        }
+        applied = next;
+        if (!changed) return 0;
         publications++;
         return 1;
     }
 
     function schedule() {
-        if (queued) return;
+        if (queued || !prepared) return;
         queued = true;
         root.requestAnimationFrame(() => { queued = false; apply(); });
     }
@@ -144,6 +145,7 @@
 
     function setPreferences(input) {
         preferences = engine.normalize(input);
+        if (!prepared && preferences.accent === 'original' && !preferences.temperature && !preferences.composition) return 0;
         return apply();
     }
 

@@ -83,9 +83,16 @@
         {colors:'2563eb 1d4ed8 60a5fa 3b82f6 eaf2ff 4257a6 eef1ff edf4ff 2054b3',pairs:[['#2563eb','#eaf2ff'],['#1d4ed8','#eaf2ff']]}
     ];
     const reference=toLch(PRESETS[0].color);
+    const compiledAccents = null;
     const caches=new Map();
     function palette(accent) {
         if(caches.has(accent)) return caches.get(accent);
+        const compiled = compiledAccents?.[accent];
+        if (compiled) {
+            const colors = new Map(Object.entries(compiled));
+            caches.set(accent, colors);
+            return colors;
+        }
         const preset=PRESETS.find(p=>p.id===accent)||PRESETS[0], target=toLch(preset.color), dh=hueDelta(target.h,reference.h), dl=target.l-reference.l;
         const map=new Map();
         if(preset.id!=='original') {
@@ -120,6 +127,19 @@
         }
         caches.set(accent,map);return map;
     }
+    // These tables are built from the same color inventory and contrast rules
+    // as transform(). A published Preview calculates them once at build time.
+    function createAccentTable() {
+        return Object.fromEntries(PRESETS.map(({ id }) => [id, Object.fromEntries(palette(id))]));
+    }
+
+    const semanticColors = new Set(semantic.flatMap(family => family.colors.split(' ').map(color => '#' + color)));
+    function hasAccent(color) { return brand.has(color) || semanticColors.has(color); }
+    function hasTemperature(color) { return surfaces.has(color); }
+    function resolveAccent(color, accent) {
+        return palette(accent).get(color) || color;
+    }
+
     let cachedTemperature = 0;
     const temperedSurfaces = new Map();
 
@@ -207,5 +227,5 @@
         return rgb(temperedColor(baseColor, temperature)).map(channel => Math.round(channel * 255)).join(', ');
     }
 
-    return Object.freeze({PRESETS,DEFAULTS,TEMPERATURE_LIMIT,normalize,toLch,fromLch,contrast,distance,transform,bindTemperature,temperatureChannels,compileColors:rewriteColors,formatColor});
+    return Object.freeze({PRESETS,DEFAULTS,TEMPERATURE_LIMIT,normalize,toLch,fromLch,contrast,distance,transform,bindTemperature,temperatureChannels,compileColors:rewriteColors,formatColor,createAccentTable,hasAccent,hasTemperature,resolveAccent});
 }));

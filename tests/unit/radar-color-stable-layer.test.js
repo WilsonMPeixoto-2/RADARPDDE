@@ -5,9 +5,12 @@ const { createLayer } = require('../../src/integration/radar-color-v2-layer.js')
 
 function fixture() {
     let writes = 0;
-    let publications = 0;
-    let palette = '';
-    const target = { set cssText(value) { palette = value; publications++; }, get cssText() { return palette; } };
+    const variables = new Map();
+    const target = {
+        setProperty(name, value) { variables.set(name, value); },
+        removeProperty(name) { variables.delete(name); }
+    };
+    const palette = () => [...variables].map(([name, value]) => name + ':' + value + ';').join('');
     const makeRule = (selectorText, initial) => {
         const values = { ...initial };
         const style = {
@@ -25,7 +28,7 @@ function fixture() {
     const external = makeRule('body', { color: '#7c3aed' });
     const sheet = { href: 'https://preview.invalid/styles.css', cssRules: [main, card, table, status] };
     const document = {
-        documentElement: { style: { setProperty() {}, removeProperty() {} } },
+        documentElement: { style: target },
         styleSheets: [sheet, { href: 'https://other.invalid/styles.css', cssRules: [external] }],
         head: { append() {} },
         createElement() { return { textContent: '', sheet: { cssRules: [{ style: target }] }, remove() {} }; },
@@ -34,25 +37,27 @@ function fixture() {
     const root = { document, location: new URL('https://preview.invalid/'), CSS: { supports: () => true },
         MutationObserver: class { observe() {} }, requestAnimationFrame: () => 1 };
     const resolve = value => value.replace(/var\((--radar-color-[\w-]+),\s*([^()]+|rgba?\([^()]+\))\)/g, (_, name, fallback) => {
-        const match = palette.match(new RegExp(name + ':([^;]+);'));
+        const match = palette().match(new RegExp(name + ':([^;]+);'));
         return match ? match[1].trim() : fallback.trim();
     });
-    return { root, main, card, table, status, external, sheet, makeRule, resolve, writes: () => writes, publications: () => publications, palette: () => palette };
+    return { root, main, card, table, status, external, sheet, makeRule, resolve, writes: () => writes, palette };
 }
 
 test('switching all palettes and crossing temperature zero does not rewrite source declarations', () => {
     const f = fixture();
     const layer = createLayer(f.root, engine);
     layer.setPreferences({});
+    assert.equal(f.writes(), 0);
+    layer.refresh();
     const bound = f.writes();
     const original = f.resolve(f.main.values['--primary']);
     assert.equal(original, '#7c3aed');
     for (const preset of engine.PRESETS) {
-        const before = f.publications();
+        const before = layer.getCoverage().publications;
         layer.setPreferences({ accent: preset.id, temperature: 0 });
         assert.equal(f.writes(), bound, preset.id);
         assert.equal(f.resolve(f.main.values['--primary']), preset.color);
-        assert.ok(f.publications() - before <= 1);
+        assert.ok(layer.getCoverage().publications - before <= 1);
         layer.setPreferences({ accent: preset.id, temperature: 35 });
         layer.setPreferences({ accent: preset.id, temperature: -35 });
         layer.setPreferences({ accent: preset.id, temperature: 0 });
