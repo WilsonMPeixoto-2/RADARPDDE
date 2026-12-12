@@ -6,10 +6,9 @@
 }(typeof window !== 'undefined' ? window : globalThis, function createHumanUxPreviewDemo() {
     'use strict';
 
-    const VERSION = 'human-ux-20261208-v1';
-    const STORAGE_KEY = 'radar_human_ux_preview_demo';
+    const VERSION = 'color-engine-20261209-v2';
+    const STORAGE_KEY = 'radar_color_v2_preview_demo';
     const COMPETENCE = '2026-11';
-    const BANNER_ID = 'human-ux-preview-banner';
     const pending = new WeakMap();
 
     function isAllowed(runtimeConfig = {}, capabilities = {}) {
@@ -173,24 +172,9 @@
         };
     }
 
-    function showBanner(root, message = 'Prévia com dados fictícios — alterações ficam neste navegador.') {
-        const document = root.document;
-        if (!document?.createElement) return;
-        let banner = document.getElementById(BANNER_ID);
-        if (!banner) {
-            const main = document.getElementById('main-container');
-            if (!main?.parentNode) return;
-            banner = document.createElement('aside');
-            banner.id = BANNER_ID;
-            banner.className = 'human-ux-preview-banner';
-            banner.setAttribute('aria-label', 'Ambiente de demonstração');
-            Object.assign(banner.style, {
-                padding: '8px 20px', color: 'var(--text-main)', background: 'var(--bg-card)',
-                borderBottom: '1px solid var(--border-color)', fontSize: '0.8125rem', lineHeight: '1.5', flexShrink: '0'
-            });
-            main.parentNode.insertBefore(banner, main);
-        }
-        banner.textContent = message;
+    function showBanner(root) {
+        // Identifica a demonstração sem acrescentar uma faixa nem deslocar a interface.
+        root.document.title = 'RADAR PDDE — Preview de cores (dados fictícios)';
     }
 
     async function initialize(root) {

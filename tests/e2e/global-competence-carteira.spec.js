@@ -66,14 +66,14 @@ test.describe('competência global entre Carteira e Competências', () => {
       .filter({ hasText: seeded.schoolName })
       .first();
     await expect(page.locator('#carteira-competencia-select')).toHaveValue('2026-05');
-    await expect(carteiraRow.locator('[data-wallet-bonus]')).toHaveText(/INAPTA/);
+    await expect(carteiraRow.locator('td').nth(4)).toHaveText(/INAPTA/);
 
     await page.locator('#carteira-competencia-select').selectOption('2026-08');
 
     await expect(page.locator('#carteira-competencia-select')).toHaveValue('2026-08');
     await expect(page.locator('#global-competence-select')).toHaveValue('2026-08');
     await expect(page.locator('#global-competence-label')).toHaveText('Agosto 2026');
-    await expect(carteiraRow.locator('[data-wallet-bonus]')).toHaveText(/APTA/);
+    await expect(carteiraRow.locator('td').nth(4)).toHaveText(/APTA/);
     expect(await page.evaluate(() => ({
       contextKey: RadarCompetenceContext.getState().activeKey,
       mirror: activeCompetenciaKey,

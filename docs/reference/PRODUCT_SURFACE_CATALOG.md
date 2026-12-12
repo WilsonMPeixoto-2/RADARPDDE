@@ -379,6 +379,7 @@ Durante a gravação, os controles impedem duplicidade e exibem falha de forma p
 | RLS | autorização obrigatória adicional |
 | Anônimo | nenhum dado institucional |
 | Monitor | shell, gate e bloqueio anônimo verificados continuamente |
+| Aparência | O botão ao lado do tema é instalado após a autorização. O padrão é Orquídea com composição Integrada. Cor, temperatura, espaçamento e tamanho de texto são preferências locais deste navegador, independentes de permissões, carteiras e dados institucionais. Restaurar aparência mantém o modo claro ou escuro. |
 
 ## S-16 — Modais e confirmações
 

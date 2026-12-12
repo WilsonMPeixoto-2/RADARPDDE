@@ -2,90 +2,57 @@
 
 # RADAR PDDE — estado atual e continuidade verificável
 
-## Frente atual — preparação da publicação da aparência (09/12/2026)
+## V4 Integrada — publicação autorizada em 11/12/2026
 
-**Atualização de 09/12:** o proprietário reiterou a autorização de corrigir e
-publicar. A candidata `9ff2487e` aprovou os 28 cenários T2–T5, mas reprovou
-a geometria da primeira tela fiscal autenticada (1440 × 900). A revisão
-delimitada ao Prontuário recupera espaços redundantes, sem reduzir fonte,
-ocultar controles ou relaxar o contrato de primeira tela. O
-[checkpoint único](audits/2026-12-08-human-ux-review/PREVIEW.md) conserva
-a evidência e os critérios. Conferir homologação do novo HEAD e publicação
-real antes de encerrar. Production permanece em `7941e9da` neste corte.
+O proprietário autorizou publicar em produção a edição Integrada + Orquídea da [Preview a519464d](https://github.com/WilsonMPeixoto-2/RADARPDDE/commit/a519464dd8b53e941e751788165ed68ecfc88137). Essa edição reproduz a publicação do Sites identificada no manifesto por `8178b455`. A referência institucional verificada antes da publicação é `7941e9da`. A linhagem da Preview já incorpora a conciliação do rollback do #600 pelo #602. Não repor o redesign anterior.
 
-O proprietário autorizou publicação em Production da revisão de aparência.
-A candidata `4a2e54e1` teve 16/22 workflows aprovados, mas a ativação remota
-expôs Sair fora do viewport de Gestão SME e uma colisão de nomenclatura na
-auditoria funcional. A correção preserva controles de sessão no cabeçalho
-e distingue configuração técnica de estado institucional. Os resultados
-anteriores não homologam a correção; conferir CI do HEAD e checkpoint.
-O [checkpoint único](audits/2026-12-08-human-ux-review/PREVIEW.md) registra
-a autorização, a separação da ativação visual em workspace remoto autenticado
-da guarda de dados fictícios, e a manutenção das ferramentas de comparação,
-recortes e comunicações exclusivamente em Preview até cobertura remota
-validada. Main segue `7941e9da` neste corte; homologação do novo HEAD e
-confirmação do deployment são pendentes. Nenhuma escrita institucional.
+A produção deve manter a inicialização autenticada do RADAR. Os módulos de aparência são carregados sem a demonstração e a instalação do painel ocorre depois da autorização. As escolhas ficam no navegador. A rota de Preview continua isolada e sem vínculo institucional. Não há migrations, alteração de perfis ou comandos de gravação de dados nesta entrega.
 
-### Histórico da implementação conjunta de usabilidade em Preview (08/12/2026)
+A referência de homologação é a árvore final da PR de publicação. Conferir o SHA resultante na `main`, o destino e o manifesto de `radarpdde-fix.vercel.app` e os testes da implantação antes de considerar concluído o deploy. A reversão de contingência é o deployment `dpl_3hhMqazNhAKm3X1t7DWRxjGFTT49`. As restrições de publicação nos registros históricos abaixo descrevem as etapas anteriores à autorização.
 
-**Decisão superveniente do proprietário (08/12):** preservar a identidade roxa/lilás
-e os controles simples de Aparência, substituindo cores livres por tonalidades
-institucionais e aplicando contraste, hierarquia tipográfica e formas coerentes
-nas superfícies reais. A revisão é delimitada ao PR #600/Preview. O
-[checkpoint único](audits/2026-12-08-human-ux-review/PREVIEW.md) contém o escopo,
-implementação e critérios de aceite. Homologação do novo SHA e aceite humano
-não se confundem com as provas históricas abaixo. Sem autorização de main/Production.
+### Legibilidade do painel e verificação da release · 11/12/2026
 
+A [prontidão de 1648079c](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48911199793/job/150426726131) confirmou a correção da auditoria, 1.669/1.669 unitários e 8/8 integrações. O ensaio com a pilha local passou em 1.162 asserções SQL e nos grupos de 19 e 5 jornadas. Houve falhas de armazenamento de relatórios, revisão automatizada incompleta e duas leituras divergentes do Lighthouse. Não usar o resultado de um job como aprovação do workflow inteiro.
 
-**Revisão após avaliação humana:** o proprietário considerou a primeira candidata
-insuficiente em evolução visual e funcional. A frente permanece no PR #600, com
-recomposição perceptível do layout, motor de cores OKLCH e preferências de aparência,
-comparação de escolas, recortes salvos e rodada de comunicações. O [mesmo checkpoint](audits/2026-12-08-human-ux-review/PREVIEW.md)
-registra a revisão publicada, suas capturas e provas por SHA. Código funcional
-`435a0ae7186dfb4b4e6fb6c7744cb6fd4ef79378`, Vercel Preview `READY`, 29/29 cenários
-visuais aprovados sem retry, 1.692/1.692 unitários e 8/8 integrações. A inspeção
-direta conferiu desktop e celular. Preferências e recortes são locais; comunicações
-são rascunhos revisáveis. O aceite humano continua pendente; não há autorização
-para main/Production. O fechamento documental posterior preserva esse código.
+Na inspeção visual da candidata, o fundo translúcido da janela Aparência sobrepunha o texto do painel principal aos controles. Medição do canal alfa em Chromium com respostas sintéticas de sessão e dados, sem tráfego institucional, retornou 204/255 em Gestão SME (390 × 844) e 240/255 no Controlador (1440 × 900). A correção mantém a cor da superfície e torna opaco apenas o fundo da janela. Resultado de 255/255 no claro e no escuro em ambos, com troca, recarga e restauração das preferências pelo frontend. A regressão de opacidade integra a prova de contraste em três temperaturas. A suíte local de aparência em Preview teve 12 aprovações e 2 exclusões móveis previstas. Sem alteração da paleta, das permissões ou de dados operacionais.
 
-**Histórico da primeira entrega:**
+Conferir CI da nova árvore, manifesto do domínio, ativos, leitura anônima bloqueada e comportamento do painel. Consultar o [registro da publicação no PR #610](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/610) para a evidência final por SHA. A sessão sintética não equivale a login institucional.
 
-Após o estudo, o proprietário autorizou implementar todas as propostas de usabilidade
-U01–U09 e a aplicação proporcional dos princípios visuais do SEIRIO em uma versão
-Preview. O [checkpoint da candidata](audits/2026-12-08-human-ux-review/PREVIEW.md)
-concentra escopo, composição, evidências e URL. A branch é
-`feat/human-ux-preview-20261208`, sobre a main reconfirmada `7941e9da` e os documentos
-do PR #599. A candidata está no [PR #600](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/600),
-em avaliação do proprietário. O código funcional `e1021850` teve publicação Vercel
-de Preview confirmada, 21/21 cenários visuais e 306 testes desktop aprovados; os
-limites dos demais gates e as capturas finais estão no checkpoint.
-A prévia é demonstrativa; o acesso à URL exige a autenticação Vercel já configurada.
-As evidências por SHA e os ajustes em homologação estão no checkpoint. Esta
-autorização não inclui main/Production nem desenvolvimento do RADAR Intelligence.
+### Retomada de homologação independente — 11/12/2026
 
-## Estudo de origem — preservação do Intelligence e análise de usabilidade (08/12/2026)
+O proprietário determinou assumir as revisões indisponíveis por cota. O [PR #610](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/610) permanece a única candidata à publicação. O SHA anterior `94d7e524` apresentou 1.668/1.668 unitários, 8/8 integrações e 304 E2E desktop aprovados (101 skips explícitos), mas 17/22 workflows vermelhos. Logs: [readiness](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48883622778), [E2E](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48883617480), [CodeQL](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48883617874). A causa da reprovação de `audit:functional` é a colisão do identificador local `config` (configuração técnica de runtime) com a inspeção de configuração institucional; o scanner coleta MemberExpression cujo objeto se chama `config`. A correção renomeia apenas oito ocorrências para `runtimeConfig`, sem alteração de valores, controle de fluxo, guarda Auth ou do auditor. Reproduzido independentemente em Node 22 com Acorn/Acorn-walk embarcados, no trecho exato da guarda e no visitante correspondente: RED com os seis campos; GREEN sem esses campos, controle positivo institucional preservado e seis cenários de autorização equivalentes. Acrescentado teste de regressão usando o auditor real sobre o arquivo completo e uma fixture institucional; aguarda CI do novo SHA (clone privado inacessível no container desta sessão). Não se atribui a prova focal à suíte integral.
 
-O proprietário solicitou preservar remotamente a reflexão e o documento de produto
-do RADAR Intelligence e, em seguida, propor melhorias práticas de experiência humana
-para o RADAR PDDE. O [PR #599](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/599)
-reúne a [reflexão e a proposta, incluindo o Word original](radar-intelligence/development/2026-12-08-product-proposal/README.md)
-e a [análise funcional de usabilidade](audits/2026-12-08-human-ux-review/README.md).
-O estudo era exploratório na entrega documental. A autorização posterior acima
-abrange suas propostas de UX para Preview; as ideias de produto do Intelligence
-permanecem exploratórias, sem autorização de implementação nesta frente.
+Cota de artefatos continua esgotada; não excluir evidências sem autorização nem declarar verde upload falho. A revisão automática Codex não iniciou por cota. CodeQL no #610 falhou por permissão Actions; a correção de `actions: read` do #604 revelou segundo bloqueio de serviço, code scanning não habilitado ([run 48391631228](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48391631228)). Não importar a manutenção inteira ou afrouxar gates. Revisar o diff delimitado, classificar impedimentos restantes, conferir CI e artefato autenticado do SHA final antes de produção. Production ainda `7941e9da`; nenhum dado institucional escrito.
 
-A base de código consultada foi a main `7941e9daff28ba58e0fbad22ebe85b1c16b9ac4c`.
-Houve navegação autenticada de leitura no produto publicado, com escopo e limites
-descritos no estudo. Não houve nova auditoria de infraestrutura ou alteração de
-dados institucionais nesta frente. O estado de integração desta entrega documental
-deve ser conferido no PR; ele não representa publicação de funcionalidades novas.
+## Continuidade V4 — feedback e candidatos independentes — 10/12/2026 (histórico)
 
-## Registro histórico — auditoria e reconciliação de integridade (08/12/2026)
+O proprietário aprovou a barra de temperatura da V3, rejeitou a evolução estética pouco perceptível e relatou piscadas/lentidão na troca de opções. Solicitou que o ChatGPT assuma a implementação. Base Codex preservada em f4474814; a correção técnica isolada está no PR #608 (5a51556d). Nesta branch V4, Fiel à V3 conserva a referência, Integrada e Expressiva são propostas reversíveis que coordenam superfícies estruturais e textos em OKLCH; o slider, botão Aparência, âncoras e layout permanecem. [Registro V4](audits/2026-12-09-color-engine-v2/COMPOSICAO_V4.md). Em 11/12/2026 o proprietário aprovou a direção visual do Preview V4 ("Ok agora gostei"), SHA `223d8712abdb276488cadc977c45f9d05f88074f`, e pediu continuidade técnica. Readiness: 1.666 unitários e 8 integrações aprovados; E2E: 303 aprovados, 1 falha no novo teste estrutural, 101 pulos. Diagnóstico: medição de backgroundColor transparente em um fundo com gradientes; corrigido exclusivamente o instrumento de teste para medir a camada de fundo usada em desktop e mobile, com reprodução local em Chromium. A correção não altera o runtime aprovado. CI do novo SHA, homologação integral e autorização de Production continuam pendentes; cota de artefatos esgotada. Consultar o [aceite visual e diagnóstico](audits/2026-12-09-color-engine-v2/COMPOSICAO_V4.md#aceite-visual-do-proprietário--11122026).
 
-O bloco a seguir preserva a posição documentada antes das integrações posteriores;
-seus SHAs, contagens e expressões de execução não são o estado atual revalidado.
-O checkpoint da própria missão preserva suas evidências. Esta frente de estudo
-não retoma os casos institucionais ou as investigações que o proprietário encerrou.
+## Handoff cromático V3 — 10/12/2026 (histórico)
+
+A candidata V3 está na branch `feat/color-engine-v3-preview-20261210`, com a barra de temperatura e o botão Aparência no Preview local fictício. A seção **Tons em avaliação** permite comparar Lilás azulado, Violeta imperial e Roxo malva junto às seis referências. O Violeta imperial foi ajustado para se distinguir melhor de Roxo profundo no modo escuro. As escolhas do painel, incluindo o modo claro ou escuro, ficam nas preferências do navegador. As três propostas aguardam avaliação do proprietário no artefato renderizado. [Registro e comparações](audits/2026-12-09-color-engine-v2/CANDIDATA.md#tons-em-avaliação-no-preview)
+
+No handoff, o proprietário aprovou preservar as seis cores e as transições da V2 (PR #606, SHA `8a89db45b5ad75a936300bdd12287aa0fcef0d3e`), pediu explorar nuances de roxo/lilás, trocar os botões fria/acolhedora por controle contínuo e tornar o botão Aparência explícito. O [plano ilustrado para Codex](audits/2026-12-09-color-engine-v2/HANDOFF_V3_CODEX.md) registra decisões, amostras, critérios e limites. A CI histórica da V2 aprovou 1.657 unitários e 8 integrações. O E2E teve 297 aprovados, 1 instável (igualdade de geometria) e 101 pulos. O upload de artefatos atingiu a cota. Na candidata V3, a espera pelas animações finitas corrigiu a leitura prematura e o teste manteve a igualdade exata.
+
+**Complementação tecnológica de 10/12/2026 (PR #607):** [especificação tecnológica V3](audits/2026-12-09-color-engine-v2/ESPECIFICACAO_TECNOLOGICA_V3.md) integra o mesmo handoff: CSS nativo moderno, OKLCH/OKLab, gamut comparativo, Color.js como referência, Display P3 experimental, WCAG 2.2 e APCA diagnóstico. Exige fallback, prova renderizada, benchmarks e preservação das seis opções. Apenas documentação; nenhuma nova tecnologia instalada/implementada nesta passagem.
+
+## Frente visual delimitada — motor de cores após #600 (09/12/2026) — registro histórico
+
+O proprietário rejeitou a direção cromática do #600, não o painel de aparência. A próxima candidata partirá do código restaurado em Production; escopo exclusivo de cor, contraste e preferências de aparência aprovadas. Nenhum redesign/reorganização, alteração de regras, dados ou permissões. A [decisão permanente de autoridade de design](DECISION_LOG.md#diretriz-do-proprietário--preservação-visual-e-autoridade-de-design-09122026) exige alternativas e aceite humano para decisões estéticas materiais. [Checkpoint desta frente](audits/2026-12-09-color-engine-v2/README.md): investigação e amostras de escolha, sem implementação de runtime ou nova publicação. A integração desta frente depende da conciliação #602 e da confirmação das diferenças por SHA; #601 e #600 são fontes históricas, não candidatas implicitamente aprovadas.
+
+## Conciliação do rollback visual — 09/12/2026
+
+O domínio oficial `radarpdde-fix.vercel.app` aponta para o deployment Vercel
+`dpl_3hhMqazNhAKm3X1t7DWRxjGFTT49`, construído de
+`7941e9daff28ba58e0fbad22ebe85b1c16b9ac4c` (estado anterior ao PR #600).
+Na conferência, `main` estava em `fdfcd4ce7da2e8787360ccf716142c0528bb430b`,
+merge do PR #600, e o alias automático de `main` ainda apontava para a revisão
+rejeitada. A reversão proposta nesta branch restaura a árvore de código de
+`7941e9da`, preservando os documentos exploratórios independentes do Radar
+Intelligence. Não há autorização de merge ou nova publicação neste registro.
+Verificar novamente os aliases e o SHA de `main` antes de qualquer integração.
+
+## Missão vigente — auditoria e reconciliação de integridade (08/12/2026)
 
 O proprietário autorizou uma nova missão delimitada de investigação, correção,
 reconciliação de migrations, homologação e integração. O [checkpoint da missão](audits/2026-12-08-integrity-audit/README.md)

@@ -352,6 +352,90 @@ async function injectExcelBootstrapGuard(outputDir) {
     return true;
 }
 
+
+const COLOR_PREVIEW_BRANCH = 'feat/color-engine-v4-preview-20261210';
+const INTEGRATED_PREVIEW_BRANCH = 'preview/v4-integrada-8178b455';
+
+const INTEGRATED_APPEARANCE = Object.freeze({
+    enabled: true, initialAppearance: { accent: 'orchid', composition: 'integrated' }
+});
+
+async function prepareColorPreview(outputDir, runtimeInput, environment, target) {
+    const integrated = environment.VERCEL_GIT_COMMIT_REF === INTEGRATED_PREVIEW_BRANCH;
+    if (!integrated && environment.VERCEL_GIT_COMMIT_REF !== COLOR_PREVIEW_BRANCH) return false;
+    if (target !== 'preview' || runtimeInput.environment !== 'preview' || runtimeInput.dataMode !== 'local'
+        || runtimeInput.features?.supabaseRepositoryEnabled !== false
+        || String(runtimeInput.supabase?.url || '').trim()
+        || String(runtimeInput.supabase?.publishableKey || '').trim()) {
+        throw new Error('A experiência cromática só pode usar Preview local isolado.');
+    }
+    const appPath = path.join(outputDir, 'app.js');
+    let app = sanitizeProductionAppSource(await fs.readFile(appPath, 'utf8'));
+    const team = findArrayDeclarationRange(app, 'INITIAL_EQUIPE_INVENTARIO');
+    app = app.slice(0, team.start) + 'const INITIAL_EQUIPE_INVENTARIO = [];' + app.slice(team.end);
+    const identity = /const DEFAULT_CONTROLADOR_ID = '[^']*';/u;
+    const profiles = /const DEFAULT_PROFILE_USERS = \{[\s\S]*?\n\};/u;
+    if (!identity.test(app) || !profiles.test(app)) throw new Error('Não foi possível anonimizar perfis locais do Preview.');
+    app = app.replace(identity, "const DEFAULT_CONTROLADOR_ID = 'demo-controlador';")
+        .replace(profiles, "const DEFAULT_PROFILE_USERS = { assistente: { name: 'Assistente de demonstração', role: 'Assistente' }, sme: { name: 'Gestão de demonstração', role: 'SME (Gestão)' } };");
+    assertProductionAppSanitized(app);
+    const init = 'const dataContext = await initializeRadarData();\n    initTheme();';
+    if (app.split(init).length !== 2) throw new Error('Bootstrap do Preview não localizado de forma única.');
+    app = app.replace(init, 'const dataContext = await initializeRadarData();\n    if (!window.RadarHumanUxPreviewDemo?.isAllowed(window.RADAR_PDDE_CONFIG, dataContext.capabilities)) throw new Error("Preview não isolado");\n    await window.RadarHumanUxPreviewDemo.initialize(window);\n    initTheme();');
+    const profile = "switchProfile('controlador'); // Mantém a simulação de perfis exclusivamente no modo local.";
+    if (app.split(profile).length !== 2) throw new Error('Perfil de demonstração não localizado.');
+    const appearance = integrated ? INTEGRATED_APPEARANCE : { enabled: true };
+    app = app.replace(profile, profile + '\n        if (!window.RadarAppearance?.install(' + JSON.stringify(appearance) + ')) throw new Error("Painel de aparência não inicializado");');
+    await fs.writeFile(appPath, app, 'utf8');
+    return installColorAssets(outputDir, { demo: true });
+}
+
+async function prepareProductionAppearance(outputDir) {
+    // O build de produção já validou o destino e removeu os dados de exemplo.
+    // O painel é opcional e só é montado após o fluxo normal de autorização.
+    const appPath = path.join(outputDir, 'app.js');
+    const app = await fs.readFile(appPath, 'utf8');
+    const authorized = 'window.RadarAuthGate.applyAuthorization(dataContext.authentication);';
+    if (app.split(authorized).length !== 2) throw new Error('Ponto de autorização do RADAR não localizado.');
+    const hook = [
+        authorized,
+        '        try {',
+        '            window.RadarAppearance?.install(' + JSON.stringify(INTEGRATED_APPEARANCE) + ');',
+        '        } catch {',
+        '            console.warn("Aparência indisponível. Mantido o acesso ao RADAR.");',
+        '        }'
+    ].join('\n');
+    await fs.writeFile(appPath, app.replace(authorized, hook), 'utf8');
+    await fs.rm(path.join(outputDir, 'src/integration/human-ux-preview-demo.js'), { force: true });
+    return installColorAssets(outputDir, { demo: false });
+}
+
+async function installColorAssets(outputDir, { demo }) {
+    const indexPath = path.join(outputDir, 'index.html');
+    let html = await fs.readFile(indexPath, 'utf8');
+    const mainScript = '<script defer src="app.js"></script>';
+    if (html.split(mainScript).length !== 2 || !html.includes('</head>')) throw new Error('Entrada pública do RADAR não localizada.');
+    html = html.replace('</head>', '    <link rel="stylesheet" href="/src/styles/radar-color-v2-panel.css">\n</head>');
+    const engineFile = path.join(outputDir, 'src/domain/radar-color-v2.js');
+    const { default: engine } = await import('../src/domain/radar-color-v2.js');
+    const source = await fs.readFile(engineFile, 'utf8');
+    const tableMarker = 'const compiledAccents = null;';
+    if (source.split(tableMarker).length !== 2) throw new Error('Tabela de cores do RADAR não localizada.');
+    await fs.writeFile(engineFile, source.replace(tableMarker,
+        'const compiledAccents = ' + JSON.stringify(engine.createAccentTable()) + ';'), 'utf8');
+    const scripts = [
+        ...(demo ? ['/src/integration/human-ux-preview-demo.js'] : []),
+        '/src/domain/radar-color-v2.js',
+        '/src/domain/radar-color-v4-composition.js',
+        '/src/integration/radar-color-v3-stable.js',
+        '/src/integration/radar-color-v2-layer.js',
+        '/src/integration/radar-color-v2-panel.js'
+    ].map(src => '<script defer src="' + src + '"></script>').join('\n    ');
+    html = html.replace(mainScript, scripts + '\n    ' + mainScript);
+    await fs.writeFile(indexPath, html, 'utf8');
+    return true;
+}
+
 async function buildVercelArtifact({
     rootDir = root,
     outputDir = path.join(rootDir, 'dist'),
@@ -373,6 +457,14 @@ async function buildVercelArtifact({
     }
     if (runtimeInput.environment === 'production') {
         await sanitizeProductionApp(resolvedOutput);
+    }
+    if (vercelEnvironment === 'production') {
+        if ([COLOR_PREVIEW_BRANCH, INTEGRATED_PREVIEW_BRANCH].includes(environment.VERCEL_GIT_COMMIT_REF)) {
+            throw new Error('A experiência cromática só pode usar Preview local isolado.');
+        }
+        await prepareProductionAppearance(resolvedOutput);
+    } else {
+        await prepareColorPreview(resolvedOutput, runtimeInput, resolvedEnvironment, vercelEnvironment);
     }
     await injectDeploymentTargetMarker(resolvedOutput, vercelEnvironment);
     await injectVercelObservability(resolvedOutput, vercelEnvironment);

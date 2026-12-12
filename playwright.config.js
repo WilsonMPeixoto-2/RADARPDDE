@@ -37,12 +37,12 @@ module.exports = defineConfig({
   projects: [
     {
       name: 'mobile-chromium',
-      testMatch: /(?:mobile-smoke|mobile-header-controls|data-error-ux|canonical-routes)\.spec\.js/,
+      testMatch: /(?:mobile-smoke|mobile-header-controls|data-error-ux|canonical-routes|radar-color-v2-preview)\.spec\.js/,
       use: { ...devices['Pixel 7'] }
     },
     {
       name: 'mobile-webkit',
-      testMatch: /(?:mobile-smoke|mobile-header-controls|data-error-ux|canonical-routes)\.spec\.js/,
+      testMatch: /(?:mobile-smoke|mobile-header-controls|data-error-ux|canonical-routes|radar-color-v2-preview)\.spec\.js/,
       use: { ...devices['iPhone 15'] }
     },
     {

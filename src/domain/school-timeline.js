@@ -382,37 +382,9 @@
         return Object.freeze(visible);
     }
 
-    // Only an explicit, unique identity in the current authorized projection
-    // may turn a historical event into a navigation action. Descriptions and
-    // invoice numbers are not identities, and deleted records stay historical.
-    function resolveCurrentTarget(event, input = {}) {
-        const schoolId = text(input.schoolId);
-        if (!schoolId || !event) return null;
-        const entity = event.pendencyId || event.sourceEntity === 'pendencies' ? 'pendency'
-            : event.sourceEntity === 'assets' ? 'asset'
-                : event.sourceEntity === 'invoices' ? 'invoice' : '';
-        const id = text(event.pendencyId || event.sourceId);
-        if (!entity || !id || id === 'unknown') return null;
-        const records = list(entity === 'pendency' ? input.pendencies
-            : entity === 'asset' ? input.assets : input.invoices);
-        const matching = records.filter(record => text(record?.id) === id
-            && text(record?.escolaId || record?.school_id) === schoolId);
-        if (matching.length !== 1) return null;
-        const record = matching[0];
-        const competenceKey = text(record.competenciaOrigem || record.competence_origin
-            || record.competencia || record.competence_id)
-            || competenceFromCompoundKey(record.compKey || record.comp_key);
-        const programId = text(record.programaId || record.program_id)
-            || programFromCompoundKey(record.compKey || record.comp_key);
-        if (text(event.competenceKey) && competenceKey !== text(event.competenceKey)) return null;
-        if (text(event.programId) && programId !== text(event.programId)) return null;
-        return Object.freeze({ entity, id: record.id, schoolId, competenceKey, programId });
-    }
-
     return Object.freeze({
         ACTIVE_PENDENCY_STATUSES,
         buildSchoolTimeline,
-        resolveCurrentTarget,
         competenceFromCompoundKey,
         eventOf
     });

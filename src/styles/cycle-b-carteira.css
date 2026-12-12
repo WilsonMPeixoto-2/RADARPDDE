@@ -131,6 +131,15 @@
     font-weight: 700;
 }
 
+body.dark-theme .carteira-competencia-control,
+body.dark-theme .cycle-b-wallet-mobile-programs span {
+    color: color-mix(in srgb, var(--primary) 55%, var(--text-main));
+}
+
+body.dark-theme .carteira-competencia-control select {
+    background-color: color-mix(in srgb, var(--primary) 72%, black);
+}
+
 .cycle-b-wallet-mobile-card dl {
     display: grid;
     gap: 10px;

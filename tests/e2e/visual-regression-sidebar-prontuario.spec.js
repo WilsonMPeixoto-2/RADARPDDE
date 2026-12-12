@@ -50,7 +50,7 @@ test.describe('Regressão visual da sidebar e do Prontuário', () => {
     expect(Number.parseFloat(visual.detailBorderTopWidth)).toBeGreaterThan(0);
   });
 
-  test('Prontuário separa identidade e ações sem sobreposição ou saída do cabeçalho', async ({ page }) => {
+  test('Prontuário mantém título no eixo central e ações centralizadas', async ({ page }) => {
     await page.goto('/');
     await waitForApp(page);
 
@@ -85,23 +85,19 @@ test.describe('Regressão visual da sidebar e do Prontuário', () => {
       const titleRect = title.getBoundingClientRect();
       const actionsRect = actions.getBoundingClientRect();
       const nextRect = next.getBoundingClientRect();
-      const inside = rect => rect.left >= headerRect.left - 1 && rect.right <= headerRect.right + 1;
+      const center = rect => rect.left + (rect.width / 2);
       return {
         display: getComputedStyle(header).display,
-        titleAlign: getComputedStyle(title).textAlign,
-        titleInside: inside(titleRect),
-        actionsInside: inside(actionsRect),
-        titleActionsGap: actionsRect.left - titleRect.right,
-        nextInside: inside(nextRect),
+        titleOffset: Math.abs(center(titleRect) - center(headerRect)),
+        actionsOffset: Math.abs(center(actionsRect) - center(headerRect)),
+        nextInside: nextRect.right <= headerRect.right + 1 && nextRect.left >= headerRect.left - 1,
         mainOverflow: document.querySelector('main.content-area').scrollWidth - document.querySelector('main.content-area').clientWidth
       };
     });
 
     expect(geometry.display).toBe('grid');
-    expect(geometry.titleAlign).toBe('left');
-    expect(geometry.titleInside).toBe(true);
-    expect(geometry.actionsInside).toBe(true);
-    expect(geometry.titleActionsGap).toBeGreaterThanOrEqual(0);
+    expect(geometry.titleOffset).toBeLessThanOrEqual(3);
+    expect(geometry.actionsOffset).toBeLessThanOrEqual(3);
     expect(geometry.nextInside).toBe(true);
     expect(geometry.mainOverflow).toBeLessThanOrEqual(1);
   });

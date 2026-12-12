@@ -73,3 +73,15 @@ test('aceita aspas escapadas em HTML construído dentro de JavaScript', () => {
   assert.deepEqual(inspection.handlers, ['switchView']);
   assert.equal(inspection.syntaxErrors.length, 0);
 });
+
+test('distingue configuração técnica do painel V4 da configuração institucional auditada', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const file = 'src/integration/radar-color-v2-panel.js';
+  const source = fs.readFileSync(path.join(__dirname, '../..', file), 'utf8');
+  const inspection = inspectJavaScript([
+    { file, source },
+    { file: 'fixture-institucional.js', source: 'const config = {}; config.competenciaFechamento;' }
+  ]);
+  assert.deepEqual(inspection.configFields, ['competenciaFechamento']);
+});

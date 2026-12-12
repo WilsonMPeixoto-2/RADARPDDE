@@ -15,8 +15,6 @@ body:not(.dark-theme) aside.sidebar {
     box-shadow: 10px 0 34px rgba(28, 12, 60, 0.16);
 }
 
-/* O menu móvel deve manter position:fixed e sua rolagem canônica. Colocá-lo
-   no fluxo reserva uma tela vazia antes do conteúdo, mesmo quando está fechado. */
 @media (min-width: 901px) {
     body:not(.dark-theme) aside.sidebar {
         position: relative;
