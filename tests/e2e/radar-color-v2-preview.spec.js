@@ -287,6 +287,13 @@ test('appearance keeps labels and sample states legible in deep purple', async (
     for (const temperature of ['-100', '0', '100']) {
       await slider.fill(temperature);
       await expect(page.locator('body')).toHaveAttribute('data-radar-temperature', temperature);
+      const alpha = await panel.evaluate(dialog => {
+        const context = document.createElement('canvas').getContext('2d');
+        context.fillStyle = getComputedStyle(dialog).backgroundColor;
+        context.fillRect(0, 0, 1, 1);
+        return context.getImageData(0, 0, 1, 1).data[3];
+      });
+      expect(alpha, `Painel opaco, ${mode}, temperatura ${temperature}`).toBe(255);
       const entries = await panel.evaluate(dialog => {
         const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
         const readHex = () => '#' + Array.from(context.getImageData(0, 0, 1, 1).data.slice(0, 3), byte => byte.toString(16).padStart(2, '0')).join('');

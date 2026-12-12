@@ -30,7 +30,9 @@ body.radar-appearance-enabled[data-radar-density="compact"] table.data-table :is
     padding: 28px;
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: var(--bg-card);
+    /* Evita sobrepor os textos da tela aos controles, inclusive no modo escuro. */
+    background: var(--bg-page);
+    background-color: rgb(from var(--bg-card) r g b / 1);
     color: var(--text-main);
     border: 0;
     border-left: 1px solid var(--border-color);
