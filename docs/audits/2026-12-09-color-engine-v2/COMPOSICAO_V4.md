@@ -1,5 +1,7 @@
 # Continuidade V4 — 10/12/2026
 
+> **Fechamento de 11/12/2026.** A V4 foi publicada com Orquídea + Integrada. Ver [provas, escopo e ressalvas do #610](EVIDENCIAS_PR610.md). Os testes pendentes e as opções em avaliação abaixo descrevem as versões anteriores à publicação.
+
 O proprietário não aprovou a estética V3: a mudança era concentrada em botões e sidebar, faltava diálogo com outros elementos e a tela piscava/travava ao selecionar cores. A barra de temperatura foi aprovada. A base do Codex f4474814 permanece intocada. Correção técnica separada no [PR #608](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/608), 5a51556d; [prova de desempenho](PERFORMANCE_V4.md).
 
 ## Composições em avaliação

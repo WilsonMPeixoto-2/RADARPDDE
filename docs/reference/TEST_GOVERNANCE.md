@@ -3,7 +3,7 @@
 # Governança de testes do RADAR PDDE
 
 **Estado:** referência operacional vigente  
-**Atualizado em:** 22 de outubro de 2026
+**Atualizado em:** 11 de dezembro de 2026
 
 ## 1. Finalidade
 
@@ -84,6 +84,45 @@ Regra padrão:
 - não iniciar uma segunda rodada integral apenas porque um job não relacionado ficou vermelho.
 
 Suite completa, múltiplos navegadores, backup/restauração, Lighthouse e demais gates especializados são usados quando a mudança realmente toca essas áreas, em release relevante ou em auditoria expressamente autorizada. Não são checklist automático para toda alteração pequena.
+
+### 5.1 Reaproveitamento por impacto
+
+Antes de instalar pacotes ou repetir uma suíte, identifique **qual pergunta ainda está sem resposta**. Consulte o [estado atual](../CURRENT_STAGE.md) e os resultados do PR por etapa. Para a V4, use o [registro do #610](../audits/2026-12-09-color-engine-v2/EVIDENCIAS_PR610.md). Para o precedente de conciliação documental, veja o [#596](../audits/2026-12-07-maintenance-closure/pr596-proportional-gates.md).
+
+1. **Delimite a mudança.** Confira a base atual do PR e a versão que produziu a evidência. Compare tanto o diff do PR quanto o conteúdo entre a referência testada e o candidato final, inclusive mudanças incorporadas da base. Considere arquivos locais e novos. Um squash pode trocar o SHA e preservar arquivos.
+2. **Confira o alcance da prova.** Localize execução, job, etapa, resultado e exclusões. Confira os produtores e consumidores afetados, teste, fixtures, dependências, ferramenta, flags, perfil e ambiente pertinentes. Uma prova anterior continua útil para o comportamento preservado. Registre o SHA de origem. Só atribua uma execução ao SHA em que ocorreu.
+3. **Cubra a diferença.** Se a CI já executou a mesma prova nas condições necessárias, cite-a uma vez. Se estiver em andamento, acompanhe esse job. Se faltar prova, execute primeiro o caso afetado. Amplie quando houver risco transversal, falha inexplicada, ambiente incompatível ou obrigação da entrega. Sem base confiável, mantenha as verificações aplicáveis e registre a lacuna.
+
+Em um checkout com a base atualizada, estes comandos de leitura dispensam instalação de dependências. Defina `PROVA` como o SHA completo da evidência escolhida. Para outra base, ajuste `origin/main`.
+
+```sh
+git status --short
+git diff --name-status --no-renames origin/main...HEAD
+git diff --name-status --no-renames "${PROVA:?informe o SHA testado}" HEAD
+node scripts/ci/classify-pr-impact.mjs
+```
+
+O [classificador existente](../../scripts/ci/classify-pr-impact.mjs) observa o diff commitado. O modo `shadow` do [validate](../../.github/workflows/validate.yml) não dispensa checks. A exceção específica de ciclos Supabase tem critérios próprios. A [homologação integral](../../.github/workflows/preproduction-full-validation.yml) é automática para PRs destinados à main na configuração consultada. Confira sempre o workflow e as proteções atuais. Não cancele, contorne ou altere gates para aproveitar uma prova.
+
+| Mudança | Primeira prova útil | Quando ampliar |
+| --- | --- | --- |
+| Apenas documentação | Conferir links, SHAs e estado anterior. Para continuidade, `npm run check:continuity`. | Se o arquivo alimentar geração, catálogo, configuração ou teste, conferir também o consumidor. |
+| Texto, CSS ou componente localizado | Exercitar a interação afetada, leitura, foco, estados, temas e larguras relevantes pelo [gate de frontend](FRONTEND_USER_VALIDATION_GATE.md). | Regra global, sobreposição ou mudança de navegação exige cobrir consumidores e regressões visuais atingidas. |
+| Preferência local de aparência | Teste do módulo alterado e jornada de ajuste, recarga e restauração. Ver comandos no registro do #610. | Se mudar o carregamento, conferir artefato, autorização, ausência da demonstração e falha do módulo. |
+| Regra de negócio ou escrita | Teste de domínio e integração pertinentes. Com dados sintéticos, conferir gravação, releitura e projeções. | Se afetar concorrência, repetição ou sincronização, incluir duas sessões e falhas de rede conforme o risco. |
+| Auth, RLS, RPC ou migration | Casos permitido e negado em pilha descartável, contrato SQL e jornadas afetadas. | Conferir tipos, privilégios, migração e recuperação conforme impacto. Não usar dados institucionais para testes de escrita. |
+| Dependência, build, CI ou desempenho | Conferir lockfile, [toolchain](../runbooks/CI_TOOLCHAIN_REGISTRY.md), consumidores, auditoria e artefato pertinentes. | Para desempenho, usar controle comparável e protocolo fixo. Mudanças amplas e releases seguem os gates exigidos. |
+| Publicação | Conferir destino, manifesto do SHA esperado, smoke e superfície publicada. | Uma troca de ambiente exige nova comprovação no destino, mesmo com código idêntico. |
+
+**Diagnóstico de falhas.** Diferencie falha no teste, falha de infraestrutura, etapa pulada e resultado inconclusivo. Se falhar só o upload, preserve o resultado visível no log e liste as etapas posteriores que não rodaram. Se a prova exigia inspecionar uma captura indisponível, essa parte permanece aberta. Só repita o necessário após corrigir a causa ou justificar uma nova medição. Sem resultado verificável, não presuma aprovação.
+
+No registro da frente ou no PR, bastam os dados abaixo. Não crie um novo diário a cada mudança.
+
+```text
+Base e candidato | escopo e ambiente | risco alterado
+Evidência usada (SHA, run/job, etapa e resultado) | por que continua aplicável
+Prova nova ou lacuna | falhas e exclusões | próximo ato, se houver
+```
 
 ## 6. Teste superado
 

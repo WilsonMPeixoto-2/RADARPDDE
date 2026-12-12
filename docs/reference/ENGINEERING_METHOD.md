@@ -5,7 +5,8 @@
 
 **Estado:** referência operacional canônica  
 **Aplicação:** todas as futuras análises, correções, implementações, refatorações e revisões do RADAR PDDE  
-**Atualizado em:** 28 de setembro de 2026  
+**Atualizado em:** 11 de dezembro de 2026
+
 **Origem dos ensinamentos:** histórico recente do projeto, especialmente #265, #266, #271, #272, as revisões independentes registradas em setembro e a auditoria pós-A+B+C da jornada de Despesa a identificar em Production.
 
 ## 1. Finalidade
@@ -21,6 +22,8 @@ A regra central é:
 O objetivo não é transformar toda mudança pequena em uma auditoria infinita. O grau de investigação deve ser proporcional ao risco. Quanto mais a mudança tocar persistência, concorrência, autenticação, compensação, wrappers, bootstrap, estado compartilhado ou múltiplas telas, maior deve ser a prova de integração.
 
 ## 2. Ponto de partida obrigatório
+
+Antes de reinstalar pacotes ou iniciar testes, consulte o [reaproveitamento por impacto](TEST_GOVERNANCE.md#51-reaproveitamento-por-impacto). Localize o resultado por SHA e etapa, compare o que mudou e use a CI já disponível. Registre no PR a razão de qualquer repetição ampla.
 
 Antes de editar código:
 

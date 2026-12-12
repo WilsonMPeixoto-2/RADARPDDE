@@ -2,7 +2,13 @@
 
 # RADAR PDDE — estado atual e continuidade verificável
 
-## V4 Integrada — publicação autorizada em 11/12/2026
+## V4 Integrada publicada em 11/12/2026
+
+Às 22h56 de Brasília, o domínio oficial passou a servir [`2e8ba290`](https://github.com/WilsonMPeixoto-2/RADARPDDE/commit/2e8ba29086fa6478f05ea559dcefbfc362991c80), integrado pelo [PR #610](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/610#issuecomment-7641813809). Manifesto, 60 recursos, bloqueio anônimo e abertura de Aparência em sessão do Controlador conferidos. Padrão Orquídea + Integrada. A publicação encerra as pendências de integração e promoção da V4 descritas abaixo.
+
+**Para retomar sem repetir testes**, veja o [registro por SHA, ambiente e execução](audits/2026-12-09-color-engine-v2/EVIDENCIAS_PR610.md) e a [seleção por impacto](reference/TEST_GOVERNANCE.md#51-reaproveitamento-por-impacto). O proprietário pediu em 11/12 que as provas fossem versionadas e reutilizadas. A homologação integral da candidata reprovou. Persistem limites de armazenamento, CodeQL e carga. O Lighthouse passou no push da main após reprovar no PR. Esses fatos não autorizam alterar controles, dados ou a produção. Revalidar o destino ao investigar uma entrega posterior.
+
+## Histórico da autorização e da homologação da V4
 
 O proprietário autorizou publicar em produção a edição Integrada + Orquídea da [Preview a519464d](https://github.com/WilsonMPeixoto-2/RADARPDDE/commit/a519464dd8b53e941e751788165ed68ecfc88137). Essa edição reproduz a publicação do Sites identificada no manifesto por `8178b455`. A referência institucional verificada antes da publicação é `7941e9da`. A linhagem da Preview já incorpora a conciliação do rollback do #600 pelo #602. Não repor o redesign anterior.
 
@@ -10,7 +16,7 @@ A produção deve manter a inicialização autenticada do RADAR. Os módulos de 
 
 A referência de homologação é a árvore final da PR de publicação. Conferir o SHA resultante na `main`, o destino e o manifesto de `radarpdde-fix.vercel.app` e os testes da implantação antes de considerar concluído o deploy. A reversão de contingência é o deployment `dpl_3hhMqazNhAKm3X1t7DWRxjGFTT49`. As restrições de publicação nos registros históricos abaixo descrevem as etapas anteriores à autorização.
 
-### Legibilidade do painel e verificação da release · 11/12/2026
+### Legibilidade do painel e verificação da release · 11/12/2026 (histórico)
 
 A [prontidão de 1648079c](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48911199793/job/150426726131) confirmou a correção da auditoria, 1.669/1.669 unitários e 8/8 integrações. O ensaio com a pilha local passou em 1.162 asserções SQL e nos grupos de 19 e 5 jornadas. Houve falhas de armazenamento de relatórios, revisão automatizada incompleta e duas leituras divergentes do Lighthouse. Não usar o resultado de um job como aprovação do workflow inteiro.
 
@@ -18,7 +24,7 @@ Na inspeção visual da candidata, o fundo translúcido da janela Aparência sob
 
 Conferir CI da nova árvore, manifesto do domínio, ativos, leitura anônima bloqueada e comportamento do painel. Consultar o [registro da publicação no PR #610](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/610) para a evidência final por SHA. A sessão sintética não equivale a login institucional.
 
-### Retomada de homologação independente — 11/12/2026
+### Retomada de homologação independente — 11/12/2026 (histórico)
 
 O proprietário determinou assumir as revisões indisponíveis por cota. O [PR #610](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/610) permanece a única candidata à publicação. O SHA anterior `94d7e524` apresentou 1.668/1.668 unitários, 8/8 integrações e 304 E2E desktop aprovados (101 skips explícitos), mas 17/22 workflows vermelhos. Logs: [readiness](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48883622778), [E2E](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48883617480), [CodeQL](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/48883617874). A causa da reprovação de `audit:functional` é a colisão do identificador local `config` (configuração técnica de runtime) com a inspeção de configuração institucional; o scanner coleta MemberExpression cujo objeto se chama `config`. A correção renomeia apenas oito ocorrências para `runtimeConfig`, sem alteração de valores, controle de fluxo, guarda Auth ou do auditor. Reproduzido independentemente em Node 22 com Acorn/Acorn-walk embarcados, no trecho exato da guarda e no visitante correspondente: RED com os seis campos; GREEN sem esses campos, controle positivo institucional preservado e seis cenários de autorização equivalentes. Acrescentado teste de regressão usando o auditor real sobre o arquivo completo e uma fixture institucional; aguarda CI do novo SHA (clone privado inacessível no container desta sessão). Não se atribui a prova focal à suíte integral.
 
@@ -40,7 +46,7 @@ No handoff, o proprietário aprovou preservar as seis cores e as transições da
 
 O proprietário rejeitou a direção cromática do #600, não o painel de aparência. A próxima candidata partirá do código restaurado em Production; escopo exclusivo de cor, contraste e preferências de aparência aprovadas. Nenhum redesign/reorganização, alteração de regras, dados ou permissões. A [decisão permanente de autoridade de design](DECISION_LOG.md#diretriz-do-proprietário--preservação-visual-e-autoridade-de-design-09122026) exige alternativas e aceite humano para decisões estéticas materiais. [Checkpoint desta frente](audits/2026-12-09-color-engine-v2/README.md): investigação e amostras de escolha, sem implementação de runtime ou nova publicação. A integração desta frente depende da conciliação #602 e da confirmação das diferenças por SHA; #601 e #600 são fontes históricas, não candidatas implicitamente aprovadas.
 
-## Conciliação do rollback visual — 09/12/2026
+## Conciliação do rollback visual — 09/12/2026 (histórico)
 
 O domínio oficial `radarpdde-fix.vercel.app` aponta para o deployment Vercel
 `dpl_3hhMqazNhAKm3X1t7DWRxjGFTT49`, construído de
