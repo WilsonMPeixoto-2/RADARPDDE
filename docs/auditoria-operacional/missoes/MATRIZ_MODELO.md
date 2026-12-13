@@ -5,10 +5,12 @@ Uma linha por escola × ação × competência, detalhada por despesa, documento
 | Campo | Registro exigido |
 | --- | --- |
 | Identificação | Rodada, programa, ação, competência, grupo, código, executor da análise e data |
+| Escopo | Pedido, modalidade, data de corte, operações permitidas, pasta compartilhada e eventual exceção expressa de caminho. Para bonificação, anote quais critérios ainda aguardam o proprietário. |
 | Cadastro | Avaliações esperadas/consultadas, despesas, pendências por origem/situação, bens, a identificar |
 | Fontes | Extratos, demonstrativo, fiscal, quitação, atesto, pesquisa, assessoria, BB Gestão Ágil, patrimônio, complementos; página/célula e versão |
 | Evidência | Não pesquisado; pasta vista; arquivo localizado; original acessado; conteúdo inspecionado; conciliado; efetivamente faltante; não aplicável fundamentado |
 | Decisão | Regular comprovado; pendência justificada; regularizado; dúvida material; impedimento; próximo ato |
+| Responsabilidade | Critério indicado por Wilson, evidência favorável e contrária, erro interno e efeito da correção, providência residual que a direção consegue tomar ou pergunta ainda a esclarecer. |
 | Intervenção | Referência, versão, estado anterior e posterior, operação, executor e data da gravação |
 | Verificação | Executor e data da releitura, confirmação de persistência, vínculos, totais, histórico, bonificação e projeção quando disponível |
 | Continuidade | Última etapa confirmada, próximo ato, impedimento, ficha/relatório, executor |

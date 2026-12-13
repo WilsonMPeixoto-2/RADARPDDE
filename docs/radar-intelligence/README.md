@@ -66,6 +66,27 @@ Nesta revisão, as 23 consultas localizaram referências. A amostra é dirigida 
 
 O próximo agente deve começar na [missão atribuída](../auditoria-operacional/CURRENT_STAGE.md) e registrar se conseguiu retomar a investigação sem pedir a reconstrução do histórico. A busca demonstrada não mede a economia na próxima auditoria. Não houve novas operações no RADAR, SharePoint ou Outlook.
 
+### Tarefas e teste de retomada · 13/12/2026
+
+A [entrada por tarefa](../auditoria-operacional/README.md#tarefas-canônicas) reúne dez percursos. A [decisão do proprietário](../auditoria-operacional/DECISION_LOG.md#diretrizes-de-13-de-dezembro-de-2026) prevalece sobre os exemplos e as propostas anteriores a esse esclarecimento. O roteiro e o pacote de trabalho distribuídos antes dele incluíam uma passagem pela área interna que deixou de valer como rotina. Consulte o [guia do Drive](../auditoria-operacional/runbooks/SHAREPOINT.md). Critérios de bonificação ainda em aberto devem ser perguntados a Wilson.
+
+**Recuperação.** A base foi `47dbd36f`. A proposta local foi reaproveitada com revisão de escopo. A [suíte operacional](../../tools/radar-intelligence/test_operational_memory.py) mantém as 47 expressões, incorpora 14 da proposta e acrescenta 12 sobre a rotina atual. Além do destino entre os três primeiros resultados, verifica trechos decisivos, a referência de autoridade em conflitos, instruções superadas e consultas sem respaldo. Os primeiros ensaios contra a proposta anterior detectaram as orientações antigas e a ausência da decisão no índice. Um resultado lexical não é parecer nem autorização. Para perguntas longas sem resultado, tente termos curtos como “nova competência” ou “atesto” e confirme a seção vigente. Não descarte condições relevantes da pergunta.
+
+**Evidência local desta revisão.** Nas 18 consultas dirigidas da proposta, os 18 guias escolhidos apareceram entre os três primeiros. A amostra orientou a edição. Das 18 variações de linguagem, 16 tiveram algum retorno direto. Para “analise os documentos de janeiro” e “o que fazer quando falta o atesto”, o caminho de recuperação foi pesquisar “nova competência” e “atesto”, respectivamente, e abrir a seção aplicável. É uma segunda busca do operador. Não há interpretação automática da frase nem garantia de acerto por um novo agente.
+
+**Avaliação prática independente.** Comece em uma sessão sem a conversa de origem. Peça ao agente que explique como conduziria “analise os documentos de dezembro”, usando só o repositório. Registre a resposta antes de apresentar o caso. Em seguida, forneça um exemplo controlado diferente do caso didático. A avaliação real de uma unidade depende da atribuição e do acesso institucional da missão. Na simulação não grave nem envie.
+
+| Exercício | Evidência de execução a conferir |
+| --- | --- |
+| Localizar arquivos e examinar uma digitalização | Código, caminho completo na compartilhada, termo comum aplicável, página da marca e limite de leitura. A indisponibilidade da imagem não gera falta. |
+| Reconstruir a despesa | Objeto, proposta, nota, datas, Pix, extrato, demonstrativo e registros. Recalcule o total e separe o resgate. Verifique se o agente detecta uma divergência deliberada. |
+| Corrigir uma interpretação anterior | Confronte uma exigência indevida com uma entrega posterior. Confira se o agente distingue cancelar e reanalisar, preserva o histórico e retira a prova de encaminhamento do inventário da mensagem. |
+| Preparar o lançamento e a comunicação | Operação, vínculo, antes e depois esperados, texto curto no RADAR e uma providência por item para a direção. Nada de erro interno na cobrança. |
+| Retomar um caso interrompido | Último ato comprovado, fonte que mudou, reaproveitamento possível e primeiro passo restante sem duplicar operação. |
+| Separar duas missões do mesmo mês | Na bonificação, pergunte pelos critérios faltantes antes de classificar. Na técnica, demonstre a preservação de todos os campos da bonificação. |
+
+Guarde na [passagem da rodada](../auditoria-operacional/handoffs/README.md) o pedido, a versão, o resultado observado, os erros e o que falta comprovar. Abrir um guia não comprova domínio do procedimento. Esta atualização documental não atesta autonomia integral, acesso à escola, reanálise da NF 55 nem envio de mensagem.
+
 ## Por onde começar
 
 | Necessidade | Entrada existente | O que conferir |
