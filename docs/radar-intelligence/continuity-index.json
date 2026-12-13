@@ -4,8 +4,8 @@
   "scope": "Metodologia e governança do Radar Intelligence. O índice guarda referências, títulos e cabeçalhos. A busca local lê o texto apenas das fontes com search_body ativo. Relatórios individuais e arquivos institucionais ficam de fora.",
   "manifest": {
     "path": "docs/radar-intelligence/continuity-sources.json",
-    "sha256": "5aefe574becac48c5c1b8a3f70d136bc08371f360f505953b1fd3cd2adfdd751",
-    "git_blob_sha1": "394119d3b540c997427329d9d52447945522e0fd"
+    "sha256": "94e0e95938afca31756d6f8324f617e95299885fba0dbda4404f6731372a355b",
+    "git_blob_sha1": "58065572f598a257804b6c385d7dd520b2c4be4f"
   },
   "always_read": [
     "agent-router",
@@ -16,8 +16,8 @@
     {
       "id": "agent-router",
       "path": "AGENTS.md",
-      "sha256": "c88128f3090f098904851a5e5e48c58162b40d4479a981490e0fc7856202ebaa",
-      "git_blob_sha1": "85bcbdf751245d8db3b1271b1e83bdec97db5ded",
+      "sha256": "874243a44bb80157dd728119f5e040b68aab146f3a7e34587d3c36ae2853fb23",
+      "git_blob_sha1": "8002ac2cba411c04d7b5f22f58bf06b843496a0f",
       "search_body": false,
       "title": "AGENTS.md — RADAR PDDE 2026",
       "title_line": 5,
@@ -154,7 +154,8 @@
         "fontes",
         "precedência",
         "Radar Intelligence",
-        "auditoria operacional"
+        "auditoria operacional",
+        "inventário de PDFs"
       ],
       "authority_refs": [
         "operational-decisions",
@@ -1796,6 +1797,131 @@
           "level": 1,
           "text": "Procedimentos técnicos da auditoria",
           "line": 1
+        }
+      ]
+    },
+    {
+      "id": "audit-resumption-map",
+      "path": "docs/auditoria-operacional/aprendizados/MAPA_DE_RETOMADA.md",
+      "sha256": "a24e1b2a4714982feeaeaa7439b610e700ba797e9707811033e4a9615dab4cca",
+      "git_blob_sha1": "3101cdb2d6f17e30a051fcae9851822d0f807778",
+      "search_body": true,
+      "title": "RADAR Intelligence | Memória das auditorias",
+      "title_line": 1,
+      "role": "mapa interno de casos históricos, localizadores e limites da evidência",
+      "topics": [
+        "memória coletiva",
+        "matriz de outubro",
+        "pasta compartilhada",
+        "conferência de outubro",
+        "passagem de rodada",
+        "registro consolidado"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-entry"
+      ],
+      "declared_dates": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "RADAR Intelligence | Memória das auditorias",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "text": "Instrução de retomada",
+          "line": 11
+        },
+        {
+          "level": 3,
+          "text": "Localizadores das fontes de trabalho",
+          "line": 15
+        },
+        {
+          "level": 2,
+          "text": "01 · Retomada · Como começar em outro chat",
+          "line": 24
+        },
+        {
+          "level": 2,
+          "text": "02 · Retomada · Quando a cota de um agente acaba",
+          "line": 39
+        },
+        {
+          "level": 2,
+          "text": "03 · Acervo · Onde procurar no Drive",
+          "line": 49
+        },
+        {
+          "level": 2,
+          "text": "04 · Acervo · Prévia em branco, pasta vazia ou download incompleto",
+          "line": 60
+        },
+        {
+          "level": 2,
+          "text": "05 · Acervo · O inventário que já existia em 26/11",
+          "line": 71
+        },
+        {
+          "level": 2,
+          "text": "06 · Análise · Carimbo, atesto e autenticidade em documento digitalizado",
+          "line": 85
+        },
+        {
+          "level": 2,
+          "text": "07 · Análise · Dois pagamentos de mesmo valor ou uma nota mista",
+          "line": 96
+        },
+        {
+          "level": 2,
+          "text": "08 · Análise · Qualidade, planilhas, patrimônio e tributos",
+          "line": 107
+        },
+        {
+          "level": 2,
+          "text": "09 · Registro e e-mail · Como levar o achado ao RADAR",
+          "line": 119
+        },
+        {
+          "level": 2,
+          "text": "10 · Registro e e-mail · O que escrever para a direção",
+          "line": 130
+        },
+        {
+          "level": 2,
+          "text": "11 · Registro e e-mail · Como confirmar destinatário e envio no Outlook",
+          "line": 140
+        },
+        {
+          "level": 2,
+          "text": "12 · Histórico · 25 a 27/11  ·  Antes do nome Intelligence",
+          "line": 150
+        },
+        {
+          "level": 2,
+          "text": "13 · Histórico · 28 a 30/11  ·  O aprendizado passou a orientar a execução",
+          "line": 161
+        },
+        {
+          "level": 2,
+          "text": "14 · Histórico · 01 a 07/12  ·  Comunicação e memória compartilhada",
+          "line": 175
+        },
+        {
+          "level": 2,
+          "text": "15 · Verificação · Recuperação antes e depois da correção",
+          "line": 186
+        },
+        {
+          "level": 3,
+          "text": "Onde encontrar a evidência técnica",
+          "line": 210
+        },
+        {
+          "level": 2,
+          "text": "16 · Verificação · Como detectar perda de capacidade antes de uma nova rodada",
+          "line": 214
         }
       ]
     }

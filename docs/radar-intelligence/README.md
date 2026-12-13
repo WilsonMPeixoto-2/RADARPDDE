@@ -16,7 +16,7 @@ A preparação parte desse acervo. O objetivo é recuperar o conhecimento já pr
 
 ## Recuperar um aprendizado
 
-Comece pelo problema observado. Na raiz, rode uma destas buscas com Python 3.10 ou posterior. Basta a biblioteca padrão.
+Para recuperar o histórico completo da revisão, consulte o [mapa interno das auditorias](../auditoria-operacional/aprendizados/MAPA_DE_RETOMADA.md). Ele reúne 16 seções sobre pastas, casos, evidências, gravação, comunicação e transferência de trabalho. Comece pelo problema observado. Na raiz, rode uma destas buscas com Python 3.10 ou posterior. Basta a biblioteca padrão.
 
 ```sh
 python3 tools/radar-intelligence/continuity_catalog.py search "confere com o original" --limit 3
@@ -44,9 +44,9 @@ Use os links a seguir ou busque diretamente no texto versionado. No GitHub, abra
 
 ### Manter a busca útil
 
-Na [passagem da própria missão](../auditoria-operacional/handoffs/README.md), identifique o problema, a alternativa que funcionou, a verificação e os limites. Se houver um aprendizado reutilizável, atualize o guia correspondente e a [entrada pesquisável](../auditoria-operacional/README.md#como-registrar-um-aprendizado). Preserve a autoria e a versão das conclusões anteriores. Compartilhe no Git apenas a parte publicável.
+Na [passagem da própria missão](../auditoria-operacional/handoffs/README.md), identifique o problema, a alternativa que funcionou, a verificação e os limites. Se houver um aprendizado reutilizável, atualize o guia correspondente e a [entrada pesquisável](../auditoria-operacional/README.md#como-registrar-um-aprendizado). Preserve a autoria e a versão das conclusões anteriores. Respeite o alcance da autorização para o registro interno e reveja o material antes de qualquer divulgação externa.
 
-Toda edição de fonte cadastrada, inclusive `AGENTS.md`, muda a impressão digital. Confira o diff da fonte antes de gerar o índice. Para incluir um novo guia, cadastre caminho, papel, tópicos e referências de autoridade no [manifesto](continuity-sources.json). A busca no corpo é opcional e vem desativada por padrão. Não cadastre originais, relatórios individuais, credenciais ou endereços privados.
+Toda edição de fonte cadastrada, inclusive `AGENTS.md`, muda a impressão digital. Confira o diff da fonte antes de gerar o índice. Para incluir um novo guia, cadastre caminho, papel, tópicos e referências de autoridade no [manifesto](continuity-sources.json). A busca no corpo é opcional e vem desativada por padrão. Mantenha originais, relatórios individuais, credenciais e endereços restritos fora dos metadados. Os localizadores internos autorizados permanecem no corpo do mapa e exigem permissão na fonte.
 
 ```sh
 python3 tools/radar-intelligence/continuity_catalog.py build
@@ -62,7 +62,7 @@ Versione a fonte, o manifesto quando alterado e o índice revisto no mesmo commi
 
 Na base `2e8ba290`, a verificação recusou a versão antiga de `AGENTS.md`. Após reconstruir o índice original em cópia isolada, 11 de 23 buscas dirigidas devolveram resultado. Nove dos doze termos ausentes estavam no corpo das fontes. O restante exigiu recuperar o protocolo, a página de aprendizados e uma lição de inspeção visual preservada nos registros de outubro. O método público remete aos casos sem publicar arquivos institucionais.
 
-Nesta revisão, as 23 consultas localizaram referências. A amostra é dirigida e inclui singular e plural. Das 16 expressões adicionais usadas para descrever o trabalho, dez falharam na primeira versão do guia. Incluímos as formas de busca dos operadores, como “caminhos das pastas” e “documentos mal escaneados”. O teste automatizado verifica o destino de 42 expressões operacionais entre os três primeiros resultados. A consulta por nome de escola foi substituída na automação por um exemplo sintético. A etapa focal de [validação](../../.github/workflows/validate.yml) verifica o índice e as duas suítes quando o catálogo, os guias, o roteador ou o próprio fluxo mudam. Não altera as validações anteriores.
+Nesta revisão, as 23 consultas localizaram referências. A amostra é dirigida e inclui singular e plural. Das 16 expressões adicionais usadas para descrever o trabalho, dez falharam na primeira versão do guia. Incluímos as formas de busca dos operadores, como “caminhos das pastas” e “documentos mal escaneados”. O PR #611 verificou 42 expressões operacionais. O mapa interno acrescenta cinco consultas de retomada. O teste exige que os 47 destinos esperados apareçam entre os três primeiros resultados de cada busca. A consulta por nome de escola foi substituída na automação por um exemplo sintético. A etapa focal de [validação](../../.github/workflows/validate.yml) verifica o índice e as duas suítes quando o catálogo, os guias, o roteador ou o próprio fluxo mudam. Não altera as validações anteriores.
 
 O próximo agente deve começar na [missão atribuída](../auditoria-operacional/CURRENT_STAGE.md) e registrar se conseguiu retomar a investigação sem pedir a reconstrução do histórico. A busca demonstrada não mede a economia na próxima auditoria. Não houve novas operações no RADAR, SharePoint ou Outlook.
 
@@ -135,7 +135,7 @@ Os manifestos do exemplo são sintéticos. O comparador retorna código zero qua
 
 O catálogo derivado localiza documentos metodológicos e suas revisões por SHA-256 e hash de blob Git. A seleção é explícita: títulos, papéis, tópicos e cabeçalhos ajudam a busca; os relatórios individualizados não são copiados para o índice. A busca é lexical e devolve referências, acompanhadas das fontes de autoridade. Não interpreta automaticamente o mérito de uma regra.
 
-Arquivos: `continuity-sources.json`, `continuity-index.json` e `tools/radar-intelligence/continuity_catalog.py`. São 24 fontes. A verificação recusa índice desatualizado, fonte ausente e caminhos fora do repositório. As origens pinadas no catálogo são metadados declarados: a comparação de blob não atesta, sozinha, a relação commit–caminho. As quatro incorporações do #587 tiveram essa relação verificada separadamente e documentada no manifesto de proveniência. Regerar o índice após uma mudança de fonte não substitui a leitura crítica da mudança.
+Arquivos: `continuity-sources.json`, `continuity-index.json` e `tools/radar-intelligence/continuity_catalog.py`. São 25 fontes, incluindo o mapa interno. A verificação recusa índice desatualizado, fonte ausente e caminhos fora do repositório. As origens pinadas no catálogo são metadados declarados: a comparação de blob não atesta, sozinha, a relação commit–caminho. As quatro incorporações do #587 tiveram essa relação verificada separadamente e documentada no manifesto de proveniência. Regerar o índice após uma mudança de fonte não substitui a leitura crítica da mudança.
 
 ### 2. Comparação das dependências de uma análise
 

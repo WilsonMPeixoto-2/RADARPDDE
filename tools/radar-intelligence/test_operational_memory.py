@@ -51,6 +51,11 @@ ROUTES = {
     "e-mails das escolas": "operational-entry",
     "memória coletiva": "operational-entry",
     "criar pendência": "full-protocol",
+    "matriz de outubro": "audit-resumption-map",
+    "A- SISTEMÁTICA": "audit-resumption-map",
+    "2.111 páginas": "audit-resumption-map",
+    "23 envios confirmados": "audit-resumption-map",
+    "basico-2026-11-plus-02": "audit-resumption-map",
 }
 
 

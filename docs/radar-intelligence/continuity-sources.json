@@ -38,7 +38,8 @@
         "fontes",
         "precedência",
         "Radar Intelligence",
-        "auditoria operacional"
+        "auditoria operacional",
+        "inventário de PDFs"
       ],
       "authority_refs": [
         "operational-decisions",
@@ -710,6 +711,25 @@
         "procedimentos",
         "ferramentas",
         "memória operacional"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-entry"
+      ],
+      "declared_dates": [],
+      "search_body": true
+    },
+    {
+      "id": "audit-resumption-map",
+      "path": "docs/auditoria-operacional/aprendizados/MAPA_DE_RETOMADA.md",
+      "role": "mapa interno de casos históricos, localizadores e limites da evidência",
+      "topics": [
+        "memória coletiva",
+        "matriz de outubro",
+        "pasta compartilhada",
+        "conferência de outubro",
+        "passagem de rodada",
+        "registro consolidado"
       ],
       "authority_refs": [
         "operational-decisions",
