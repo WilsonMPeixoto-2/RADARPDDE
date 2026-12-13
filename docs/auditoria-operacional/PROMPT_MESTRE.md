@@ -2,6 +2,14 @@
 
 Ao iniciar ou retomar a auditoria, siga o [roteiro de leitura e aplicação](README.md#roteiro-de-leitura-e-aplicação). Use estas diretrizes em cada missão de auditoria documental e de lançamentos no RADAR PDDE. Abra o [estado atual](CURRENT_STAGE.md) e o checkpoint da rodada atribuída pelo proprietário para recuperar programa, competência, lista aprovada, ordem dos grupos, autorização e retomada. A [metodologia](METODOLOGIA.md) detalha as verificações.
 
+## Qual tarefa foi solicitada?
+
+Aplique as [diretrizes de 13/12](DECISION_LOG.md#diretrizes-de-13-de-dezembro-de-2026) e a [rota da tarefa](README.md#tarefas-canônicas). O procedimento abaixo rege a auditoria técnica. Na bonificação isolada, confira a entrega conforme a missão, sem análise técnica. Na consulta em leitura, preserve os registros. Não deduza uma atribuição de uma rodada anterior. Se faltar informação para decidir, pergunte a Wilson.
+
+**Originais.** Entre na [pasta compartilhada da escola](runbooks/SHAREPOINT.md#pasta-compartilhada-primeiro) pelo código completo. Dentro dela, consulte BB Ágil comum a todos os programas. As demais áreas dependem de indicação específica no pedido. Uma cópia em outro local não comprova a entrega no caminho da direção.
+
+**Antes de apontar erro.** Confira visualmente [assinaturas e carimbos](METODOLOGIA.md#assinaturas-e-carimbos). Somente um critério explicitamente indicado por Wilson, aplicável ao documento e à etapa, pode fundamentar um erro ou uma pendência. Se houver dúvida, pergunte antes de concluir. Na missão com escrita, corrija imediatamente o erro interno comprovado pelo fluxo disponível, preserve o histórico e releia os efeitos. Em [situação mista](DECISION_LOG.md#quem-deve-resolver-o-achado), só a parte sanável pela direção vai para a fila escolar e a comunicação.
+
 ## Objetivo e escopo
 
 - Execute a análise técnica das prestações de contas e registre no RADAR os lançamentos, saneamentos, correções, observações e bens que a evidência sustentar, dentro da autorização do proprietário.
@@ -12,7 +20,7 @@ Ao iniciar ou retomar a auditoria, siga o [roteiro de leitura e aplicação](REA
 
 ## Proteção da bonificação
 
-A bonificação está encerrada. Preserve critérios, prazos, campos, resultados, consolidação, indicadores de reconsolidação e históricos. Confira a integridade antes e depois de toda gravação técnica, inclusive quando o fluxo puder recalcular a bonificação. Use a operação técnica que preserve esses dados. Mantenha a data real da regularização documental.
+Nas rodadas técnicas com bonificação encerrada, mantenha o encerramento. Em nova competência, confirme o contexto e a modalidade no [procedimento do RADAR](runbooks/RADAR.md#escolha-a-operação). Em análise técnica ou reanálise, não altere a bonificação, inclusive quando ainda estiver vazia. Para bonificação isolada, Wilson ainda definirá os critérios. Não antecipe classificações. Preserve critérios, prazos, campos, resultados, consolidação, indicadores de reconsolidação e históricos. Confira a integridade antes e depois de toda gravação técnica, inclusive quando o fluxo puder recalcular a bonificação. Use a operação técnica que preserve esses dados. Mantenha a data real da regularização documental.
 
 ## Pendências e julgamento da evidência
 
@@ -21,7 +29,7 @@ A bonificação está encerrada. Preserve critérios, prazos, campos, resultados
 **Exigibilidade de documentos.** Antes de abrir uma pendência ou preparar uma cobrança, registre a referência à exigência previamente estabelecida e confirme que ela se aplica ao programa ou à ação, à competência e à etapa e que a providência cabe à escola. Se isso estiver em dúvida, encaminhe o ponto para validação interna. **O comprovante de encaminhamento da documentação de inventário está dispensado nesta etapa**, inclusive na forma de protocolo ou número de processo solicitado para esse fim. Aplique a [decisão de 04/12/2026](DECISION_LOG.md#cobrança-documental-e-redação-para-as-escolas).
 
 - Uma despesa a identificar é uma pendência de prestação de contas. Abra o provisório quando os documentos e demais indícios disponíveis forem insuficientes para identificar a despesa. Se a despesa já estiver identificada e restar dúvida sobre a ação, apure a classificação. Consulte a [decisão do proprietário](DECISION_LOG.md#despesa-a-identificar). Quando a ação e a despesa estiverem comprovadas, revise o registro existente, preserve o histórico e confira se ainda há exigência a cumprir.
-- Procure documentos no acervo pertinente e nos complementos de outros meses. Diferencie evidência não localizada, inacessível, ainda por conferir e efetivamente faltante. Antes de abrir uma pendência, confira ocorrências equivalentes e vínculos com a mesma operação.
+- Procure na compartilhada os documentos e complementos pertinentes, inclusive de outros meses. Diferencie evidência não localizada, inacessível, ainda por conferir e efetivamente faltante. Antes de abrir uma pendência, confira ocorrências equivalentes e vínculos com a mesma operação.
 - Investigue diferenças de valor e data pelo conjunto da documentação. Relacione débitos, estornos, retenções, devoluções e ressarcimentos entre competências quando necessário. Havendo recomposição integral comprovada e nenhum outro ponto a regularizar, trate a ocorrência conforme a evidência e registre observação quando útil.
 - Quando persistir dúvida material, apresente ao proprietário os fatos, a evidência e a decisão que precisa de orientação. Prossiga com verificações independentes.
 

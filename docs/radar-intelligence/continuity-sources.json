@@ -39,7 +39,9 @@
         "precedência",
         "Radar Intelligence",
         "auditoria operacional",
-        "inventário de PDFs"
+        "inventário de PDFs",
+        "tarefas canônicas",
+        "nova competência"
       ],
       "authority_refs": [
         "operational-decisions",
@@ -61,7 +63,10 @@
         "redação",
         "autoria",
         "armazenamento",
-        "memória"
+        "memória",
+        "erro interno",
+        "erro misto",
+        "quem deve resolver"
       ],
       "authority_refs": [
         "agent-router"
@@ -84,6 +89,12 @@
           "kind": "orientacao_do_proprietario",
           "label": "Exigibilidade documental e redação",
           "source_marker": "**04/12/2026 · Orientação expressa do proprietário"
+        },
+        {
+          "date": "2026-12-13",
+          "kind": "esclarecimento_do_proprietario",
+          "label": "Modalidades, caminhos, assinaturas e responsabilidade pelas pendências",
+          "source_marker": "**13/12/2026 · Esclarecimentos de Wilson Peixoto"
         }
       ],
       "search_body": true
@@ -102,7 +113,11 @@
         "patrimônio",
         "gravação",
         "releitura",
-        "cobertura"
+        "cobertura",
+        "assinatura à caneta",
+        "carimbo",
+        "gov.br",
+        "ausência de assinatura"
       ],
       "authority_refs": [
         "operational-decisions",
@@ -344,7 +359,14 @@
         "originais",
         "prévia em branco",
         "PDF digitalizado",
-        "acesso institucional"
+        "acesso institucional",
+        "(COMPARTILHADO)",
+        "1 - BÁSICO",
+        "2 - QUALIDADE",
+        "área interna",
+        "pasta compartilhada",
+        "BB Ágil comum",
+        "outros caminhos"
       ],
       "authority_refs": [
         "operational-decisions",
@@ -371,7 +393,10 @@
         "bonificação",
         "persistência",
         "duplicidade",
-        "lançamentos"
+        "lançamentos",
+        "apenas bonificação",
+        "apenas análise técnica",
+        "entrega parcial"
       ],
       "authority_refs": [
         "operational-decisions",

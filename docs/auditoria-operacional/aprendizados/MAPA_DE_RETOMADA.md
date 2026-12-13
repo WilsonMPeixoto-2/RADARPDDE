@@ -48,9 +48,9 @@ A releitura apontou oito avaliações, cinco despesas, 30 pendências abertas e 
 
 ## 03 · Acervo · Onde procurar no Drive
 
-No SharePoint Rioeduca, parta de PDDE 2026, procure o código completo da escola e confira as áreas compartilhada e interna. No registro da rodada, diferencie o endereço usado, a conta que de fato abriu a pasta e a versão do documento. A busca pode falhar e a lista pode carregar por partes. Um OneDrive pessoal conectado não confirma acesso institucional.
+No SharePoint Rioeduca, parta de PDDE 2026, procure o código completo da escola e entre na pasta compartilhada. [Desde 13/12](../DECISION_LOG.md#diretrizes-de-13-de-dezembro-de-2026), o uso de outra área exige instrução específica da missão. No registro da rodada, diferencie o endereço usado, a conta que de fato abriu a pasta e a versão do documento. A busca pode falhar e a lista pode carregar por partes. Um OneDrive pessoal conectado não confirma acesso institucional.
 
-Na matriz de outubro, o caminho recorrente do demonstrativo passa pela pasta compartilhada, 1 - BÁSICO e A- SISTEMÁTICA. Os extratos podem estar em B- EXTRATOS, nas pastas CONTA CORRENTE e INVESTIMENTO. Procure também as declarações BB Ágil fora da pasta do programa. Para o Qualidade, há registros de “2 - QUALIDADE” e “2 QUALIDADE”. Confira a árvore atual e o conteúdo. Nomes e localizações mudam.
+Na matriz de outubro, o caminho recorrente do demonstrativo passa pela pasta compartilhada, 1 - BÁSICO e A- SISTEMÁTICA. Os extratos podem estar em B- EXTRATOS, nas pastas CONTA CORRENTE e INVESTIMENTO. Procure as declarações BB Ágil na pasta comum a todos os programas dentro da compartilhada. Para o Qualidade, há registros de “2 - QUALIDADE” e “2 QUALIDADE”. Confira a árvore atual e o conteúdo. Nomes e localizações mudam.
 
 - [Acesso e leitura](https://github.com/WilsonMPeixoto-2/RADARPDDE/blob/main/docs/auditoria-operacional/runbooks/SHAREPOINT.md)
 - [Memória original de 28/11](https://github.com/WilsonMPeixoto-2/RADARPDDE/blob/main/docs/continuity/metodologia-auditoria-documental-radar-pdde.md)
@@ -61,7 +61,7 @@ Na matriz de outubro, o caminho recorrente do demonstrativo passa pela pasta com
 
 Diferencie item localizado, arquivo baixado, conteúdo legível e evidência conciliada. Na experiência registrada, abrir o PDF pelo visualizador do navegador autenticado e aguardar a página carregar permitiu recuperar documentos. Verifique a integridade da cópia e se ela corresponde à fonte.
 
-Se o acesso estiver indisponível, registre a limitação. Confira a área interna, o mês seguinte e os anexos de PDFs compostos quando pertinentes. Uma falha de acesso não fundamenta cobrança à escola. Se houver limitação temporária, respeite a espera e avance nos arquivos já disponíveis.
+Se o acesso estiver indisponível, registre a limitação. Dentro da compartilhada, confira anexos de PDFs compostos e complementos de outros meses quando pertinentes. Não mude para a área interna por falha de acesso. Uma falha de acesso não fundamenta cobrança à escola. Se houver limitação temporária, respeite a espera e avance nos arquivos já disponíveis.
 
 - [Acesso e leitura](https://github.com/WilsonMPeixoto-2/RADARPDDE/blob/main/docs/auditoria-operacional/runbooks/SHAREPOINT.md)
 - [Cap. 24 · impedimentos](https://github.com/WilsonMPeixoto-2/RADARPDDE/blob/2e8ba29086fa6478f05ea559dcefbfc362991c80/docs/auditoria-operacional/PROMPT_MESTRE_INTEGRAL.md#L920-L952)
@@ -87,6 +87,10 @@ Antes de reinventariar, concilie os caminhos com as identidades e versões hoje 
 A extração de texto e o OCR ajudam a localizar trechos. Examine a imagem das páginas relevantes, inclusive verso, anexos e anotações manuscritas. Distinga recebimento do bem ou serviço, declaração de autenticidade, confirmação em portal, comprovante de pagamento e quitação. Se a marca estiver ilegível, registre a incerteza e sua localização.
 
 A revisão de 26/11 da NF 55 documentou “Confere com o original” na página 1, declaração de recebimento e atesto assinado na 2, Pix na 3 e orçamentos nas páginas 5 e 7. A pendência estava cancelada, mas o registro apontava texto e resultado fiscal ainda a rever. Carimbo e consulta eletrônica são evidências distintas. O exemplo não cria exigência universal.
+
+**Conferência de 13/12/2026 em leitura.** Na 04.31.007, Básico de outubro, o PDF de custeio da NF 55 contém o carimbo na p. 1, o atesto na p. 2, o Pix de R$ 33,95 em 29/10 na p. 3 e cotações de R$ 35,20 em 26/10 e R$ 38,97 em 23/10 nas pp. 5 e 7. O outro arquivo, NF 55.pdf, é a consolidação de 06/11 com marca visível de assinatura digital. A conferência visual não repetiu a validação criptográfica. A matriz histórica de outubro, abas 04, 05 e 14, distingue o resgate do débito e liga a pesquisa à linha 39 do Demonstrativo. Há uma despesa externa. A data de consolidação não substitui a das propostas.
+
+A consulta ao RADAR encontrou a pendência cancelada em 26/11 e a análise fiscal ainda como “Incorreto”, com menção a “Sem assinatura”. Não reenvie essa cobrança. Na revisão autorizada, confira os fundamentos restantes, corrija o resíduo comprovado no registro existente e releia o resultado. O cancelamento isolado não prova regularidade fiscal. Esta conferência não alterou o cadastro. [Matriz de decisão](../DECISION_LOG.md#quem-deve-resolver-o-achado).
 
 - [Cap. 12 · documento fiscal](https://github.com/WilsonMPeixoto-2/RADARPDDE/blob/2e8ba29086fa6478f05ea559dcefbfc362991c80/docs/auditoria-operacional/PROMPT_MESTRE_INTEGRAL.md#L436-L515)
 - [Acesso e leitura](https://github.com/WilsonMPeixoto-2/RADARPDDE/blob/main/docs/auditoria-operacional/runbooks/SHAREPOINT.md)
