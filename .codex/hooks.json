@@ -1,0 +1,31 @@
+{
+  "description": "Lembretes de contexto e revisao; sem leitura de dados, escrita, rede ou bloqueios.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|clear|compact|fork)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo Leia AGENTS.md e a rota canonica vigente. Use revisao-multiagente em tarefas complexas. Reaproveite provas validas e registre resultados antes de encerrar.",
+            "timeout": 10,
+            "statusMessage": "Recuperar contexto do projeto"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "matcher": "^(revisor_.*|guardiao_continuidade|homologador_independente)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo Confirme SHA escopo e fontes. Entregue evidencias e limites. Nao altere producao nem integre PR por conta propria.",
+            "timeout": 10,
+            "statusMessage": "Delimitar revisao especializada"
+          }
+        ]
+      }
+    ]
+  }
+}
