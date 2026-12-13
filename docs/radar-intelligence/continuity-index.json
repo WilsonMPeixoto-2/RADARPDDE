@@ -139,8 +139,8 @@
     {
       "id": "operational-entry",
       "path": "docs/auditoria-operacional/README.md",
-      "sha256": "069a3ded27e86016d1cf2cc46ca716643ed43b6c66f91ec2d7074243b92a9341",
-      "git_blob_sha1": "9ea38c75f37d9337e664f8d78b78e84a45ea85d4",
+      "sha256": "f99702c80bf8fb580bf086186c0e239da1a08031894ec52b20ea394c0c766df7",
+      "git_blob_sha1": "9c88f33c090261bc48bf9d73166205cf60e9b28c",
       "search_body": true,
       "title": "Auditoria operacional do RADAR PDDE",
       "title_line": 1,
@@ -180,12 +180,12 @@
         {
           "level": 2,
           "text": "Como registrar um aprendizado",
-          "line": 48
+          "line": 51
         },
         {
           "level": 2,
           "text": "Referências integrais e cobertura",
-          "line": 52
+          "line": 55
         }
       ]
     },

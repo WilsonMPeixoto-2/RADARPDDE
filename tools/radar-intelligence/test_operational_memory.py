@@ -35,6 +35,22 @@ ROUTES = {
     "missão": "operational-stage",
     "Prompt Mestre": "master-prompt",
     "inventário de PDFs": "operational-entry",
+    "acesso ao Drive": "operational-entry",
+    "caminhos das pastas": "operational-entry",
+    "documentos mal escaneados": "operational-entry",
+    "visibilidade ruim": "operational-entry",
+    "ilegível": "operational-entry",
+    "baixa legibilidade": "operational-entry",
+    "atestação": "full-protocol",
+    "confirmação de autenticidade": "full-protocol",
+    "erros recorrentes": "operational-entry",
+    "erros dos diretores": "operational-entry",
+    "análises cruzadas": "operational-entry",
+    "lançamentos no site": "radar-operations",
+    "texto do e-mail": "pendency-review",
+    "e-mails das escolas": "operational-entry",
+    "memória coletiva": "operational-entry",
+    "criar pendência": "full-protocol",
 }
 
 
