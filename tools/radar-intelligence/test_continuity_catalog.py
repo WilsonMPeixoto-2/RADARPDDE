@@ -94,6 +94,38 @@ class ContinuityCatalogTests(unittest.TestCase):
         self.assertEqual(absent["matches"], [])
         self.assertEqual([item["id"] for item in absent["authority_context"]], ["rules"])
 
+    def test_body_is_opt_in_and_returns_locations_without_copying_private_text(self):
+        self.manifest["sources"][1]["search_body"] = True
+        self.write_manifest(self.manifest)
+        with self.method.open("a", encoding="utf-8") as out:
+            out.write("<!-- segredo_oculto -->\n<pre>\nbloco_literal\n</pre>\n")
+            out.write("Escola Horizonte: a cotação precisa de revisão. DADO_RESERVADO\n")
+            out.write("Carimbo ilegível. Reexaminar o verso.\n")
+        self.success("build")
+        result = self.success("search", "ESCOLA horizonte")
+        match, = result["matches"]
+        self.assertEqual(match["matched_lines"], [14])
+        self.assertEqual(self.success("search", "carimbo ilegivel")["matches"][0]
+                         ["matched_lines"], [15])
+        self.assertEqual(self.success("search", "PDF carimbo")["matches"][0]["id"], "method")
+        for term in ("cota", "NOT_A_HEADING_SENTINEL", "segredo_oculto", "bloco_literal"):
+            self.assertEqual(self.success("search", term)["matches"], [], term)
+        self.assertNotIn("DADO_RESERVADO", json.dumps(result))
+        self.assertNotIn("DADO_RESERVADO", json.dumps(self.index()))
+        self.assertEqual([r["id"] for r in result["authority_context"]], ["rules"])
+
+    def test_body_flag_and_stale_source_are_checked(self):
+        self.manifest["sources"][1]["search_body"] = "false"
+        self.write_manifest(self.manifest)
+        self.assertIn("search_body", self.failure("build"))
+        self.manifest["sources"][1]["search_body"] = True
+        self.write_manifest(self.manifest)
+        self.success("build")
+        old = (self.repo / INDEX).read_bytes()
+        self.method.write_text("# Nova versão\n\nAssunto recente\n", encoding="utf-8")
+        self.assertIn("obsoleto", self.failure("search", "recente"))
+        self.assertEqual(old, (self.repo / INDEX).read_bytes())
+
     def test_supervening_rule_invalidates_reuse_even_when_method_bytes_are_unchanged(self):
         self.success("build")
         old = {item["id"]: item for item in self.index()["sources"]}

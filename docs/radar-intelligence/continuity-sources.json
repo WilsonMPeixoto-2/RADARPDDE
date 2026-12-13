@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "notice": "Índice derivado de navegação, sem novo cânone ou autorização. Leia as referências de autoridade atuais e a fonte integral antes de aplicar um critério. Papel, tópicos e datas são curados; proximidade lexical e data do arquivo não determinam validade. Datas declaradas descrevem o evento indicado, nunca uma data de análise inferida do Git. Origem pinada contém metadados declarados: o CLI compara o blob informado aos bytes locais, mas não verifica repositório, commit ou vínculo do caminho ao commit. Também não comprova merge do PR nem revalida o banco ou as fontes institucionais hoje.",
-  "scope": "Metodologia e governança da frente agêntica Radar Intelligence. Somente títulos, cabeçalhos e metadados; exclui conteúdo individual de relatórios e resultados institucionais.",
+  "scope": "Metodologia e governança do Radar Intelligence. O índice guarda referências, títulos e cabeçalhos. A busca local lê o texto apenas das fontes com search_body ativo. Relatórios individuais e arquivos institucionais ficam de fora.",
   "always_read": [
     "agent-router",
     "operational-decisions",
@@ -22,7 +22,8 @@
         "Radar Intelligence"
       ],
       "authority_refs": [],
-      "declared_dates": []
+      "declared_dates": [],
+      "search_body": false
     },
     {
       "id": "operational-entry",
@@ -36,13 +37,15 @@
         "análises",
         "fontes",
         "precedência",
-        "Radar Intelligence"
+        "Radar Intelligence",
+        "auditoria operacional"
       ],
       "authority_refs": [
         "operational-decisions",
         "agent-router"
       ],
-      "declared_dates": []
+      "declared_dates": [],
+      "search_body": true
     },
     {
       "id": "operational-decisions",
@@ -81,7 +84,8 @@
           "label": "Exigibilidade documental e redação",
           "source_marker": "**04/12/2026 · Orientação expressa do proprietário"
         }
-      ]
+      ],
+      "search_body": true
     },
     {
       "id": "operational-methodology",
@@ -110,7 +114,8 @@
           "label": "Exigibilidade do comprovante de encaminhamento",
           "source_marker": "[decisão de 04/12/2026]"
         }
-      ]
+      ],
+      "search_body": true
     },
     {
       "id": "round-registry",
@@ -125,7 +130,9 @@
         "reuso",
         "memória compartilhada",
         "publicação concorrente",
-        "versões"
+        "versões",
+        "cota",
+        "transferência"
       ],
       "authority_refs": [
         "operational-decisions",
@@ -151,7 +158,8 @@
         "path": "docs/auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md",
         "git_blob_sha1": "7d2b548308830caf71e47723fe9cc1954f3ffdb0",
         "pull_request": 587
-      }
+      },
+      "search_body": true
     },
     {
       "id": "coverage-model",
@@ -174,7 +182,8 @@
         "operational-methodology",
         "operational-decisions"
       ],
-      "declared_dates": []
+      "declared_dates": [],
+      "search_body": true
     },
     {
       "id": "operational-lessons",
@@ -205,7 +214,8 @@
           "label": "Caderno de aprendizado operacional",
           "source_marker": "**Referência de trabalho | 28/11/2026**"
         }
-      ]
+      ],
+      "search_body": true
     },
     {
       "id": "execution-quality",
@@ -221,7 +231,8 @@
         "retry-after",
         "falhas",
         "cobertura",
-        "reuso"
+        "reuso",
+        "falha de sessão"
       ],
       "authority_refs": [
         "operational-decisions",
@@ -235,7 +246,8 @@
           "label": "Registro do padrão de qualidade das rodadas",
           "source_marker": "em 29/11/2026, e consolidado"
         }
-      ]
+      ],
+      "search_body": true
     },
     {
       "id": "pendency-review",
@@ -272,7 +284,8 @@
           "label": "Critério de exigibilidade aplicado à redação",
           "source_marker": "[orientação de 04/12/2026]"
         }
-      ]
+      ],
+      "search_body": true
     },
     {
       "id": "analytical-queries",
@@ -304,7 +317,8 @@
           "label": "Complementação da direção analítica ADR-057",
           "source_marker": "[ADR-057 e complementação de 29/11/2026]"
         }
-      ]
+      ],
+      "search_body": true
     },
     {
       "id": "source-reading",
@@ -325,14 +339,19 @@
         "pdftotext",
         "pdfsig",
         "OCR",
-        "assinaturas"
+        "assinaturas",
+        "originais",
+        "prévia em branco",
+        "PDF digitalizado",
+        "acesso institucional"
       ],
       "authority_refs": [
         "operational-decisions",
         "operational-methodology",
         "operational-entry"
       ],
-      "declared_dates": []
+      "declared_dates": [],
+      "search_body": true
     },
     {
       "id": "radar-operations",
@@ -350,7 +369,8 @@
         "releitura",
         "bonificação",
         "persistência",
-        "duplicidade"
+        "duplicidade",
+        "lançamentos"
       ],
       "authority_refs": [
         "operational-decisions",
@@ -364,7 +384,8 @@
           "label": "Recuperação de acesso relatada; revalidar no ambiente atual",
           "source_marker": "## Recuperação de acesso confirmada em setembro — 28/11/2026"
         }
-      ]
+      ],
+      "search_body": true
     },
     {
       "id": "agent-handoff",
@@ -380,14 +401,17 @@
         "Word",
         "checkpoint",
         "SHA",
-        "sobreposição"
+        "sobreposição",
+        "transferência de rodada",
+        "cota"
       ],
       "authority_refs": [
         "round-registry",
         "operational-decisions",
         "operational-entry"
       ],
-      "declared_dates": []
+      "declared_dates": [],
+      "search_body": true
     },
     {
       "id": "original-memory",
@@ -421,7 +445,8 @@
           "label": "Origem da memória documental",
           "source_marker": "**Memória original de 28/11/2026.**"
         }
-      ]
+      ],
+      "search_body": true
     },
     {
       "id": "original-school-method",
@@ -443,7 +468,8 @@
         "operational-methodology",
         "operational-entry"
       ],
-      "declared_dates": []
+      "declared_dates": [],
+      "search_body": true
     },
     {
       "id": "agentic-scope",
@@ -471,7 +497,8 @@
           "label": "Origem de D024 e do fluxo agêntico",
           "source_marker": "em 25/11/2026, seguido de"
         }
-      ]
+      ],
+      "search_body": true
     },
     {
       "id": "outlook-drive-memory",
@@ -495,7 +522,11 @@
         "OOXML",
         "cache de fórmulas",
         "centavos",
-        "vazio zero"
+        "vazio zero",
+        "destinatário",
+        "Itens Enviados",
+        "comunicação",
+        "rascunhos"
       ],
       "authority_refs": [
         "operational-decisions",
@@ -518,7 +549,8 @@
         "path": "docs/auditoria-operacional/runbooks/OUTLOOK_DRIVE_E_MEMORIA.md",
         "git_blob_sha1": "edd9f930bce88dc24f57ef4df8c8a4c4ba85ad4b",
         "pull_request": 587
-      }
+      },
+      "search_body": true
     },
     {
       "id": "incremental-reuse-history",
@@ -570,7 +602,121 @@
         "path": "docs/auditoria-operacional/aprendizados/REUTILIZACAO_E_HISTORICO_PDDE_2026-12-04.md",
         "git_blob_sha1": "656af40aaa7e707e62e11f37522351b0fe74cc75",
         "pull_request": 587
-      }
+      },
+      "search_body": true
+    },
+    {
+      "id": "master-prompt",
+      "path": "docs/auditoria-operacional/PROMPT_MESTRE.md",
+      "role": "síntese dos critérios operacionais",
+      "topics": [
+        "Prompt Mestre",
+        "julgamento",
+        "escopo",
+        "proteção",
+        "autorização"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-entry"
+      ],
+      "declared_dates": [],
+      "search_body": true
+    },
+    {
+      "id": "full-protocol",
+      "path": "docs/auditoria-operacional/PROMPT_MESTRE_INTEGRAL.md",
+      "role": "procedimento por etapa e tipo de documento",
+      "topics": [
+        "protocolo integral",
+        "atesto",
+        "atestação",
+        "carimbo",
+        "carimbos",
+        "autenticidade",
+        "quitação",
+        "inspeção visual",
+        "pesquisa de preços",
+        "retenções",
+        "inventário"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-entry"
+      ],
+      "declared_dates": [],
+      "search_body": true
+    },
+    {
+      "id": "case-lessons",
+      "path": "docs/auditoria-operacional/aprendizados/README.md",
+      "role": "lições de casos reais e caminhos de recuperação",
+      "topics": [
+        "aprendizados",
+        "casos",
+        "recomposição",
+        "documentos",
+        "pagamentos",
+        "conferência visual"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-entry"
+      ],
+      "declared_dates": [],
+      "search_body": true
+    },
+    {
+      "id": "operational-stage",
+      "path": "docs/auditoria-operacional/CURRENT_STAGE.md",
+      "role": "posição documentada das missões e próximo ato",
+      "topics": [
+        "missão",
+        "executor",
+        "checkpoint",
+        "última intervenção",
+        "retomada"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-entry"
+      ],
+      "declared_dates": [],
+      "search_body": true
+    },
+    {
+      "id": "mission-directory",
+      "path": "docs/auditoria-operacional/missoes/README.md",
+      "role": "roteiro por programa e competência",
+      "topics": [
+        "checkpoints",
+        "Básico",
+        "Qualidade",
+        "missões",
+        "grupos"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-entry"
+      ],
+      "declared_dates": [],
+      "search_body": true
+    },
+    {
+      "id": "runbook-directory",
+      "path": "docs/auditoria-operacional/runbooks/README.md",
+      "role": "procedimentos de acesso, análise e gravação",
+      "topics": [
+        "procedimentos",
+        "ferramentas",
+        "memória operacional"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-entry"
+      ],
+      "declared_dates": [],
+      "search_body": true
     }
   ]
 }

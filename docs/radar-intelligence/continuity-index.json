@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "notice": "Índice derivado de navegação, sem novo cânone ou autorização. Leia as referências de autoridade atuais e a fonte integral antes de aplicar um critério. Papel, tópicos e datas são curados; proximidade lexical e data do arquivo não determinam validade. Datas declaradas descrevem o evento indicado, nunca uma data de análise inferida do Git. Origem pinada contém metadados declarados: o CLI compara o blob informado aos bytes locais, mas não verifica repositório, commit ou vínculo do caminho ao commit. Também não comprova merge do PR nem revalida o banco ou as fontes institucionais hoje.",
-  "scope": "Metodologia e governança da frente agêntica Radar Intelligence. Somente títulos, cabeçalhos e metadados; exclui conteúdo individual de relatórios e resultados institucionais.",
+  "scope": "Metodologia e governança do Radar Intelligence. O índice guarda referências, títulos e cabeçalhos. A busca local lê o texto apenas das fontes com search_body ativo. Relatórios individuais e arquivos institucionais ficam de fora.",
   "manifest": {
     "path": "docs/radar-intelligence/continuity-sources.json",
-    "sha256": "f11d33f042f0d60417873428c73263415c89aee2093bcf78e02ef9fbda38a4ce",
-    "git_blob_sha1": "7442bd9147e7bf2ca7c4cc44191f9a9ade5a02fe"
+    "sha256": "5aefe574becac48c5c1b8a3f70d136bc08371f360f505953b1fd3cd2adfdd751",
+    "git_blob_sha1": "394119d3b540c997427329d9d52447945522e0fd"
   },
   "always_read": [
     "agent-router",
@@ -16,8 +16,9 @@
     {
       "id": "agent-router",
       "path": "AGENTS.md",
-      "sha256": "f19142a76e37bd4e916bdaa3d037daf6e29dad5fef455eb373c649eb1c03f2ae",
-      "git_blob_sha1": "688a87c0c0fd27c5370b33f24d438aa85927602f",
+      "sha256": "c88128f3090f098904851a5e5e48c58162b40d4479a981490e0fc7856202ebaa",
+      "git_blob_sha1": "85bcbdf751245d8db3b1271b1e83bdec97db5ded",
+      "search_body": false,
       "title": "AGENTS.md — RADAR PDDE 2026",
       "title_line": 5,
       "role": "roteador de agentes e precedência",
@@ -39,102 +40,108 @@
           "line": 5
         },
         {
+          "level": 3,
+          "text": "Retomar a memória das auditorias antes de repetir trabalho",
+          "line": 13
+        },
+        {
           "level": 2,
           "text": "Governança e delimitação de frentes paralelas — esclarecimento do proprietário (20/11/2026)",
-          "line": 19
+          "line": 29
         },
         {
           "level": 2,
           "text": "Continuidade da frente T0–T6",
-          "line": 31
+          "line": 41
         },
         {
           "level": 2,
           "text": "Arquivo histórico — leitura da frente anterior ao fatiamento em releases (14–20/11, superada pela rota de continuidade acima)",
-          "line": 44
+          "line": 54
         },
         {
           "level": 2,
           "text": "1. Leitura obrigatória",
-          "line": 71
+          "line": 81
         },
         {
           "level": 2,
           "text": "2. Regra de reconstrução de contexto",
-          "line": 94
+          "line": 104
         },
         {
           "level": 3,
           "text": "Regra contra análise apenas técnica",
-          "line": 114
+          "line": 124
         },
         {
           "level": 3,
           "text": "Regra de julgamento humano e qualidade implícita",
-          "line": 130
+          "line": 140
         },
         {
           "level": 2,
           "text": "3. Precedência de autoridade",
-          "line": 159
+          "line": 171
         },
         {
           "level": 2,
           "text": "4. Identidade do produto",
-          "line": 173
+          "line": 185
         },
         {
           "level": 2,
           "text": "5. Guardrails permanentes",
-          "line": 189
+          "line": 201
         },
         {
           "level": 2,
           "text": "6. Autoridade única em fluxos críticos",
-          "line": 216
+          "line": 228
         },
         {
           "level": 2,
           "text": "7. Escrita e convergência",
-          "line": 245
+          "line": 257
         },
         {
           "level": 2,
           "text": "8. Método de trabalho",
-          "line": 269
+          "line": 281
         },
         {
           "level": 3,
           "text": "Navegador MCP para agentes",
-          "line": 296
+          "line": 308
         },
         {
           "level": 2,
           "text": "9. Documentação: regra de manutenção",
-          "line": 312
+          "line": 324
         },
         {
           "level": 3,
           "text": "Papéis",
-          "line": 316
+          "line": 328
         },
         {
           "level": 3,
           "text": "Obrigação de reconciliação",
-          "line": 329
+          "line": 341
         },
         {
           "level": 2,
           "text": "10. Estado mutável",
-          "line": 345
+          "line": 357
         }
       ]
     },
     {
       "id": "operational-entry",
       "path": "docs/auditoria-operacional/README.md",
-      "sha256": "f591b6bccdd889e5171d4583f6962a9600e68e95df2ea51a90d9b7f997d8501d",
-      "git_blob_sha1": "f89b9761e04908ebbc6b73822dcea38167ad7f1a",
+      "sha256": "069a3ded27e86016d1cf2cc46ca716643ed43b6c66f91ec2d7074243b92a9341",
+      "git_blob_sha1": "9ea38c75f37d9337e664f8d78b78e84a45ea85d4",
+      "search_body": true,
       "title": "Auditoria operacional do RADAR PDDE",
       "title_line": 1,
       "role": "entrada da auditoria e das consultas",
@@ -146,7 +153,8 @@
         "análises",
         "fontes",
         "precedência",
-        "Radar Intelligence"
+        "Radar Intelligence",
+        "auditoria operacional"
       ],
       "authority_refs": [
         "operational-decisions",
@@ -162,12 +170,22 @@
         {
           "level": 2,
           "text": "Roteiro de leitura e aplicação",
-          "line": 11
+          "line": 13
+        },
+        {
+          "level": 2,
+          "text": "Encontrar uma solução pelo problema",
+          "line": 34
+        },
+        {
+          "level": 2,
+          "text": "Como registrar um aprendizado",
+          "line": 48
         },
         {
           "level": 2,
           "text": "Referências integrais e cobertura",
-          "line": 32
+          "line": 52
         }
       ]
     },
@@ -176,6 +194,7 @@
       "path": "docs/auditoria-operacional/DECISION_LOG.md",
       "sha256": "52892b0ffa64124b36115bfcb9533b659c18e1876169c02fd366205afeda4d8b",
       "git_blob_sha1": "7bf83e5de8653027a060ee462c3ea0fa3157ddeb",
+      "search_body": true,
       "title": "Decisões da auditoria operacional",
       "title_line": 1,
       "role": "decisões operacionais vigentes",
@@ -266,6 +285,7 @@
       "path": "docs/auditoria-operacional/METODOLOGIA.md",
       "sha256": "d788879c021994271f16026eb3ffdd091ff15289d5a15d7b20dc243b3e1fa962",
       "git_blob_sha1": "781a782e495f01befad732ce683728ab4bcb255d",
+      "search_body": true,
       "title": "Metodologia de auditoria por escola",
       "title_line": 1,
       "role": "método vigente de auditoria por escola",
@@ -351,6 +371,7 @@
       "path": "docs/auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md",
       "sha256": "751ef91fa9bbbe3453fba6dfe16e56d01e8ec34d2b1d1412eff2db8f87b366b8",
       "git_blob_sha1": "7d2b548308830caf71e47723fe9cc1954f3ffdb0",
+      "search_body": true,
       "title": "Registro de rodadas da auditoria",
       "title_line": 1,
       "role": "protocolo de identidade e revisão das rodadas",
@@ -363,7 +384,9 @@
         "reuso",
         "memória compartilhada",
         "publicação concorrente",
-        "versões"
+        "versões",
+        "cota",
+        "transferência"
       ],
       "authority_refs": [
         "operational-decisions",
@@ -447,6 +470,7 @@
       "path": "docs/auditoria-operacional/missoes/MATRIZ_MODELO.md",
       "sha256": "06d4f2db56fb7f4018d5c2e5079a104f04874ba05c651122580202950488f361",
       "git_blob_sha1": "0f68e44e5c54490dfdd73f2cb657c5275015be53",
+      "search_body": true,
       "title": "Matriz de cobertura — modelo e critérios",
       "title_line": 1,
       "role": "modelo da cobertura e da evidência",
@@ -481,6 +505,7 @@
       "path": "docs/auditoria-operacional/aprendizados/CADERNO_2026-11-28.md",
       "sha256": "b1aa0fe46cdf8fbff38a8695f72c5485ad70890915ffb33ec5713f856b2d6384",
       "git_blob_sha1": "0952b680911fa2de42945557e7f91ae1e14c4aff",
+      "search_body": true,
       "title": "RADAR PDDE 2026 — Caderno de aprendizado operacional",
       "title_line": 1,
       "role": "aprendizado histórico subordinado às regras vigentes",
@@ -573,6 +598,7 @@
       "path": "docs/auditoria-operacional/aprendizados/PADRAO_QUALIDADE_EXECUCAO_2026-11-29.md",
       "sha256": "ae62f20096e1efd4a87f292958a6978d0be62159cf645a1cca974a5bcecbbfad",
       "git_blob_sha1": "b6e4e5c1dc45df1d59994c23c31baec6f7244b8a",
+      "search_body": true,
       "title": "Padrão de qualidade da execução operacional — experiência de novembro de 2026",
       "title_line": 1,
       "role": "padrão de qualidade derivado da execução",
@@ -586,7 +612,8 @@
         "retry-after",
         "falhas",
         "cobertura",
-        "reuso"
+        "reuso",
+        "falha de sessão"
       ],
       "authority_refs": [
         "operational-decisions",
@@ -644,6 +671,7 @@
       "path": "docs/auditoria-operacional/aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md",
       "sha256": "8cd0fca1c52e8eee79d002efdd40529fc54db37533a38e94e326854a0bab4c0c",
       "git_blob_sha1": "c8f74401e76dd124e3a911edc2c4fca650573f7b",
+      "search_body": true,
       "title": "Revisão de pendências e e-mail à unidade escolar",
       "title_line": 1,
       "role": "revisão de evidências e redação de providências",
@@ -707,6 +735,7 @@
       "path": "docs/auditoria-operacional/runbooks/CONSULTAS_ANALITICAS.md",
       "sha256": "ba3c12fbd08027ce4ad4a651e5d018ca106ce23e02f1a50328ca4ab03dfe1237",
       "git_blob_sha1": "69fd890ca50f9c542467df3b806364a78fc377d0",
+      "search_body": true,
       "title": "Consultas analíticas imediatas do RADAR — procedimento de execução por agentes",
       "title_line": 1,
       "role": "procedimento de consultas imediatas de leitura",
@@ -790,6 +819,7 @@
       "path": "docs/auditoria-operacional/runbooks/SHAREPOINT.md",
       "sha256": "e93b11206f220c240886d95a1c6728661cdbe76c43bbb25c56fb7261f0685417",
       "git_blob_sha1": "990decce2d34b083fd7e52a57b15f1b30da8c589",
+      "search_body": true,
       "title": "SharePoint e leitura dos originais",
       "title_line": 1,
       "role": "acesso e leitura verificável dos originais",
@@ -808,7 +838,11 @@
         "pdftotext",
         "pdfsig",
         "OCR",
-        "assinaturas"
+        "assinaturas",
+        "originais",
+        "prévia em branco",
+        "PDF digitalizado",
+        "acesso institucional"
       ],
       "authority_refs": [
         "operational-decisions",
@@ -849,6 +883,7 @@
       "path": "docs/auditoria-operacional/runbooks/RADAR.md",
       "sha256": "76b07f4e544ba84d1707f8ca68efbb70f3110e204568af3c0e98519179dd47d8",
       "git_blob_sha1": "aeda58e03356a8ab50a7cc96731db4033742c196",
+      "search_body": true,
       "title": "RADAR e Supabase na auditoria operacional",
       "title_line": 1,
       "role": "contratos operacionais para leitura e confirmação",
@@ -864,7 +899,8 @@
         "releitura",
         "bonificação",
         "persistência",
-        "duplicidade"
+        "duplicidade",
+        "lançamentos"
       ],
       "authority_refs": [
         "operational-decisions",
@@ -915,8 +951,9 @@
     {
       "id": "agent-handoff",
       "path": "docs/auditoria-operacional/handoffs/README.md",
-      "sha256": "903f539d3a150b198b91cbb87a99a7328757ace634d57aeddfcad84eb05dd6b1",
-      "git_blob_sha1": "8da0fd76f4c3c21bb3b1a35056f6630122ed32f6",
+      "sha256": "8c7c829903c2b85e5e899ecf0f5deec4bb08465e405992d3b973545716563e26",
+      "git_blob_sha1": "214dd127c6305b33a69cb450139c2caa508bc2f8",
+      "search_body": true,
       "title": "Passagem entre agentes",
       "title_line": 1,
       "role": "passagem e preservação das rodadas",
@@ -930,7 +967,9 @@
         "Word",
         "checkpoint",
         "SHA",
-        "sobreposição"
+        "sobreposição",
+        "transferência de rodada",
+        "cota"
       ],
       "authority_refs": [
         "round-registry",
@@ -951,8 +990,13 @@
         },
         {
           "level": 2,
-          "text": "Continuidade de outubro e setembro",
+          "text": "Transferência de rodada por limite de cota",
           "line": 22
+        },
+        {
+          "level": 2,
+          "text": "Continuidade de outubro e setembro",
+          "line": 26
         }
       ]
     },
@@ -961,6 +1005,7 @@
       "path": "docs/continuity/metodologia-auditoria-documental-radar-pdde.md",
       "sha256": "549293436ce2ec97f13d1fb6ebb694b93a6da5ea8d2dc6636c077be9702a47c2",
       "git_blob_sha1": "30c95cd3ce4ade40624efc890e215574e9f59659",
+      "search_body": true,
       "title": "RADAR PDDE 2.0 — Memória da auditoria documental",
       "title_line": 1,
       "role": "memória histórica com ponte para metodologia vigente",
@@ -1041,6 +1086,7 @@
       "path": "docs/continuity/metodo-de-auditoria-por-escola.md",
       "sha256": "77c6b2474474785749772919635e18b345ce2cdf325a6383aca34c034a58234f",
       "git_blob_sha1": "3dd50e1ab2f6fd126909e7ef001e9076c5ff1f91",
+      "search_body": true,
       "title": "Método de auditoria documental por escola",
       "title_line": 1,
       "role": "método histórico substituído pela referência vigente",
@@ -1089,6 +1135,7 @@
       "path": "docs/continuity/prontuario-t0-t6/D024_ESCOPO_AUDITORIA_AGENTICA.md",
       "sha256": "2ca18dc31039d0b2aa795216d3effe965d6c072d885f0c0735b02ee2dae32e65",
       "git_blob_sha1": "f69e46895d6cd29798c07148ba5ad82a3f780d7d",
+      "search_body": true,
       "title": "D024 — esclarecimento parcial de D022: inteligência documental agêntica",
       "title_line": 1,
       "role": "origem da delimitação da frente agêntica",
@@ -1143,6 +1190,7 @@
       "path": "docs/auditoria-operacional/runbooks/OUTLOOK_DRIVE_E_MEMORIA.md",
       "sha256": "3d505daaaefb2b6e0d4ec352224951a9ad0b546c2ad3270551ff76e0bf1ebd7b",
       "git_blob_sha1": "edd9f930bce88dc24f57ef4df8c8a4c4ba85ad4b",
+      "search_body": true,
       "title": "Outlook, Drive e memória de trabalho do PDDE",
       "title_line": 1,
       "role": "procedimento operacional histórico de fontes, versões e memória existente",
@@ -1164,7 +1212,11 @@
         "OOXML",
         "cache de fórmulas",
         "centavos",
-        "vazio zero"
+        "vazio zero",
+        "destinatário",
+        "Itens Enviados",
+        "comunicação",
+        "rascunhos"
       ],
       "authority_refs": [
         "operational-decisions",
@@ -1250,6 +1302,7 @@
       "path": "docs/auditoria-operacional/aprendizados/REUTILIZACAO_E_HISTORICO_PDDE_2026-12-04.md",
       "sha256": "61a7eb147d123767a06c4f03760e7ee710c9549e23d5ad774bc0574b04bfa002",
       "git_blob_sha1": "656af40aaa7e707e62e11f37522351b0fe74cc75",
+      "search_body": true,
       "title": "Reutilização das conferências e histórico do PDDE — 04/12/2026",
       "title_line": 1,
       "role": "aprendizado histórico verificável de reuso, cobertura e comparação datada",
@@ -1331,6 +1384,420 @@
       "origin_verification": "declared_metadata_only",
       "declared_origin_blob_matches_current_bytes": true,
       "origin_verification_notice": "Compara somente o blob declarado aos bytes locais; o CLI não verifica a existência do repositório/commit nem se o caminho pertence ao commit declarado."
+    },
+    {
+      "id": "master-prompt",
+      "path": "docs/auditoria-operacional/PROMPT_MESTRE.md",
+      "sha256": "80a10c3038227ab28608e03c88f3f6abaf53f8c0d6d8805a97c593220da328c1",
+      "git_blob_sha1": "bd341eeca991e2075637b3ccf3bd91d2eb05f34e",
+      "search_body": true,
+      "title": "Prompt Mestre da auditoria operacional",
+      "title_line": 1,
+      "role": "síntese dos critérios operacionais",
+      "topics": [
+        "Prompt Mestre",
+        "julgamento",
+        "escopo",
+        "proteção",
+        "autorização"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-entry"
+      ],
+      "declared_dates": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Prompt Mestre da auditoria operacional",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "text": "Objetivo e escopo",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "text": "Proteção da bonificação",
+          "line": 13
+        },
+        {
+          "level": 2,
+          "text": "Pendências e julgamento da evidência",
+          "line": 17
+        },
+        {
+          "level": 2,
+          "text": "Redação dos registros",
+          "line": 28
+        },
+        {
+          "level": 2,
+          "text": "Registro e entrega",
+          "line": 34
+        },
+        {
+          "level": 2,
+          "text": "Precedência, memória e autorização",
+          "line": 42
+        },
+        {
+          "level": 2,
+          "text": "Coordenação e avaliação crítica da memória",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "id": "full-protocol",
+      "path": "docs/auditoria-operacional/PROMPT_MESTRE_INTEGRAL.md",
+      "sha256": "6900b8e1f885a679eae5e6fe2d03db0cd9e8ef751fb9383f48aa9b4cc005ede1",
+      "git_blob_sha1": "417cfac45baf555841c945f17d0dd0f386367f35",
+      "search_body": true,
+      "title": "PROMPT MESTRE — AUDITORIA DOCUMENTAL, FINANCEIRA E OPERACIONAL DO RADAR PDDE",
+      "title_line": 1,
+      "role": "procedimento por etapa e tipo de documento",
+      "topics": [
+        "protocolo integral",
+        "atesto",
+        "atestação",
+        "carimbo",
+        "carimbos",
+        "autenticidade",
+        "quitação",
+        "inspeção visual",
+        "pesquisa de preços",
+        "retenções",
+        "inventário"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-entry"
+      ],
+      "declared_dates": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "PROMPT MESTRE — AUDITORIA DOCUMENTAL, FINANCEIRA E OPERACIONAL DO RADAR PDDE",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "text": "1. IDENTIFICAÇÃO DA TAREFA",
+          "line": 6
+        },
+        {
+          "level": 2,
+          "text": "2. OBJETIVO CENTRAL",
+          "line": 26
+        },
+        {
+          "level": 2,
+          "text": "3. ESCOPO DAS UNIDADES ESCOLARES",
+          "line": 52
+        },
+        {
+          "level": 2,
+          "text": "4. AMBIENTE E FONTES DE INFORMAÇÃO",
+          "line": 103
+        },
+        {
+          "level": 2,
+          "text": "5. REGRAS FUNDAMENTAIS DE EXECUÇÃO",
+          "line": 151
+        },
+        {
+          "level": 2,
+          "text": "6. PARTICULARIDADES DO PDDE QUALIDADE E DEMAIS PROGRAMAS",
+          "line": 176
+        },
+        {
+          "level": 2,
+          "text": "7. PRIMEIRA ETAPA — LEVANTAMENTO CADASTRAL NO RADAR",
+          "line": 206
+        },
+        {
+          "level": 2,
+          "text": "8. SEGUNDA ETAPA — INVENTÁRIO DOCUMENTAL",
+          "line": 256
+        },
+        {
+          "level": 2,
+          "text": "9. TERCEIRA ETAPA — CONFERÊNCIA DOS EXTRATOS BANCÁRIOS",
+          "line": 301
+        },
+        {
+          "level": 2,
+          "text": "10. QUARTA ETAPA — CONCILIAÇÃO FINANCEIRA",
+          "line": 353
+        },
+        {
+          "level": 2,
+          "text": "11. QUINTA ETAPA — CONFERÊNCIA DO DEMONSTRATIVO E DA SISTEMÁTICA",
+          "line": 407
+        },
+        {
+          "level": 2,
+          "text": "12. SEXTA ETAPA — ANÁLISE INDIVIDUAL DOS DOCUMENTOS FISCAIS",
+          "line": 436
+        },
+        {
+          "level": 2,
+          "text": "13. SÉTIMA ETAPA — PESQUISA DE PREÇOS",
+          "line": 516
+        },
+        {
+          "level": 2,
+          "text": "14. OITAVA ETAPA — CONSULTAS À ASSESSORIA CONTÁBIL",
+          "line": 555
+        },
+        {
+          "level": 2,
+          "text": "15. NONA ETAPA — RETENÇÕES TRIBUTÁRIAS",
+          "line": 584
+        },
+        {
+          "level": 2,
+          "text": "16. DÉCIMA ETAPA — BB GESTÃO ÁGIL",
+          "line": 612
+        },
+        {
+          "level": 2,
+          "text": "17. DÉCIMA PRIMEIRA ETAPA — INVENTÁRIO E BENS PERMANENTES",
+          "line": 633
+        },
+        {
+          "level": 2,
+          "text": "18. DÉCIMA SEGUNDA ETAPA — REVISÃO DAS PENDÊNCIAS EXISTENTES",
+          "line": 678
+        },
+        {
+          "level": 2,
+          "text": "19. CONTROLE DE DUPLICIDADES E INCONSISTÊNCIAS",
+          "line": 722
+        },
+        {
+          "level": 2,
+          "text": "20. ANÁLISE DOCUMENTAL E BONIFICAÇÃO",
+          "line": 762
+        },
+        {
+          "level": 2,
+          "text": "21. PADRÃO OBRIGATÓRIO DOS TEXTOS",
+          "line": 783
+        },
+        {
+          "level": 2,
+          "text": "22. METODOLOGIA DE TRABALHO EM GRUPOS",
+          "line": 864
+        },
+        {
+          "level": 2,
+          "text": "23. RASTREABILIDADE E CONTINUIDADE",
+          "line": 893
+        },
+        {
+          "level": 2,
+          "text": "24. PROCEDIMENTO DIANTE DE IMPEDIMENTOS DE ACESSO",
+          "line": 920
+        },
+        {
+          "level": 2,
+          "text": "25. ESTRUTURA OBRIGATÓRIA DO RELATÓRIO WORD",
+          "line": 953
+        },
+        {
+          "level": 2,
+          "text": "26. REQUISITOS DE FORMATAÇÃO DO WORD",
+          "line": 1063
+        },
+        {
+          "level": 2,
+          "text": "27. CONTROLE FINAL DE QUALIDADE",
+          "line": 1092
+        },
+        {
+          "level": 2,
+          "text": "28. CRITÉRIOS PARA DECLARAR A TAREFA CONCLUÍDA",
+          "line": 1186
+        },
+        {
+          "level": 2,
+          "text": "29. ENTREGA FINAL",
+          "line": 1207
+        },
+        {
+          "level": 2,
+          "text": "Complementos vinculantes do proprietário — 28/11/2026",
+          "line": 1239
+        },
+        {
+          "level": 2,
+          "text": "Complemento vinculante — coordenação, cronologia e qualidade da memória (28/11/2026)",
+          "line": 1247
+        }
+      ]
+    },
+    {
+      "id": "case-lessons",
+      "path": "docs/auditoria-operacional/aprendizados/README.md",
+      "sha256": "b8b3aa4daf4dbbafb86d8156484997f2806778c96568963fb89d57c85ffb609e",
+      "git_blob_sha1": "fd0a74a85c4a20823caaf2a3687acc29535d687d",
+      "search_body": true,
+      "title": "Aprendizados de conferências reais",
+      "title_line": 1,
+      "role": "lições de casos reais e caminhos de recuperação",
+      "topics": [
+        "aprendizados",
+        "casos",
+        "recomposição",
+        "documentos",
+        "pagamentos",
+        "conferência visual"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-entry"
+      ],
+      "declared_dates": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Aprendizados de conferências reais",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "text": "Caderno incorporado da frente Plus",
+          "line": 22
+        },
+        {
+          "level": 2,
+          "text": "Lições da rodada de 28/11/2026, 19h15",
+          "line": 26
+        },
+        {
+          "level": 2,
+          "text": "Caso real de recomposição e nota mista — 28/11/2026",
+          "line": 34
+        },
+        {
+          "level": 2,
+          "text": "Padrão de qualidade validado nas rodadas de novembro",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "id": "operational-stage",
+      "path": "docs/auditoria-operacional/CURRENT_STAGE.md",
+      "sha256": "313fe8e97192551e0785f1c25bb949bb3bae3fa7bf9813295db1a7c3cb3583a6",
+      "git_blob_sha1": "fc4013550222c1fd8c3dc6beeacada88757878d4",
+      "search_body": true,
+      "title": "Estado atual da auditoria operacional",
+      "title_line": 1,
+      "role": "posição documentada das missões e próximo ato",
+      "topics": [
+        "missão",
+        "executor",
+        "checkpoint",
+        "última intervenção",
+        "retomada"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-entry"
+      ],
+      "declared_dates": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Estado atual da auditoria operacional",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "text": "Outras missões registradas",
+          "line": 17
+        },
+        {
+          "level": 2,
+          "text": "Referências da posição atual",
+          "line": 23
+        },
+        {
+          "level": 2,
+          "text": "Controle de continuidade — esclarecimento de 28/11/2026",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "id": "mission-directory",
+      "path": "docs/auditoria-operacional/missoes/README.md",
+      "sha256": "83950fcfdb5898c4f6e49df3cab8ac200f6c1da723f63df1d7f4a9827a7dafdd",
+      "git_blob_sha1": "91c3372cdaafa16ef733fc8ec92d5f5e8a7a9305",
+      "search_body": true,
+      "title": "Checkpoints das missões",
+      "title_line": 1,
+      "role": "roteiro por programa e competência",
+      "topics": [
+        "checkpoints",
+        "Básico",
+        "Qualidade",
+        "missões",
+        "grupos"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-entry"
+      ],
+      "declared_dates": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Checkpoints das missões",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "text": "Histórico do Qualidade de outubro",
+          "line": 15
+        },
+        {
+          "level": 2,
+          "text": "Universo e cobertura",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "id": "runbook-directory",
+      "path": "docs/auditoria-operacional/runbooks/README.md",
+      "sha256": "750cb6dd50ae31f5de0ef50911f29bf5cd5e603950c17970d89b201eed9e5471",
+      "git_blob_sha1": "875725f81fad2334d293c7272a4adbeeeb6c040d",
+      "search_body": true,
+      "title": "Procedimentos técnicos da auditoria",
+      "title_line": 1,
+      "role": "procedimentos de acesso, análise e gravação",
+      "topics": [
+        "procedimentos",
+        "ferramentas",
+        "memória operacional"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-entry"
+      ],
+      "declared_dates": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Procedimentos técnicos da auditoria",
+          "line": 1
+        }
+      ]
     }
   ]
 }
