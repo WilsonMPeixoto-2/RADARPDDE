@@ -2,7 +2,7 @@
 
 **Classe:** guia da preparação entregue e registro de possibilidades preliminares. As regras continuam nos documentos canônicos, na ADR-057 e nas decisões operacionais. **Origem:** [esclarecimento do proprietário em 07/12/2026](../DECISION_LOG.md#esclarecimento-da-adr-057--radar-intelligence-e-memória-compartilhada). **Estado da entrega:** [checkpoint e provas](../audits/2026-12-07-radar-intelligence-foundation.md).
 
-A orientação mais recente é **encerrar esta manutenção e a preparação já realizada**. A integração e suas provas estão no [fechamento da etapa](../audits/2026-12-07-maintenance-closure/README.md). As ideias futuras não constituem plano formal nem fila de execução aprovada.
+A etapa de preparação de 07/12 foi encerrada. A [recuperação da memória operacional](#recuperar-um-aprendizado) evoluiu em 12/12 por solicitação do proprietário. A integração e suas provas estão no [fechamento da etapa](../audits/2026-12-07-maintenance-closure/README.md). As ideias futuras não constituem plano formal nem fila de execução aprovada.
 
 **Estudo de produto de 08/12/2026:** a [reflexão e proposta de desenvolvimento](development/2026-12-08-product-proposal/README.md) preserva a análise do esboço do proprietário, a pesquisa de fontes atuais, o texto integral e o documento Word entregue. É material exploratório autorizado para versionamento; não transforma sugestões em implementação aprovada.
 
@@ -12,7 +12,59 @@ Radar Intelligence é a evolução da análise documental e das consultas realiz
 
 A preparação parte desse acervo. O objetivo é recuperar o conhecimento já produzido, saber a qual versão e recorte ele se refere e identificar o que realmente precisa de nova conferência. A manutenção do site continua em sua própria frente. Uma consulta pode ser respondida pelos agentes antes de existir uma nova tela. A [visão consolidada fornecida pelo proprietário](VISION.md) amplia o recorte para investigação institucional entre documentos, finanças, comunicações e dados oficiais, com relações e histórico recuperáveis.
 
-**Fonte recente fora da main:** o [PR #587](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/587), aberto no HEAD `4f1b778e`, documenta cinco tabelas privadas de memória, as rodadas de 03/12 e a reconferência de 04/12. A investigação inicial limitada à main não cobria essa contribuição. Foram incorporados seletivamente os documentos publicáveis, preservando os bytes e a [origem por SHA](evidence/pr587-document-provenance.json). O SQL foi lido na branch de origem; nenhuma migration foi transportada ou executada nesta preparação. A existência e a releitura do conteúdo no Supabase são fatos documentados pela rodada anterior, não nova inspeção do banco nesta sessão.
+**Histórico das fontes.** O [PR #587](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/587) preserva a origem de quatro contribuições documentais. A reconciliação posterior está no [PR #597](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/597). Consulte as fontes vigentes e o fechamento da rodada antes de aproveitar resultados. O catálogo local não consulta o banco institucional.
+
+## Recuperar um aprendizado
+
+Comece pelo problema observado. Na raiz, rode uma destas buscas com Python 3.10 ou posterior. Basta a biblioteca padrão.
+
+```sh
+python3 tools/radar-intelligence/continuity_catalog.py search "confere com o original" --limit 3
+python3 tools/radar-intelligence/continuity_catalog.py search "prévia em branco" --limit 3
+python3 tools/radar-intelligence/continuity_catalog.py search "transferência de rodada" --limit 3
+python3 tools/radar-intelligence/continuity_catalog.py search "Itens Enviados" --limit 3
+```
+
+Abra `matches[].path` e examine o contexto das linhas em `matched_lines` (numeração a partir de 1, até cinco por fonte). Uma correspondência só por metadados pode vir sem linhas. Confira `authority_context`, a versão e a vigência da orientação antes de aplicá-la. Uma referência de autoridade exibida mesmo com `matches: []` não indica acerto da consulta.
+
+A busca compara palavras inteiras sem distinguir caixa ou acento. Dá preferência à expressão na mesma linha e a termos do título e dos tópicos. Use termos curtos. Experimente sinônimos ou menos termos se os conceitos aparecerem em linhas diferentes. O conteúdo é consultado localmente nas fontes Markdown selecionadas com `search_body: true`. O índice permanece composto por metadados e cabeçalhos. O programa lê os mesmos bytes usados para conferir as versões e não devolve trechos do corpo. A consulta é repetida no JSON de saída. Evite dados privados em consultas e registros de teste compartilhados.
+
+### Sem a ferramenta ou com índice obsoleto
+
+Use os links a seguir ou busque diretamente no texto versionado. No GitHub, abra o arquivo e procure o termo. Se houver uma cópia Git local, por exemplo, use `git grep -inF -e "atesto" -- docs/auditoria-operacional/PROMPT_MESTRE_INTEGRAL.md docs/auditoria-operacional/aprendizados docs/auditoria-operacional/runbooks`. Uma consulta sem resultado pede outra rota de leitura. Falha de acesso a um original não prova ausência documental.
+
+| Necessidade | Onde começar |
+| --- | --- |
+| Retomar depois de uma troca de chat ou cota | [Estado da auditoria](../auditoria-operacional/CURRENT_STAGE.md), [registro de rodadas](../auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md), [passagem entre agentes](../auditoria-operacional/handoffs/README.md) |
+| Recuperar os métodos anteriores ao nome Intelligence | [Memória original](../continuity/metodologia-auditoria-documental-radar-pdde.md), [caderno de 28/11](../auditoria-operacional/aprendizados/CADERNO_2026-11-28.md), [padrão de novembro](../auditoria-operacional/aprendizados/PADRAO_QUALIDADE_EXECUCAO_2026-11-29.md) |
+| Localizar o inventário anterior e resolver acesso ou prévia em branco | [Aprendizados por problema](../auditoria-operacional/README.md#encontrar-uma-solução-pelo-problema), [SharePoint](../auditoria-operacional/runbooks/SHAREPOINT.md) |
+| Examinar nota, atesto, autenticidade e pagamento | [Prompt Mestre](../auditoria-operacional/PROMPT_MESTRE.md), [protocolo integral](../auditoria-operacional/PROMPT_MESTRE_INTEGRAL.md), capítulos 8 a 17, e [decisões vigentes](../auditoria-operacional/DECISION_LOG.md) |
+| Traduzir a análise em registro e conferir persistência | [Método por escola](../auditoria-operacional/METODOLOGIA.md), [RADAR](../auditoria-operacional/runbooks/RADAR.md), capítulos 18 a 21 do protocolo |
+| Revisar uma cobrança e evitar reenvio | [Redação e exigibilidade](../auditoria-operacional/aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md), [Outlook](../auditoria-operacional/runbooks/OUTLOOK_DRIVE_E_MEMORIA.md), [fechamento de 03/12](../auditoria-operacional/relatorios/2026/2026-12-03-outlook-drive-radar.md) |
+
+### Manter a busca útil
+
+Na [passagem da própria missão](../auditoria-operacional/handoffs/README.md), identifique o problema, a alternativa que funcionou, a verificação e os limites. Se houver um aprendizado reutilizável, atualize o guia correspondente e a [entrada pesquisável](../auditoria-operacional/README.md#como-registrar-um-aprendizado). Preserve a autoria e a versão das conclusões anteriores. Compartilhe no Git apenas a parte publicável.
+
+Toda edição de fonte cadastrada, inclusive `AGENTS.md`, muda a impressão digital. Confira o diff da fonte antes de gerar o índice. Para incluir um novo guia, cadastre caminho, papel, tópicos e referências de autoridade no [manifesto](continuity-sources.json). A busca no corpo é opcional e vem desativada por padrão. Não cadastre originais, relatórios individuais, credenciais ou endereços privados.
+
+```sh
+python3 tools/radar-intelligence/continuity_catalog.py build
+git diff -- docs/radar-intelligence/continuity-index.json
+python3 tools/radar-intelligence/continuity_catalog.py --check
+python3 -B tools/radar-intelligence/test_continuity_catalog.py
+python3 -B tools/radar-intelligence/test_operational_memory.py
+```
+
+Versione a fonte, o manifesto quando alterado e o índice revisto no mesmo commit. Acrescente ao [teste de recuperação](../../tools/radar-intelligence/test_operational_memory.py) um termo que outro agente realmente usaria e o guia que deve aparecer entre os três primeiros. Use exemplos sintéticos para dados individualizados. As verificações locais independem de rede, autenticação e acesso às escolas.
+
+### Evidência de recuperação · 12/12/2026
+
+Na base `2e8ba290`, a verificação recusou a versão antiga de `AGENTS.md`. Após reconstruir o índice original em cópia isolada, 11 de 23 buscas dirigidas devolveram resultado. Nove dos doze termos ausentes estavam no corpo das fontes. O restante exigiu recuperar o protocolo, a página de aprendizados e uma lição de inspeção visual preservada nos registros de outubro. O método público remete aos casos sem publicar arquivos institucionais.
+
+Nesta revisão, as 23 consultas localizaram referências. A amostra é dirigida e inclui singular e plural. Das 16 expressões adicionais usadas para descrever o trabalho, dez falharam na primeira versão do guia. Incluímos as formas de busca dos operadores, como “caminhos das pastas” e “documentos mal escaneados”. O teste automatizado verifica o destino de 42 expressões operacionais entre os três primeiros resultados. A consulta por nome de escola foi substituída na automação por um exemplo sintético. A etapa focal de [validação](../../.github/workflows/validate.yml) verifica o índice e as duas suítes quando o catálogo, os guias, o roteador ou o próprio fluxo mudam. Não altera as validações anteriores.
+
+O próximo agente deve começar na [missão atribuída](../auditoria-operacional/CURRENT_STAGE.md) e registrar se conseguiu retomar a investigação sem pedir a reconstrução do histórico. A busca demonstrada não mede a economia na próxima auditoria. Não houve novas operações no RADAR, SharePoint ou Outlook.
 
 ## Por onde começar
 
@@ -83,7 +135,7 @@ Os manifestos do exemplo são sintéticos. O comparador retorna código zero qua
 
 O catálogo derivado localiza documentos metodológicos e suas revisões por SHA-256 e hash de blob Git. A seleção é explícita: títulos, papéis, tópicos e cabeçalhos ajudam a busca; os relatórios individualizados não são copiados para o índice. A busca é lexical e devolve referências, acompanhadas das fontes de autoridade. Não interpreta automaticamente o mérito de uma regra.
 
-Arquivos: `continuity-sources.json`, `continuity-index.json` e `tools/radar-intelligence/continuity_catalog.py`. São 18 fontes; a verificação recusa índice desatualizado, fonte ausente e caminhos fora do repositório. As origens pinadas no catálogo são metadados declarados: a comparação de blob não atesta, sozinha, a relação commit–caminho. As quatro incorporações do #587 tiveram essa relação verificada separadamente e documentada no manifesto de proveniência. Regerar o índice após uma mudança de fonte não substitui a leitura crítica da mudança.
+Arquivos: `continuity-sources.json`, `continuity-index.json` e `tools/radar-intelligence/continuity_catalog.py`. São 24 fontes. A verificação recusa índice desatualizado, fonte ausente e caminhos fora do repositório. As origens pinadas no catálogo são metadados declarados: a comparação de blob não atesta, sozinha, a relação commit–caminho. As quatro incorporações do #587 tiveram essa relação verificada separadamente e documentada no manifesto de proveniência. Regerar o índice após uma mudança de fonte não substitui a leitura crítica da mudança.
 
 ### 2. Comparação das dependências de uma análise
 

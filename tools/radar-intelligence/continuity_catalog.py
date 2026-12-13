@@ -8,6 +8,7 @@ Usage (from any directory):
 
 Source files are read only. Only build writes the derived JSON index. Search
 refuses a stale index and returns references, never paragraphs or table rows.
+Opted-in Markdown is searched in memory using the same bytes as the checksums.
 Git blob IDs are computed from bytes; Git timestamps are not analysis dates.
 Pinned origins are declared metadata: this CLI does not verify commit/path
 membership in a repository, even when the declared blob matches local bytes.
@@ -93,13 +94,12 @@ def read_json(content: bytes, label: str) -> dict:
     return value
 
 
-def headings_from(lines: list[str]) -> list[dict]:
-    """Extract ATX headings conservatively, excluding code and literal HTML.
+def readable_lines(lines: list[str]):
+    """Yield line numbers and Markdown outside fenced code and literal HTML.
 
     Lines touching comments or pre/script/style/textarea blocks are omitted,
     including opening/closing lines. This is not a complete Markdown renderer.
     """
-    headings = []
     fence = None
     html_end = None
     html_start = re.compile(r"<!--|<(pre|script|style|textarea)(?=[\s>/]|$)", re.IGNORECASE)
@@ -135,6 +135,13 @@ def headings_from(lines: list[str]) -> list[dict]:
             offset = opening.end()
         if literal_line:
             continue
+        if not line.startswith(("    ", "\t")) and line.strip():
+            yield line_number, line
+
+
+def headings_from(visible: list[tuple[int, str]]) -> list[dict]:
+    headings = []
+    for line_number, line in visible:
         match = re.match(r"^ {0,3}(#{1,6})\s+(.+?)\s*$", line)
         if match:
             heading = re.sub(r"\s+#+\s*$", "", match.group(2))
@@ -205,7 +212,11 @@ def pinned_origin(source: dict, current_blob: str) -> dict:
             "origin_verification_notice": ORIGIN_VERIFICATION_NOTICE}
 
 
-def build_snapshot(repo: Path, manifest_name: str) -> tuple[dict, set[Path]]:
+Passages = dict[str, list[tuple[int, str]]]
+
+
+def build_snapshot(repo: Path, manifest_name: str, *,
+                   passages: Passages | None = None) -> tuple[dict, set[Path]]:
     manifest_path = repo_path(repo, manifest_name)
     manifest_bytes = read_bytes(manifest_path, manifest_name)
     manifest = read_json(manifest_bytes, manifest_name)
@@ -237,13 +248,20 @@ def build_snapshot(repo: Path, manifest_name: str) -> tuple[dict, set[Path]]:
             lines = content.decode("utf-8-sig").splitlines()
         except UnicodeDecodeError as error:
             raise CatalogError(f"Fonte não é UTF-8: {name}") from error
-        headings = headings_from(lines)
+        search_body = entry.get("search_body", False)
+        if type(search_body) is not bool:
+            raise CatalogError(f"{source_id}: search_body deve ser booleano")
+        visible = list(readable_lines(lines))
+        if passages is not None and search_body:
+            passages[source_id] = visible
+        headings = headings_from(visible)
         title = next((heading for heading in headings if heading["level"] == 1), None)
         if title is None:
             raise CatalogError(f"Fonte sem título Markdown de nível 1: {name}")
         revision = fingerprints(content)
         sources.append({
             "id": source_id, "path": name, **revision,
+            "search_body": search_body,
             "title": title["text"], "title_line": title["line"],
             "role": text_value(entry.get("role"), f"{source_id}.role"),
             "topics": string_list(entry.get("topics"), f"{source_id}.topics", nonempty=True),
@@ -323,25 +341,43 @@ def reference(source: dict) -> dict:
     return result
 
 
-def search(snapshot: dict, query: str, limit: int) -> dict:
-    terms = list(dict.fromkeys(re.findall(r"\w+", normalized(query))))
-    if not terms:
+def words(value: str) -> list[str]:
+    return re.findall(r"[^\W_]+", normalized(value))
+
+
+def search(snapshot: dict, query: str, limit: int, *, passages: Passages | None = None) -> dict:
+    phrase = words(query)
+    if not phrase:
         raise CatalogError("Busca exige pelo menos um termo lexical")
+    terms = set(phrase)
+    needle = " " + " ".join(phrase) + " "
+    weights = {"path": 1, "title": 4, "role": 1, "topics": 3, "headings": 2}
     matches = []
     for source in snapshot["sources"]:
         fields = {"path": source["path"], "title": source["title"],
                   "role": source["role"], "topics": " ".join(source["topics"]),
                   "headings": " ".join(item["text"] for item in source["headings"])}
-        fields = {name: normalized(value) for name, value in fields.items()}
-        if not all(any(term in value for value in fields.values()) for term in terms):
+        tokens = {name: set(words(value)) for name, value in fields.items()}
+        missing = terms.difference(*tokens.values())
+        # Prefer a phrase on one line over terms scattered through unrelated sections.
+        hits = []
+        for number, line in (passages or {}).get(source["id"], ()):
+            line_words = words(line)
+            found = terms.intersection(line_words)
+            if not found or not missing.issubset(found):
+                continue
+            exact = needle in (" " + " ".join(line_words) + " ")
+            hits.append((not exact, -len(found), number))
+        if missing and not hits:
             continue
-        weights = {"path": 1, "title": 4, "role": 1, "topics": 3, "headings": 2}
-        score = sum(weights[name] for name, value in fields.items()
-                    for term in terms if term in value)
+        hits.sort()
+        score = sum(weights[name] * len(terms & values) for name, values in tokens.items())
+        if hits:
+            score += 1 if hits[0][0] else 2 * len(terms)
         matches.append({**reference(source), "score": score,
+                        "matched_lines": [number for _, _, number in hits[:5]],
                         "matched_headings": [heading for heading in source["headings"]
-                                             if any(term in normalized(heading["text"])
-                                                    for term in terms)]})
+                                             if terms.intersection(words(heading["text"]))]})
     matches.sort(key=lambda item: (-item["score"], item["id"]))
     matches = matches[:limit]
     by_id = {source["id"]: source for source in snapshot["sources"]}
@@ -389,7 +425,8 @@ def main(argv: list[str] | None = None) -> int:
         repo = args.repo.resolve(strict=True)
         if not repo.is_dir():
             raise CatalogError("--repo deve apontar para um diretório")
-        snapshot, inputs = build_snapshot(repo, args.manifest)
+        passages = {} if command == "search" else None
+        snapshot, inputs = build_snapshot(repo, args.manifest, passages=passages)
         target = output_path(repo, args.index, inputs)
         if command == "build":
             write_index(target, snapshot)
@@ -397,8 +434,11 @@ def main(argv: list[str] | None = None) -> int:
                       "index": args.index}
         else:
             require_current(target, snapshot)
-            result = search(snapshot, args.query, args.limit) if command == "search" else {
-                "status": "current", "sources": len(snapshot["sources"]), "index": args.index}
+            if command == "search":
+                result = search(snapshot, args.query, args.limit, passages=passages)
+            else:
+                result = {"status": "current", "sources": len(snapshot["sources"]),
+                          "index": args.index}
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
     except (CatalogError, OSError) as error:

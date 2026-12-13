@@ -45,6 +45,24 @@ jobs:
           node scripts/ci/classify-pr-impact.mjs > "${RUNNER_TEMP}/radar-impact-shadow.json"
           cat "${RUNNER_TEMP}/radar-impact-shadow.json"
           node -e 'const fs=require("node:fs"); const report=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "### Classificacao de impacto (apenas observacional)\n\n- Escopo sugerido: `"+report.scope+"`\n- Motivo: "+report.reason+"\n- Gates alterados ou pulados: **nenhum**\n");' "${RUNNER_TEMP}/radar-impact-shadow.json"
+      - name: Conferir memória operacional quando os guias ou o catálogo mudarem
+        shell: bash
+        env:
+          BEFORE_PUSH: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          # No PR, o primeiro pai do merge é a base. No push, o lote pode ter vários commits.
+          base="${BEFORE_PUSH:-HEAD^1}"
+          if git rev-parse --verify -q "$base^{commit}" >/dev/null &&
+             git diff --quiet "$base" HEAD -- AGENTS.md docs/auditoria-operacional/ \
+               docs/continuity/ docs/radar-intelligence/ tools/radar-intelligence/ \
+               .github/workflows/validate.yml; then
+            exit 0
+          fi
+          python3 -B tools/radar-intelligence/continuity_catalog.py --check
+          python3 -B tools/radar-intelligence/test_continuity_catalog.py
+          python3 -B tools/radar-intelligence/test_operational_memory.py
+
       - name: Instalar dependências reproduzíveis
         run: npm ci
 

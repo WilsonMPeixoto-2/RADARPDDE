@@ -19,6 +19,10 @@ Identifique escola, ação e competência, consulte checkpoint e versão atual a
 
 O checkpoint mais recente de outra conta é somente referência. Transferência de escopo ou segunda conferência exige designação do proprietário; retomar a própria rodada, com a sua fila e os seus documentos. Para nova rodada, reservar caminho próprio e congelar a versão de encerramento da anterior por SHA, ainda que o programa e a competência coincidam. Em publicação simultânea, reler HEAD, preservar avanços concorrentes e validar o conteúdo publicado. Consulte [identidade e qualidade da rodada](../missoes/REGISTRO_DE_RODADAS.md).
 
+## Transferência de rodada por limite de cota
+
+Na [retomada do grupo 2 do Básico de novembro](../relatorios/BASICO_NOVEMBRO_2026_GRUPO_2_2026-11-29.md), a troca autorizada de chat manteve o ID da rodada, separou autoria inicial e complementação e preservou despesas já cadastradas. O sucessor conferiu o estado atual antes de continuar. Registre a última unidade concluída, a primeira tarefa pendente e a solução de acesso que funcionou. Se a confirmação de gravação ou envio ficou ambígua, consulte o destino antes de tentar novamente.
+
 ## Continuidade de outubro e setembro
 
 - [Qualidade de outubro de 2026, rodada Business](QUALIDADE_OUTUBRO_2026_BUSINESS_2026-11-28.md). Registro da conferência dos Grupos 5 e 6, das gravações, dos aprendizados e da fila remanescente.
