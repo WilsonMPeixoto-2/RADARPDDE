@@ -14,6 +14,12 @@ Para a rotina atual, leia primeiro as [diretrizes de 13/12/2026 e a matriz de de
 | 13/12/2026 | Delimitar pastas e modalidades. Aplicar critérios expressos, corrigir erros internos e separar providências da escola. | [Esclarecimentos de Wilson](#diretrizes-de-13-de-dezembro-de-2026) |
 | 14/12/2026 | Avaliar separadamente entrega e conteúdo. Preservar o histórico das pendências. | [Grupo de alinhamento de novembro](#revisão-do-básico-em-14-de-dezembro-de-2026) |
 
+## Histórico e redação das pendências em 14 de dezembro de 2026
+
+**14/12/2026 · Orientação expressa do proprietário.** Quando a unidade corrigir um documento, registrar a nova entrega na pendência existente, conferir e registrar o resultado. Se o documento estiver correto, resolver a pendência com histórico da correção. Nunca apagar a ocorrência para indicar regularização. Se a correção for parcial, registrar o avanço e manter apenas as exigências restantes no texto atual. Se não houver novo envio, não inventar uma tentativa.
+
+Usar a terceira pessoa nas pendências, com linguagem curta e objetiva. Exemplo de formulação na [revisão das posições 6 a 10](handoffs/BASICO_NOVEMBRO_2026_REANALISE_GRUPO_2_2026-12-14.md) — “A unidade escolar deve enviar o extrato de investimento de novembro de 2026, mesmo que não tenha havido movimentação.” A ausência de assinatura exige correção. Detalhes da data da assinatura não devem ser apontados.
+
 ## Revisão do Básico em 14 de dezembro de 2026
 
 **14/12/2026 · Orientação do proprietário para novembro.** A bonificação considera a entrega na pasta do critério. Um documento apresentado para o mês vale Sim mesmo com erro. Registre o defeito na análise técnica. Use Não quando a peça é aplicável e não houve entrega. Sem gasto no mês, os critérios ligados à despesa recebem Não se aplica. Uma dúvida sobre a existência de gasto exige conferir os documentos disponíveis. Detalhes de data nas assinaturas não geram pendência. A referência mensal do extrato continua sujeita a conferência.

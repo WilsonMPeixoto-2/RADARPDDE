@@ -12,6 +12,10 @@ Use o [estado atual](../CURRENT_STAGE.md) para retomar sua missão e este regist
 
 Para consultar ou revisar uma rodada, valide a [data de corte, a versão da fonte e o recorte](../runbooks/OUTLOOK_DRIVE_E_MEMORIA.md#datas-e-versões). As rodadas posteriores podem tratar de uma nova data ou de uma revisão sobre o mesmo período.
 
+### 14/12/2026 · Reanálise do Básico de novembro nas posições 6 a 10
+
+ChatGPT Business concluiu a [revisão das cinco unidades](../handoffs/BASICO_NOVEMBRO_2026_REANALISE_GRUPO_2_2026-12-14.md) `basico-2026-11-business-revisao-02` e confirmou cinco consolidações até 14h46. Três aptas, duas inaptas. Dos 19 registros de 29/11, 11 foram resolvidos e oito seguem abertos. Os 14 novos envios ficaram nas próprias ocorrências. Conferidos os três pagamentos da Raul e mantido o vínculo patrimonial.
+
 ### 14/12/2026 · Reanálise e bonificação do Básico de novembro
 
 ChatGPT Business realizou a segunda conferência dirigida das posições 1 a 5 da rodada `basico-2026-11-plus-01`. Na [rodada de revisão](../handoffs/BASICO_NOVEMBRO_2026_REANALISE_GRUPO_1_2026-12-14.md) `basico-2026-11-business-revisao-01`, doze reanálises resolveram onze das quinze pendências. A conferência de 13h49 confirmou quatro aptas e uma inapta. A fila das demais posições não foi iniciada nesta revisão.
