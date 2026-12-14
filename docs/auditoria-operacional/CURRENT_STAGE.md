@@ -16,9 +16,17 @@ Um avanço em outra rodada é referência para conciliar evidências e evitar du
 
 ## Segunda conferência do Básico de novembro · 14/12/2026
 
-**Passagem preparada em 14/12 às 15h33.** [Próximo grupo, posições 16 a 20](handoffs/BASICO_NOVEMBRO_2026_RETOMADA_GRUPO_4_2026-12-14.md). Última reanálise desta sequência na Cardeal Câmara. Retomar pela República do Líbano apenas na conta escolhida. Guardar a nova ocorrência da David Perez e as duas consolidações já existentes das creches. Nenhuma gravação no RADAR durante esta preparação.
+**Fechamento das posições 1 a 25.** Em 14/12, às 18h35, as 25 bonificações estavam consolidadas, 15 aptas e dez inaptas. Relatório do [grupo 5](handoffs/BASICO_NOVEMBRO_2026_REANALISE_GRUPO_5_CODEX_2026-12-14.md#relatório-final-e-continuidade) concluído pelo ChatGPT Business após a retomada. A operação termina na posição 25. As duas creches permanecem fora desta sequência.
 
-**ChatGPT Business** · `basico-2026-11-business-revisao-03`. [Posições 11 a 15](handoffs/BASICO_NOVEMBRO_2026_REANALISE_GRUPO_3_2026-12-14.md) conferidas no painel e no histórico em 14/12. As cinco consolidações até 15h24 resultaram em quatro aptas e uma inapta. Onze pendências resolvidas e seis abertas. As primeiras 15 escolas somam 11 aptas e quatro inaptas. A próxima posição é 16, República do Líbano, ainda fora do escopo desta revisão.
+**ChatGPT Codex** · `basico-2026-11-codex-revisao-05`. [Posições 21 a 25](handoffs/BASICO_NOVEMBRO_2026_REANALISE_GRUPO_5_CODEX_2026-12-14.md). Duas aptas e três inaptas. Nove ocorrências resolvidas e quatro novas. Restam 21 abertas, todas a cargo das escolas. Dez envios analisados. Sem nova gravação na conclusão do relatório.
+
+**ChatGPT Codex** · `basico-2026-11-codex-revisao-04`. [Posições 16 a 20](handoffs/BASICO_NOVEMBRO_2026_REANALISE_GRUPO_4_CODEX_2026-12-14.md). Duas aptas e três inaptas. Doze pendências resolvidas e dez abertas. Relatório concluído.
+
+### Histórico das passagens anteriores ao grupo 4
+
+**Passagem preparada em 14/12 às 15h33, já atendida.** [Preparação do grupo 4](handoffs/BASICO_NOVEMBRO_2026_RETOMADA_GRUPO_4_2026-12-14.md). Última reanálise desta sequência na Cardeal Câmara. A retomada ocorreu na República do Líbano. Guardar a nova ocorrência da David Perez e as duas consolidações já existentes das creches. Nenhuma gravação no RADAR durante esta preparação.
+
+**ChatGPT Business** · `basico-2026-11-business-revisao-03`. [Posições 11 a 15](handoffs/BASICO_NOVEMBRO_2026_REANALISE_GRUPO_3_2026-12-14.md) conferidas no painel e no histórico em 14/12. As cinco consolidações até 15h24 resultaram em quatro aptas e uma inapta. Onze pendências resolvidas e seis abertas. As primeiras 15 escolas somam 11 aptas e quatro inaptas. A República do Líbano foi tratada na rodada seguinte.
 
 **ChatGPT Business** · `basico-2026-11-business-revisao-02`. [Posições 6 a 10](handoffs/BASICO_NOVEMBRO_2026_REANALISE_GRUPO_2_2026-12-14.md) verificadas no painel e no histórico. Em 14/12 até 14h46, cinco bonificações consolidadas, 11 pendências resolvidas e oito abertas. Nenhuma exclusão. O proprietário autorizou a rodada seguinte a partir da Montese.
 

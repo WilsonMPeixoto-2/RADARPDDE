@@ -12,9 +12,17 @@ Use o [estado atual](../CURRENT_STAGE.md) para retomar sua missão e este regist
 
 Para consultar ou revisar uma rodada, valide a [data de corte, a versão da fonte e o recorte](../runbooks/OUTLOOK_DRIVE_E_MEMORIA.md#datas-e-versões). As rodadas posteriores podem tratar de uma nova data ou de uma revisão sobre o mesmo período.
 
+### 14/12/2026 · Reanálise do Básico de novembro nas posições 21 a 25
+
+ChatGPT Codex concluiu a [operação do grupo 5](../handoffs/BASICO_NOVEMBRO_2026_REANALISE_GRUPO_5_CODEX_2026-12-14.md) `basico-2026-11-codex-revisao-05`. O ChatGPT Business retomou o [relatório em Word](../handoffs/BASICO_NOVEMBRO_2026_REANALISE_GRUPO_5_CODEX_2026-12-14.md#relatório-final-e-continuidade) da mesma rodada após o limite da outra conta. Cinco consolidações, duas aptas e três inaptas. Das 26 pendências iniciais, nove foram resolvidas. Quatro novas elevam o saldo para 21 abertas. Dez envios analisados e nenhuma exclusão. O painel e as fichas de produção foram conferidos sem novas gravações. Posição final 25, sem creches.
+
+### 14/12/2026 · Reanálise do Básico de novembro nas posições 16 a 20
+
+ChatGPT Codex concluiu o [grupo 4](../handoffs/BASICO_NOVEMBRO_2026_REANALISE_GRUPO_4_CODEX_2026-12-14.md) `basico-2026-11-codex-revisao-04`. Cinco consolidações, duas aptas e três inaptas. Das 22 ocorrências anteriores, 12 foram resolvidas e dez continuaram abertas. Houve 15 tentativas analisadas e nenhuma aguardando reanálise. Relatório Word registrado na própria rodada.
+
 ### 14/12/2026 · Preparação de retomada após o grupo 3
 
-A pedido do proprietário por limite de cota, ChatGPT Business registrou a [passagem entre contas](../handoffs/BASICO_NOVEMBRO_2026_RETOMADA_GRUPO_4_2026-12-14.md). Consulta de produção às 15h33. Sem transferência de acessos ou abertura de nova rodada. Conferir antes de iniciar a posição 16.
+A pedido do proprietário por limite de cota, ChatGPT Business registrou a [passagem entre contas](../handoffs/BASICO_NOVEMBRO_2026_RETOMADA_GRUPO_4_2026-12-14.md). Consulta de produção às 15h33. Sem transferência de acessos ou abertura de nova rodada. A conferência de retomada foi concluída no grupo 4.
 
 ### 14/12/2026 · Reanálise do Básico de novembro nas posições 11 a 15
 

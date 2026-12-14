@@ -436,8 +436,8 @@
     {
       "id": "round-registry",
       "path": "docs/auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md",
-      "sha256": "219059eeb838ec24329f36e752e48611b4300df9ea74ebf42315101583f5895a",
-      "git_blob_sha1": "9cf57c2ce72be71bf89601f47237d34223d98d13",
+      "sha256": "431f10b12495692335136e8868dbd16da85eda78d7bfd0f2434710438af5e4e3",
+      "git_blob_sha1": "afc185ef85985153faafc92c0b4cec55981e4d82",
       "search_body": true,
       "title": "Registro de rodadas da auditoria",
       "title_line": 1,
@@ -464,13 +464,13 @@
           "date": "2026-11-28",
           "kind": "orientacao_do_proprietario",
           "label": "Qualidade da memória e identidade da rodada",
-          "line": 107
+          "line": 115
         },
         {
           "date": "2026-12-04",
           "kind": "rodada_historica_registrada",
           "label": "Retomada da rodada de correção do custeio do PROEC",
-          "line": 31
+          "line": 39
         }
       ],
       "headings": [
@@ -486,58 +486,68 @@
         },
         {
           "level": 3,
-          "text": "14/12/2026 · Preparação de retomada após o grupo 3",
+          "text": "14/12/2026 · Reanálise do Básico de novembro nas posições 21 a 25",
           "line": 15
         },
         {
           "level": 3,
-          "text": "14/12/2026 · Reanálise do Básico de novembro nas posições 11 a 15",
+          "text": "14/12/2026 · Reanálise do Básico de novembro nas posições 16 a 20",
           "line": 19
         },
         {
           "level": 3,
-          "text": "14/12/2026 · Reanálise do Básico de novembro nas posições 6 a 10",
+          "text": "14/12/2026 · Preparação de retomada após o grupo 3",
           "line": 23
         },
         {
           "level": 3,
-          "text": "14/12/2026 · Reanálise e bonificação do Básico de novembro",
+          "text": "14/12/2026 · Reanálise do Básico de novembro nas posições 11 a 15",
           "line": 27
         },
         {
           "level": 3,
-          "text": "04/12/2026 · Correção do custeio recebido em 2026 no PROEC",
+          "text": "14/12/2026 · Reanálise do Básico de novembro nas posições 6 a 10",
           "line": 31
         },
         {
-          "level": 2,
-          "text": "Rodadas em execução",
+          "level": 3,
+          "text": "14/12/2026 · Reanálise e bonificação do Básico de novembro",
+          "line": 35
+        },
+        {
+          "level": 3,
+          "text": "04/12/2026 · Correção do custeio recebido em 2026 no PROEC",
           "line": 39
         },
         {
           "level": 2,
+          "text": "Rodadas em execução",
+          "line": 47
+        },
+        {
+          "level": 2,
           "text": "Sequência documentada",
-          "line": 53
+          "line": 61
         },
         {
           "level": 2,
           "text": "O que registrar a cada avanço",
-          "line": 92
+          "line": 100
         },
         {
           "level": 2,
           "text": "Segunda conferência",
-          "line": 101
+          "line": 109
         },
         {
           "level": 2,
           "text": "Controle de qualidade da memória e identidade da rodada — orientação do proprietário de 28/11/2026",
-          "line": 107
+          "line": 115
         },
         {
           "level": 2,
           "text": "Verificação retrospectiva da frente Plus — 28/11/2026, após 21h57 (Brasília)",
-          "line": 119
+          "line": 127
         }
       ],
       "origin": {
@@ -1829,8 +1839,8 @@
     {
       "id": "operational-stage",
       "path": "docs/auditoria-operacional/CURRENT_STAGE.md",
-      "sha256": "992e4755c9800da46d356df68ee33f6d1911f30b487e719ffd24af5523a40f78",
-      "git_blob_sha1": "cc64d696ff71aea613bdb43c79f0b27a56ca0bd3",
+      "sha256": "198caed80cceba781f66b036cc38516244ce11c3f71c6303245e6bdd0a412844",
+      "git_blob_sha1": "260ce968d0045c8b512b18d4dc84f3f9ee57be4d",
       "search_body": true,
       "title": "Estado atual da auditoria operacional",
       "title_line": 1,
@@ -1859,19 +1869,24 @@
           "line": 17
         },
         {
+          "level": 3,
+          "text": "Histórico das passagens anteriores ao grupo 4",
+          "line": 25
+        },
+        {
           "level": 2,
           "text": "Outras missões registradas",
-          "line": 27
+          "line": 35
         },
         {
           "level": 2,
           "text": "Referências da posição atual",
-          "line": 33
+          "line": 41
         },
         {
           "level": 2,
           "text": "Controle de continuidade — esclarecimento de 28/11/2026",
-          "line": 39
+          "line": 47
         }
       ]
     },
