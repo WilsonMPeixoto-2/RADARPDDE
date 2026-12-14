@@ -12,6 +12,10 @@ Use o [estado atual](../CURRENT_STAGE.md) para retomar sua missão e este regist
 
 Para consultar ou revisar uma rodada, valide a [data de corte, a versão da fonte e o recorte](../runbooks/OUTLOOK_DRIVE_E_MEMORIA.md#datas-e-versões). As rodadas posteriores podem tratar de uma nova data ou de uma revisão sobre o mesmo período.
 
+### 14/12/2026 · Reanálise do Básico de novembro nas posições 11 a 15
+
+ChatGPT Business concluiu a [revisão do grupo 3](../handoffs/BASICO_NOVEMBRO_2026_REANALISE_GRUPO_3_2026-12-14.md) `basico-2026-11-business-revisao-03` até 15h24. Cinco consolidações confirmadas, quatro aptas e uma inapta. Houve 15 envios nas 17 pendências já existentes. Onze foram resolvidas e seis continuaram abertas. A Cruzada São Sebastião ainda precisa comprovar a regularização de R$ 10,00.
+
 ### 14/12/2026 · Reanálise do Básico de novembro nas posições 6 a 10
 
 ChatGPT Business concluiu a [revisão das cinco unidades](../handoffs/BASICO_NOVEMBRO_2026_REANALISE_GRUPO_2_2026-12-14.md) `basico-2026-11-business-revisao-02` e confirmou cinco consolidações até 14h46. Três aptas, duas inaptas. Dos 19 registros de 29/11, 11 foram resolvidos e oito seguem abertos. Os 14 novos envios ficaram nas próprias ocorrências. Conferidos os três pagamentos da Raul e mantido o vínculo patrimonial.

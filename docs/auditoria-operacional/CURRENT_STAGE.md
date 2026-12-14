@@ -16,7 +16,9 @@ Um avanço em outra rodada é referência para conciliar evidências e evitar du
 
 ## Segunda conferência do Básico de novembro · 14/12/2026
 
-**ChatGPT Business** · `basico-2026-11-business-revisao-02`. [Posições 6 a 10](handoffs/BASICO_NOVEMBRO_2026_REANALISE_GRUPO_2_2026-12-14.md) verificadas no painel e no histórico. Em 14/12 até 14h46, cinco bonificações consolidadas, 11 pendências resolvidas e oito abertas. Nenhuma exclusão. A próxima posição é 11, Montese, fora do grupo autorizado nesta rodada.
+**ChatGPT Business** · `basico-2026-11-business-revisao-03`. [Posições 11 a 15](handoffs/BASICO_NOVEMBRO_2026_REANALISE_GRUPO_3_2026-12-14.md) conferidas no painel e no histórico em 14/12. As cinco consolidações até 15h24 resultaram em quatro aptas e uma inapta. Onze pendências resolvidas e seis abertas. As primeiras 15 escolas somam 11 aptas e quatro inaptas. A próxima posição é 16, República do Líbano, ainda fora do escopo desta revisão.
+
+**ChatGPT Business** · `basico-2026-11-business-revisao-02`. [Posições 6 a 10](handoffs/BASICO_NOVEMBRO_2026_REANALISE_GRUPO_2_2026-12-14.md) verificadas no painel e no histórico. Em 14/12 até 14h46, cinco bonificações consolidadas, 11 pendências resolvidas e oito abertas. Nenhuma exclusão. O proprietário autorizou a rodada seguinte a partir da Montese.
 
 **ChatGPT Business** · `basico-2026-11-business-revisao-01`. [Posições 1 a 5](handoffs/BASICO_NOVEMBRO_2026_REANALISE_GRUPO_1_2026-12-14.md) concluídas e verificadas. Restam os dois extratos e o BB Ágil da David Perez e o investimento de novembro da São João Batista. As cinco bonificações estão consolidadas. O proprietário autorizou o segundo grupo após o alinhamento. O registro histórico de 29/11 permanece como referência inicial.
 

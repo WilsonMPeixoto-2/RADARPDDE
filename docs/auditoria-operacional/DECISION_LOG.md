@@ -14,6 +14,10 @@ Para a rotina atual, leia primeiro as [diretrizes de 13/12/2026 e a matriz de de
 | 13/12/2026 | Delimitar pastas e modalidades. Aplicar critérios expressos, corrigir erros internos e separar providências da escola. | [Esclarecimentos de Wilson](#diretrizes-de-13-de-dezembro-de-2026) |
 | 14/12/2026 | Avaliar separadamente entrega e conteúdo. Preservar o histórico das pendências. | [Grupo de alinhamento de novembro](#revisão-do-básico-em-14-de-dezembro-de-2026) |
 
+## Extratos da Cruzada São Sebastião em 14 de dezembro de 2026
+
+**Decisão expressa do proprietário para o Básico de novembro de 2026 da 04.31.016.** Os parciais mencionados em 29/11 vieram de conferência que incluiu a área interna, sem comprovação da pasta de origem. Nenhum extrato de novembro foi encontrado agora na pasta compartilhada. Marcar Não nos dois campos e consolidar como Inapta. Manter as pendências técnicas originais, sem registrar novo envio inexistente. Essa decisão resolve a dúvida da [terceira rodada](handoffs/BASICO_NOVEMBRO_2026_REANALISE_GRUPO_3_2026-12-14.md) e não altera o tratamento de um arquivo parcial efetivamente localizado na pasta compartilhada.
+
 ## Histórico e redação das pendências em 14 de dezembro de 2026
 
 **14/12/2026 · Orientação expressa do proprietário.** Quando a unidade corrigir um documento, registrar a nova entrega na pendência existente, conferir e registrar o resultado. Se o documento estiver correto, resolver a pendência com histórico da correção. Nunca apagar a ocorrência para indicar regularização. Se a correção for parcial, registrar o avanço e manter apenas as exigências restantes no texto atual. Se não houver novo envio, não inventar uma tentativa.

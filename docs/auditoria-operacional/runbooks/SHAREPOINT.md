@@ -20,6 +20,8 @@ Confirme a conta Rioeduca e a [raiz institucional PDDE 2026](https://rioeduca-my
 | D- PLANO E ATAS ou D- PLANOS E ATAS | Confira plano, atas, objeto, ação e justificativas pertinentes. |
 | E- INVENTÁRIO | Verifique cada bem e o vínculo com a despesa. Aplique a [dispensa vigente sobre encaminhamento](../DECISION_LOG.md#cobrança-documental-e-redação-para-as-escolas). |
 
+**Extratos citados em avaliação anterior.** Diferencie a evidência histórica da entrega na pasta da direção. Na [Cruzada São Sebastião, Básico de novembro](../DECISION_LOG.md#extratos-da-cruzada-são-sebastião-em-14-de-dezembro-de-2026), o proprietário confirmou Não nos dois campos porque os parciais antigos não tinham origem comprovada na compartilhada e estavam ausentes nessa pasta em 14/12. Preservar o histórico. Não extrapolar a decisão para um parcial presente na pasta correta.
+
 ### Pastas que não deve analisar
 
 **Outros caminhos somente por instrução expressa da tarefa.** Para bonificação, análise de documentos, análise técnica, geração ou revisão de pendências, use a compartilhada do código da escola. As direções foram orientadas a fazer a entrega ali. Se a pasta estiver inacessível, a localização for duvidosa ou houver apenas referência a uma cópia externa, registre o limite e pergunte a Wilson. Não mude de área por iniciativa própria nem transforme esse limite em erro da direção.
