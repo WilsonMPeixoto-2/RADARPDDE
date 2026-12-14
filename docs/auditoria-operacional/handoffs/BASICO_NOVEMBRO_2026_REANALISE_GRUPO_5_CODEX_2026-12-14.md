@@ -16,4 +16,8 @@ Na referência `2896dde39f8523378e20783987d8776a51afd98b`, os relatórios de 29/
 
 ## Último ato confirmado e primeiro pendente
 
-Andrade Neves, documentos compartilhados lidos. Dois extratos parciais até 11/11, pesquisa preenchida, ausência das notas, da declaração de novembro e de inventário preenchido. Oito observações atualizadas nas ocorrências originais. Confirmar o tratamento da Assessoria dos serviços 28 e 290, conferir a situação salva e concluir os itens pendentes. Não repetir tentativas e não alterar vínculos. Prosseguir até o Graciliano Ramos e conferir o relatório Word.
+A Andrade Neves está na versão 22. As 10 pendências foram atualizadas sem simular reenvio. Wilson definiu “Não” para a Assessoria e a cobrança nas próprias notas 28 e 290, com incidência a confirmar. A tela exibe “Não”, mas o banco ainda mostra vazio e o recálculo pede a confirmação individual. Verificar a operação pelo site sem informar entrega inexistente. Os outros cinco critérios estão salvos.
+
+A Herbert Moses está na versão 23. Os dois extratos de 01/12 e a declaração de 03/12 resolveram três pendências. A reanálise de 14/12 da NF 991 reconheceu a inclusão no demonstrativo e o Pix. Foram cadastradas as NFs 3 e 987 com os respectivos vínculos e pendências fiscais, além da pendência das assinaturas no inventário. Os seis critérios estão salvos. O próximo ato é conferir e consolidar a Herbert. Wilson orientou mencionar a divergência do plano apenas no relatório.
+
+A Zélia Braune está apta, versão 15, sem pendências abertas. Os dois extratos de 05/12 e o termo de 07/12 têm reanálises concluídas. Conferidos painel, ficha e leitura independente. Documentos do Mestre Cartola obtidos. A planilha já continha os dois valores desde 23/11, sem todos os dados dos pagamentos. Revisar as seis pendências originais e os seis critérios, seguir para o Graciliano Ramos e parar na posição 25.
