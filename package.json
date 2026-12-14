@@ -127,7 +127,7 @@
     "puppeteer-core": "26.0.0",
     "stylelint": "18.2.0",
     "stylelint-config-recommended": "19.1.0",
-    "supabase": "3.5.0",
+    "supabase": "3.6.0",
     "typescript": "7.0.2"
   },
   "dependencies": {
