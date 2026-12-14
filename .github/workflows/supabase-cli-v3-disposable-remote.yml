@@ -40,7 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           npm ci
-          test "$(npx --no-install supabase --version)" = '3.5.0'
+          test "$(npx --no-install supabase --version)" = '3.6.0'
           npx --no-install supabase config validate
           node --test tests/unit/supabase-cli-v3-operational-contract.test.js
 
