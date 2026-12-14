@@ -33,14 +33,14 @@ jobs:
       - name: Preparar Node 24
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '24.23.0'
+          node-version: '24.24.0'
           cache: npm
 
       - name: Instalação reproduzível e teste de comandos remotos
         run: |
           set -euo pipefail
           npm ci
-          test "$(npx --no-install supabase --version)" = '3.5.0'
+          test "$(npx --no-install supabase --version)" = '3.6.0'
           npx --no-install supabase config validate
           node --test tests/unit/supabase-cli-v3-operational-contract.test.js
 

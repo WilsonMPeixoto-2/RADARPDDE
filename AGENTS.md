@@ -310,7 +310,7 @@ Performance nunca compra regressão funcional.
 ### Navegador MCP para agentes
 
 O repositório versiona `.mcp.json` e `.codex/config.toml` com Playwright MCP
-fixado em `0.0.86` e Chrome DevTools MCP fixado em `1.15.0`.
+fixado em `0.0.87` e Chrome DevTools MCP fixado em `1.16.0`.
 
 - use `playwright` para navegação isolada e reproduzível;
 - use `playwright-session` quando a validação depender de sessão já autenticada, SSO, 2FA ou extensões do navegador;

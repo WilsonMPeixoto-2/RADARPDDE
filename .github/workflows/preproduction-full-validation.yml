@@ -31,7 +31,7 @@ jobs:
       - name: Configurar Node.js 24
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24.23.0'
+          node-version: '24.24.0'
           cache: npm
       - name: Instalar dependências reproduzíveis
         run: npm ci
@@ -98,7 +98,7 @@ jobs:
       - name: Configurar Node.js 24
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24.23.0'
+          node-version: '24.24.0'
           cache: npm
       - name: Instalar dependências reproduzíveis
         run: npm ci
@@ -252,7 +252,7 @@ jobs:
       - name: Configurar Node.js 24
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24.23.0'
+          node-version: '24.24.0'
           cache: npm
       - name: Instalar dependências reproduzíveis
         run: npm ci
@@ -281,7 +281,7 @@ jobs:
       - name: Configurar Node.js 24
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24.23.0'
+          node-version: '24.24.0'
           cache: npm
       - name: Instalar dependências reproduzíveis
         run: npm ci
@@ -315,7 +315,7 @@ jobs:
       - name: Configurar Node.js 24
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24.23.0'
+          node-version: '24.24.0'
           cache: npm
       - name: Instalar dependências reproduzíveis
         run: npm ci
@@ -347,7 +347,7 @@ jobs:
       - name: Configurar Node.js 24
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24.23.0'
+          node-version: '24.24.0'
           cache: npm
       - name: Instalar dependências reproduzíveis
         run: npm ci
@@ -424,7 +424,7 @@ jobs:
       - name: Configurar Node.js 24
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24.23.0'
+          node-version: '24.24.0'
           cache: npm
       - name: Instalar dependências reproduzíveis
         run: npm ci

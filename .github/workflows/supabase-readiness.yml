@@ -118,7 +118,7 @@ jobs:
       - name: Configurar Node.js LTS
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '24.23.0'
+          node-version: '24.24.0'
           cache: npm
           cache-dependency-path: package-lock.json
 
@@ -204,7 +204,7 @@ jobs:
       - name: Configurar Node.js para o contrato SQL do monitor
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: 24.23.0
+          node-version: 24.24.0
           check-latest: false
 
       - name: Rejeitar respostas inválidas da auditoria sem alterar o banco descartável
@@ -236,7 +236,7 @@ jobs:
       - name: Configurar Node.js LTS
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '24.23.0'
+          node-version: '24.24.0'
           cache: npm
           cache-dependency-path: package-lock.json
 

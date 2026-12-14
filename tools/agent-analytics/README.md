@@ -7,7 +7,7 @@ e das [lições da reconferência de 04/12](../../docs/auditoria-operacional/apr
 
 ## Preparar e usar
 
-Pré-requisitos verificados: Python 3.12 e `uv` 0.13.9. A instalação de referência
+Pré-requisitos verificados: Python 3.12 e `uv` 0.13.15. A instalação de referência
 usou Python 3.12.16, Linux x86_64 e rodas binárias do PyPI. Outras plataformas
 precisam executar o mesmo smoke antes do uso. O bootstrap exige um Python 3.12
 existente e não instala ferramentas globais.
@@ -32,8 +32,25 @@ tools/agent-analytics/.venv/bin/python /caminho/privado/script-da-rodada.py
 
 O relatório do smoke fica em `.artifacts/smoke/smoke-report.json`, acompanhado
 das duas fontes sintéticas e da imagem de uma página. Esses arquivos e a venv
-são ignorados pelo Git. O registro revisado desta instalação está em
+são ignorados pelo Git. O registro de referência de 07/12 está em
 [agent-environment.json](../../docs/radar-intelligence/evidence/agent-environment.json).
+
+## OCR em português
+
+Para páginas digitalizadas, use a opção abaixo em um ambiente com o executável
+Tesseract. Ela mantém o idioma no diretório isolado e não modifica a instalação
+do sistema. Sem essa opção, o preparo habitual continua igual.
+
+```sh
+python3 tools/agent-analytics/bootstrap.py --smoke --ocr-por
+tesseract pagina.png stdout --tessdata-dir tools/agent-analytics/.venv/tessdata -l por
+```
+
+O instalador confere o SHA-256 do modelo de [português do Tesseract](https://github.com/tesseract-ocr/tessdata_fast/blob/87416418657359cb625c412a48b6e1d6d41c29bd/por.traineddata).
+Na primeira execução, pode-se passar uma cópia local após `--ocr-por`.
+Ao repetir o comando, o modelo já conferido é reutilizado. O idioma fica
+disponível ao selecionar o diretório acima. Antes de aceitar valores ou datas,
+confirme a leitura na imagem original. Veja a [verificação de 14/12](../../docs/audits/2026-12-14-manutencao-radar.md).
 
 ## Versões escolhidas
 
@@ -41,13 +58,13 @@ são ignorados pelo Git. O registro revisado desta instalação está em
 | --- | --- | --- |
 | DuckDB | 2.0.1 | SQL em memória, `DECIMAL`, chaves e relações despesa–pagamento |
 | openpyxl | 3.1.5 | Duas leituras do mesmo Excel: fórmulas e valores armazenados |
-| XlsxWriter | 3.3.5 | Geração de fixtures e saídas; preservação de texto semelhante a XML |
+| XlsxWriter | 3.3.6 | Geração de fixtures e saídas; preservação de texto semelhante a XML |
 | PyMuPDF | 2.2 | Texto por página, localizadores e renderização PNG |
 
 São quatro dependências diretas e 16 distribuições no ambiente. Todas, inclusive
 transitivas, estão fixadas com hashes em `requirements.lock`. A atualização de
 XlsxWriter corrige um defeito reproduzido na 3.2.9: o literal `<r>abc</r>` não
-voltou intacto na releitura. A 3.3.5 passou no mesmo controle.
+voltou intacto na releitura. As versões 3.3.5 e 3.3.6 passaram no mesmo controle.
 
 PyMuPDF 2.2 passou no piloto isolado e foi adotado como versão atual. A escolha
 tem um custo explícito: Layout, PyMuPDF4LLM, ONNX Runtime e NumPy são dependências

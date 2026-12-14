@@ -55,7 +55,7 @@ jobs:
       - name: Configurar Node.js 24
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: 24.23.0
+          node-version: 24.24.0
           cache: npm
       - name: Reservar portas do Supabase fora das portas efêmeras do Linux
         shell: bash
@@ -131,16 +131,7 @@ jobs:
           mkdir -p test-results/operational-sustained
           cp "$RUNNER_TEMP/operational-pg-stat-before.json" test-results/operational-sustained/pg-stat-before.json
           docker exec -i supabase_db_radar-pdde psql -X -qAt -U postgres -d postgres -v ON_ERROR_STOP=1 < scripts/operational-stat-snapshot.sql > test-results/operational-sustained/pg-stat-after.json
-      - name: Preservar resultados mesmo se a jornada falhar
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: operational-sustained-${{ matrix.variant }}-${{ github.run_id }}
-          path: |
-            test-results/
-            playwright-report/
-          if-no-files-found: warn
-          retention-days: 30
+      # O comparador depende das métricas. Enviá-las antes dos arquivos maiores.
       - name: Preservar métricas pequenas separadas dos vídeos
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -150,6 +141,16 @@ jobs:
           path: |
             test-results/operational-sustained/
             test-results/**/observer-*.png
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Preservar resultados mesmo se a jornada falhar
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: operational-sustained-${{ matrix.variant }}-${{ github.run_id }}
+          path: |
+            test-results/
+            playwright-report/
           if-no-files-found: warn
           retention-days: 30
       - name: Encerrar pilha descartável
@@ -167,7 +168,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: 24.23.0
+          node-version: 24.24.0
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           pattern: operational-metrics-*

@@ -2,6 +2,10 @@
 
 # RADAR PDDE — estado atual e continuidade verificável
 
+## Manutenção do RADAR PDDE e do Radar Intelligence · 14/12/2026
+
+O proprietário solicitou aplicar as atualizações reunidas em [manutenção de 14/12](audits/2026-12-14-manutencao-radar.md). O lote consolida #614 a #620, ferramentas dos agentes e a ordem de validação e envio de relatórios. Sem mudanças no código da aplicação, banco, aparência ou permissões. A base de produção antes do lote era `d8a71be1`. Consultar o [PR de manutenção](https://github.com/WilsonMPeixoto-2/RADARPDDE/pulls?q=is%3Apr+head%3Amaintenance%2Fradar-deps-20261214) para a conferência do SHA, dos testes remotos e do domínio. A pendência de integridade de 13/12 e a cota de armazenamento são independentes.
+
 ## V4 Integrada — publicação autorizada em 11/12/2026
 
 O proprietário autorizou publicar em produção a edição Integrada + Orquídea da [Preview a519464d](https://github.com/WilsonMPeixoto-2/RADARPDDE/commit/a519464dd8b53e941e751788165ed68ecfc88137). Essa edição reproduz a publicação do Sites identificada no manifesto por `8178b455`. A referência institucional verificada antes da publicação é `7941e9da`. A linhagem da Preview já incorpora a conciliação do rollback do #600 pelo #602. Não repor o redesign anterior.

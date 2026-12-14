@@ -1,6 +1,6 @@
 # Compatibilidade e interpretação da evidência
 
-Base: `chrome-devtools-mcp@1.15.0`. Os sete guias oficiais permanecem sem
+Base: `chrome-devtools-mcp@1.16.0`. Os sete guias oficiais permanecem sem
 alteração; estas notas especializam seu uso no RADAR.
 
 ## Ferramentas e sessão
@@ -10,7 +10,7 @@ alteração; estas notas especializam seu uso no RADAR.
   `chrome-devtools-session` usa `autoConnect`, com memória habilitada e sem PWA.
   Confirmar o catálogo ativo; ter uma ferramenta listada não prova sua execução
   funcional.
-- `set_logpoints` integra o catálogo 1.15.0 com avaliação JavaScript habilitada.
+- `set_logpoints` integra o catálogo 1.16.0 com avaliação JavaScript habilitada.
   Expressões podem executar código na página; presença no catálogo não autoriza
   escrita institucional. `mock_network` e `remove_network_mock` dependem de
   `categoryNetworkMocks`, que os servidores MCP do RADAR não habilitam.
@@ -97,4 +97,4 @@ Fontes dos critérios:
 [WCAG 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html),
 [WCAG 2.5.5](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html),
 [LCP](https://web.dev/articles/lcp) e
-[guias oficiais da versão](https://github.com/ChromeDevTools/chrome-devtools-mcp/tree/73a2583e5c78860e73e3ec23f30a75463643a307/skills).
+[guias oficiais da versão](https://github.com/ChromeDevTools/chrome-devtools-mcp/tree/8c6159ed34145b0010343e89996c508dbfbdabec/skills).
