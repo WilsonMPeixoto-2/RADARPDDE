@@ -131,16 +131,7 @@ jobs:
           mkdir -p test-results/operational-sustained
           cp "$RUNNER_TEMP/operational-pg-stat-before.json" test-results/operational-sustained/pg-stat-before.json
           docker exec -i supabase_db_radar-pdde psql -X -qAt -U postgres -d postgres -v ON_ERROR_STOP=1 < scripts/operational-stat-snapshot.sql > test-results/operational-sustained/pg-stat-after.json
-      - name: Preservar resultados mesmo se a jornada falhar
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: operational-sustained-${{ matrix.variant }}-${{ github.run_id }}
-          path: |
-            test-results/
-            playwright-report/
-          if-no-files-found: warn
-          retention-days: 30
+      # O comparador depende das métricas. Enviá-las antes dos arquivos maiores.
       - name: Preservar métricas pequenas separadas dos vídeos
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -150,6 +141,16 @@ jobs:
           path: |
             test-results/operational-sustained/
             test-results/**/observer-*.png
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Preservar resultados mesmo se a jornada falhar
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: operational-sustained-${{ matrix.variant }}-${{ github.run_id }}
+          path: |
+            test-results/
+            playwright-report/
           if-no-files-found: warn
           retention-days: 30
       - name: Encerrar pilha descartável

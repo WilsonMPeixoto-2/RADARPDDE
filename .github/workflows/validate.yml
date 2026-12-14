@@ -101,6 +101,14 @@ jobs:
           set -e
           exit $status
 
+      # A cota de armazenamento pode impedir envios. Concluir a auditoria antes deles.
+      - name: Auditar cobertura funcional e de persistência
+        run: npm run audit:functional
+
+      - name: Gerar relatório detalhado da auditoria
+        if: ${{ !cancelled() }}
+        run: npm run audit:functional:json > functional-persistence-audit.json || true
+
       - name: Publicar relatório dos testes unitários
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -110,10 +118,6 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
-      - name: Gerar relatório detalhado da auditoria
-        if: ${{ !cancelled() }}
-        run: npm run audit:functional:json > functional-persistence-audit.json || true
-
       - name: Publicar relatório detalhado da auditoria
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -122,9 +126,6 @@ jobs:
           path: functional-persistence-audit.json
           retention-days: 7
           if-no-files-found: error
-
-      - name: Auditar cobertura funcional e de persistência
-        run: npm run audit:functional
 
   homologacao-supabase-preview:
     name: Auth, perfis, RLS e persistência no Preview

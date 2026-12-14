@@ -1,6 +1,6 @@
 # RADAR PDDE e Radar Intelligence – manutenção de 14/12/2026
 
-A base é [d8a71be1](https://github.com/WilsonMPeixoto-2/RADARPDDE/commit/d8a71be1f37f858a09f06521412e8d87015a7344). Após a auditoria de versões, o proprietário aceitou a manutenção. O trabalho está em `maintenance/radar-deps-20261214` para revisão. A autorização foi aplicada à preparação e aos testes. Integração, publicação, exclusão de artefatos e o PR #612 ficam fora desta rodada.
+A base é [d8a71be1](https://github.com/WilsonMPeixoto-2/RADARPDDE/commit/d8a71be1f37f858a09f06521412e8d87015a7344). Após a auditoria de versões, o proprietário aceitou a manutenção. Na primeira etapa, a branch `maintenance/radar-deps-20261214` recebeu apenas preparação e testes. Em seguida, o proprietário pediu a aplicação das atualizações. O escopo da integração está registrado no fim deste documento.
 
 ## Node.js
 
@@ -48,6 +48,16 @@ A rodada preserva Node 24, npm 11, a biblioteca Supabase JS 2.120.0 e o ExcelJS 
 - **Agentes.** As quatro definições MCP são equivalentes em TOML e JSON. Em modo isolado, `initialize` e `tools/list` responderam com 25 ferramentas no Playwright e 54 no Chrome DevTools. Conferidos SHA-512 do pacote e 17 arquivos dos sete guias oficiais. Nenhuma aba pessoal foi acessada. Índice de 25 fontes reconstruído e validado. Passaram 14 testes de catálogo, 6 de memória operacional e 27 de reuso.
 - **Documentos.** Python 3.12.16 e uv 0.13.15. Ambiente isolado com 16 distribuições verificadas por hash e compatibilidade. Passaram 6 verificações de PDF, 13 de Excel e 12 de SQL com dados sintéticos. Tesseract 5.5.0 leu exatamente “Prestação de contas da escola” em uma imagem sintética. O modelo oficial foi fornecido localmente ao [preparo do perfil](../../tools/agent-analytics/README.md#ocr-em-português). A verificação também rejeitou bytes inválidos, preservou o arquivo anterior e confirmou reuso. A resposta de rede foi simulada no teste do instalador, sem comprovação de acesso direto em todo ambiente.
 
-## Próxima ação
+## Primeiro ponto de controle, antes da solicitação de integração
 
 Conferir a disponibilidade dos executores antes de iniciar a revisão de integração. Em 14/12, os jobs de validação do [#619](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/49282872235) e do [#620](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/49287623841) constavam como falhos, sem etapas executadas nos dados obtidos e sem log recuperável. A causa desses dois jobs não pôde ser determinada. Para poupar uma nova rodada de CI, a candidata foi deixada em branch, sem abrir outro PR automaticamente. Antes de integrar, conferir o novo HEAD da main, os resultados do GitHub, o Supabase descartável e os navegadores oficiais. Evitar incorporar em duplicidade as propostas automáticas já contempladas. Não houve alteração no site, no banco institucional ou nos artefatos do GitHub.
+
+## Integração solicitada em 14/12
+
+O proprietário pediu para efetivar as atualizações diante das falhas e interrupções no GitHub. A base remota e o manifesto de produção ainda coincidiam em `d8a71be1`. O lote reúne as versões de #614 a #620. Mantém fora o rascunho #612, outras frentes, exclusão de artefatos, alterações de plano e qualquer escrita institucional.
+
+No [registro de validação anterior](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/49174623793/job/151273150033), a publicação do relatório atingiu a cota antes da auditoria funcional. A validação agora conclui a auditoria antes do primeiro envio. Na comparação de uso real, as métricas consumidas pelo comparador têm prioridade sobre os arquivos volumosos. A conferência estrutural das 47 etapas dos dois fluxos manteve todas as ações, comandos, condições, prazos de retenção, permissões e critérios de falha. Uma cota esgotada ainda pode impedir o envio. A mudança não libera armazenamento nem habilita executores.
+
+Dois testes de ordem falharam na versão anterior e passaram após a correção. No conjunto final passaram 1.671 unitários, 8 integrações e 149 testes de domínio, sem exclusões nesses grupos. Passaram também a verificação de referências dos 40 fluxos, a continuidade, a tipagem e a auditoria de persistência. A construção local em modo Preview gerou o pacote, os três prints do guia e a saída da Vercel. Os limites de navegador e Docker descritos acima permanecem. Resultados do GitHub e publicação devem ser conferidos no PR consolidado e no manifesto do domínio.
+
+Antes da integração, uma consulta somente de leitura ao monitor de integridade encontrou duas notas de material permanente sem vínculo patrimonial. A mesma falha já constava no [monitor de 13/12](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/49171389498). Os outros 19 controles retornaram zero. A existência das duas notas foi confirmada, sem correções automáticas ou dados identificáveis neste registro.
