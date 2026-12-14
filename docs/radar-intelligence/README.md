@@ -166,7 +166,7 @@ O resultado distingue **candidata ao reuso**, **revisão necessária** e **não 
 
 ### 3. Perfil isolado para PDF, Excel e SQL
 
-`tools/agent-analytics/` concentra um ambiente reproduzível dos agentes: Python 3.12, DuckDB 2.0.1, openpyxl 3.1.5, XlsxWriter 3.3.5 e PyMuPDF 2.2, com 16 distribuições fixadas por versão e hash. Os usos comprovados são os que aparecem na metodologia real: texto e página de PDF, inspeção/renderização, fórmula versus valor armazenado de Excel, cruzamentos por chaves, relações múltiplas entre despesas e pagamentos e precisão decimal. As 31 verificações e a contraprova do XlsxWriter anterior estão na [evidência do perfil](evidence/agent-environment.md).
+`tools/agent-analytics/` concentra um ambiente reproduzível dos agentes: Python 3.12, DuckDB 2.0.1, openpyxl 3.1.5, XlsxWriter 3.3.6 e PyMuPDF 2.2, com 16 distribuições fixadas por versão e hash. Os usos comprovados são os que aparecem na metodologia real: texto e página de PDF, inspeção/renderização, fórmula versus valor armazenado de Excel, cruzamentos por chaves, relações múltiplas entre despesas e pagamentos e precisão decimal. As 31 verificações e a contraprova do XlsxWriter anterior estão na [evidência do perfil](evidence/agent-environment.md).
 
 O perfil não integra o bundle do site. Openpyxl não recalcula Excel: `data_only=True` lê o último valor armazenado. Texto extraído/OCR não comprova assinatura, atesto ou correção da despesa. A presença de `pdfsig` não equivale à validação da cadeia de um documento institucional. A verificação visual continua necessária onde a metodologia a exige.
 

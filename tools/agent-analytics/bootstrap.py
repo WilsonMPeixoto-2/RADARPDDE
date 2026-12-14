@@ -3,20 +3,54 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
+from urllib.request import urlopen
 
 PROFILE = Path(__file__).resolve().parent
+POR_URL = ("https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/"
+           "87416418657359cb625c412a48b6e1d6d41c29bd/por.traineddata")
+POR_SHA256 = "c4932b937207a9514b7514d518b931a99938c02a28a5a5a553f8599ed58b7deb"
+
+
+def install_portuguese(target: Path, source: str) -> None:
+    """Keep Portuguese recognition data separate from the system installation."""
+    binary = shutil.which("tesseract")
+    if not binary:
+        raise SystemExit("O reconhecimento em português exige o executável tesseract.")
+    folder = target / "tessdata"
+    model = folder / "por.traineddata"
+    if folder.is_symlink() or model.is_symlink():
+        raise SystemExit("O diretório de OCR e o modelo devem pertencer ao ambiente isolado.")
+    if not model.is_file() or hashlib.sha256(model.read_bytes()).hexdigest() != POR_SHA256:
+        with (Path(source).open("rb") if source else urlopen(POR_URL, timeout=45)) as stream:
+            data = stream.read(2_000_000)
+        if hashlib.sha256(data).hexdigest() != POR_SHA256:
+            raise SystemExit("O arquivo por.traineddata não confere com a versão de referência.")
+        folder.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=folder) as tmp:
+            staged = Path(tmp) / model.name
+            staged.write_bytes(data)
+            staged.replace(model)
+    langs = subprocess.check_output(
+        [binary, "--tessdata-dir", str(folder), "--list-langs"], text=True, timeout=15)
+    if "por" not in langs.splitlines():
+        raise SystemExit("O Tesseract não encontrou o idioma por no diretório isolado.")
+    print(json.dumps({"ocr": "por", "tessdata_dir": str(folder), "sha256": POR_SHA256}))
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--python", default=os.environ.get("CODEX_PRIMARY_RUNTIME_PYTHON", sys.executable))
     parser.add_argument("--smoke", action="store_true", help="Run synthetic checks after installation")
+    parser.add_argument("--ocr-por", nargs="?", const="", metavar="ARQUIVO",
+                        help="Preparar o português do Tesseract a partir da origem oficial ou de uma cópia local")
     args = parser.parse_args()
     uv = shutil.which("uv")
     if not uv:
@@ -49,6 +83,8 @@ def main() -> None:
         "--require-hashes", "--only-binary", ":all:", "--default-index", "https://pypi.org/simple",
     ], check=True)
     subprocess.run([uv, "pip", "check", "--python", str(python)], check=True)
+    if args.ocr_por is not None:
+        install_portuguese(target, args.ocr_por)
     if args.smoke:
         subprocess.run([str(python), str(PROFILE / "smoke.py")], check=True)
     print(json.dumps({"status": "ready", "python": str(python), "shared_runtime_modified": False}))
