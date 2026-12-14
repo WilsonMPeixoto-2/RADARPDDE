@@ -57,7 +57,7 @@ test('compatibilidade Ubuntu 26 é testada isoladamente sem operações remotas'
     );
     assert.match(source, /os: \[ubuntu-24\.04, ubuntu-26\.04\]/);
     assert.match(source, /fail-fast:\s*false/);
-    assert.match(source, /node-version:\s*'24\.23\.0'/);
+    assert.match(source, /node-version:\s*'24\.24\.0'/);
     assert.match(source, /docker info --format/);
     assert.match(source, /playwright install --with-deps chromium/);
     assert.doesNotMatch(source, /docker pull\s/,
