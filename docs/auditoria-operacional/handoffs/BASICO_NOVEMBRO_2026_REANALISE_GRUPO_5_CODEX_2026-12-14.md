@@ -16,8 +16,16 @@ Na referência `2896dde39f8523378e20783987d8776a51afd98b`, os relatórios de 29/
 
 ## Último ato confirmado e primeiro pendente
 
-A Andrade Neves está na versão 22. As 10 pendências foram atualizadas sem simular reenvio. Wilson definiu “Não” para a Assessoria e a cobrança nas próprias notas 28 e 290, com incidência a confirmar. A tela exibe “Não”, mas o banco ainda mostra vazio e o recálculo pede a confirmação individual. Verificar a operação pelo site sem informar entrega inexistente. Os outros cinco critérios estão salvos.
+Leitura de produção de 14/12 às 17h59. As posições 21 a 24 estão consolidadas. A conferência das despesas preservou os nove registros anteriores e seus vínculos. Houve quatro inclusões de pendências, duas de bens e três de despesas, incluindo o Pix a identificar. As dez tentativas têm reanálise, nove integrais e uma parcial.
 
-A Herbert Moses está na versão 23. Os dois extratos de 01/12 e a declaração de 03/12 resolveram três pendências. A reanálise de 14/12 da NF 991 reconheceu a inclusão no demonstrativo e o Pix. Foram cadastradas as NFs 3 e 987 com os respectivos vínculos e pendências fiscais, além da pendência das assinaturas no inventário. Os seis critérios estão salvos. O próximo ato é conferir e consolidar a Herbert. Wilson orientou mencionar a divergência do plano apenas no relatório.
+| Unidade | Versão | Bonificação | Abertas | Total de débitos registrados |
+| --- | ---: | --- | ---: | ---: |
+| Andrade Neves | 25 | Inapta | 10 | R$ 15.730,00 |
+| Herbert Moses | 24 | Apta | 4 | R$ 7.258,20 |
+| Zélia Braune | 15 | Apta | 0 | R$ 0,00 |
+| Mestre Cartola | 16 | Inapta | 6 | R$ 3.793,35 |
+| Graciliano Ramos | 15 | Em apuração | 1 | R$ 1.481,91 |
 
-A Zélia Braune está apta, versão 15, sem pendências abertas. Os dois extratos de 05/12 e o termo de 07/12 têm reanálises concluídas. Conferidos painel, ficha e leitura independente. Documentos do Mestre Cartola obtidos. A planilha já continha os dois valores desde 23/11, sem todos os dados dos pagamentos. Revisar as seis pendências originais e os seis critérios, seguir para o Graciliano Ramos e parar na posição 25.
+Na Andrade Neves, Wilson definiu Assessoria “Não”, com consulta cobrada nas NFS-e 28 e 290. O site gravou os dois envios individuais como ausentes e manteve a análise técnica de cada serviço por fazer. Na Herbert Moses, os extratos e o termo foram aceitos. A NF 991 teve atendimento parcial em 14/12. A divergência entre o planejamento e os bens fica como observação do relatório. Na Zélia, o mês está sem movimento. No Mestre Cartola, os valores das notas já constavam no arquivo de 23/11. As observações foram corrigidas sem inventar reenvios.
+
+No Graciliano, os dois extratos e o termo de 07/12 foram aceitos. Foi gravada uma única despesa a identificar, Pix 110.901 para Papelaria e Bazar RMA, em 09/11. Ocorrência `pend-c332b83d-f27f-44a8-beb2-1e441dd1b5c8`. Nenhum vínculo patrimonial para esse débito. A assessoria ficou automaticamente como não aplicável. Notas fiscais “Não”. Aguardam definição o tratamento do inventário e a forma de cobrar a conciliação da planilha. Confirmar estado e decisão antes de consolidar, sem repetir tentativas. Conferir as cinco fichas, o relatório e encerrar na posição 25.
