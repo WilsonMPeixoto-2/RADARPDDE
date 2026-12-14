@@ -12,6 +12,10 @@ Use o [estado atual](../CURRENT_STAGE.md) para retomar sua missão e este regist
 
 Para consultar ou revisar uma rodada, valide a [data de corte, a versão da fonte e o recorte](../runbooks/OUTLOOK_DRIVE_E_MEMORIA.md#datas-e-versões). As rodadas posteriores podem tratar de uma nova data ou de uma revisão sobre o mesmo período.
 
+### 14/12/2026 · Reanálise e bonificação do Básico de novembro
+
+ChatGPT Business realizou a segunda conferência dirigida das posições 1 a 5 da rodada `basico-2026-11-plus-01`. Na [rodada de revisão](../handoffs/BASICO_NOVEMBRO_2026_REANALISE_GRUPO_1_2026-12-14.md) `basico-2026-11-business-revisao-01`, doze reanálises resolveram onze das quinze pendências. A conferência de 13h49 confirmou quatro aptas e uma inapta. A fila das demais posições não foi iniciada nesta revisão.
+
 ### 04/12/2026 · Correção do custeio recebido em 2026 no PROEC
 
 Na conferência da planilha atualizada da SME, o proprietário autorizou preencher o custeio do PROEC em 13 demonstrativos de 2026 da 4ª CRE. Em cada arquivo, o valor foi lançado em `MemóriaQ!C38`, na linha *recebido no exercício*. O campo 09 conservou a fórmula `=MemóriaQ!C38` em `PROEC!D20`.

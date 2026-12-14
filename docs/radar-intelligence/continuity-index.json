@@ -4,8 +4,8 @@
   "scope": "Metodologia e governança do Radar Intelligence. O índice guarda referências, títulos e cabeçalhos. A busca local lê o texto apenas das fontes com search_body ativo. Relatórios individuais e arquivos institucionais ficam de fora.",
   "manifest": {
     "path": "docs/radar-intelligence/continuity-sources.json",
-    "sha256": "157ed5a5f17c85c3efb10097aa66d38317691f18c8b75e9485d5966f0f8465cb",
-    "git_blob_sha1": "f68438d6e8c42a36300e5db52ed7d21ada56987d"
+    "sha256": "2f1135410ebd376d5650f35842bdc31afb3f018d211ec9b15476343625e86a86",
+    "git_blob_sha1": "5c7fac40d9e92a168a1a0e12042be88977f3f1cb"
   },
   "always_read": [
     "agent-router",
@@ -210,8 +210,8 @@
     {
       "id": "operational-decisions",
       "path": "docs/auditoria-operacional/DECISION_LOG.md",
-      "sha256": "64c8b795c507d368d2fe73be31ed28bb96f5f2cc9c8ae43b51ba59de71cf1798",
-      "git_blob_sha1": "a12658a497a49a5378fc370c3f6e3e704ba4a730",
+      "sha256": "116073a8afdc7c9d88e15257ed118ac93bfc92957e8f8452f9c13f206fb29d2e",
+      "git_blob_sha1": "5ef080d862b359ff7bd26d5d63ef0797ce6f9686",
       "search_body": true,
       "title": "Decisões da auditoria operacional",
       "title_line": 1,
@@ -238,25 +238,31 @@
           "date": "2026-11-29",
           "kind": "esclarecimento_do_proprietario",
           "label": "Critério de despesa a identificar",
-          "line": 68
+          "line": 75
         },
         {
           "date": "2026-12-03",
           "kind": "orientacao_do_proprietario",
           "label": "Revisão de pendências antes da comunicação",
-          "line": 76
+          "line": 83
         },
         {
           "date": "2026-12-04",
           "kind": "orientacao_do_proprietario",
           "label": "Exigibilidade documental e redação",
-          "line": 82
+          "line": 89
         },
         {
           "date": "2026-12-13",
           "kind": "esclarecimento_do_proprietario",
           "label": "Modalidades, caminhos, assinaturas e responsabilidade pelas pendências",
-          "line": 18
+          "line": 25
+        },
+        {
+          "date": "2026-12-14",
+          "kind": "orientacao_do_proprietario",
+          "label": "Básico de novembro, entrega documental, bonificação e reanálise das cinco primeiras unidades",
+          "line": 19
         }
       ],
       "headings": [
@@ -267,53 +273,58 @@
         },
         {
           "level": 2,
+          "text": "Revisão do Básico em 14 de dezembro de 2026",
+          "line": 17
+        },
+        {
+          "level": 2,
           "text": "Diretrizes de 13 de dezembro de 2026",
-          "line": 16
+          "line": 23
         },
         {
           "level": 3,
           "text": "Quem deve resolver o achado",
-          "line": 26
+          "line": 33
         },
         {
           "level": 2,
           "text": "Complementação de 28/11/2026",
-          "line": 41
+          "line": 48
         },
         {
           "level": 2,
           "text": "Decisões supervenientes — 28/11/2026",
-          "line": 51
+          "line": 58
         },
         {
           "level": 2,
           "text": "Escopo, autoria e revisão cruzada — 28/11/2026",
-          "line": 56
+          "line": 63
         },
         {
           "level": 2,
           "text": "Revisão crítica e continuidade independente — 28/11/2026",
-          "line": 62
+          "line": 69
         },
         {
           "level": 2,
           "text": "Despesa a identificar",
-          "line": 66
+          "line": 73
         },
         {
           "level": 2,
           "text": "Leitura do acervo na abertura e na retomada",
-          "line": 72
+          "line": 79
         },
         {
           "level": 2,
           "text": "Revisão de pendências antes do e-mail à escola — 03/12/2026",
-          "line": 76
+          "line": 83
         },
         {
           "level": 2,
           "text": "Cobrança documental e redação para as escolas",
-          "line": 80
+          "line": 87
         }
       ]
     },
@@ -415,8 +426,8 @@
     {
       "id": "round-registry",
       "path": "docs/auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md",
-      "sha256": "751ef91fa9bbbe3453fba6dfe16e56d01e8ec34d2b1d1412eff2db8f87b366b8",
-      "git_blob_sha1": "7d2b548308830caf71e47723fe9cc1954f3ffdb0",
+      "sha256": "1c592dec580513bf2058582c4e554d8b262601002670587325e5bde74fdff4bb",
+      "git_blob_sha1": "dd4a8d95ba27db6b18f6a52241a55d87a057ee4d",
       "search_body": true,
       "title": "Registro de rodadas da auditoria",
       "title_line": 1,
@@ -443,13 +454,13 @@
           "date": "2026-11-28",
           "kind": "orientacao_do_proprietario",
           "label": "Qualidade da memória e identidade da rodada",
-          "line": 91
+          "line": 95
         },
         {
           "date": "2026-12-04",
           "kind": "rodada_historica_registrada",
           "label": "Retomada da rodada de correção do custeio do PROEC",
-          "line": 15
+          "line": 19
         }
       ],
       "headings": [
@@ -465,38 +476,43 @@
         },
         {
           "level": 3,
-          "text": "04/12/2026 · Correção do custeio recebido em 2026 no PROEC",
+          "text": "14/12/2026 · Reanálise e bonificação do Básico de novembro",
           "line": 15
+        },
+        {
+          "level": 3,
+          "text": "04/12/2026 · Correção do custeio recebido em 2026 no PROEC",
+          "line": 19
         },
         {
           "level": 2,
           "text": "Rodadas em execução",
-          "line": 23
+          "line": 27
         },
         {
           "level": 2,
           "text": "Sequência documentada",
-          "line": 37
+          "line": 41
         },
         {
           "level": 2,
           "text": "O que registrar a cada avanço",
-          "line": 76
+          "line": 80
         },
         {
           "level": 2,
           "text": "Segunda conferência",
-          "line": 85
+          "line": 89
         },
         {
           "level": 2,
           "text": "Controle de qualidade da memória e identidade da rodada — orientação do proprietário de 28/11/2026",
-          "line": 91
+          "line": 95
         },
         {
           "level": 2,
           "text": "Verificação retrospectiva da frente Plus — 28/11/2026, após 21h57 (Brasília)",
-          "line": 103
+          "line": 107
         }
       ],
       "origin": {
@@ -508,7 +524,7 @@
         "pull_request": 587
       },
       "origin_verification": "declared_metadata_only",
-      "declared_origin_blob_matches_current_bytes": true,
+      "declared_origin_blob_matches_current_bytes": false,
       "origin_verification_notice": "Compara somente o blob declarado aos bytes locais; o CLI não verifica a existência do repositório/commit nem se o caminho pertence ao commit declarado."
     },
     {
@@ -949,8 +965,8 @@
     {
       "id": "radar-operations",
       "path": "docs/auditoria-operacional/runbooks/RADAR.md",
-      "sha256": "bdbf9787adce3bb09972b37382fc5ccc2bd7ef88f63a23544579454a9fb5937d",
-      "git_blob_sha1": "cc1131d5749541df3e4fa3e3afd1cc85d598248d",
+      "sha256": "de822167dc93ad87a140bcebf30fbeecda478ab2430216f7f14299b3f606b373",
+      "git_blob_sha1": "e051c4dd2ef6626f1b6aa324b8e09f0abc426feb",
       "search_body": true,
       "title": "RADAR e Supabase na auditoria operacional",
       "title_line": 1,
@@ -1788,8 +1804,8 @@
     {
       "id": "operational-stage",
       "path": "docs/auditoria-operacional/CURRENT_STAGE.md",
-      "sha256": "313fe8e97192551e0785f1c25bb949bb3bae3fa7bf9813295db1a7c3cb3583a6",
-      "git_blob_sha1": "fc4013550222c1fd8c3dc6beeacada88757878d4",
+      "sha256": "665fae74b17cc085c75f5fb479408b1f851545a44e753b90406a792489321e97",
+      "git_blob_sha1": "eec227593d17c07035d759f48e3658b4af8aeeb9",
       "search_body": true,
       "title": "Estado atual da auditoria operacional",
       "title_line": 1,
@@ -1814,18 +1830,23 @@
         },
         {
           "level": 2,
-          "text": "Outras missões registradas",
+          "text": "Segunda conferência do Básico de novembro · 14/12/2026",
           "line": 17
         },
         {
           "level": 2,
+          "text": "Outras missões registradas",
+          "line": 21
+        },
+        {
+          "level": 2,
           "text": "Referências da posição atual",
-          "line": 23
+          "line": 27
         },
         {
           "level": 2,
           "text": "Controle de continuidade — esclarecimento de 28/11/2026",
-          "line": 29
+          "line": 33
         }
       ]
     },

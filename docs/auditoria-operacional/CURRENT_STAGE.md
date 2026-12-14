@@ -14,6 +14,10 @@ Escopos confirmados pelo proprietário em **28 e 29/11/2026**. Os horários abai
 
 Um avanço em outra rodada é referência para conciliar evidências e evitar duplicidades. A atribuição de um escopo, sua transferência ou uma segunda conferência dependem da indicação do proprietário. A segunda conferência terá data, executor, cobertura e conclusão próprios, ligados à rodada anterior.
 
+## Segunda conferência do Básico de novembro · 14/12/2026
+
+**ChatGPT Business** · `basico-2026-11-business-revisao-01`. [Posições 1 a 5](handoffs/BASICO_NOVEMBRO_2026_REANALISE_GRUPO_1_2026-12-14.md) concluídas e verificadas. Restam os dois extratos e o BB Ágil da David Perez e o investimento de novembro da São João Batista. As cinco bonificações estão consolidadas. Aguardar alinhamento com o proprietário antes de prosseguir. O registro histórico de 29/11 permanece como referência inicial.
+
 ## Outras missões registradas
 
 **03/12/2026 · Comunicações Outlook, conferência do Qualidade e posição das pendências.** O [fechamento datado](relatorios/2026/2026-12-03-outlook-drive-radar.md) registra a cobertura e a releitura das rodadas no Supabase institucional naquela data. É uma evidência histórica; a situação atual exige consulta própria. A retomada passa pelo [registro de rodadas](missoes/REGISTRO_DE_RODADAS.md#rodadas-encerradas) e pelo [procedimento de consulta](runbooks/OUTLOOK_DRIVE_E_MEMORIA.md).

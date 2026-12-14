@@ -65,6 +65,8 @@ Sem status de entrega, não invente marcações. Consulte o [precedente de novem
 
 ### Lançar bonificação
 
+**Básico de novembro, grupo de alinhamento.** Consulte a [decisão de 14/12](../DECISION_LOG.md#revisão-do-básico-em-14-de-dezembro-de-2026). Confira a entrega separadamente da exatidão. Se o extrato enviado para novembro indicar outro mês, reconheça a entrega e atualize a pendência por competência incorreta. Após a reanálise, releia também a observação no detalhe da pendência e corrija eventual texto antigo. Confirme o resultado do programa no Painel após a consolidação autorizada.
+
 **Critérios em aberto.** Para enquadramento, prova da data de disponibilização, prazo, tolerância, entrega parcial, aplicabilidade, correção posterior e momento de consolidar, pergunte a Wilson o que ainda não estiver definido. Até lá, organize as evidências sem julgar os campos em aberto. Uma data de upload isolada, uma planilha vazia, uma conferência anterior ou a opção exibida pelo site não definem o critério. Não deduza a bonificação do resultado técnico nem o contrário.
 
 As regras abaixo descrevem efeitos do software. Não definem o que conta como entrega. Registre apenas se o pedido e o critério permitirem.
