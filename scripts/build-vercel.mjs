@@ -356,7 +356,7 @@ async function injectExcelBootstrapGuard(outputDir) {
 const COLOR_PREVIEW_BRANCH = 'feat/color-engine-v4-preview-20261210';
 const INTEGRATED_PREVIEW_BRANCH = 'preview/v4-integrada-8178b455';
 
-const NODE26_REVIEW_BRANCH = 'preview/node26-integrada-20261215';
+const NODE26_REVIEW_BRANCH = 'preview/node26-leitura-20261215';
 const INTEGRATED_APPEARANCE = Object.freeze({
     enabled: true, initialAppearance: { accent: 'orchid', composition: 'integrated' }
 });
