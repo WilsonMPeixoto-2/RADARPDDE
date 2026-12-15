@@ -1,0 +1,82 @@
+name: Jornada isolada das quatro abas do RADAR no Node 26
+
+on:
+  push:
+    branches:
+      - audit/node26-interacoes-20261215
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '26.15.0'
+          package-manager-cache: false
+      - name: Instalar dependências do lockfile com npm fixado
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').packageManager.split('@')[1]")"
+          archive="$RUNNER_TEMP/npm-$version.tgz"
+          npm pack "npm@$version" --ignore-scripts --pack-destination "$RUNNER_TEMP" --silent
+          expected='ovmNRRe76Jvcp1E6iOePQ6H9Zr4XMOrqgfaeGNhtRvP3XSl2Lo/a9C1N5/jRlLLrsqCem/omgGdZHpZ5a6yn1Q=='
+          test "$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)" = "$expected"
+          npm install --global --prefix "$RUNNER_TEMP/radar-npm" --ignore-scripts --no-audit --no-fund "$archive"
+          export PATH="$RUNNER_TEMP/radar-npm/bin:$PATH"
+          test "$(npm --version)" = "$version"
+          npm ci
+          echo "$RUNNER_TEMP/radar-npm/bin" >> "$GITHUB_PATH"
+      - name: Instalar Chromium homologado
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Verificar isolamento, decisões aplicáveis e candidato
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run decisions:impact -- --query --surface=ui --phase=T5
+          git diff --exit-code fdec7865577ab584ccc717593ebb40844a82124a HEAD -- src app.js index.html scripts/build-vercel.mjs package-lock.json vercel.json
+          git diff --exit-code 0a5a16dbe58d2fc3b91a0d941d9740f0897f2ac0 HEAD -- src/integration/task-9-pendencias-page.js
+          git diff --exit-code 27d589cf1e45cd23fdb55e739cf550558fe70122 HEAD -- styles.css src/styles
+          node --test tests/unit/radar-color-v2-preview-policy.test.js tests/unit/hash-local-file.test.js tests/unit/local-document-pilot.test.js
+      - name: Comparar somente o módulo de Pendências sobre a mesma Preview local
+        shell: bash
+        env:
+          VERCEL_ENV: preview
+          VERCEL_GIT_COMMIT_REF: preview/node26-integrada-20261215
+          VERCEL_GIT_COMMIT_SHA: fdec7865577ab584ccc717593ebb40844a82124a
+        run: |
+          set -euo pipefail
+          module=src/integration/task-9-pendencias-page.js
+          git show 27d589cf1e45cd23fdb55e739cf550558fe70122:"$module" > "$module"
+          node scripts/build-vercel.mjs
+          git restore -- "$module"
+          status=0
+          node scripts/audit/review-node26-preview.mjs anterior || status=1
+          git diff --exit-code -- "$module"
+          node scripts/build-vercel.mjs
+          node scripts/audit/review-node26-preview.mjs conjunto || status=1
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const base=process.env.RUNNER_TEMP+'/radar-interacoes/';
+          const read=n=>JSON.parse(fs.readFileSync(base+n+'/resumo.json','utf8'));
+          const a=read('anterior'), b=read('conjunto');
+          const diffs=Object.keys(a.hashes).filter(k=>a.hashes[k]!==b.hashes[k]);
+          console.log('CAPTURAS',Object.keys(a.hashes).length,Object.keys(b.hashes).length,'DISTINTAS',JSON.stringify(diffs));
+          NODE
+          exit "$status"
+      - name: Guardar apenas capturas sintéticas e resultados
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: mostra-pendencias-node26
+          path: ${{ runner.temp }}/radar-interacoes/
+          if-no-files-found: error
+          retention-days: 14
