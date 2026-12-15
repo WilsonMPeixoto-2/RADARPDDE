@@ -30,7 +30,7 @@ jobs:
       - name: Configurar Node.js LTS
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '24.24.0'
+          node-version: '26.15.0'
           cache: npm
           cache-dependency-path: package-lock.json
 
@@ -62,6 +62,19 @@ jobs:
           python3 -B tools/radar-intelligence/continuity_catalog.py --check
           python3 -B tools/radar-intelligence/test_continuity_catalog.py
           python3 -B tools/radar-intelligence/test_operational_memory.py
+
+      - name: Validar com o npm fixado para desenvolvimento
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').packageManager.split('@')[1]")"
+          archive="$RUNNER_TEMP/npm-$version.tgz"
+          npm pack "npm@$version" --ignore-scripts --pack-destination "$RUNNER_TEMP" --silent
+          expected='ovmNRRe76Jvcp1E6iOePQ6H9Zr4XMOrqgfaeGNhtRvP3XSl2Lo/a9C1N5/jRlLLrsqCem/omgGdZHpZ5a6yn1Q=='
+          test "$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)" = "$expected"
+          npm install --global --prefix "$RUNNER_TEMP/radar-npm" --ignore-scripts --no-audit --no-fund "$archive"
+          test "$("$RUNNER_TEMP/radar-npm/bin/npm" --version)" = "$version"
+          echo "$RUNNER_TEMP/radar-npm/bin" >> "$GITHUB_PATH"
 
       - name: Instalar dependências reproduzíveis
         run: npm ci
@@ -143,10 +156,10 @@ jobs:
       - name: Obter código
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
-      - name: Configurar Node.js 24
+      - name: Configurar Node.js 26
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24.24.0'
+          node-version: '26.15.0'
           cache: npm
 
       - name: Instalar dependências reproduzíveis

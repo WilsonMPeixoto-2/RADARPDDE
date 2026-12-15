@@ -23,7 +23,7 @@ repositório Production: SupabaseRepository
 fallback local em Production: proibido (fail-closed)
 Supabase JS: versão fixada em package.json
 Supabase CLI: versão fixada em package.json
-Node.js: 24.x
+Node.js: 26.x
 ```
 
 **Falha de CI, imagens ou typegen:** consultar obrigatoriamente [CI_TOOLCHAIN_REGISTRY.md](CI_TOOLCHAIN_REGISTRY.md). O erro `toomanyrequests` da imagem `postgres-meta` foi solucionado no PR #449 com GHCR **somente no step de geração de tipos**, sem alterar a stack Supabase e sem autorizar mudança remota. Não repetir reexecuções cegamente nem mascarar erros de pgTAP/RLS.

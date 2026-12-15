@@ -23,7 +23,7 @@ login; o modo sessão depende do acesso efetivo ao navegador autenticado.
 
 ## Pré-requisitos
 
-- Node.js 24;
+- Node.js 26.15.0;
 - cliente compatível com MCP;
 - Google Chrome estável ou Chrome for Testing para `chrome-devtools`;
 - Chrome 144+ aberto no mesmo computador do servidor MCP para
@@ -161,7 +161,7 @@ diretório do perfil. Não iniciar uma segunda cópia sobre o perfil já em uso.
    node scripts/check-production-system.mjs --base-url https://radarpdde-fix.vercel.app --expected-commit <SHA_COMPLETO>
    ```
 
-   Em executor com proxy HTTP/HTTPS obrigatório, Node 24 pode exigir
+   Em executor com proxy HTTP/HTTPS obrigatório, o Node pode exigir
    `NODE_USE_ENV_PROXY=1 npm run check:production`. Falha de conexão sem usar o
    proxy do executor não comprova indisponibilidade do site.
 

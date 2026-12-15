@@ -52,10 +52,21 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
-      - name: Configurar Node.js 24
+      # O produto congelado em d9bf67f7 exige Node 24. O candidato e o
+      # medidor das duas variantes continuam no Node 26.
+      - name: Preparar Node exclusivo do produto histórico
+        if: matrix.variant == 'baseline'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Guardar o caminho do Node histórico
+        if: matrix.variant == 'baseline'
+        run: echo "RADAR_BASELINE_BIN=$(dirname "$(command -v node)")" >> "$GITHUB_ENV"
+      - name: Configurar Node.js 26
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: 24.24.0
+          node-version: 26.15.0
           cache: npm
       - name: Reservar portas do Supabase fora das portas efêmeras do Linux
         shell: bash
@@ -81,7 +92,7 @@ jobs:
             git worktree add --detach "$runtime_root" d9bf67f7d8a1ce2e468ec3c793ff992d8e10dfd6
             # Produto baseline conserva seu lockfile; o harness comparativo é
             # o mesmo candidato para ambas as variantes.
-            npm ci --prefix "$runtime_root"
+            (cd "$runtime_root" && PATH="${RADAR_BASELINE_BIN:?}:$PATH" npm ci)
           else
             runtime_root="$GITHUB_WORKSPACE"
           fi
@@ -92,6 +103,7 @@ jobs:
       - name: Iniciar backend correspondente ao produto
         working-directory: ${{ env.RADAR_OPERATIONAL_ROOT }}
         run: |
+          export PATH="${RADAR_BASELINE_BIN:+$RADAR_BASELINE_BIN:}$PATH"
           bash "$GITHUB_WORKSPACE/scripts/start-disposable-supabase-ci.sh"
           npm run supabase:reset
       - name: Preparar volume calibrado
@@ -103,7 +115,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          eval "$(npx --no-install supabase status -o env | grep -E '^(API_URL|ANON_KEY|SERVICE_ROLE_KEY)=')"
+          eval "$(PATH="${RADAR_BASELINE_BIN:+$RADAR_BASELINE_BIN:}$PATH" npx --no-install supabase status -o env | grep -E '^(API_URL|ANON_KEY|SERVICE_ROLE_KEY)=')"
           FIXTURE_PASSWORD="$(node --input-type=module -e "import { randomBytes } from 'node:crypto'; process.stdout.write(randomBytes(32).toString('base64url') + 'A1!')")"
           echo "::add-mask::${FIXTURE_PASSWORD}"
           echo "::add-mask::${SERVICE_ROLE_KEY}"
@@ -156,7 +168,8 @@ jobs:
       - name: Encerrar pilha descartável
         if: always()
         working-directory: ${{ env.RADAR_OPERATIONAL_ROOT }}
-        run: npx --no-install supabase stop --no-backup
+        run: |
+          PATH="${RADAR_BASELINE_BIN:+$RADAR_BASELINE_BIN:}$PATH" npx --no-install supabase stop --no-backup
 
 
   comparison:
@@ -168,7 +181,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: 24.24.0
+          node-version: 26.15.0
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           pattern: operational-metrics-*

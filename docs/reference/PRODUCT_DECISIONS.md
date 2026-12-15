@@ -96,7 +96,7 @@ Sem ID legado:
 - navegação contextual — ADR-029;
 - gate cumulativo — ADR-031;
 - histórico SME reconciliado — ADR-034;
-- Node 24 e gate remoto — ADR-035;
+- Node 26 e validação remota por perfil e dispositivo — [ADR-035, revisão de 14/12/2026](../decisions/ADR-035-node24-e-gate-remoto.md);
 - backup/restauração — ADR-036;
 - integridade de workflows — ADR-037;
 - atualizações intencionais — ADR-038;

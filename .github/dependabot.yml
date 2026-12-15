@@ -34,7 +34,7 @@ updates:
           - "prettier"
           - "typescript"
     ignore:
-      # O runtime homologado permanece Node 24.x. Tipos de uma major futura só entram
+      # O projeto usa Node 26.x. Tipos de uma major futura só entram
       # junto com uma migração deliberada do runtime, não por PR automático.
       - dependency-name: "@types/node"
         update-types:

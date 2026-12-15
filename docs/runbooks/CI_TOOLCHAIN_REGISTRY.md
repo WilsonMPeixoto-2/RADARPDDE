@@ -1,9 +1,18 @@
 # CI do RADAR: registros Docker, runners e compatibilidade de ferramentas
 
 **Classe:** runbook operacional vigente, não define regra funcional.  
-**Atualizado em:** 22/10/2026.
+**Atualizado em:** 14/12/2026.
 
 **Rota obrigatória para agentes:** ler este documento ao investigar GitHub Actions, imagens Docker, CI Supabase, geração de tipos, runners e atualizações de tooling. Ler também AGENTS.md, docs/reference/TEST_GOVERNANCE.md, docs/runbooks/SUPABASE_CONNECTION.md e verificar a versão, o SHA e o log reais. Este documento não autoriza operações em Production.
+
+## Node e npm
+
+O proprietário pediu a migração para [Node.js 26](https://nodejs.org/en/blog/release/v26.15.0) em 14/12/2026. A [revisão da ADR-035](../decisions/ADR-035-node24-e-gate-remoto.md) mantém as verificações de perfis, permissões e dispositivos.
+
+- **Desenvolvimento e CI.** Use Node 26.15.0 e o lockfile da raiz. O job `validate` instala o npm 12.2.3 indicado em `packageManager` em diretório temporário, após conferir o SHA-512 do pacote. Ao atualizar o npm, confira também o hash da distribuição e as versões aceitas em `devEngines`.
+- **Ambientes gerenciados.** O npm 11 que acompanha o Node 26 continua aceito. Execute `npm ci`, `npm ls --all` e `npm run test:readiness`. A [Vercel seleciona a linha 26.x por engines.node](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions). Confirme a versão efetiva nos logs de cada implantação. A plataforma escolhe o patch.
+- **Comparação histórica.** A versão `d9bf67f7` recusa outras linhas do Node. O job de referência reserva Node 24.24.0 para instalar o produto congelado e operar seu Supabase local. Os testes comparativos das duas variantes e o produto atual usam Node 26.15.0. Não edite o lockfile histórico.
+- **Reversão.** Reverta em conjunto os arquivos de versão, o manifesto, o lockfile, os workflows e seus testes. Confira a linha de Node no próximo build. Essa mudança não exige reversão de banco.
 
 ## 1. Incidente e remediação comprovados, 18/10/2026
 
@@ -29,7 +38,7 @@ As portas `54320–54323` devem ficar fora da faixa de alocação efêmera nos j
 
 O passo lê `net.ipv4.ip_local_reserved_ports`, preserva reservas preexistentes e adiciona `54320–54323` via sysctl somente no runner descartável. Os dois jobs de backup/restauração (`backup-restore-disposable.yml` e `preproduction-full-validation.yml`) também reservam `55320–55322` antes dos downloads/startup, pois a segunda pilha usa essa faixa. A correção de 07/12 fechou a cobertura ausente da restauração; a [evidência da colisão e os testes](../audits/2026-12-07-maintenance-closure/backup-port-correction.md) preservam o limite causal. Na falha, os jobs registram a faixa efêmera, as reservas, conexões TCP em todos os estados e nomes/portas de containers, sem inspeção de ambientes ou credenciais. Não desliga serviços alheios nem garante ausência de toda disputa possível. Ao diagnosticar `address already in use`, distinguir reserva ausente, listener já existente e falha de startup; não rerodar indefinidamente nem alterar Auth/RLS para compensar infraestrutura.
 
-O cache npm de actions/setup-node **não armazena imagens Docker**. Node 24 é contrato próprio do RADAR; atualizar Ubuntu não autoriza migrar para Node 26.
+O cache npm de actions/setup-node **não armazena imagens Docker**. As versões de Ubuntu e do Node são decisões independentes.
 
 ## 3. Atualização de dependências sem regressões de autorização
 
@@ -62,7 +71,7 @@ Falha de inicialização por porta 54322 no workflow independente de backup é
 tratada com reserva local no runner, sem reduzir a cobertura. Limite `toomanyrequests` simultâneo no GHCR e no mirror ECR revelou que
 um pull de imagem na matriz de comparação Ubuntu 24/26 era redundante: todos
 os runners canônicos usam Ubuntu 26 e executam Supabase real em outros gates.
-A matriz de compatibilidade mantém Node 24, npm, Docker e Chromium real,
+A matriz de compatibilidade usa Node 26, npm, Docker e Chromium real,
 mas não repete download de imagem de terceiro. Os gates de Supabase dedicados
 continuam bloqueantes; não confundir redução de duplicação com aprovação
 simulada. Conferir execução do novo SHA antes de

@@ -274,9 +274,10 @@ test('tooling A/B fixa ambiente, qualidade CSS, revisão de dependências e regr
     assert.equal(packageJson.scripts['lint:css'], 'stylelint "styles.css" "src/styles/**/*.css"');
     assert.match(packageJson.scripts['test:readiness'], /lint:css/);
     assert.equal(packageJson.scripts['test:visual'], 'playwright test --config=playwright.visual.config.js');
+    assert.equal(packageJson.packageManager, 'npm@12.2.3');
     assert.deepEqual(packageJson.devEngines, {
-        runtime: { name: 'node', version: '^24.0.0', onFail: 'error' },
-        packageManager: { name: 'npm', version: '^11.0.0', onFail: 'error' }
+        runtime: { name: 'node', version: '^26.0.0', onFail: 'error' },
+        packageManager: { name: 'npm', version: '^11.0.0 || ^12.2.3', onFail: 'error' }
     });
 
     assert.match(dependabot, /supabase-sdk:/);

@@ -43,11 +43,11 @@ jobs:
         with:
           fail-on-severity: moderate
 
-      - name: Configurar Node.js 24 para fallback
+      - name: Configurar Node.js 26 para fallback
         if: steps.dependency-graph.outputs.supported != 'true'
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24.24.0
+          node-version: 26.15.0
           cache: npm
 
       - name: Instalar dependências reproduzíveis para fallback
