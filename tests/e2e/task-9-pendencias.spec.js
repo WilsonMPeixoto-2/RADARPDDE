@@ -276,6 +276,66 @@ test.describe('Task 9 — página de Pendências Operacionais', () => {
     await expect(visibleRecord(page, 'task9-open')).toHaveClass(/pendency-row-selected/);
   });
 
+  test('mantém títulos e valores nas nove colunas da fila de reanálise', async ({ page }) => {
+    await page.goto('/');
+    await seedFourPendencyStates(page);
+    await page.getByRole('tab', { name: /^Aguardando reanálise/ }).click();
+    const table = page.locator('.pendency-tab-panel:not([hidden]) .pendency-operations-table');
+    await page.waitForFunction(() => Array.from(document.styleSheets).some(sheet => (
+      sheet.href?.endsWith('/src/styles/layout-responsive-2026.css')
+    )));
+    await page.evaluate(async () => { await document.fonts.ready; });
+    for (const width of [1280, 1366, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 768 });
+      const layout = await table.evaluate(element => {
+        const escaped = [];
+        const cells = Array.from(element.querySelectorAll('th, td'));
+        for (const cell of cells) {
+          const box = cell.getBoundingClientRect();
+          const walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+          while (walker.nextNode()) {
+            if (!walker.currentNode.textContent.trim()) continue;
+            const range = document.createRange();
+            range.selectNodeContents(walker.currentNode);
+            const rects = Array.from(range.getClientRects());
+            if (rects.some(r => r.width > 0 && (r.left < box.left - 1 || r.right > box.right + 1))) {
+              escaped.push([cell.cellIndex, walker.currentNode.textContent.trim()]);
+            }
+          }
+        }
+        const wrapper = element.parentElement;
+        return { escaped, overflow: wrapper.scrollWidth - wrapper.clientWidth, columns: element.rows[0].cells.length };
+      });
+      expect(layout.columns).toBe(9);
+      expect(layout.escaped, 'texto fora da célula em ' + width).toEqual([]);
+      expect(layout.overflow, 'rolagem horizontal em ' + width).toBeLessThanOrEqual(1);
+    }
+  });
+
+  test('mantém a aba selecionada à vista no celular após filtrar e fechar detalhes', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    await seedFourPendencyStates(page);
+    const tab = page.getByRole('tab', { name: /^Canceladas/ });
+    const visibleTab = () => tab.evaluate(el => {
+      const box = el.getBoundingClientRect();
+      const list = el.parentElement.getBoundingClientRect();
+      return box.left >= list.left - 1 && box.right <= list.right + 1;
+    });
+    await tab.click();
+    await expect(tab).toHaveAttribute('aria-selected', 'true');
+    await expect.poll(visibleTab).toBe(true);
+    const search = page.getByRole('searchbox', { name: 'Buscar pendências' });
+    await search.fill('dados divergentes');
+    await expect(search).toBeFocused();
+    await expect.poll(visibleTab).toBe(true);
+    await visibleRecord(page, 'task9-cancelled').getByRole('button', { name: 'Ver detalhes' }).click();
+    const drawer = page.getByRole('dialog', { name: 'Detalhes da pendência' });
+    await drawer.locator('.btn-close').click();
+    await expect(drawer).toBeHidden();
+    await expect.poll(visibleTab).toBe(true);
+  });
+
   test('permite percorrer as abas pelo teclado', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop-chromium', 'Cenário exclusivo do projeto desktop.');
 
