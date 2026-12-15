@@ -409,7 +409,7 @@
                 aria-labelledby="${tabId}"
                 ${active ? '' : 'hidden'}
             >
-                ${rows.length === 0 ? `
+                ${!active ? '' : rows.length === 0 ? `
                     <div class="empty-state compact">
                         <p>${escapeHtml(getEmptyMessage(definition.key, filteredEmpty))}</p>
                         ${filteredEmpty ? '<button class="btn btn-secondary btn-sm" onclick="clearPendencyFilters()">Limpar filtros</button>' : ''}
@@ -944,6 +944,23 @@
         `;
     }
 
+    // Ao reconstruir a fila, a barra de abas volta ao início. Revele só a aba
+    // ativa, sem deslocar a página nem retirar o foco do campo de busca.
+    function revealPendencyTab(container) {
+        if (!root.matchMedia?.('(max-width: 900px)').matches) return;
+        const list = container.querySelector('.pendency-tabs');
+        if (!list) return;
+        root.requestAnimationFrame(() => {
+            if (!list.isConnected || list.scrollWidth <= list.clientWidth) return;
+            const current = list.querySelector('[aria-selected="true"]');
+            if (!current) return;
+            const tab = current.getBoundingClientRect();
+            const viewport = list.getBoundingClientRect();
+            if (tab.right > viewport.right) list.scrollLeft += tab.right - viewport.right + 4;
+            else if (tab.left < viewport.left) list.scrollLeft -= viewport.left - tab.left + 4;
+        });
+    }
+
     function renderPendenciasTask9(options = {}) {
         const container = document.getElementById('main-container');
         if (!container) return false;
@@ -1019,6 +1036,7 @@
             ${renderDrawer(selectedRecord)}
         `;
 
+        revealPendencyTab(container);
         if (selectedRecord) syncDrawerSemantics();
         container.setAttribute('aria-busy', String(Boolean(historyRequest)));
         // Internal rerenders (drawer, tabs and search) bypass the global render bridge.

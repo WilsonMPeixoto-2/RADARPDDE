@@ -1,0 +1,36 @@
+name: Desempenho da verificação documental do Intelligence
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - perf/intelligence-document-hash-20261215
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-measure:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '26.15.0'
+          package-manager-cache: false
+      - name: Validar identidade, falhas de leitura, mutação e equivalência da análise
+        run: node --test tests/unit/hash-local-file.test.js tests/unit/local-document-pilot.test.js
+      - name: Medir CLI anterior e atual no mesmo Node e runner com entradas sintéticas idênticas
+        run: node scripts/audit/benchmark-document-hash.mjs
+      - name: Preservar métricas sem documentos
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: radar-document-hash-evidence
+          path: ${{ runner.temp }}/radar-document-hash-evidence/
+          if-no-files-found: warn
+          retention-days: 30

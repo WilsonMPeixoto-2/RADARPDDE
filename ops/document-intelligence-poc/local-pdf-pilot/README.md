@@ -58,7 +58,7 @@ fictícios, explicitamente sintéticos.
 - O manifesto registra SHA-256 dos bytes do PDF, SHA-256 do texto UTF-8 de cada
   página e SHA-256 dos textos unidos por `\f`, sem normalização. A versão local
   de origem é `sha256:<hash>`; isso não substitui uma futura versão do provedor.
-- O CLI confere os bytes atuais dos PDFs antes de analisar. `--previous-result`
+- O CLI confere os bytes atuais dos PDFs antes de analisar, com leitura incremental de até 256 KiB em um único descritor e SHA-256 integral, recusando alterações observáveis de identidade, tamanho ou metadados durante a conferência. Isso não bloqueia futuras alterações do arquivo. `--previous-result`
   também recusa análise antiga quando PDF, texto, versão da origem, versão do
   extrator ou regra mudaram. O manifesto é uma saída local confiada ao extrator,
   não uma atestação criptográfica de que seus metadados nunca foram editados.

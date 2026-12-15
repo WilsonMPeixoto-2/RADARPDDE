@@ -1,0 +1,74 @@
+name: Comparação de renderização da fila de Pendências
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - perf/pendency-active-panel-20261215
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '26.15.0'
+          package-manager-cache: false
+      - name: Instalar dependências do lockfile com npm fixado
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').packageManager.split('@')[1]")"
+          archive="$RUNNER_TEMP/npm-$version.tgz"
+          npm pack "npm@$version" --ignore-scripts --pack-destination "$RUNNER_TEMP" --silent
+          expected='ovmNRRe76Jvcp1E6iOePQ6H9Zr4XMOrqgfaeGNhtRvP3XSl2Lo/a9C1N5/jRlLLrsqCem/omgGdZHpZ5a6yn1Q=='
+          test "$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)" = "$expected"
+          npm install --global --prefix "$RUNNER_TEMP/radar-npm" --ignore-scripts --no-audit --no-fund "$archive"
+          export PATH="$RUNNER_TEMP/radar-npm/bin:$PATH"
+          test "$(npm --version)" = "$version"
+          npm ci
+          echo "$RUNNER_TEMP/radar-npm/bin" >> "$GITHUB_PATH"
+      - name: Instalar Chromium homologado
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Contraprova da mesma jornada com o módulo anterior
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/radar-pendency-performance"
+          module=src/integration/task-9-pendencias-page.js
+          cp "$module" "$RUNNER_TEMP/task9-candidate.js"
+          trap 'cp "$RUNNER_TEMP/task9-candidate.js" "$module"' EXIT
+          git show 27d589cf1e45cd23fdb55e739cf550558fe70122:src/integration/task-9-pendencias-page.js > "$module"
+          set +e
+          npx --no-install playwright test tests/e2e/task-9-pendencias.spec.js --project=desktop-chromium --grep 'renderiza somente a fila ativa' --retries=0 --reporter=line --output "$RUNNER_TEMP/radar-pendency-performance/baseline" 2>&1 | tee "$RUNNER_TEMP/radar-pendency-performance/baseline.log"
+          status=${PIPESTATUS[0]}
+          set -e
+          test "$status" -ne 0
+          grep -F 'RADAR_PENDENCY_UI_BENCH ' "$RUNNER_TEMP/radar-pendency-performance/baseline.log"
+          grep -F 'inactivePanelRows: nenhuma linha em abas ocultas' "$RUNNER_TEMP/radar-pendency-performance/baseline.log"
+          grep -F 'Received: 600' "$RUNNER_TEMP/radar-pendency-performance/baseline.log"
+      - name: Repetir a jornada com o módulo candidato e confirmar comportamento
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code -- src/integration/task-9-pendencias-page.js
+          npx --no-install playwright test tests/e2e/task-9-pendencias.spec.js --project=desktop-chromium --grep 'renderiza somente a fila ativa' --retries=0 --reporter=line --output "$RUNNER_TEMP/radar-pendency-performance/candidate" 2>&1 | tee "$RUNNER_TEMP/radar-pendency-performance/candidate.log"
+          grep -F 'RADAR_PENDENCY_UI_BENCH ' "$RUNNER_TEMP/radar-pendency-performance/candidate.log"
+      - name: Preservar somente métricas e capturas da massa sintética
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pendency-render-performance
+          path: |
+            ${{ runner.temp }}/radar-pendency-performance/*.log
+            ${{ runner.temp }}/radar-pendency-performance/**/pendency-performance.png
+          if-no-files-found: warn
+          retention-days: 30

@@ -276,6 +276,66 @@ test.describe('Task 9 — página de Pendências Operacionais', () => {
     await expect(visibleRecord(page, 'task9-open')).toHaveClass(/pendency-row-selected/);
   });
 
+  test('mantém títulos e valores nas nove colunas da fila de reanálise', async ({ page }) => {
+    await page.goto('/');
+    await seedFourPendencyStates(page);
+    await page.getByRole('tab', { name: /^Aguardando reanálise/ }).click();
+    const table = page.locator('.pendency-tab-panel:not([hidden]) .pendency-operations-table');
+    await page.waitForFunction(() => Array.from(document.styleSheets).some(sheet => (
+      sheet.href?.endsWith('/src/styles/layout-responsive-2026.css')
+    )));
+    await page.evaluate(async () => { await document.fonts.ready; });
+    for (const width of [1280, 1366, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 768 });
+      const layout = await table.evaluate(element => {
+        const escaped = [];
+        const cells = Array.from(element.querySelectorAll('th, td'));
+        for (const cell of cells) {
+          const box = cell.getBoundingClientRect();
+          const walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+          while (walker.nextNode()) {
+            if (!walker.currentNode.textContent.trim()) continue;
+            const range = document.createRange();
+            range.selectNodeContents(walker.currentNode);
+            const rects = Array.from(range.getClientRects());
+            if (rects.some(r => r.width > 0 && (r.left < box.left - 1 || r.right > box.right + 1))) {
+              escaped.push([cell.cellIndex, walker.currentNode.textContent.trim()]);
+            }
+          }
+        }
+        const wrapper = element.parentElement;
+        return { escaped, overflow: wrapper.scrollWidth - wrapper.clientWidth, columns: element.rows[0].cells.length };
+      });
+      expect(layout.columns).toBe(9);
+      expect(layout.escaped, 'texto fora da célula em ' + width).toEqual([]);
+      expect(layout.overflow, 'rolagem horizontal em ' + width).toBeLessThanOrEqual(1);
+    }
+  });
+
+  test('mantém a aba selecionada à vista no celular após filtrar e fechar detalhes', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    await seedFourPendencyStates(page);
+    const tab = page.getByRole('tab', { name: /^Canceladas/ });
+    const visibleTab = () => tab.evaluate(el => {
+      const box = el.getBoundingClientRect();
+      const list = el.parentElement.getBoundingClientRect();
+      return box.left >= list.left - 1 && box.right <= list.right + 1;
+    });
+    await tab.click();
+    await expect(tab).toHaveAttribute('aria-selected', 'true');
+    await expect.poll(visibleTab).toBe(true);
+    const search = page.getByRole('searchbox', { name: 'Buscar pendências' });
+    await search.fill('dados divergentes');
+    await expect(search).toBeFocused();
+    await expect.poll(visibleTab).toBe(true);
+    await visibleRecord(page, 'task9-cancelled').getByRole('button', { name: 'Ver detalhes' }).click();
+    const drawer = page.getByRole('dialog', { name: 'Detalhes da pendência' });
+    await drawer.locator('.btn-close').click();
+    await expect(drawer).toBeHidden();
+    await expect.poll(visibleTab).toBe(true);
+  });
+
   test('permite percorrer as abas pelo teclado', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop-chromium', 'Cenário exclusivo do projeto desktop.');
 
@@ -453,5 +513,88 @@ test('metadados ficam no head e detalhes cancelados permanecem legíveis no tema
   await drawer.locator('.pendency-drawer-body').evaluate(el => { el.scrollTop = el.scrollHeight; });
   await expect(drawer.getByRole('heading', { name: 'Linha do tempo' })).toBeVisible();
   await drawer.locator('.btn-close').click();
+  await expect(drawer).toBeHidden();
+});
+
+
+test('renderiza somente a fila ativa sem perder contadores, busca ou navegação (volume sintético)', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-chromium', 'Cenário exclusivo do projeto desktop.');
+  test.setTimeout(120_000);
+  await page.goto('/');
+  await seedFourPendencyStates(page);
+
+  const recordsPerStatus = 100;
+  await page.evaluate(count => {
+    // Massa local fictícia, sem gravação extra nem acesso remoto.
+    pendencias = pendencias.flatMap(base => Array.from({ length: count }, (_, index) => {
+      const record = structuredClone(base);
+      if (index) {
+        record.id += '-perf-' + index;
+        for (const list of [record.tentativas, record.historico]) {
+          for (const entry of list || []) if (entry.id) entry.id += '-perf-' + index;
+        }
+      }
+      return record;
+    }));
+    rebuildOperationalIndexes();
+    window.renderPendencias();
+    const activate = window.activatePendencyTab;
+    window.__radarPanelBench = [];
+    window.activatePendencyTab = function (...args) {
+      const start = performance.now();
+      const result = activate.apply(this, args);
+      const syncMs = performance.now() - start;
+      const root = document.getElementById('main-container');
+      window.__radarPanelBench.push({
+        tab: args[0],
+        syncMs,
+        activePanelRows: root.querySelectorAll('.pendency-tab-panel:not([hidden]) [data-pendency-id]').length,
+        inactivePanelRows: root.querySelectorAll('.pendency-tab-panel[hidden] [data-pendency-id]').length,
+        nodes: root.querySelectorAll('*').length
+      });
+      return result;
+    };
+  }, recordsPerStatus);
+
+  const tablist = page.getByRole('tablist', { name: 'Situações das pendências' });
+  const names = [/^Abertas\b/, /^Aguardando reanálise\b/, /^Resolvidas\b/, /^Canceladas\b/];
+  for (let attempt = 0; attempt < 3; attempt++) {
+    for (const name of names) {
+      const tab = tablist.getByRole('tab', { name });
+      await tab.click();
+      await expect(tab).toHaveAttribute('aria-selected', 'true');
+      await expect(tab).toContainText(String(recordsPerStatus));
+      const panelId = await tab.getAttribute('aria-controls');
+      await expect(page.locator('#' + panelId)).toBeVisible();
+      await expect(page.locator('.pendency-tab-panel[hidden]')).toHaveCount(3);
+    }
+  }
+  const samples = await page.evaluate(() => window.__radarPanelBench);
+  const median = values => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
+  const evidence = {
+    totalRecords: recordsPerStatus * 4,
+    samples: samples.length,
+    medianSyncMs: median(samples.map(s => s.syncMs)),
+    medianNodes: median(samples.map(s => s.nodes)),
+    medianActivePanelRows: median(samples.map(s => s.activePanelRows)),
+    medianInactivePanelRows: median(samples.map(s => s.inactivePanelRows)),
+    metrics: samples
+  };
+  console.log('RADAR_PENDENCY_UI_BENCH ' + JSON.stringify(evidence));
+  await page.screenshot({ path: testInfo.outputPath('pendency-performance.png') });
+  expect(samples).toHaveLength(12);
+  expect(samples.every(s => s.activePanelRows === 2 * recordsPerStatus)).toBe(true);
+  // A implementação anterior falha aqui: monta 600 linhas/cartões nas três abas ocultas.
+  expect(Math.max(...samples.map(s => s.inactivePanelRows)), 'inactivePanelRows: nenhuma linha em abas ocultas').toBe(0);
+
+  const search = page.getByRole('searchbox', { name: 'Buscar pendências' });
+  await search.fill('dados divergentes');
+  await expect(page.locator('.pendency-filter-result')).toContainText('100 de 400');
+  await expect(visibleRecord(page, 'task9-cancelled')).toBeVisible();
+  await visibleRecord(page, 'task9-cancelled').getByRole('button', { name: 'Ver detalhes' }).click();
+  const drawer = page.getByRole('complementary', { name: 'Detalhes da pendência' });
+  await expect(drawer).toBeVisible();
+  await expect(drawer).toContainText('Declaração BB Ágil');
+  await page.keyboard.press('Escape');
   await expect(drawer).toBeHidden();
 });

@@ -2,6 +2,14 @@
 
 # RADAR PDDE — estado atual e continuidade verificável
 
+## Node 26, verificação documental e Pendências · 15/12/2026
+
+Em 15/12, após a apresentação da [prévia de Pendências](https://radarpdde-fmxlrcftc-wilson-m-peixotos-projects.vercel.app/pendencias) (`67d9cd6f8a56fa02d9f02d13598f3806ef4246a5`), o proprietário autorizou publicar o conjunto em produção. A decisão substitui a orientação anterior de manter em prévia. A versão de produto reúne os [PRs de integração #626](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/626) (#623, #624 e #625) e [legibilidade #627](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/627). A demonstração e suas exceções de implantação ficam de fora. O código integrado da página de Pendências, os estilos responsivos e os testes da tela coincidem com os da prévia avaliada. A Vercel confirmou 26.x como padrão do projeto.
+
+A versão registra Node e npm na instalação e compilação, elimina o aviso de cache-dir, processa o SHA-256 de documentos em blocos, renderiza os registros da aba selecionada e corrige a sobreposição de colunas e a visibilidade da aba no celular. Mantém a autenticação, o Supabase institucional, os perfis e a identidade visual. Sem migrações ou edição de registros institucionais. Os ganhos medidos são específicos das cargas sintéticas descritas nos PRs. A demonstração não valida uma sessão institucional.
+
+Consultar o #626 para os testes do conjunto, o SHA integrado e a verificação da [implantação ativa](https://radarpdde-fix.vercel.app/radar-build-manifest.json). A referência anterior de reversão é `27d589cf1e45cd23fdb55e739cf550558fe70122`, implantação `dpl_8Hk8oK9JQkYNgyEoe8cNo73245cb`. Acompanhar separadamente o custo de leituras concorrentes e o fechamento rápido do detalhe registrado no #627.
+
 ## Node 26 e manutenção complementar · 14/12/2026
 
 O [PR #622](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/622) implementa a solicitação do proprietário de migrar para Node 26, após a manutenção do #621. Atualiza o npm de desenvolvimento, os tipos de Node, o MSW, a verificação dos testes de navegador, dependências indiretas, o CodeQL e o PyYAML dos agentes. A [ADR-035 revisada](decisions/ADR-035-node24-e-gate-remoto.md) preserva as validações de acesso. Consulte o PR para o resultado das verificações e o manifesto da Vercel para identificar a versão publicada.
