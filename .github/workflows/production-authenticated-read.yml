@@ -55,10 +55,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Configurar Node.js 24
+      - name: Configurar Node.js 26
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: 24.24.0
+          node-version: 26.15.0
           check-latest: false
           cache: npm
           cache-dependency-path: package-lock.json
@@ -93,10 +93,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Configurar Node.js 24
+      - name: Configurar Node.js 26
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: 24.24.0
+          node-version: 26.15.0
           check-latest: false
           cache: npm
           cache-dependency-path: package-lock.json

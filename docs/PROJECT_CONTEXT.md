@@ -140,7 +140,7 @@ O diagnóstico de 24/08 e o planejamento R3/R5 pertencem ao histórico de evolu�
 - **Comunicação externa:** `RADAR PDDE` é o nome do sistema interno e não integra e-mail, WhatsApp, ofício ou texto oficial gerado para unidade escolar. A cobrança automática termina somente em `Atenciosamente`.
 - **Exportação de Pendências:** a tela possui relatório XLSX próprio, com `RESUMO` e `PENDÊNCIAS`, respeitando busca/filtros e sem expor identificadores técnicos.
 - **Ordem dos programas na avaliação:** `PDDE Básico` aparece primeiro somente na apresentação. A ordem persistida de `programasIds` não é alterada e os demais programas mantêm sua ordem relativa.
-- **Dependências:** decisões de versão e rejeições homologadas ficam em `handoff/2026-09-02-dependency-governance.md`; atualização automática não prevalece sobre RLS, pgTAP, Node 24 ou testes funcionais.
+- **Dependências:** decisões de versão e rejeições homologadas ficam em `handoff/2026-09-02-dependency-governance.md`; atualização automática não prevalece sobre RLS, pgTAP, [Node 26](runbooks/CI_TOOLCHAIN_REGISTRY.md#node-e-npm) ou testes funcionais.
 ### Notas Fiscais — granularidade individual
 
 `notaFiscal` continua sendo a dimensão documental agregada para bonificação, mas cada registro em `registered_invoices` é uma unidade técnica individual.

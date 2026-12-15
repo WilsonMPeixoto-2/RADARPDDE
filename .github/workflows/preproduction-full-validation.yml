@@ -28,10 +28,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - name: Configurar Node.js 24
+      - name: Configurar Node.js 26
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24.24.0'
+          node-version: '26.15.0'
           cache: npm
       - name: Instalar dependências reproduzíveis
         run: npm ci
@@ -95,10 +95,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - name: Configurar Node.js 24
+      - name: Configurar Node.js 26
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24.24.0'
+          node-version: '26.15.0'
           cache: npm
       - name: Instalar dependências reproduzíveis
         run: npm ci
@@ -249,10 +249,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - name: Configurar Node.js 24
+      - name: Configurar Node.js 26
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24.24.0'
+          node-version: '26.15.0'
           cache: npm
       - name: Instalar dependências reproduzíveis
         run: npm ci
@@ -278,10 +278,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - name: Configurar Node.js 24
+      - name: Configurar Node.js 26
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24.24.0'
+          node-version: '26.15.0'
           cache: npm
       - name: Instalar dependências reproduzíveis
         run: npm ci
@@ -312,10 +312,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - name: Configurar Node.js 24
+      - name: Configurar Node.js 26
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24.24.0'
+          node-version: '26.15.0'
           cache: npm
       - name: Instalar dependências reproduzíveis
         run: npm ci
@@ -344,10 +344,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - name: Configurar Node.js 24
+      - name: Configurar Node.js 26
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24.24.0'
+          node-version: '26.15.0'
           cache: npm
       - name: Instalar dependências reproduzíveis
         run: npm ci
@@ -421,10 +421,10 @@ jobs:
           sudo sysctl -w "net.ipv4.ip_local_reserved_ports=${reservation}"
           sysctl -n net.ipv4.ip_local_reserved_ports
 
-      - name: Configurar Node.js 24
+      - name: Configurar Node.js 26
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: '24.24.0'
+          node-version: '26.15.0'
           cache: npm
       - name: Instalar dependências reproduzíveis
         run: npm ci

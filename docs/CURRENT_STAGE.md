@@ -2,6 +2,10 @@
 
 # RADAR PDDE — estado atual e continuidade verificável
 
+## Node 26 e manutenção complementar · 14/12/2026
+
+O [PR #622](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/622) implementa a solicitação do proprietário de migrar para Node 26, após a manutenção do #621. Atualiza o npm de desenvolvimento, os tipos de Node, o MSW, a verificação dos testes de navegador, dependências indiretas, o CodeQL e o PyYAML dos agentes. A [ADR-035 revisada](decisions/ADR-035-node24-e-gate-remoto.md) preserva as validações de acesso. Consulte o PR para o resultado das verificações e o manifesto da Vercel para identificar a versão publicada.
+
 ## Manutenção do RADAR PDDE e do Radar Intelligence · 14/12/2026
 
 O proprietário solicitou aplicar as atualizações reunidas em [manutenção de 14/12](audits/2026-12-14-manutencao-radar.md). O lote consolida #614 a #620, ferramentas dos agentes e a ordem de validação e envio de relatórios. Sem mudanças no código da aplicação, banco, aparência ou permissões. A base de produção antes do lote era `d8a71be1`. Consultar o [PR de manutenção](https://github.com/WilsonMPeixoto-2/RADARPDDE/pulls?q=is%3Apr+head%3Amaintenance%2Fradar-deps-20261214) para a conferência do SHA, dos testes remotos e do domínio. A pendência de integridade de 13/12 e a cota de armazenamento são independentes.

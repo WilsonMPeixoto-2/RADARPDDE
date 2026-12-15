@@ -24,7 +24,7 @@ texto; sua presença não comprova regularidade ou autenticidade.
 
 ## Executar sem publicar os documentos
 
-Requisitos: Node 24, Python com PyMuPDF e pypdf. As versões usadas ficam no
+Requisitos: Node 26, Python com PyMuPDF e pypdf. As versões usadas ficam no
 manifesto; não são instaladas ou atualizadas por este piloto. Use um diretório
 privado **fora do repositório** para PDFs, manifesto e análise.
 

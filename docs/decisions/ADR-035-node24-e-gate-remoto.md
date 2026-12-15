@@ -1,7 +1,13 @@
 # ADR-035 — Node 24 e gate remoto por papel/viewport
 
 **Data:** 30 de julho de 2026  
-**Estado:** aceito
+**Estado:** aceito, com revisão parcial em 14/12/2026
+
+## Revisão de 14/12/2026
+
+Por decisão expressa do proprietário, os itens 1 a 4 da decisão original passam a exigir Node 26.x. Os arquivos de desenvolvimento e os workflows do código atual fixam 26.15.0. Na Vercel, `engines.node` define a linha 26.x, com o patch gerenciado pela plataforma. A única exceção é a execução isolada do produto histórico `d9bf67f7` no teste de comparação. O medidor comum usa Node 26.
+
+Os itens 5 a 10 permanecem vigentes. A atualização mantém o lockfile reproduzível, os testes de permissões e a separação entre o ambiente descartável e a produção. As instruções de instalação e reversão estão no [guia de CI](../runbooks/CI_TOOLCHAIN_REGISTRY.md#node-e-npm).
 
 ## Contexto
 

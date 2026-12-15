@@ -2,7 +2,7 @@
 
 # RADAR PDDE — Registro de decisões
 
-**Atualizado em:** 8 de outubro de 2026
+**Atualizado em:** 14 de dezembro de 2026
 
 Este documento registra decisões duradouras. Não é diário de commits. Uma decisão somente é substituída por decisão expressa com impacto e status documentados.
 
@@ -361,11 +361,11 @@ A operação usou o mecanismo oficial `migration repair` para alterar somente o 
 
 ---
 
-## ADR-035 — Node 24 e gate remoto por papel/viewport
+## ADR-035 — Node 26 e gate remoto por papel/viewport
 
-**Status:** Aprovada e implementada
+**Status:** Revisada em 14/12/2026 por decisão do proprietário.
 
-Node.js permanece fixado em `24.x` no projeto, Vercel e workflows. O gate remoto sobe Supabase descartável e valida os papéis institucionais em Desktop Chrome, Pixel 7/Chromium e iPhone 15/WebKit, sem utilizar Production.
+Node.js 26.x substitui a linha 24.x no projeto e nos builds da Vercel. Desenvolvimento e CI usam 26.15.0. A versão 24.24.0 atende exclusivamente ao produto histórico congelado em `d9bf67f7` no teste de comparação. O gate remoto sobe Supabase descartável e valida os papéis institucionais em Desktop Chrome, Pixel 7/Chromium e iPhone 15/WebKit, sem utilizar Production.
 
 **Documento integral:** `docs/decisions/ADR-035-node24-e-gate-remoto.md`.
 

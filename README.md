@@ -86,6 +86,8 @@ A prioridade, Production, PRs correntes e eventual handoff corrente ficam exclus
 
 ## Desenvolvimento e verificação
 
+Use Node.js 26.15.0 (`.nvmrc` e `.node-version`). Com nvm, execute `nvm install` e `nvm use` na raiz do projeto. A referência de desenvolvimento é npm 12.2.3. O npm 11 distribuído com o Node 26 também instala o mesmo lockfile. Veja [versões e verificação da CI](docs/runbooks/CI_TOOLCHAIN_REGISTRY.md#node-e-npm).
+
 ```bash
 npm ci
 npm run test:readiness

@@ -11,7 +11,7 @@ registra Pendência, análise técnica, bonificação ou decisão administrativa
 
 ## Experimentar
 
-Na raiz do repositório, com Node 24:
+Na raiz do repositório, com Node 26:
 
 ```bash
 node --test ops/document-intelligence-poc/reconcile.test.mjs

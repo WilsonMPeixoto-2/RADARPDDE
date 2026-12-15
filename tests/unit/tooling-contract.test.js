@@ -36,7 +36,7 @@ test('mantém o renderer institucional interno e fixa ExcelJS somente para o pro
     assert.equal(packageJson.devDependencies.knip, '6.56.0');
     assert.equal(packageJson.devDependencies['dependency-cruiser'], '18.9.1');
     assert.equal(packageJson.devDependencies['eslint-plugin-no-unsanitized'], '4.1.5');
-    assert.equal(packageJson.devDependencies['eslint-plugin-playwright'], '2.12.2');
+    assert.equal(packageJson.devDependencies['eslint-plugin-playwright'], '2.12.3');
     assert.equal(packageJson.devDependencies.lighthouse, '13.8.0');
     assert.equal(packageJson.devDependencies['@lhci/cli'], undefined);
     assert.equal(packageJson.overrides['brace-expansion@^1.0.0'], '1.1.21');
@@ -274,9 +274,10 @@ test('tooling A/B fixa ambiente, qualidade CSS, revisão de dependências e regr
     assert.equal(packageJson.scripts['lint:css'], 'stylelint "styles.css" "src/styles/**/*.css"');
     assert.match(packageJson.scripts['test:readiness'], /lint:css/);
     assert.equal(packageJson.scripts['test:visual'], 'playwright test --config=playwright.visual.config.js');
+    assert.equal(packageJson.packageManager, 'npm@12.2.3');
     assert.deepEqual(packageJson.devEngines, {
-        runtime: { name: 'node', version: '^24.0.0', onFail: 'error' },
-        packageManager: { name: 'npm', version: '^11.0.0', onFail: 'error' }
+        runtime: { name: 'node', version: '^26.0.0', onFail: 'error' },
+        packageManager: { name: 'npm', version: '^11.0.0 || ^12.2.3', onFail: 'error' }
     });
 
     assert.match(dependabot, /supabase-sdk:/);
