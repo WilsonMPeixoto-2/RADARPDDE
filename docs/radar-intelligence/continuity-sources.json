@@ -768,6 +768,38 @@
       ],
       "declared_dates": [],
       "search_body": true
+    },
+    {
+      "id": "quality-shared-statement-history",
+      "path": "docs/auditoria-operacional/aprendizados/QUALIDADE_EXTRATO_COMUM_E_HISTORICO_2026-12-15.md",
+      "role": "precedente operacional sobre extrato comum e preservação do histórico",
+      "topics": [
+        "PDDE Qualidade",
+        "extrato comum",
+        "competência incorreta",
+        "pendência manual",
+        "demonstrativo",
+        "atesto",
+        "MemóriaQ",
+        "cancelamento",
+        "bonificação",
+        "uma entrega",
+        "reanálise"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-methodology",
+        "radar-operations"
+      ],
+      "declared_dates": [
+        {
+          "date": "2026-12-15",
+          "kind": "rodada_historica_registrada",
+          "label": "Reanálise do Qualidade de novembro, primeiro grupo",
+          "source_marker": "## Experiência verificada em 15/12/2026"
+        }
+      ],
+      "search_body": true
     }
   ]
 }

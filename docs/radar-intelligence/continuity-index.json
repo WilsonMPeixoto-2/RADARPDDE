@@ -4,8 +4,8 @@
   "scope": "Metodologia e governança do Radar Intelligence. O índice guarda referências, títulos e cabeçalhos. A busca local lê o texto apenas das fontes com search_body ativo. Relatórios individuais e arquivos institucionais ficam de fora.",
   "manifest": {
     "path": "docs/radar-intelligence/continuity-sources.json",
-    "sha256": "2f1135410ebd376d5650f35842bdc31afb3f018d211ec9b15476343625e86a86",
-    "git_blob_sha1": "5c7fac40d9e92a168a1a0e12042be88977f3f1cb"
+    "sha256": "0b5624c8e67327097ed38112e5adc100f60ccdd2001a662e96ddb454557d7a9f",
+    "git_blob_sha1": "80789d2f07b66856be481d084a7ff4b6d97af094"
   },
   "always_read": [
     "agent-router",
@@ -2078,6 +2078,69 @@
           "level": 2,
           "text": "16 · Verificação · Como detectar perda de capacidade antes de uma nova rodada",
           "line": 218
+        }
+      ]
+    },
+    {
+      "id": "quality-shared-statement-history",
+      "path": "docs/auditoria-operacional/aprendizados/QUALIDADE_EXTRATO_COMUM_E_HISTORICO_2026-12-15.md",
+      "sha256": "bd6eb6f29a5949ed3c56dd4d7745868f787dd14b89b72b58474923b025efd584",
+      "git_blob_sha1": "cc35c465c840bd36d6fc64f53dab5d21a96bd7d8",
+      "search_body": true,
+      "title": "PDDE Qualidade · extrato comum, atesto e pendência manual",
+      "title_line": 1,
+      "role": "precedente operacional sobre extrato comum e preservação do histórico",
+      "topics": [
+        "PDDE Qualidade",
+        "extrato comum",
+        "competência incorreta",
+        "pendência manual",
+        "demonstrativo",
+        "atesto",
+        "MemóriaQ",
+        "cancelamento",
+        "bonificação",
+        "uma entrega",
+        "reanálise"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "operational-methodology",
+        "radar-operations"
+      ],
+      "declared_dates": [
+        {
+          "date": "2026-12-15",
+          "kind": "rodada_historica_registrada",
+          "label": "Reanálise do Qualidade de novembro, primeiro grupo",
+          "line": 3
+        }
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "PDDE Qualidade · extrato comum, atesto e pendência manual",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "text": "Experiência verificada em 15/12/2026",
+          "line": 3
+        },
+        {
+          "level": 2,
+          "text": "Um extrato para várias ações",
+          "line": 7
+        },
+        {
+          "level": 2,
+          "text": "Atesto, cancelamento e divergência no demonstrativo",
+          "line": 14
+        },
+        {
+          "level": 2,
+          "text": "Conferência final",
+          "line": 22
         }
       ]
     }
