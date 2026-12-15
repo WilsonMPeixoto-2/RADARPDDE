@@ -14,6 +14,10 @@ Escopos confirmados pelo proprietário em **28 e 29/11/2026**. Os horários abai
 
 Um avanço em outra rodada é referência para conciliar evidências e evitar duplicidades. A atribuição de um escopo, sua transferência ou uma segunda conferência dependem da indicação do proprietário. A segunda conferência terá data, executor, cobertura e conclusão próprios, ligados à rodada anterior.
 
+## Segunda conferência do Qualidade de novembro · 15/12/2026
+
+**Grupo 1 · posições 1 a 5.** ChatGPT Business concluiu a [reanálise das cinco escolas](handoffs/QUALIDADE_NOVEMBRO_2026_REANALISE_GRUPO_1_2026-12-15.md) da rodada `qualidade-2026-11-business-revisao-01`. Doze ações consolidadas, sete aptas e cinco inaptas. As três da posição 3 foram consolidadas como inaptas por decisão expressa de Wilson. Há 11 ocorrências abertas para nove providências da direção. As 72 respostas foram conferidas. O relatório do grupo e a edição dos textos estão concluídos. Na próxima entrega documental, retomar a ocorrência correspondente e verificar a ação. A posição 6 começa outro grupo.
+
 ## Segunda conferência do Básico de novembro · 14/12/2026
 
 **Fechamento das posições 1 a 25.** Em 14/12, às 18h35, as 25 bonificações estavam consolidadas, 15 aptas e dez inaptas. Relatório do [grupo 5](handoffs/BASICO_NOVEMBRO_2026_REANALISE_GRUPO_5_CODEX_2026-12-14.md#relatório-final-e-continuidade) concluído pelo ChatGPT Business após a retomada. A operação termina na posição 25. As duas creches permanecem fora desta sequência.

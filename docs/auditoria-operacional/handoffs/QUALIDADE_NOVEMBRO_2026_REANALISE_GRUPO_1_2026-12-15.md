@@ -4,7 +4,31 @@
 
 O ChatGPT Business, em modo de trabalho, realizou a segunda conferência deste recorte, o lançamento com o perfil Controlador e a releitura do RADAR. A análise de 29/11, rodada `qualidade-2026-11-business-01`, abrangia oito posições no primeiro grupo. Aqui entram apenas as cinco primeiras. A edição 3 corrige a segunda passagem, preservando as duas edições anteriores.
 
-## Posição verificada
+## Fechamento de 15/12/2026 · edição 4
+
+**Concluído.** As 12 ações das cinco unidades têm 72 respostas e 12 eventos de consolidação, sete aptas e cinco inaptas. Esta posição substitui o estado intermediário da edição 3 abaixo. Retomada da mesma rodada pelo ChatGPT Business, a pedido de Wilson, após a revisão da linguagem do primeiro agente. Ponto de referência `a8d66fc0a7f012689918f6ef7e78ab32ebc3006e`. Horários de Brasília.
+
+| Posição | Bonificação confirmada | Providências em aberto |
+| --- | --- | --- |
+| 1 | Três aptas | Duas questões fiscais e uma correção na MemóriaQ. A ocorrência de planilha está em Outro, com a ação no texto. |
+| 2 | Uma inapta | Dois extratos e declaração mensal do BB Gestão Ágil. Reavaliar os itens de despesa ao receber os extratos. |
+| 3 | Três inaptas | Um único extrato de conta corrente para as três ações. |
+| 4 | Uma inapta | Três formulários de inventário para os bens adquiridos em novembro. O boleto já foi regularizado. |
+| 5 | Quatro aptas | Corrigir a data de pagamento na célula P40 da aba Educação Conectada. |
+
+### Decisão da posição 3
+
+O extrato da conta corrente apresentado para novembro mostra dezembro. A aplicação sem movimento não prova a ausência de lançamentos na conta corrente. A diferença entre os saldos não identifica débito, objeto ou ação. Wilson decidiu expressamente consolidar as três ações como inaptas por falta de documentação para avaliar as despesas. Aplicação específica a esta unidade. Nenhuma despesa foi criada por inferência.
+
+Conta corrente, investimento e declaração receberam Sim. A conta corrente continua tecnicamente incorreta. O critério fiscal recebeu Não. Sem serviço ou bem identificado, Assessoria derivada pelo RADAR e inventário ficaram como Não se aplica. A análise fiscal e a de inventário permanecem em Não analisado. Os eventos foram confirmados em Educação Conectada às 18h46min13s, Escola das Adolescências às 18h47min07s e PROEC às 18h47min35s.
+
+### Registros e validação
+
+Foram conferidos os originais das cinco pastas compartilhadas e as declarações comuns. Entre 18h39 e 18h51 foram ajustados os 11 textos ativos no RADAR, pela edição de detalhes. Foram preservados os motivos, responsáveis, estados, identificadores, vínculos e históricos anteriores, inclusive a ocorrência manual de planilha. O banco confirmou que as nove avaliações anteriormente consolidadas permaneceram iguais. Não foram alterados os nove pagamentos, os três vínculos de capital, a tentativa já aceita, a ocorrência cancelada nem o PDDE Básico. Nenhum novo envio ficou aguardando avaliação. Nenhum contato foi enviado e nenhum original foi editado.
+
+**Entrega.** `PDDE_Qualidade_Novembro_2026_Reanalise_Grupo_1.docx`, edição 4, cinco páginas sem links. SHA-256 `d5e56de4f9fe3d7bb6e59b09de4b38d64de639c61cbe8d2e13fefaf7cf6e65dd`. Verificados o arquivo do Word, a paginação, os 11 textos, as 72 respostas e os totais bancários do recorte. O relatório e os originais ficam no acervo restrito. A análise concluiu as posições 1 a 5. A próxima entrega do extrato comum deve ser registrada com a data efetiva nas três ocorrências.
+
+## Posição histórica da edição 3, antes do fechamento
 
 As cinco unidades têm 12 ações. Das 72 respostas de entrega, 63 estão preenchidas. Sete ações aptas e duas inaptas correspondem aos nove eventos de consolidação. Três ações aguardam a conta corrente integral. Houve nove pagamentos comprovados em três unidades. Três vínculos de capital integram esses pagamentos. Faltam elementos para quantificar os gastos nas demais unidades.
 
@@ -30,4 +54,4 @@ As quatro ocorrências iniciais e nove inclusões formam 13 registros. Um está 
 
 Os eventos de correção ocorreram entre 15h43 e 15h54, com releitura às 15h55 de 15/12, horário de Brasília. Na conta da posição 3, os dois históricos de alteração da análise preservam as respostas e os resultados. Na posição 1, o cancelamento precede a correção fiscal e a abertura manual. Uma tentativa de reentrega pertence ao boleto da posição 4. Nenhuma nova comunicação foi enviada.
 
-**Retomada do grupo.** Abrir novembro, conferir os documentos atuais na pasta compartilhada e ler as ocorrências, inclusive manuais e canceladas. A prioridade da posição 3 é o extrato mensal. O procedimento está no [guia do RADAR](../runbooks/RADAR.md) e na [ficha metodológica](../aprendizados/QUALIDADE_EXTRATO_COMUM_E_HISTORICO_2026-12-15.md). A edição 3 em Word, PDF e pacote de conferência fica no acervo restrito do proprietário. A ficha privada preserva o detalhe por intervenção e as versões documentais. Os originais permanecem no acervo institucional. As posições seguintes ficam fora desta reanálise.
+**Retomada indicada na edição 3, já realizada.** Abrir novembro, conferir os documentos atuais na pasta compartilhada e ler as ocorrências, inclusive manuais e canceladas. A prioridade da posição 3 é o extrato mensal. O procedimento está no [guia do RADAR](../runbooks/RADAR.md) e na [ficha metodológica](../aprendizados/QUALIDADE_EXTRATO_COMUM_E_HISTORICO_2026-12-15.md). A edição 3 em Word, PDF e pacote de conferência fica no acervo restrito do proprietário. A ficha privada preserva o detalhe por intervenção e as versões documentais. Os originais permanecem no acervo institucional. As posições seguintes ficam fora desta reanálise.

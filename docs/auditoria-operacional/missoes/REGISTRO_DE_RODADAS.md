@@ -12,6 +12,10 @@ Use o [estado atual](../CURRENT_STAGE.md) para retomar sua missão e este regist
 
 Para consultar ou revisar uma rodada, valide a [data de corte, a versão da fonte e o recorte](../runbooks/OUTLOOK_DRIVE_E_MEMORIA.md#datas-e-versões). As rodadas posteriores podem tratar de uma nova data ou de uma revisão sobre o mesmo período.
 
+### 15/12/2026 · Reanálise do Qualidade de novembro nas posições 1 a 5
+
+ChatGPT Business conferiu o [primeiro grupo do Qualidade](../handoffs/QUALIDADE_NOVEMBRO_2026_REANALISE_GRUPO_1_2026-12-15.md), rodada `qualidade-2026-11-business-revisao-01`. As nove consolidações anteriores foram preservadas. As três adicionais têm confirmação em produção, de 18h46 a 18h47. Onze textos ativos foram ajustados nas próprias ocorrências. Nenhuma exclusão ou tentativa fictícia. Uma ocorrência anterior resolvida e uma cancelada permanecem no histórico. O [procedimento sobre extrato comum e redação](../aprendizados/QUALIDADE_EXTRATO_COMUM_E_HISTORICO_2026-12-15.md) incorpora o fechamento.
+
 ### 14/12/2026 · Reanálise do Básico de novembro nas posições 21 a 25
 
 ChatGPT Codex concluiu a [operação do grupo 5](../handoffs/BASICO_NOVEMBRO_2026_REANALISE_GRUPO_5_CODEX_2026-12-14.md) `basico-2026-11-codex-revisao-05`. O ChatGPT Business retomou o [relatório em Word](../handoffs/BASICO_NOVEMBRO_2026_REANALISE_GRUPO_5_CODEX_2026-12-14.md#relatório-final-e-continuidade) da mesma rodada após o limite da outra conta. Cinco consolidações, duas aptas e três inaptas. Das 26 pendências iniciais, nove foram resolvidas. Quatro novas elevam o saldo para 21 abertas. Dez envios analisados e nenhuma exclusão. O painel e as fichas de produção foram conferidos sem novas gravações. Posição final 25, sem creches.

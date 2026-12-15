@@ -22,3 +22,9 @@ Uma divergência independente no demonstrativo requer ocorrência própria. No f
 ## Conferência final
 
 Compare as respostas dos seis critérios, os resultados e os eventos de consolidação antes e depois. Releia os vínculos fiscais e patrimoniais, as datas e os textos ativos. Confira cada identificador anterior, inclusive os resolvidos e cancelados. Nos registros voltados à unidade, adote terceira pessoa, instrução objetiva e a pasta verificada. Preserve as provas individualizadas e o histórico das versões no acervo restrito.
+
+## Complemento do fechamento de 15/12
+
+Para novembro, na posição 3 do grupo 1, o proprietário orientou concluir a bonificação das três ações como inaptas por insuficiência de documentação para avaliar os gastos. Foi mantido o reconhecimento do extrato entregue com competência errada. A pendência comum continua aberta. A decisão vale para o caso examinado. Não deduzir uma despesa da diferença de saldos nem replicar a decisão sem confrontar as evidências e os critérios aplicáveis.
+
+**Redação nas ocorrências.** Começar pela providência em terceira pessoa, usando “A unidade escolar deve…”. Localizar o documento e a pasta. Na planilha, indicar arquivo, aba e célula com o dado verificado. Omitir da orientação a repetição do resultado de bonificação e do rótulo da análise técnica. Uma explicação breve basta quando ajuda a corrigir. Para o extrato comum, fazer um pedido e remeter as demais ações ao mesmo arquivo. Usar a edição de detalhes para ajuste de texto e o histórico de envio para documentos efetivamente apresentados.
