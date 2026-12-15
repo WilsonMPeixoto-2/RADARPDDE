@@ -36,7 +36,14 @@ jobs:
           npm ci
           echo "$RUNNER_TEMP/radar-npm/bin" >> "$GITHUB_PATH"
       - name: Instalar Chromium homologado
-        run: npx --no-install playwright install --with-deps chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Mesma revisão do Chromium do lockfile. Só instalar pacotes do sistema se faltarem.
+          timeout 100s npx --no-install playwright install --only-shell chromium
+          if ! node -e "require('@playwright/test').chromium.launch().then(browser=>browser.close())"; then
+            timeout 180s npx --no-install playwright install-deps chromium
+          fi
       - name: Confirmar a composição das alterações nos arquivos do produto
         shell: bash
         run: |
