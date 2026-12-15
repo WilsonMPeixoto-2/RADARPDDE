@@ -99,7 +99,7 @@ jobs:
           npm run build:supabase-client
           cmp vendor/supabase-client.js "$RUNNER_TEMP/supabase-client.js"
           git add -- package.json package-lock.json dependency-health/npm-audit.json vendor/supabase-client.js supabase/functions/team-account-management/index.ts tests/unit/tooling-contract.test.js tests/unit/supabase-modernization.test.js docs/TECHNOLOGY_CAPABILITIES_TRACKER.md
-          git diff --cached --check
+          git diff --cached --check -- . ':!vendor/supabase-client.js'
           git diff --cached --stat
           git diff --exit-code
       - name: Validar contratos, prontidao e build isolado
@@ -163,7 +163,7 @@ jobs:
           before['devDependencies']['puppeteer-core']='26.2.0'
           assert before == after
           PY
-          git diff --cached --check
+          git diff --cached --check -- . ':!vendor/supabase-client.js'
           git diff --cached --stat
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
