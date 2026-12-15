@@ -1,0 +1,56 @@
+name: Comparação isolada Node 24 e 26
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - maintenance/node26-evidence-20261214
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - name: Obter exatamente o mesmo código para ambas as variantes
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Disponibilizar Node histórico exclusivamente para medição
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Registrar executável Node 24
+        run: echo "RADAR_BENCH_NODE24=$(command -v node)" >> "$GITHUB_ENV"
+      - name: Disponibilizar Node operacional
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '26.15.0'
+          package-manager-cache: false
+      - name: Instalar uma única árvore de dependências, com npm fixado
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').packageManager.split('@')[1]")"
+          archive="$RUNNER_TEMP/npm-$version.tgz"
+          npm pack "npm@$version" --ignore-scripts --pack-destination "$RUNNER_TEMP" --silent
+          expected='ovmNRRe76Jvcp1E6iOePQ6H9Zr4XMOrqgfaeGNhtRvP3XSl2Lo/a9C1N5/jRlLLrsqCem/omgGdZHpZ5a6yn1Q=='
+          test "$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)" = "$expected"
+          npm install --global --prefix "$RUNNER_TEMP/radar-npm" --ignore-scripts --no-audit --no-fund "$archive"
+          export PATH="$RUNNER_TEMP/radar-npm/bin:$PATH"
+          test "$(npm --version)" = "$version"
+          npm ci
+          echo "RADAR_BENCH_NPM=$(npm --version)" >> "$GITHUB_ENV"
+      - name: Comparar no mesmo runner sem alterar o lockfile nem acessar Production
+        run: node scripts/audit/compare-node-runtimes.mjs
+      - name: Preservar métricas, resultados e logs mesmo em caso de falha
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: node-runtime-comparison
+          path: ${{ runner.temp }}/radar-node-comparison/
+          if-no-files-found: warn
+          retention-days: 30

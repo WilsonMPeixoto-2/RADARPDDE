@@ -42,6 +42,14 @@ test('Node 26.15.0 é o padrão de desenvolvimento e CI do RADAR', () => {
       assert.match(source, /if: matrix\.variant == 'baseline'\s+uses: actions\/setup-node@[a-f\d]{40}[^\n]*\n\s+with:\s+node-version: '24\.24\.0'/);
       assert.equal(versionInputs.shift().trim(), "node-version: '24.24.0'");
     }
+    if (name === 'node-runtime-comparison.yml') {
+      // Diagnóstico isolado, não constitui uma segunda versão operacional.
+      assert.equal(versionInputs.length, 2);
+      assert.equal(versionInputs.shift().trim(), "node-version: '24.24.0'");
+      assert.match(source, /contents: read/);
+      assert.match(source, /scripts\/audit\/compare-node-runtimes\.mjs/);
+      assert.doesNotMatch(source, /secrets\.|vercel (?:deploy|promote)|supabase db push/);
+    }
     assert.ok(versionInputs.length > 0, name + ': versão atual ausente');
     for (const versionInput of versionInputs) {
       assert.match(versionInput, /^\s*node-version:\s*['"]?26\.15\.0['"]?\s*(?:#.*)?$/, name);
