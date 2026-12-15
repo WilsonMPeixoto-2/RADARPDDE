@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { spawnSync } = require('node:child_process');
-const { mkdtempSync, rmSync, writeFileSync } = require('node:fs');
+const { mkdtempSync, rmSync, writeFileSync, readFileSync, existsSync } = require('node:fs');
 const { tmpdir } = require('node:os');
 const path = require('node:path');
 
@@ -218,4 +218,44 @@ test('bytes, texto, versão de origem e versão do extrator invalidam uma análi
   const tamperedText = structuredClone(manifest);
   tamperedText.documents[0].pages[0].text += '\ntexto adulterado';
   assert.throws(() => analyzeManifest(tamperedText, { targetExercise: 2025 }), /page-text-integrity-mismatch/);
+});
+
+
+test('CLI confere bytes em blocos, preserva analise e recusa reuso apos mudanca do documento', async context => {
+  const directory = mkdtempSync(path.join(tmpdir(), 'radar-document-stream-synthetic-'));
+  context.after(() => rmSync(directory, { recursive: true, force: true }));
+  const cli = path.resolve(__dirname, '../../ops/document-intelligence-poc/local-pdf-pilot/run.mjs');
+  const manifest = await fixture([LIST, DONATION]);
+  const { analyzeManifest } = await enginePromise;
+  const { createHash } = require('node:crypto');
+  for (const [index, doc] of manifest.documents.entries()) {
+    const bytes = Buffer.alloc(1024 * 1024 + 17, index + 1);
+    doc.source.path = path.join(directory, 'synthetic-' + index + '.pdf');
+    doc.source.pdfSha256 = createHash('sha256').update(bytes).digest('hex');
+    writeFileSync(doc.source.path, bytes);
+  }
+  const manifestPath = path.join(directory, 'manifest.json');
+  const resultPath = path.join(directory, 'analysis.json');
+  const stalePath = path.join(directory, 'stale.json');
+  writeFileSync(manifestPath, JSON.stringify(manifest));
+  const invoke = (output, ...extra) => spawnSync(process.execPath, [cli, '--manifest', manifestPath,
+    '--output', output, '--target-exercise', '2025', ...extra], { encoding: 'utf8' });
+  const current = invoke(resultPath);
+  assert.equal(current.status, 0, current.stderr);
+  const analysis = JSON.parse(readFileSync(resultPath, 'utf8'));
+  assert.equal(analysis.execution.currentPdfBytesVerified, true);
+  delete analysis.execution;
+  assert.deepEqual(analysis, analyzeManifest(manifest, { targetExercise: 2025 }));
+  const previous = invoke(stalePath, '--previous-result', resultPath);
+  assert.equal(previous.status, 0, previous.stderr);
+  rmSync(stalePath);
+  writeFileSync(manifest.documents[0].source.path, 'changed synthetic bytes');
+  const stale = invoke(stalePath, '--previous-result', resultPath);
+  assert.equal(stale.status, 1);
+  assert.equal(stale.stdout, '');
+  assert.equal(JSON.parse(stale.stderr).error, 'local-document-analysis-failed');
+  assert.ok(!stale.stderr.includes(directory));
+  assert.equal(existsSync(stalePath), false);
+  const retained = JSON.parse(readFileSync(resultPath, 'utf8'));
+  assert.equal(retained.execution.currentPdfBytesVerified, true);
 });

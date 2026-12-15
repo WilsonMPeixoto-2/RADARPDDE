@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { hashLocalFile } from '../../../scripts/lib/hash-local-file.mjs';
 import { mkdirSync, readFileSync, realpathSync, renameSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { analyzeManifest, assertAnalysisCurrent, verifyPdfIdentity } from './analyze.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
-function main() {
+async function main() {
   const options = {};
   for (let index = 2; index < process.argv.length; index += 2) {
     const flag = process.argv[index];
@@ -19,8 +19,8 @@ function main() {
   const started = performance.now();
   const manifest = JSON.parse(readFileSync(options.manifest, 'utf8'));
   for (const document of manifest.documents) {
-    const bytes = readFileSync(document.source.path);
-    verifyPdfIdentity(document, createHash('sha256').update(bytes).digest('hex'));
+    const { sha256 } = await hashLocalFile(document.source.path);
+    verifyPdfIdentity(document, sha256);
   }
   if (options['previous-result']) assertAnalysisCurrent(JSON.parse(readFileSync(options['previous-result'], 'utf8')), manifest);
   const analysis = analyzeManifest(manifest, { targetExercise: Number(options['target-exercise']) });
@@ -42,7 +42,7 @@ function main() {
 }
 
 try {
-  main();
+  await main();
 } catch {
   // Never emit exception text: filesystem and JSON errors can contain private data.
   process.stderr.write(`${JSON.stringify({ error: 'local-document-analysis-failed',
