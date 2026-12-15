@@ -409,7 +409,7 @@
                 aria-labelledby="${tabId}"
                 ${active ? '' : 'hidden'}
             >
-                ${rows.length === 0 ? `
+                ${!active ? '' : rows.length === 0 ? `
                     <div class="empty-state compact">
                         <p>${escapeHtml(getEmptyMessage(definition.key, filteredEmpty))}</p>
                         ${filteredEmpty ? '<button class="btn btn-secondary btn-sm" onclick="clearPendencyFilters()">Limpar filtros</button>' : ''}
