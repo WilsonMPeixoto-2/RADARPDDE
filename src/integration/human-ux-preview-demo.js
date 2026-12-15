@@ -21,7 +21,7 @@
             && capabilities.remote === false;
     }
 
-    function createDemoState(pendenciesApi, verificationApi, dataVersion = '') {
+    function createDemoState(pendenciesApi, verificationApi, dataVersion = '', reviewPendencyTabs = false) {
         const programs = [
             { id: 'BASIC', name: 'PDDE Básico', desc: 'Demonstração de custeio e capital.' },
             { id: 'CONECTADA', name: 'Educação Conectada', desc: 'Demonstração de conectividade.' },
@@ -119,6 +119,13 @@
             openPendency(5, 4, 'extINV', 'Extrato de investimento', 'LEITURA'),
             submit(openPendency(6, 5, 'extCC', 'Extrato da conta corrente'), '2026-12-03')
         ];
+        if (reviewPendencyTabs) {
+            const extra = openPendency(7, 6, 'declBBAgil', 'Declaração BB Ágil');
+            pendencies.push(pendenciesApi.cancelPendency(extra, {
+                justificativa: 'Exemplo fictício de lançamento em duplicidade.'
+            }, audit('demo-pendencia-7-cancelamento', '2026-11-26')));
+            verifications[schools[6].id][`${COMPETENCE}_BASIC`].analise.declBBAgil = 'Correto';
+        }
         const invoice = (id, schoolIndex, programId, number, description, type, amount) => ({
             id,
             escolaId: schools[schoolIndex].id,
@@ -172,12 +179,14 @@
         };
     }
 
-    function showBanner(root) {
+    function showBanner(root, reviewPendencyTabs) {
         // Identifica a demonstração sem acrescentar uma faixa nem deslocar a interface.
-        root.document.title = 'RADAR PDDE — Preview de cores (dados fictícios)';
+        root.document.title = reviewPendencyTabs
+            ? 'RADAR PDDE — Pendências (dados fictícios)'
+            : 'RADAR PDDE — Preview de cores (dados fictícios)';
     }
 
-    async function initialize(root) {
+    async function initialize(root, { reviewPendencyTabs = false } = {}) {
         const capabilities = root?.RadarApplicationServices?.data?.repository?.capabilities?.() || {};
         if (!isAllowed(root?.RADAR_PDDE_CONFIG, capabilities)) return { applied: false, reason: 'not-local-preview' };
         if (pending.has(root)) return pending.get(root);
@@ -190,17 +199,17 @@
             }
             const storage = root.localStorage;
             if (storage.getItem(STORAGE_KEY) === VERSION) {
-                showBanner(root);
+                showBanner(root, reviewPendencyTabs);
                 return { applied: false, reason: 'preserved' };
             }
             const before = root.captureRadarMemoryState();
             // Se o marcador não pôde ser gravado depois do seed, preservar a experiência já existente.
             if (before.schools?.length && before.schools.every(school => String(school.id).startsWith('demo-escola-'))) {
                 storage.setItem(STORAGE_KEY, VERSION);
-                showBanner(root);
+                showBanner(root, reviewPendencyTabs);
                 return { applied: false, reason: 'preserved' };
             }
-            const state = createDemoState(root.RadarPendencias, root.RadarFluxoOperacional, before.dataVersion);
+            const state = createDemoState(root.RadarPendencias, root.RadarFluxoOperacional, before.dataVersion, reviewPendencyTabs);
             root.applyRadarMemoryState(state);
             try {
                 const result = await root.persist();
@@ -211,7 +220,7 @@
             }
             storage.setItem(STORAGE_KEY, VERSION);
             root.RadarCompetenceContext?.select?.(COMPETENCE, { source: 'human-ux-preview-demo' });
-            showBanner(root);
+            showBanner(root, reviewPendencyTabs);
             return { applied: true, version: VERSION, schools: state.schools.length };
         })();
         pending.set(root, operation);

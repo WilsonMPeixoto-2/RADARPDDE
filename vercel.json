@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "ignoreCommand": "case \"$VERCEL_GIT_COMMIT_REF:$VERCEL_ENV\" in main:*) exit 1 ;; preview/v4-integrada-8178b455:preview) exit 1 ;; dependabot/*) exit 0 ;; *) exit 0 ;; esac",
+  "ignoreCommand": "case \"$VERCEL_GIT_COMMIT_REF:$VERCEL_ENV\" in main:*) exit 1 ;; preview/v4-integrada-8178b455:preview) exit 1 ;; preview/node26-integrada-20261215:preview) exit 1 ;; dependabot/*) exit 0 ;; *) exit 0 ;; esac",
   "installCommand": "unset npm_config_cache_dir NPM_CONFIG_CACHE_DIR && echo 'RADAR Node/npm:' && node -v && npm -v && npm ci",
   "buildCommand": "unset npm_config_cache_dir NPM_CONFIG_CACHE_DIR && echo 'RADAR Node/npm:' && node -v && npm -v && npm run check && npm run test:unit && node scripts/build-vercel.mjs && node scripts/copy-controller-guide-assets.mjs && node scripts/build-vercel-output.mjs",
   "cleanUrls": true,

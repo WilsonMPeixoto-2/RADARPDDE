@@ -356,12 +356,14 @@ async function injectExcelBootstrapGuard(outputDir) {
 const COLOR_PREVIEW_BRANCH = 'feat/color-engine-v4-preview-20261210';
 const INTEGRATED_PREVIEW_BRANCH = 'preview/v4-integrada-8178b455';
 
+const NODE26_REVIEW_BRANCH = 'preview/node26-integrada-20261215';
 const INTEGRATED_APPEARANCE = Object.freeze({
     enabled: true, initialAppearance: { accent: 'orchid', composition: 'integrated' }
 });
 
 async function prepareColorPreview(outputDir, runtimeInput, environment, target) {
-    const integrated = environment.VERCEL_GIT_COMMIT_REF === INTEGRATED_PREVIEW_BRANCH;
+    const review = environment.VERCEL_GIT_COMMIT_REF === NODE26_REVIEW_BRANCH;
+    const integrated = review || environment.VERCEL_GIT_COMMIT_REF === INTEGRATED_PREVIEW_BRANCH;
     if (!integrated && environment.VERCEL_GIT_COMMIT_REF !== COLOR_PREVIEW_BRANCH) return false;
     if (target !== 'preview' || runtimeInput.environment !== 'preview' || runtimeInput.dataMode !== 'local'
         || runtimeInput.features?.supabaseRepositoryEnabled !== false
@@ -382,6 +384,10 @@ async function prepareColorPreview(outputDir, runtimeInput, environment, target)
     const init = 'const dataContext = await initializeRadarData();\n    initTheme();';
     if (app.split(init).length !== 2) throw new Error('Bootstrap do Preview não localizado de forma única.');
     app = app.replace(init, 'const dataContext = await initializeRadarData();\n    if (!window.RadarHumanUxPreviewDemo?.isAllowed(window.RADAR_PDDE_CONFIG, dataContext.capabilities)) throw new Error("Preview não isolado");\n    await window.RadarHumanUxPreviewDemo.initialize(window);\n    initTheme();');
+    if (review) {
+        app = app.replace('await window.RadarHumanUxPreviewDemo.initialize(window);',
+            'await window.RadarHumanUxPreviewDemo.initialize(window, { reviewPendencyTabs: true });');
+    }
     const profile = "switchProfile('controlador'); // Mantém a simulação de perfis exclusivamente no modo local.";
     if (app.split(profile).length !== 2) throw new Error('Perfil de demonstração não localizado.');
     const appearance = integrated ? INTEGRATED_APPEARANCE : { enabled: true };
@@ -459,7 +465,7 @@ async function buildVercelArtifact({
         await sanitizeProductionApp(resolvedOutput);
     }
     if (vercelEnvironment === 'production') {
-        if ([COLOR_PREVIEW_BRANCH, INTEGRATED_PREVIEW_BRANCH].includes(environment.VERCEL_GIT_COMMIT_REF)) {
+        if ([COLOR_PREVIEW_BRANCH, INTEGRATED_PREVIEW_BRANCH, NODE26_REVIEW_BRANCH].includes(environment.VERCEL_GIT_COMMIT_REF)) {
             throw new Error('A experiência cromática só pode usar Preview local isolado.');
         }
         await prepareProductionAppearance(resolvedOutput);
