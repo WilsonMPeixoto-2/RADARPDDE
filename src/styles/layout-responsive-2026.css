@@ -28,34 +28,33 @@
         min-width: 0;
     }
 
-    /* A fila real possui nove colunas. A distribuição abaixo soma exatamente 100%. */
+    /* Nove colunas. Em largura menor que a tabela, só a fila pode rolar. */
     .pendency-desktop-list.table-responsive {
         width: 100%;
         max-width: 100%;
-        overflow-x: hidden;
+        overflow-x: auto;
     }
 
-    .pendency-operations-table {
+    .pendency-desktop-list table.pendency-operations-table {
         width: 100%;
-        min-width: 0;
-        max-width: 100%;
+        min-width: 62.5rem;
         table-layout: fixed;
     }
 
-    .pendency-operations-table th:nth-child(1) { width: 16%; }
-    .pendency-operations-table th:nth-child(2) { width: 8%; }
-    .pendency-operations-table th:nth-child(3) { width: 13%; }
-    .pendency-operations-table th:nth-child(4) { width: 12%; }
-    .pendency-operations-table th:nth-child(5) { width: 9%; }
-    .pendency-operations-table th:nth-child(6) { width: 14%; }
-    .pendency-operations-table th:nth-child(7) { width: 10%; }
-    .pendency-operations-table th:nth-child(8) { width: 5%; }
-    .pendency-operations-table th:nth-child(9) { width: 13%; }
+    /* 100% no total, com espaço para os dois títulos sem quebra. */
+    .pendency-operations-table th:nth-child(1) { width: 14%; }
+    .pendency-operations-table th:nth-child(2) { width: 12%; }
+    .pendency-operations-table th:nth-child(3) { width: 12%; }
+    .pendency-operations-table th:nth-child(4) { width: 11.5%; }
+    .pendency-operations-table th:nth-child(5) { width: 10.5%; }
+    .pendency-operations-table th:nth-child(6) { width: 10%; }
+    .pendency-operations-table th:nth-child(7) { width: 11%; }
+    .pendency-operations-table th:nth-child(8) { width: 9%; }
+    .pendency-operations-table th:nth-child(9) { width: 10%; }
 
-    .pendency-operations-table th,
-    .pendency-operations-table td {
+    .pendency-desktop-list table.data-table.pendency-operations-table :is(th, td) {
         min-width: 0;
-        max-width: 100%;
+        padding-inline: clamp(5px, 2vw - 21px, 16px);
         overflow-wrap: anywhere;
         word-break: normal;
         hyphens: auto;
@@ -64,6 +63,35 @@
     .pendency-operations-table th {
         white-space: normal;
         text-wrap: balance;
+    }
+
+    .pendency-desktop-list table.pendency-operations-table thead th {
+        hyphens: none;
+        text-wrap: wrap;
+    }
+
+    .pendency-desktop-list table.pendency-operations-table thead th:nth-child(8),
+    .pendency-desktop-list table.pendency-operations-table td.pendency-count-cell {
+        text-align: center;
+        padding-inline: 3px;
+    }
+
+    .pendency-desktop-list table.pendency-operations-table td .badge {
+        max-width: 100%;
+        padding-inline: 6px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        text-align: center;
+        hyphens: none;
+    }
+
+    .pendency-desktop-list table.pendency-operations-table .pendency-error-summary {
+        grid-template-columns: minmax(0, 1fr);
+        padding-inline-start: 13px;
+    }
+
+    .pendency-desktop-list table.pendency-operations-table .pendency-error-summary li {
+        padding-inline: 5px;
     }
 
     .pendency-operations-table td {
