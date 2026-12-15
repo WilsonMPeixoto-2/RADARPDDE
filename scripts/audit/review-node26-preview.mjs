@@ -58,6 +58,7 @@ try {
       assert.equal(await page.evaluate(() => window.RadarHumanUxPreviewDemo.isAllowed(window.RADAR_PDDE_CONFIG, window.RadarApplicationServices.data.repository.capabilities())), true);
       await waitFrames();
       await snap('inicio');
+      console.log('DEMONSTRACAO', name, variant, 'sete casos isolados');
       for (const [key,count] of statuses) {
         await invoke(tab(key));
         await waitFrames();
@@ -82,6 +83,7 @@ try {
         else await page.keyboard.press('Escape');
         await drawer.waitFor({state:'hidden'});
         row.steps.push(key);
+        console.log('ABA', name, variant, key);
       }
       const search=page.getByRole('searchbox',{name:'Buscar pendências'});
       await search.fill('Sementes do Futuro');
@@ -115,10 +117,14 @@ try {
         }));
         rebuildOperationalIndexes();
         window.renderPendencias();
+      });
+      await waitFrames();
+      await page.evaluate(() => {
+        const start = performance.now();
         window.observedClicks=[];
         window.interactionObserver=new PerformanceObserver(list=>{
-          for (const e of list.getEntries()) if (e.name==='click' && e.interactionId>0)
-            window.observedClicks.push({duration:e.duration,handler:e.processingEnd-e.processingStart});
+          for (const e of list.getEntries()) if (e.name==='click' && e.startTime>=start && e.interactionId>0)
+            window.observedClicks.push({duration:e.duration,handler:e.processingEnd-e.processingStart,at:e.startTime-start,id:e.interactionId});
         });
         window.interactionObserver.observe({type:'event',durationThreshold:16});
       });
@@ -131,6 +137,8 @@ try {
       }
       await page.evaluate(()=>new Promise(done=>setTimeout(done,250)));
       row.events=await page.evaluate(()=>window.observedClicks);
+      assert.equal(row.events.length,12,'um clique cronometrado por troca de aba');
+      assert.equal(new Set(row.events.map(e=>e.id)).size,12,'interações distintas');
       row.medianClickMs=median(row.events.map(e=>e.duration));
       row.totalEvents=row.events.length;
       row.medianHandlerMs=median(row.events.map(e=>e.handler));
