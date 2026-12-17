@@ -10,27 +10,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DEFAULT_REPORT = path.join(ROOT, 'dependency-health/npm-audit.json');
 const AUDIT_SEVERITIES = Object.freeze(new Set(['info', 'low', 'moderate', 'high', 'critical']));
 
+// GHSA-FC5Q-39XC-VJPF (picomatch) foi retirado pelo GitHub em 19/11/2026 por não
+// constituir problema de segurança. A aceitação temporária de 18/11/2026 foi
+// encerrada em 17/12/2026: se o advisory reaparecer na auditoria, a política
+// volta a bloqueá-lo como NEW_ADVISORY. Registro: docs/audits/2026-11-18-picomatch-risk-acceptance.md.
 const ALLOWED_ADVISORIES = Object.freeze(new Map([
-  ['GHSA-FC5Q-39XC-VJPF', Object.freeze({
-    packages: Object.freeze(new Set([
-      'dependency-cruiser',
-      'fdir',
-      'knip',
-      'picomatch',
-      'stylelint',
-      'stylelint-config-recommended',
-      'tinyglobby'
-    ])),
-    directPackages: Object.freeze(new Set([
-      'dependency-cruiser',
-      'knip',
-      'stylelint',
-      'stylelint-config-recommended'
-    ])),
-    devOnly: true,
-    expiresAt: '2026-12-18T23:59:59Z',
-    reason: 'Aceitação temporária de risco ReDoS apenas em ferramentas de desenvolvimento. Revisão obrigatória até 18/12/2026. docs/audits/2026-11-18-picomatch-risk-acceptance.md.'
-  })],
   ['GHSA-MH99-V99M-4GVG', Object.freeze({
     packages: Object.freeze(new Set([
       'archiver',
