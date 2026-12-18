@@ -207,7 +207,7 @@
                         if (needsRetry) metrics.refreshFailed += 1;
                         else metrics.refreshSucceeded += 1;
                         if (resultIsAuthoritative(result)) acknowledgeDirty(dirtyAtAttempt);
-                        if (!needsRetry || /-retry$/.test(reason)) return;
+                        if (!needsRetry || result?.recoveryManaged === true || /-retry$/.test(reason)) return;
                         scheduleRefresh(
                             schoolId ? 'realtime-school-retry' : 'realtime-retry',
                             schoolId ? { schoolId } : {}
