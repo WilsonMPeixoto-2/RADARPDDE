@@ -318,6 +318,9 @@ test('bloqueia capacidades de Node e writer streaming no runtime do Excel SME', 
     assert.throws(() => policy.verifyRuntimeScope(root), /capacidades fora da exceção/);
 });
 
+// GHSA-FC5Q-39XC-VJPF foi retirado pelo GitHub em 19/11/2026 e a exceção de
+// 18/11/2026 foi encerrada em 17/12/2026. As fixtures abaixo representam o
+// reaparecimento do advisory, que deve voltar a ser bloqueado.
 function picomatchOnlyReport() {
   return {
     auditReportVersion: 2,
@@ -343,44 +346,20 @@ function picomatchOnlyLockfile() {
   const names = Object.keys(picomatchOnlyReport().vulnerabilities);
   return { packages: Object.fromEntries(names.map(name => ['node_modules/' + name, { dev: true }])) };
 }
-test('permite temporariamente apenas o advisory picomatch nos sete caminhos dev', async () => {
+test('não mantém allowlist para o advisory picomatch retirado em 19/11/2026', async () => {
   const policy = await import(POLICY_URL);
-  const result = policy.evaluateAuditReport(picomatchOnlyReport(), picomatchOnlyLockfile(), new Date('2026-11-18T00:00:00Z'));
-  assert.equal(result.passed, true, JSON.stringify(result.violations));
-  assert.equal(result.accepted.length, 7);
-  assert.ok(result.accepted.every(v => v.advisory === 'GHSA-FC5Q-39XC-VJPF'));
+  assert.equal(policy.ALLOWED_ADVISORIES.has('GHSA-FC5Q-39XC-VJPF'), false);
 });
-test('bloqueia se a vulnerabilidade passar a ser dependência de runtime', async () => {
+test('bloqueia o advisory picomatch retirado se reaparecer na auditoria', async () => {
   const policy = await import(POLICY_URL);
-  const lock = picomatchOnlyLockfile();
-  lock.packages['node_modules/picomatch'].dev = false;
-  const result = policy.evaluateAuditReport(picomatchOnlyReport(), lock, new Date('2026-11-18T00:00:00Z'));
-  assert.equal(result.passed, false);
-  assert.ok(result.violations.some(v => v.code === 'DEV_ONLY_SCOPE_VIOLATION' && v.packageName === 'picomatch'));
+  for (const date of ['2026-11-18T00:00:00Z', '2026-12-19T00:00:00Z']) {
+    const result = policy.evaluateAuditReport(picomatchOnlyReport(), picomatchOnlyLockfile(), new Date(date));
+    assert.equal(result.passed, false);
+    assert.equal(result.accepted.length, 0);
+    assert.ok(result.violations.some(v => v.code === 'NEW_ADVISORY' && v.advisory === 'GHSA-FC5Q-39XC-VJPF'));
+  }
 });
-test('bloqueia pacote novo como consumidor direto da exceção', async () => {
-  const policy = await import(POLICY_URL);
-  const report = picomatchOnlyReport();
-  report.vulnerabilities.fdir.isDirect = true;
-  const result = policy.evaluateAuditReport(report, picomatchOnlyLockfile(), new Date('2026-11-18T00:00:00Z'));
-  assert.equal(result.passed, false);
-  assert.ok(result.violations.some(v => v.code === 'PACKAGE_OUTSIDE_ALLOWED_PATH'));
-});
-test('bloqueia qualquer consumidor de picomatch fora do alcance conhecido', async () => {
-  const policy = await import(POLICY_URL);
-  const report = picomatchOnlyReport();
-  report.vulnerabilities.picomatch.effects.push('unexpected-consumer');
-  const result = policy.evaluateAuditReport(report, picomatchOnlyLockfile(), new Date('2026-11-18T00:00:00Z'));
-  assert.equal(result.passed, false);
-  assert.ok(result.violations.some(v => v.code === 'PACKAGE_OUTSIDE_ALLOWED_PATH'));
-});
-test('reabre bloqueio após vencimento da aceitação de risco', async () => {
-  const policy = await import(POLICY_URL);
-  const result = policy.evaluateAuditReport(picomatchOnlyReport(), picomatchOnlyLockfile(), new Date('2026-12-19T00:00:00Z'));
-  assert.equal(result.passed, false);
-  assert.ok(result.violations.some(v => v.code === 'RISK_ACCEPTANCE_EXPIRED'));
-});
-test('não admite vulnerabilidade crítica ou advisory novo na exceção', async () => {
+test('não admite vulnerabilidade crítica ou advisory novo após o encerramento', async () => {
   const policy = await import(POLICY_URL);
   const report = picomatchOnlyReport();
   report.vulnerabilities.picomatch.severity = 'critical';

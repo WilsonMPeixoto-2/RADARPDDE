@@ -28,3 +28,13 @@ Contraprova isolada: 19 testes da política, inclusive seis testes novos de limi
 ## Escopo da decisão
 
 Este registro **não autoriza** o bypass de outros gates, alterações de RLS, autenticação, migrations de produção ou operação em dados institucionais. O objetivo é não impedir uma atualização de ferramenta já homologada por um alerta pré-existente, restrito ao ambiente de desenvolvimento. Ver [issue #528](https://github.com/WilsonMPeixoto-2/RADARPDDE/issues/528) e [PR #531](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/531).
+
+## Encerramento da aceitação — 17/12/2026
+
+**Decisão:** encerrar a aceitação temporária antes do prazo de 18/12/2026, em razão da alteração das condições previstas no item 6 dos controles obrigatórios.
+
+- O GitHub retirou o advisory `GHSA-FC5Q-39XC-VJPF` em 19/11/2026, por não constituir problema de segurança (referência: micromatch/picomatch, PR #235). O `npm audit` deixa de reportá-lo.
+- Reprodução em `main@11f7797eaff5`, Node 26.15.0 e npm 12.2.3: `npm audit --json` retorna 0 vulnerabilidades; `evaluateAuditReport` não registra violações, inclusive com data posterior a 18/12/2026.
+- A entrada `GHSA-FC5Q-39XC-VJPF` foi removida de `ALLOWED_ADVISORIES` em `scripts/check-exceljs-audit-policy.mjs`. Se o advisory reaparecer na auditoria, a política volta a bloqueá-lo como `NEW_ADVISORY`.
+- As demais exceções (`GHSA-MH99-V99M-4GVG` e `GHSA-G3HV-75WG-M249`) e os controles do bundle e do runtime ExcelJS permanecem inalterados.
+- Este registro preserva o histórico da decisão de 18/11/2026 e não autoriza qualquer outro bypass de gate.
