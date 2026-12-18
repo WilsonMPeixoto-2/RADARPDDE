@@ -1,5 +1,11 @@
 # Estado atual da auditoria operacional
 
+## Consolidação de 17/12/2026 · Alzira, novembro
+
+[Passagem das 13 unidades](handoffs/2026-12-17-revisao-de-pendencias-novembro.md#consolidação-superveniente--17122026) · [Redação para a direção](aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md#como-escrever-a-providência). A rodada privada `2026-12-17-radar-pendencias-nov-alzira-13-02` reúne 26 fichas e 69 registros abertos (55 providências das unidades e 14 da CRE), no Básico e no Qualidade, ação Educação Conectada. A rodada anterior das cinco creches e seu recorte parcial de outubro continuam preservados.
+
+Para retomar, consultar a rodada consolidada no Supabase e cruzar IDs, versões, datas, responsáveis e novos documentos com a posição atual no RADAR. Não repetir a análise nem alterar a bonificação por mudança de redação. Os textos individualizados e o Word não são publicados neste índice.
+
 ## Revisão de 17/12/2026 · pendências de novembro
 
 [Passagem da revisão das cinco creches](handoffs/2026-12-17-revisao-de-pendencias-novembro.md) · [Redação para a direção](aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md#como-escrever-a-providência). Rodada `2026-12-17-radar-pendencias-nov-revisao-01`. Dez fichas consultadas. Trinta pendências abertas de novembro e duas de outubro relacionadas aos pagamentos do mês. Para retomar, comparar a posição privada com o RADAR atual e localizar o primeiro item ainda sem conferência. Há registros posteriores ao primeiro grupo.

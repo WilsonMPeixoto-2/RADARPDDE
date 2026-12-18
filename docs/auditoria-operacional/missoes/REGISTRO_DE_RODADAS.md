@@ -2,6 +2,14 @@
 
 Use o [estado atual](../CURRENT_STAGE.md) para retomar sua missão e este registro para saber quem produziu cada análise. Uma rodada é o trabalho atribuído pelo proprietário a um executor em um programa, competência e conjunto de escolas. Os avanços por unidade e grupo ficam no checkpoint dessa rodada.
 
+## Consolidação documental de 17/12/2026 · carteira Alzira
+
+| Rodada no Supabase | Escopo | Resultado preservado | Continuidade |
+| --- | --- | --- | --- |
+| `2026-12-17-radar-pendencias-nov-alzira-13-02` | 13 unidades · novembro de 2026 · Básico e Qualidade (Educação Conectada) | 26 fichas e 69 registros abertos com texto integral no catálogo privado: 55 providências das unidades e 14 da CRE | [Passagem consolidada](../handoffs/2026-12-17-revisao-de-pendencias-novembro.md#consolidação-superveniente--17122026). Comparar os registros com a posição atual antes de reabrir análises. |
+
+A consolidação preserva o recorte de novembro e não substitui a rodada anterior `2026-12-17-radar-pendencias-nov-revisao-01`, que contém o recorte parcial de outubro. A releitura da memória não equivale a nova conferência dos originais, resolução das pendências ou alteração de situação, responsável ou bonificação.
+
 ## Revisão documental de 17/12/2026
 
 **ChatGPT Business** retomou as cinco primeiras creches por solicitação do proprietário. [Passagem, decisões e limites](../handoffs/2026-12-17-revisao-de-pendencias-novembro.md). Rodada `2026-12-17-radar-pendencias-nov-revisao-01` no Supabase. O corte reúne 30 pendências abertas de novembro e duas de outubro vinculadas a pagamentos de novembro. A revisão de texto já havia começado no RADAR. O relatório foi reconstruído e as pendências permanecem sujeitas a reanálise. A atribuição de uma nova rodada depende do pedido vigente.
