@@ -385,7 +385,7 @@
                         timeoutRecovery.warned = true;
                         try {
                             timeoutRecovery.notice = root.RadarSharedInteractions?.notify?.({
-                                type: 'warning', duration: 0,
+                                type: 'warning', duration: 0, placement: 'before-content',
                                 message: 'Os dados podem estar desatualizados. Guarde o que digitou e atualize a página. Confira o registro antes de repetir um lançamento.'
                             });
                         } catch (noticeError) {

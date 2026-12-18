@@ -199,13 +199,19 @@ test('o aviso persistente usa o componente do RADAR e é removido ao recuperar o
     const doc = h.root.document;
     doc.body = element('body');
     doc.createElement = element;
+    const content = element('div');
+    content.id = 'main-container';
+    content.before = el => doc.body.children.unshift(el);
+    doc.body.append(content);
     doc.getElementById = id => doc.body.children.find(el => el.id === id);
     const source = fs.readFileSync(path.resolve(__dirname, '../../src/integration/shared-interactions.js'), 'utf8');
     vm.runInNewContext(source, {window: h.root});
     h.send();
     await h.tick(70000);
-    const region = doc.getElementById('radar-feedback-region');
+    const region = doc.getElementById('radar-refresh-status');
     assert.ok(region);
+    assert.equal(doc.body.children[0], region);
+    assert.equal(doc.body.children[1], content);
     assert.equal(region.attributes.role, 'status');
     assert.equal(region.attributes['aria-live'], 'polite');
     const notice = region.children[0];
@@ -213,9 +219,13 @@ test('o aviso persistente usa o componente do RADAR e é removido ao recuperar o
     assert.equal(notice.children[1].attributes['aria-label'], 'Fechar mensagem');
     assert.equal(notice.removed, undefined);
     assert.equal(h.queue.size, 0);
+    const other = h.root.RadarSharedInteractions.notify({message: 'Aviso independente', duration: 0});
+    assert.equal(region.children[0], notice);
+    assert.equal(doc.getElementById('radar-feedback-region').children[0], other);
     h.recover();
     await h.refresh.flushPending('click');
     assert.equal(notice.removed, true);
+    assert.equal(other.removed, undefined);
     assert.equal(h.paints.length, 1);
 });
 

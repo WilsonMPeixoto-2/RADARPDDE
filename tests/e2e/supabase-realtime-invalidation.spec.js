@@ -495,7 +495,7 @@ test('dois timeouts no Prontuário exibem um aviso até a leitura se recuperar',
   await page.evaluate(() => window.RadarOperationalRealtimeInvalidationController
     .scheduleRefresh('realtime-school', { schoolId: 'ESC-LOCAL' }));
 
-  const region = page.locator('#radar-feedback-region');
+  const region = page.locator('#radar-refresh-status');
   const notice = region.locator('.radar-feedback--warning').filter({ hasText: 'desatualizados' });
   await expect(notice).toBeVisible({ timeout: 14000 });
   await expect(region).toHaveAttribute('role', 'status');
@@ -503,14 +503,23 @@ test('dois timeouts no Prontuário exibem um aviso até a leitura se recuperar',
   expect(reads).toBe(2);
   const viewport = page.viewportSize();
   const layouts = [];
-  for (const size of [viewport, { width: 390, height: 844 }]) {
-    await page.setViewportSize(size);
-    await expect(notice).toBeInViewport({ ratio: 0.99 });
-    await expect(notice.getByRole('button', { name: 'Fechar mensagem' })).toBeVisible();
-    layouts.push({ viewport: size, notice: await notice.boundingBox() });
-    await testInfo.attach('prontuario-timeout-' + size.width + '.png', {
-      body: await page.screenshot({ animations: 'disabled' }), contentType: 'image/png'
-    });
+  for (const theme of ['claro', 'escuro']) {
+    await page.setViewportSize(viewport);
+    if (theme === 'escuro') await page.locator('#theme-toggle-btn').click();
+    for (const size of [viewport, { width: 390, height: 844 }]) {
+      await page.setViewportSize(size);
+      await expect(notice).toBeInViewport({ ratio: 0.99 });
+      await expect(notice.getByRole('button', { name: 'Fechar mensagem' })).toBeVisible();
+      const competence = await page.locator('#global-competence-select').boundingBox();
+      const message = await notice.boundingBox();
+      const content = await page.locator('#main-container').boundingBox();
+      expect(competence.y + competence.height).toBeLessThanOrEqual(message.y);
+      expect(message.y + message.height).toBeLessThanOrEqual(content.y + 1);
+      layouts.push({ theme, viewport: size, competence, notice: message, content });
+      await testInfo.attach('prontuario-timeout-' + size.width + '-' + theme + '.png', {
+        body: await page.screenshot({ animations: 'disabled' }), contentType: 'image/png'
+      });
+    }
   }
   await page.setViewportSize(viewport);
   await page.evaluate(() => document.dispatchEvent(new MouseEvent('click', { bubbles: true })));
@@ -519,6 +528,7 @@ test('dois timeouts no Prontuário exibem um aviso até a leitura se recuperar',
     return !refresh.hasPendingRefresh() && refresh.getLastFailureAt() === 0;
   }), { timeout: 42000 }).toBe(true);
   await expect(notice).toHaveCount(0);
+  await expect(region).toBeHidden();
   await expectVisibleExtCC(page, original);
   expect(reads).toBe(3);
   expect(writes).toBe(0);
