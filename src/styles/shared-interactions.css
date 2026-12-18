@@ -207,6 +207,23 @@
     border-left-color: var(--warning);
 }
 
+.radar-refresh-status {
+    flex: none;
+    min-width: 0;
+    margin: 12px clamp(16px, 1.6vw, 32px) 0;
+}
+
+.radar-refresh-status:empty {
+    display: none;
+}
+
+.radar-refresh-status .radar-feedback {
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--warning-bg, var(--bg-sidebar));
+    box-shadow: none;
+}
+
 .radar-feedback p {
     margin: 0;
     font-size: 0.88rem;

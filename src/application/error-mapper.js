@@ -136,6 +136,12 @@
                 message = 'Um vínculo obrigatório do registro não foi encontrado ou foi alterado. Atualize a tela e confira os dados antes de salvar.';
             }
         }
+        if (!message && phase === 'persist' && error?.details?.remoteWriteStarted === true
+            && !remoteCommitConfirmed && !rollbackConfirmed
+            && (code === 'REMOTE_UNAVAILABLE' || code === 'NETWORK_UNAVAILABLE')) {
+            const reason = pgCode === '57014' ? 'O tempo limite foi excedido. ' : '';
+            message = reason + 'Não foi possível confirmar a gravação. Preserve o que digitou e confira o registro atualizado antes de repetir a operação.';
+        }
         if (!message && code === 'REMOTE_UNAVAILABLE' && pgCode === '57014') {
             message = 'A operação excedeu o tempo limite do banco de dados. Aguarde alguns instantes e atualize a tela antes de tentar novamente.';
         }
