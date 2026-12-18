@@ -37,6 +37,8 @@ Nas rodadas técnicas com bonificação encerrada, mantenha o encerramento. Em n
 
 Escreva em português do Brasil. Apresente a ocorrência e a providência em linguagem simples, natural e sucinta. Destaque número fiscal, valor e data quando ajudarem a localizar o caso. Separe parágrafos e use listas, subtítulos e negrito quando a interface comportar. Guarde as fontes e a fundamentação detalhada na ficha de trabalho.
 
+**[Redação das pendências e dos relatórios em 17/12/2026](DECISION_LOG.md#refinamento-de-17-de-dezembro-de-2026).** Redija em terceira pessoa. Para cada documento diga o que a unidade deve preencher, enviar ou substituir. Diferencie o tipo do documento, o número fiscal e a forma de pagamento. Deixe a explicação dos cálculos e os ajustes internos na ficha da CRE. Aplique a [revisão de clareza](aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md#como-escrever-a-providência) a todos os itens.
+
 A direção precisa conseguir agir ao ler o texto. Para corrigir uma planilha, informe o nome do arquivo, a aba, o nome do campo, a célula ou linha e a providência. Indique o valor ou a data correta quando confirmados. Se houver mais de um documento, dê uma instrução para cada arquivo. Para e-mails e revisões de redação, siga o [roteiro de revisão de pendências e redação para a direção](aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md) conforme o escopo da conferência autorizada.
 
 ## Registro e entrega

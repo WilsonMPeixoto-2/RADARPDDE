@@ -1,6 +1,6 @@
 # Decisões da auditoria operacional
 
-Para a rotina atual, leia primeiro as [diretrizes de 13/12/2026 e a matriz de decisão](#diretrizes-de-13-de-dezembro-de-2026). Este registro liga as diretrizes atuais à origem das decisões. Consulte o [Prompt Mestre](PROMPT_MESTRE.md) para aplicá-las.
+Para a rotina atual, consulte o [refinamento de redação de 17/12](#refinamento-de-17-de-dezembro-de-2026) e as [diretrizes de 13/12/2026 e a matriz de decisão](#diretrizes-de-13-de-dezembro-de-2026). Este registro liga as diretrizes atuais à origem das decisões. Consulte o [Prompt Mestre](PROMPT_MESTRE.md) para aplicá-las.
 
 | Data | Decisão | Origem |
 | --- | --- | --- |
@@ -12,6 +12,16 @@ Para a rotina atual, leia primeiro as [diretrizes de 13/12/2026 e a matriz de de
 | 28/11/2026 | Adotar um ponto único de entrada e um checkpoint por missão, com relatório publicável e registro da divisão proposta entre setembro e outubro. | Auditoria da memória operacional apresentada pelo proprietário. [Estado atual](CURRENT_STAGE.md) |
 | 04/12/2026 | Dispensar o comprovante de encaminhamento do inventário nesta etapa, verificar a exigibilidade de toda cobrança e orientar a escola com instruções concretas. | [Orientação do proprietário no projeto RADAR PDDE 2.0](#cobrança-documental-e-redação-para-as-escolas) |
 | 13/12/2026 | Delimitar pastas e modalidades. Aplicar critérios expressos, corrigir erros internos e separar providências da escola. | [Esclarecimentos de Wilson](#diretrizes-de-13-de-dezembro-de-2026) |
+
+## Refinamento de 17 de dezembro de 2026
+
+O proprietário esclareceu que a dificuldade de entender o pedido sobre um inventário se repetia em outros textos. O ajuste vale para a redação das pendências e dos relatórios, inclusive nas próximas unidades. Permanecem os critérios de exigibilidade, a separação das responsabilidades e a preservação do histórico.
+
+- Na pendência e no relatório, escrever em terceira pessoa e explicitar a ação da unidade escolar. Em cada documento, identificar o campo pelo nome, mostrar o dado a substituir e informar o correto quando comprovado. Usar a linha ou célula como apoio de localização.
+- Nos textos à direção, retirar a descrição de fórmulas, os ajustes que cabem à CRE e as referências a protocolos dispensados. Em pedidos de documentos, nomear as peças exigíveis e excluir as já recebidas.
+- No Word, distinguir as orientações por escola e programa, destacar os números fiscais, valores e datas úteis e reservar seção própria às providências internas. O formato de sete páginas é específico da [rodada de revisão](handoffs/2026-12-17-revisao-de-pendencias-novembro.md).
+
+[Exemplos de aplicação e revisão final](aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md#como-escrever-a-providência).
 
 ## Diretrizes de 13 de dezembro de 2026
 

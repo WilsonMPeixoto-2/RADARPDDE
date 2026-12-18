@@ -2,6 +2,7 @@
 
 | Programa e competência | Checkpoint vigente |
 | --- | --- |
+| Básico e Educação Conectada · novembro de 2026 · cinco creches | [Revisão de 17/12 e próximo ato](../handoffs/2026-12-17-revisao-de-pendencias-novembro.md) · [Critério de redação](../aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md#como-escrever-a-providência) |
 | Qualidade · setembro de 2026 | [Continuidade de setembro](../../continuity/auditoria-pdde-qualidade-2026-09.md) |
 | Qualidade · outubro de 2026 | [Conferência por unidade](../../continuity/auditoria-pdde-qualidade-2026-10-por-unidade.md) |
 | Qualidade · novembro de 2026 | [Conferência das 27 escolas até 29/11](../handoffs/QUALIDADE_NOVEMBRO_2026_GRUPO_4_BUSINESS_2026-11-29.md) · [Resumo publicável](../relatorios/PDDE_Qualidade_Novembro_2026_Resumo_27_Escolas_Publicavel.docx) |
