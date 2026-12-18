@@ -1,5 +1,11 @@
 # Estado atual da auditoria operacional
 
+## Revisão de 17/12/2026 · pendências de novembro
+
+[Passagem da revisão das cinco creches](handoffs/2026-12-17-revisao-de-pendencias-novembro.md) · [Redação para a direção](aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md#como-escrever-a-providência). Rodada `2026-12-17-radar-pendencias-nov-revisao-01`. Dez fichas consultadas. Trinta pendências abertas de novembro e duas de outubro relacionadas aos pagamentos do mês. Para retomar, comparar a posição privada com o RADAR atual e localizar o primeiro item ainda sem conferência. Há registros posteriores ao primeiro grupo.
+
+## Atribuições históricas de novembro
+
 Escopos confirmados pelo proprietário em **28 e 29/11/2026**. Os horários abaixo são de Brasília. Cada executor retoma a própria rodada pelo checkpoint indicado. O [registro de rodadas](missoes/REGISTRO_DE_RODADAS.md) guarda a autoria, as datas e a sequência dos avanços.
 
 | Missão | Executor designado | Último avanço confirmado | Retomada |

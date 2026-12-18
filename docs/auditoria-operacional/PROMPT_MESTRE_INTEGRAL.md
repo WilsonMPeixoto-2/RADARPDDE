@@ -804,6 +804,8 @@ Não utilizar expressões redundantes como:
 
 Ir diretamente à ocorrência e à providência necessária. Eliminar introduções, repetições e explicações dispensáveis. Redigir como um controlador humano, com precisão e naturalidade. Informar somente o fato relevante, a correção ou documento necessário e, quando indispensável, a referência que permite localizar a evidência. Não solicitar novamente itens já comprovados. Conservar referências detalhadas e fundamentação extensa no registro de evidência ou relatório, sem poluir o texto operacional.
 
+**[Redação das pendências e dos relatórios em 17/12/2026](DECISION_LOG.md#refinamento-de-17-de-dezembro-de-2026).** Redija em terceira pessoa. Para cada documento diga o que a unidade deve preencher, enviar ou substituir. Diferencie o tipo do documento, o número fiscal e a forma de pagamento. Deixe a explicação dos cálculos e os ajustes internos na ficha da CRE. Aplique a [revisão de clareza](aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md#como-escrever-a-providência) a todos os itens.
+
 Escreva para quem vai executar a providência. Em planilhas, indique o nome do arquivo, a aba e o nome do campo. Use a célula ou linha para ajudar a localizar o campo e dê a ação exata, com o dado correto quando confirmado. Para documentos distintos, escreva instruções separadas. Ao pedir um documento exigível, especifique a peça e o complemento necessário. Use o [roteiro de comunicação com a escola](aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md).
 
 Formatação

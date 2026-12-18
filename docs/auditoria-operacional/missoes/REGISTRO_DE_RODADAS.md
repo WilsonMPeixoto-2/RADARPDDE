@@ -2,6 +2,10 @@
 
 Use o [estado atual](../CURRENT_STAGE.md) para retomar sua missão e este registro para saber quem produziu cada análise. Uma rodada é o trabalho atribuído pelo proprietário a um executor em um programa, competência e conjunto de escolas. Os avanços por unidade e grupo ficam no checkpoint dessa rodada.
 
+## Revisão documental de 17/12/2026
+
+**ChatGPT Business** retomou as cinco primeiras creches por solicitação do proprietário. [Passagem, decisões e limites](../handoffs/2026-12-17-revisao-de-pendencias-novembro.md). Rodada `2026-12-17-radar-pendencias-nov-revisao-01` no Supabase. O corte reúne 30 pendências abertas de novembro e duas de outubro vinculadas a pagamentos de novembro. A revisão de texto já havia começado no RADAR. O relatório foi reconstruído e as pendências permanecem sujeitas a reanálise. A atribuição de uma nova rodada depende do pedido vigente.
+
 ## Rodadas encerradas
 
 | Data de referência | Operação | Período analisado | Rodada no Supabase |

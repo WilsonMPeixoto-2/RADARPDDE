@@ -10,6 +10,8 @@ Esta é a entrada para a conferência de prestações de contas e os lançamento
 
 **Antes de repetir uma tentativa**, procure o sintoma nos [aprendizados por problema](#encontrar-uma-solução-pelo-problema) ou na [busca local dos procedimentos](../radar-intelligence/README.md#recuperar-um-aprendizado). Registre a solução verificada e seus limites na passagem da própria rodada.
 
+**Retomada de 17/12/2026.** Na revisão das cinco creches, consulte a [passagem da rodada](handoffs/2026-12-17-revisao-de-pendencias-novembro.md). Para redigir pendências e relatórios, aplique o [refinamento de linguagem e formatação](aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md#como-escrever-a-providência) a todas as unidades.
+
 ## Tarefas canônicas
 
 **Por onde começo?** A solicitação define o trabalho. Recupere o [escopo e a rodada](CURRENT_STAGE.md), as [decisões e exceções](DECISION_LOG.md#diretrizes-de-13-de-dezembro-de-2026) e, quando envolver originais, o [caminho da pasta compartilhada](runbooks/SHAREPOINT.md#pasta-compartilhada-primeiro). Siga o [roteiro de leitura](#roteiro-de-leitura-e-aplicação) na extensão pertinente à tarefa. Em um mês novo, use [nova competência](#nova-competência), mesmo quando a busca pela frase com o nome do mês falhar. Pergunte a Wilson sobre lacunas sem ampliar a missão.
