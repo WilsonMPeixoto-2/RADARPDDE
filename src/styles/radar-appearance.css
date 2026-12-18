@@ -1,0 +1,732 @@
+/* Optional Preview appearance layer. No production activation without install(). */
+body.radar-appearance-enabled {
+    font-size: var(--radar-base-font-size);
+    background-image: none;
+    accent-color: var(--primary);
+}
+
+body.radar-appearance-enabled ::selection {
+    background: var(--selection-bg);
+    color: var(--selection-text);
+}
+
+body.radar-appearance-enabled :focus-visible {
+    outline: 3px solid var(--focus-color);
+    outline-offset: 3px;
+}
+
+body.radar-appearance-enabled ::placeholder {
+    color: var(--text-auxiliary);
+    opacity: 1;
+}
+
+body.radar-theme-changing,
+body.radar-theme-changing *,
+body.radar-theme-changing *::before,
+body.radar-theme-changing *::after {
+    transition: none !important;
+}
+
+.radar-appearance-dialog {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(440px, 100%);
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 28px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--bg-card);
+    color: var(--text-main);
+    border: 0;
+    border-left: 1px solid var(--border-color);
+    box-shadow: -12px 0 70px #00000024;
+    font: inherit;
+}
+
+.radar-appearance-dialog::backdrop {
+    background: #100b2480;
+    backdrop-filter: blur(3px);
+}
+
+.radar-appearance-header {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 14px;
+}
+
+.radar-appearance-eyebrow {
+    margin: 0 0 7px;
+    color: var(--text-muted);
+    font-size: calc(var(--radar-base-font-size, 14px) * 0.857143);
+    font-weight: 700;
+    letter-spacing: 0.105em;
+    line-height: 1.5;
+}
+
+.radar-appearance-header h2 {
+    margin: 0;
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-size: calc(var(--radar-base-font-size, 14px) * 2);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+}
+
+.radar-appearance-description {
+    margin: 0 0 24px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.radar-appearance-section {
+    border: 0;
+    padding: 0;
+    margin: 0 0 23px;
+    min-width: 0;
+}
+
+.radar-appearance-section legend {
+    color: var(--text-main);
+    font-size: calc(var(--radar-base-font-size, 14px) * 0.928571);
+    font-weight: 650;
+    margin: 0 0 9px;
+    display: block;
+}
+
+.radar-appearance-choices {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.radar-appearance-option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 8px 13px;
+    border: 1px solid var(--control-border);
+    border-radius: 9px;
+    background: var(--bg-input);
+    color: var(--text-main);
+    font: inherit;
+    font-size: calc(var(--radar-base-font-size, 14px) * 0.857143);
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.radar-appearance-option:hover {
+    background: var(--surface-muted);
+    border-color: var(--primary);
+}
+
+.radar-appearance-option[aria-pressed="true"] {
+    background: var(--surface-selected);
+    border: 2px solid var(--primary);
+    padding: 7px 12px;
+    color: var(--primary);
+}
+
+.radar-appearance-swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px #00000024;
+}
+
+.radar-appearance-close {
+    min-height: 34px;
+    padding: 5px 10px;
+    font-size: calc(var(--radar-base-font-size, 14px) * 0.857143);
+}
+
+.radar-appearance-palette .radar-appearance-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.radar-appearance-palette .radar-appearance-option {
+    justify-content: flex-start;
+    text-align: left;
+    min-width: 0;
+    min-height: 44px;
+    font-size: calc(var(--radar-base-font-size, 14px) * 0.928571);
+}
+
+.radar-appearance-palette .radar-appearance-swatch {
+    width: 20px;
+    height: 20px;
+    flex-basis: 20px;
+    box-shadow: 0 0 0 1px var(--control-border);
+}
+
+.radar-appearance-sample {
+    padding: 17px;
+    border: 1px solid var(--border-color);
+    border-radius: 13px;
+    background: var(--surface-muted);
+}
+
+.radar-appearance-sample h3 {
+    margin: 0 0 7px;
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-size: calc(var(--radar-base-font-size, 14px) * 1.21429);
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+}
+
+.radar-appearance-sample > p:not(.radar-appearance-eyebrow) {
+    margin: 0;
+    font-size: calc(var(--radar-base-font-size, 14px) * 0.857143);
+    line-height: 1.65;
+    color: var(--text-muted);
+}
+
+.radar-appearance-sample-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 14px;
+}
+
+.radar-appearance-sample-badges > span {
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: calc(var(--radar-base-font-size, 14px) * 0.857143);
+    font-weight: 700;
+}
+
+.radar-appearance-sample-badges .is-success { color: var(--success); background: var(--success-bg); }
+.radar-appearance-sample-badges .is-warning { color: var(--warning); background: var(--warning-bg); }
+.radar-appearance-sample-badges .is-danger { color: var(--danger); background: var(--danger-bg); }
+
+.radar-appearance-details {
+    margin-top: 18px;
+    color: var(--text-muted);
+    font-size: calc(var(--radar-base-font-size, 14px) * 0.857143);
+    line-height: 1.6;
+}
+
+.radar-appearance-details summary {
+    color: var(--text-main);
+    cursor: pointer;
+    padding: 7px 0;
+    font-weight: 600;
+}
+
+.radar-appearance-details p { margin: 8px 0; }
+
+.radar-appearance-measures {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 5px 12px;
+    margin: 12px 0;
+}
+
+.radar-appearance-measures dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--text-main); }
+.radar-appearance-disclaimer { font-size: calc(var(--radar-base-font-size, 14px) * 0.857143); }
+
+.radar-appearance-footer {
+    border-top: 1px solid var(--border-color);
+    margin-top: 22px;
+    padding-top: 18px;
+}
+
+.radar-appearance-footer p { color: var(--text-muted); font-size: calc(var(--radar-base-font-size, 14px) * 0.857143); line-height: 1.5; margin: 12px 0 0; }
+.radar-appearance-reset { width: 100%; }
+
+@media (max-width: 480px) {
+    .radar-appearance-dialog { padding: 22px 19px; }
+    .radar-appearance-choices { gap: 6px; }
+    .radar-appearance-option { font-size: calc(var(--radar-base-font-size, 14px) * 0.857143); padding-inline: 10px; }
+    .radar-appearance-option[aria-pressed="true"] { padding-inline: 9px; }
+}
+
+@media (forced-colors: active) {
+    .radar-appearance-option[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: 2px; }
+}
+
+
+/*
+ * Camada da aplicação real da main.
+ *
+ * A folha é carregada depois das extensões e a integração aplica
+ * .radar-appearance-enabled somente a um workspace autorizado. Os
+ * seletores abaixo permanecem inertes fora dessa ativação; os seletores
+ * .radar-appearance-* acima pertencem exclusivamente ao painel próprio.
+ */
+
+/* Base, tipografia e densidade observável sem alterar a estrutura de fluxo. */
+body.radar-appearance-enabled {
+    color-scheme: light;
+    font-family: var(--font-body, 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif);
+    font-size: var(--radar-base-font-size, 14px);
+    line-height: 1.5;
+    background-color: var(--bg-page, #f8f7fc);
+    background-image: none;
+    color: var(--text-main, #201a30);
+}
+
+body.radar-appearance-enabled.dark-theme {
+    color-scheme: dark;
+}
+
+body.radar-appearance-enabled :is(h1, h2, h3, h4, .page-title, .panel-header, .school-filter-header) {
+    font-family: var(--font-heading, var(--font-body, inherit));
+}
+
+body.radar-appearance-enabled .page-title h1 {
+    font-size: clamp(calc(var(--radar-base-font-size, 14px) * 1.55), 2vw, calc(var(--radar-base-font-size, 14px) * 1.85));
+    line-height: 1.2;
+}
+
+body.radar-appearance-enabled :is(.panel-header h2, .school-filter-header h2) {
+    font-size: calc(var(--radar-base-font-size, 14px) * 1.18);
+    line-height: 1.3;
+}
+
+body.radar-appearance-enabled :is(.page-title p, .panel-header p, .school-filter-header p) {
+    color: var(--text-muted, #6b607e);
+    font-size: calc(var(--radar-base-font-size, 14px) * .9);
+    line-height: 1.5;
+}
+
+body.radar-appearance-enabled .page-container {
+    padding: clamp(22px, 2.6vw, 32px) clamp(20px, 3vw, 32px) clamp(30px, 3.5vw, 40px);
+}
+
+body.radar-appearance-enabled :is(.panel-card, .school-info-card, .config-section) {
+    border-color: var(--border-color, #ded9e6);
+    background: var(--bg-card, #fff);
+    color: var(--text-main, #201a30);
+}
+
+body.radar-appearance-enabled :is(button, input, select, textarea) {
+    font-family: var(--font-body, inherit);
+}
+
+/* Controles principais reais: cadastro, modais, filtros e ações de tabela. */
+body.radar-appearance-enabled :is(.btn, .profile-button, .bell-button, .btn-close, .btn-toggle) {
+    min-height: var(--radar-control-height, 40px);
+    font-size: calc(var(--radar-base-font-size, 14px) * .9);
+    line-height: 1.35;
+    text-shadow: none;
+    transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, color 140ms ease;
+}
+
+body.radar-appearance-enabled .btn {
+    padding: 8px 13px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: var(--font-body, inherit);
+    font-weight: 650;
+    box-shadow: none;
+}
+
+body.radar-appearance-enabled .btn.btn-sm {
+    min-height: calc(var(--radar-control-height, 40px) - 4px);
+    padding: 6px 11px;
+    font-size: calc(var(--radar-base-font-size, 14px) * .82);
+}
+
+body.radar-appearance-enabled .btn.btn-primary,
+body.radar-appearance-enabled .radar-auth-submit {
+    background: var(--primary, #7c3aed);
+    border-color: var(--primary, #7c3aed);
+    color: var(--on-primary, #fff);
+}
+
+body.radar-appearance-enabled .btn.btn-primary:hover:not(:disabled),
+body.radar-appearance-enabled .btn.btn-primary:active:not(:disabled),
+body.radar-appearance-enabled .radar-auth-submit:hover:not(:disabled) {
+    background: var(--primary-hover, #6d28d9);
+    border-color: var(--primary-hover, #6d28d9);
+    color: var(--on-primary, #fff);
+    box-shadow: var(--shadow-sm, 0 2px 6px #19152614);
+}
+
+body.radar-appearance-enabled .btn.btn-secondary {
+    background: var(--surface-raised, var(--bg-card, #fff));
+    border-color: var(--control-border, var(--border-color, #c9c1d2));
+    color: var(--text-main, #201a30);
+}
+
+body.radar-appearance-enabled .btn.btn-secondary:hover:not(:disabled) {
+    background: var(--surface-muted, var(--bg-card-hover, #f1edf7));
+    border-color: var(--border-hover, #9b8daa);
+    color: var(--text-main, #201a30);
+}
+
+/* --danger continua sendo texto/estado; ações destrutivas usam fundo suave. */
+body.radar-appearance-enabled .btn.btn-danger,
+body.radar-appearance-enabled .btn-danger {
+    background: var(--danger-bg, #fbecec);
+    border-color: color-mix(in srgb, var(--danger, #b91c1c) 30%, var(--border-color, #ded9e6));
+    color: var(--danger, #b91c1c);
+}
+
+body.radar-appearance-enabled .btn.btn-danger:hover:not(:disabled),
+body.radar-appearance-enabled .btn-danger:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--danger, #b91c1c) 14%, var(--bg-card, #fff));
+    border-color: var(--danger, #b91c1c);
+    color: var(--danger, #b91c1c);
+    box-shadow: none;
+}
+
+body.radar-appearance-enabled :is(.btn, .profile-button, .bell-button, .btn-close, .btn-toggle):disabled,
+body.radar-appearance-enabled :is(.btn, .profile-button, .bell-button, .btn-close, .btn-toggle)[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: .58;
+    box-shadow: none;
+}
+
+/* Campos de cadastro e filtros: contorno gerado, superfície legível e foco único. */
+body.radar-appearance-enabled :is(.form-control, .select-analise, .exercise-selector, .global-competence-select, #global-search) {
+    min-height: var(--radar-control-height, 40px);
+    border: 1px solid var(--control-border, var(--border-color, #c9c1d2));
+    background: var(--bg-input, #f1ecf9);
+    color: var(--text-main, #201a30);
+    font-size: calc(var(--radar-base-font-size, 14px) * .9);
+    line-height: 1.4;
+    box-shadow: none;
+}
+
+body.radar-appearance-enabled :is(.form-control, .select-analise, .exercise-selector, .global-competence-select, #global-search):hover:not(:disabled) {
+    border-color: var(--border-hover, #9b8daa);
+}
+
+body.radar-appearance-enabled :is(.form-control, .select-analise, .exercise-selector, .global-competence-select, #global-search):focus,
+body.radar-appearance-enabled :is(.form-control, .select-analise, .exercise-selector, .global-competence-select, #global-search):focus-visible {
+    border-color: var(--focus-color, var(--border-focus, var(--primary, #7c3aed)));
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-color, var(--primary, #7c3aed)) 20%, transparent);
+}
+
+body.radar-appearance-enabled :is(.form-control, .select-analise, .exercise-selector, .global-competence-select, #global-search):disabled {
+    background: var(--surface-muted, #eeeaf5);
+    color: var(--text-auxiliary, var(--text-muted, #6b607e));
+}
+
+body.radar-appearance-enabled :is(.form-control, .select-analise, .exercise-selector, .global-competence-select, #global-search)::placeholder {
+    color: var(--text-auxiliary, var(--text-muted, #6b607e));
+    opacity: 1;
+}
+
+body.radar-appearance-enabled :is(input[type="checkbox"], input[type="radio"]) {
+    accent-color: var(--primary, #7c3aed);
+}
+
+/* Busca global: a borda pertence ao campo real, não ao container de posicionamento. */
+body.radar-appearance-enabled .search-bar-container #global-search,
+body.radar-appearance-enabled .search-bar-container .search-input {
+    border-color: var(--control-border, var(--border-color, #c9c1d2));
+    background: var(--bg-input, #f1ecf9);
+    color: var(--text-main, #201a30);
+}
+
+body.radar-appearance-enabled .search-bar-container #global-search:hover,
+body.radar-appearance-enabled .search-bar-container .search-input:hover {
+    border-color: var(--border-hover, #9b8daa);
+}
+
+body.radar-appearance-enabled .search-bar-container #global-search:focus,
+body.radar-appearance-enabled .search-bar-container .search-input:focus {
+    border-color: var(--focus-color, var(--border-focus, var(--primary, #7c3aed)));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-color, var(--primary, #7c3aed)) 20%, transparent);
+}
+
+/* Sidebar e nav ativa usam os tokens de navegação gerados, sem redesenhar a estrutura. */
+body.radar-appearance-enabled aside.sidebar {
+    background: var(--nav-bg, var(--bg-sidebar, #fff));
+    border-right-color: var(--nav-border, var(--border-color, #ded9e6));
+    color: var(--nav-text, var(--text-main, #201a30));
+    box-shadow: none;
+}
+
+body.radar-appearance-enabled aside.sidebar :is(.logo-text, .user-name) {
+    color: var(--nav-text, var(--text-main, #201a30));
+    -webkit-text-fill-color: currentColor;
+}
+
+body.radar-appearance-enabled aside.sidebar :is(.logo-sub, .nav-label, .user-role) {
+    color: var(--nav-muted, var(--text-muted, #6b607e));
+}
+
+body.radar-appearance-enabled aside.sidebar .nav-item {
+    color: var(--nav-muted, var(--text-muted, #6b607e));
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    transform: none;
+}
+
+body.radar-appearance-enabled aside.sidebar .nav-item:hover:not(:disabled) {
+    color: var(--nav-text, var(--text-main, #201a30));
+    background: var(--nav-hover-bg, var(--surface-muted, #f1edf7));
+    border-color: var(--nav-border, var(--border-hover, #9b8daa));
+}
+
+body.radar-appearance-enabled aside.sidebar .nav-item.active,
+body.radar-appearance-enabled aside.sidebar .nav-item[aria-current="page"] {
+    color: var(--nav-active-text, var(--nav-text, var(--text-main, #201a30)));
+    background: var(--nav-active-bg, var(--surface-selected, #eee7fb));
+    border-color: var(--nav-border, var(--border-hover, #9b8daa));
+    box-shadow: inset 3px 0 0 var(--nav-accent, var(--primary, #7c3aed));
+}
+
+body.radar-appearance-enabled aside.sidebar .nav-item.active svg,
+body.radar-appearance-enabled aside.sidebar .nav-item[aria-current="page"] svg {
+    color: var(--nav-accent, var(--primary, #7c3aed));
+    filter: none;
+}
+
+/* Exercício, competência global e competência ativa no Prontuário. */
+body.radar-appearance-enabled :is(.global-competence-badge, .global-competence-control) {
+    border-color: var(--control-border, var(--border-color, #c9c1d2));
+    background: var(--surface-raised, var(--bg-card, #fff));
+    color: var(--text-main, #201a30);
+    box-shadow: none;
+}
+
+body.radar-appearance-enabled .global-competence-badge strong,
+body.radar-appearance-enabled .global-competence-control > label {
+    color: var(--primary, #7c3aed);
+}
+
+body.radar-appearance-enabled :is(.global-competence-select, #global-competence-select) {
+    border-color: var(--control-border, var(--border-color, #c9c1d2));
+    background: var(--bg-input, #f1ecf9);
+    color: var(--text-main, #201a30);
+}
+
+body.radar-appearance-enabled :is(.global-competence-select, #global-competence-select):hover:not(:disabled),
+body.radar-appearance-enabled :is(.global-competence-select, #global-competence-select):focus-visible {
+    border-color: var(--primary, #7c3aed);
+    background: var(--surface-muted, #f1edf7);
+}
+
+body.radar-appearance-enabled #tab-verificacoes .comp-sub-tab.active:not(:disabled),
+body.radar-appearance-enabled #tab-verificacoes .comp-sub-tab[aria-pressed="true"]:not(:disabled),
+body.radar-appearance-enabled .tab-button.active,
+body.radar-appearance-enabled .tab-button[aria-selected="true"] {
+    background: var(--surface-selected, #eee7fb);
+    border-color: var(--primary, #7c3aed);
+    color: var(--primary, #7c3aed);
+    box-shadow: inset 0 -2px 0 var(--primary, #7c3aed);
+}
+
+body.radar-appearance-enabled #tab-verificacoes .comp-sub-tab:not(.active):not(:disabled):hover,
+body.radar-appearance-enabled .tab-button:not(.active):not(:disabled):hover {
+    background: var(--surface-muted, #f1edf7);
+    border-color: var(--border-hover, #9b8daa);
+    color: var(--text-main, #201a30);
+}
+
+/* Tabelas e badging: contraste sem confundir estado com ação. */
+body.radar-appearance-enabled .table-responsive {
+    border-color: var(--border-color, #ded9e6);
+    background: var(--bg-card, #fff);
+}
+
+body.radar-appearance-enabled table.data-table th {
+    background: var(--table-header-bg, var(--surface-muted, #f1edf7));
+    border-bottom-color: var(--border-color, #ded9e6);
+    color: var(--text-muted, #6b607e);
+    font-size: calc(var(--radar-base-font-size, 14px) * .8);
+    line-height: 1.35;
+}
+
+body.radar-appearance-enabled table.data-table td {
+    padding: var(--radar-row-padding, 13px) 13px;
+    background: var(--bg-card, #fff);
+    border-bottom-color: var(--border-color, #ded9e6);
+    color: var(--text-main, #201a30);
+    line-height: 1.45;
+}
+
+body.radar-appearance-enabled table.data-table tbody tr:hover > td {
+    background: var(--table-stripe-bg, var(--surface-muted, #f1edf7));
+}
+
+body.radar-appearance-enabled .badge {
+    min-height: 24px;
+    padding: 4px 8px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-family: var(--font-body, inherit);
+    font-size: calc(var(--radar-base-font-size, 14px) * .8);
+    font-weight: 650;
+    line-height: 1.3;
+}
+
+body.radar-appearance-enabled .badge.badge-success {
+    background: var(--success-bg, #e4f5ed);
+    border-color: color-mix(in srgb, var(--success, #047857) 28%, transparent);
+    color: var(--success, #047857);
+}
+
+body.radar-appearance-enabled .badge.badge-warning {
+    background: var(--warning-bg, #fff4da);
+    border-color: color-mix(in srgb, var(--warning, #92400e) 28%, transparent);
+    color: var(--warning, #92400e);
+}
+
+body.radar-appearance-enabled .badge.badge-danger {
+    background: var(--danger-bg, #fbecec);
+    border-color: color-mix(in srgb, var(--danger, #b91c1c) 28%, transparent);
+    color: var(--danger, #b91c1c);
+}
+
+body.radar-appearance-enabled .badge.badge-info,
+body.radar-appearance-enabled .badge.badge-primary {
+    background: var(--info-bg, var(--primary-glow, #eee7fb));
+    border-color: color-mix(in srgb, var(--info, var(--primary, #7c3aed)) 28%, transparent);
+    color: var(--info, var(--primary, #7c3aed));
+}
+
+body.radar-appearance-enabled .badge.badge-gray {
+    background: var(--surface-muted, #f1edf7);
+    border-color: var(--border-color, #ded9e6);
+    color: var(--text-muted, #6b607e);
+}
+
+/* O botão real do programa segue a ação primária, inclusive quando regras tardias têm IDs. */
+body.radar-appearance-enabled #prontuario-verif-rows [data-program-header] .program-consolidate-button,
+body.radar-appearance-enabled .program-consolidate-button {
+    background: var(--primary, #7c3aed);
+    border: 1px solid var(--primary, #7c3aed);
+    color: var(--on-primary, #fff);
+    box-shadow: none;
+}
+
+body.radar-appearance-enabled #prontuario-verif-rows [data-program-header] .program-consolidate-button:hover:not(:disabled),
+body.radar-appearance-enabled .program-consolidate-button:hover:not(:disabled) {
+    background: var(--primary-hover, #6d28d9);
+    border-color: var(--primary-hover, #6d28d9);
+    color: var(--on-primary, #fff);
+    box-shadow: var(--shadow-sm, 0 2px 6px #19152614);
+}
+
+body.radar-appearance-enabled #prontuario-verif-rows [data-program-header] .program-consolidate-button:focus-visible,
+body.radar-appearance-enabled .program-consolidate-button:focus-visible {
+    background: var(--primary, #7c3aed);
+    border-color: var(--primary, #7c3aed);
+    color: var(--on-primary, #fff);
+    outline: 3px solid var(--focus-color, var(--primary, #7c3aed));
+    outline-offset: 2px;
+}
+
+body.radar-appearance-enabled #prontuario-verif-rows [data-program-header] .program-consolidate-button:is(.is-disabled, :disabled),
+body.radar-appearance-enabled .program-consolidate-button:is(.is-disabled, :disabled) {
+    background: var(--surface-muted, #f1edf7);
+    border-color: var(--border-color, #ded9e6);
+    color: var(--text-muted, #6b607e);
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* Estado escuro explícito: os mesmos tokens gerados evitam misturas claro/escuro. */
+body.radar-appearance-enabled.dark-theme :is(.modal-content, .panel-card, .school-info-card, .config-section, .alerts-dropdown, .profile-dropdown, .table-responsive) {
+    background: var(--bg-card, #171225);
+    border-color: var(--border-color, #403650);
+    color: var(--text-main, #f5f3f7);
+}
+
+body.radar-appearance-enabled.dark-theme table.data-table td {
+    background: var(--bg-card, #171225);
+    color: var(--text-main, #f5f3f7);
+}
+
+body.radar-appearance-enabled.dark-theme table.data-table tbody tr:hover > td {
+    background: var(--table-stripe-bg, var(--surface-muted, #211a2d));
+}
+
+/* Acessibilidade: foco visível, disabled regular e modo forced-colors. */
+body.radar-appearance-enabled :is(a, button, input, select, textarea, [role="button"], [role="tab"]):focus-visible {
+    outline: 3px solid var(--focus-color, var(--primary, #7c3aed));
+    outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+    body.radar-appearance-enabled :is(a, button, input, select, textarea, [role="button"], [role="tab"]):focus-visible {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+    }
+
+    body.radar-appearance-enabled :is(.btn-primary, .program-consolidate-button) {
+        background: ButtonFace;
+        border-color: ButtonText;
+        color: ButtonText;
+        forced-color-adjust: none;
+    }
+
+    body.radar-appearance-enabled aside.sidebar .nav-item.active,
+    body.radar-appearance-enabled aside.sidebar .nav-item[aria-current="page"] {
+        background: Highlight;
+        border-color: Highlight;
+        color: HighlightText;
+        box-shadow: none;
+        forced-color-adjust: none;
+    }
+
+    body.radar-appearance-enabled .badge {
+        background: Canvas;
+        border-color: currentColor;
+        color: CanvasText;
+        forced-color-adjust: auto;
+    }
+}
+
+
+/* Header: o abridor do painel é um controle de ícone, não um botão textual. */
+body.radar-appearance-enabled header.top-header .radar-appearance-open {
+    inline-size: var(--radar-control-height, 40px);
+    min-inline-size: var(--radar-control-height, 40px);
+    block-size: var(--radar-control-height, 40px);
+    min-block-size: var(--radar-control-height, 40px);
+    padding: 0;
+    border: 1px solid var(--control-border, var(--border-color, #c9c1d2));
+    border-radius: 10px;
+    background: var(--surface-raised, var(--bg-card, #fff));
+    color: var(--text-muted, #6b607e);
+}
+
+body.radar-appearance-enabled header.top-header .radar-appearance-open svg {
+    inline-size: 18px;
+    block-size: 18px;
+}
+
+body.radar-appearance-enabled header.top-header .radar-appearance-open:hover:not(:disabled),
+body.radar-appearance-enabled header.top-header .radar-appearance-open[aria-expanded="true"] {
+    border-color: var(--primary, #7c3aed);
+    background: var(--surface-muted, #f1edf7);
+    color: var(--primary, #7c3aed);
+}
+
+@media (forced-colors: active) {
+    body.radar-appearance-enabled header.top-header .radar-appearance-open {
+        border-color: ButtonText;
+        background: ButtonFace;
+        color: ButtonText;
+        forced-color-adjust: none;
+    }
+
+    body.radar-appearance-enabled header.top-header .radar-appearance-open:hover:not(:disabled),
+    body.radar-appearance-enabled header.top-header .radar-appearance-open[aria-expanded="true"] {
+        border-color: Highlight;
+        background: Highlight;
+        color: HighlightText;
+    }
+}

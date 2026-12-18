@@ -313,7 +313,50 @@
         return startLoad(retryTargets);
     };
 
+    // A aparência não participa da prontidão operacional nem carrega no login/local demo.
+    function appearanceWorkspaceReady() {
+        const config = root.RADAR_PDDE_CONFIG;
+        if (root.RadarDataContext?.ready !== true || root.RadarDataContext.capabilities?.remote !== true
+            || !root.RadarAuthContext?.user?.id || !root.RadarAuthContext.authorization?.role
+            || config?.productionBlocked === true || config?.activeRepository !== 'supabase'
+            || config.features?.supabaseRepositoryEnabled !== true || config.supabase?.connectionEnabled !== true) return false;
+        if (config.deploymentTarget === 'production') return config.environment === 'production'
+            && config.dataMode === 'supabase-production' && config.productionActivationApproved === true;
+        if (config.environment !== 'test' || config.dataMode !== 'supabase-preview') return false;
+        try {
+            const endpoint = new URL(config.supabase.url);
+            return ['http:', 'https:'].includes(endpoint.protocol) && ['127.0.0.1', 'localhost'].includes(endpoint.hostname);
+        } catch (_invalidUrl) { return false; }
+    }
+
+    let appearanceLoad = null;
+    function startAppearance() {
+        if (appearanceLoad || !appearanceWorkspaceReady()) return;
+        const sheet = loadStyleOnce('/src/styles/radar-appearance.css');
+        const styled = sheet.sheet ? Promise.resolve() : new Promise((resolve, reject) => {
+            sheet.addEventListener('load', resolve, { once: true });
+            sheet.addEventListener('error', () => { sheet.remove(); reject(new Error('Folha de aparência indisponível.')); }, { once: true });
+        });
+        appearanceLoad = Promise.all([styled, loadScriptOnce('/src/domain/radar-color-system.js'),
+            loadScriptOnce('/src/integration/radar-appearance.js')]).then(() => {
+            if (!appearanceWorkspaceReady()) { appearanceLoad = null; return; }
+            root.RadarAppearance.mountHeader();
+        }).catch(error => {
+            appearanceLoad = null;
+            root.console?.warn?.('Não foi possível carregar a aparência personalizada.', error);
+        });
+    }
+    // O evento de serviços pode preceder a atribuição síncrona de RadarDataContext.
+    const scheduleAppearance = () => Promise.resolve().then(startAppearance);
+    root.addEventListener?.('radar:application-services-ready', scheduleAppearance);
+    root.addEventListener?.('radar:auth-resolved', scheduleAppearance);
+    root.addEventListener?.('radar:auth-required', () => {
+        root.RadarAppearance?.close();
+        document.getElementById?.('radar-appearance-open')?.remove();
+        appearanceLoad = null;
+    });
     scripts.forEach(preloadScriptOnce);
     styles.forEach(loadStyleOnce);
     startLoad(scripts);
+    scheduleAppearance();
 }(typeof window !== 'undefined' ? window : globalThis));
