@@ -43,6 +43,26 @@ for (const scenario of [
         expected: { code: 'VALIDATION_FAILED', status: 400, postgresCode: '22P02', requestId: 'req-validation' }
     },
     {
+        name: 'RAD-05: classifica data inválida 22007 como VALIDATION_FAILED sem virar serviço indisponível',
+        error: { status: 400, code: '22007', message: 'invalid input syntax for type date: "31/02/2026"', requestId: 'req-date-22007' },
+        expected: { code: 'VALIDATION_FAILED', status: 400, postgresCode: '22007', requestId: 'req-date-22007' }
+    },
+    {
+        name: 'RAD-05: classifica overflow de data 22008, NOT NULL 23502 e FK 23503 como VALIDATION_FAILED',
+        error: { status: 400, code: '22008', message: 'date/time field value out of range', requestId: 'req-date-22008' },
+        expected: { code: 'VALIDATION_FAILED', status: 400, postgresCode: '22008', requestId: 'req-date-22008' }
+    },
+    {
+        name: 'RAD-05: classifica violação de chave estrangeira 23503 como VALIDATION_FAILED',
+        error: { status: 409, code: '23503', message: 'violates foreign key constraint', requestId: 'req-fk-23503' },
+        expected: { code: 'VALIDATION_FAILED', status: 409, postgresCode: '23503', requestId: 'req-fk-23503' }
+    },
+    {
+        name: 'RAD-05: classifica cancelamento/timeout 57014 explicitamente como REMOTE_UNAVAILABLE',
+        error: { status: 500, code: '57014', message: 'canceling statement due to user request', requestId: 'req-timeout-57014' },
+        expected: { code: 'REMOTE_UNAVAILABLE', status: 500, postgresCode: '57014', requestId: 'req-timeout-57014' }
+    },
+    {
         name: 'classifica falha de rede sem apagar causa',
         error: new TypeError('Failed to fetch'),
         expected: { code: 'REMOTE_UNAVAILABLE', status: null, postgresCode: null, requestId: null }

@@ -178,16 +178,22 @@
         return `${controllerName} foi desativada sem escolas vinculadas.`;
     }
 
-    function ensureFeedbackRegion(documentRef) {
-        let region = documentRef.getElementById(FEEDBACK_REGION_ID);
+    function ensureFeedbackRegion(documentRef, placement) {
+        // A orientação persistente fica no fluxo, entre a competência e a página.
+        // Um aviso transitório de outra operação continua com sua própria região.
+        const content = placement === 'before-content' && documentRef.getElementById('main-container');
+        const inline = typeof content?.before === 'function';
+        const id = inline ? 'radar-refresh-status' : FEEDBACK_REGION_ID;
+        let region = documentRef.getElementById(id);
         if (region) return region;
         region = documentRef.createElement('section');
-        region.id = FEEDBACK_REGION_ID;
-        region.className = 'radar-feedback-region';
+        region.id = id;
+        region.className = inline ? 'radar-refresh-status' : 'radar-feedback-region';
         region.setAttribute('role', 'status');
         region.setAttribute('aria-live', 'polite');
         region.setAttribute('aria-atomic', 'true');
-        documentRef.body.appendChild(region);
+        if (inline) content.before(region);
+        else documentRef.body.appendChild(region);
         return region;
     }
 
@@ -198,7 +204,7 @@
         const type = ['success', 'error', 'warning', 'info'].includes(input.type)
             ? input.type
             : 'info';
-        const region = ensureFeedbackRegion(root.document);
+        const region = ensureFeedbackRegion(root.document, input.placement);
         region.setAttribute('role', type === 'error' ? 'alert' : 'status');
         region.setAttribute('aria-live', type === 'error' ? 'assertive' : 'polite');
 
