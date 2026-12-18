@@ -26,6 +26,15 @@
         'IMPORT_RECONCILIATION_FAILED'
     ]);
     const DATA_ERROR_SET = new Set(DATA_ERROR_CODES);
+    const VALIDATION_POSTGRES_CODES = new Set([
+        '23514',
+        '22P02',
+        '22023',
+        '22007',
+        '22008',
+        '23502',
+        '23503'
+    ]);
     const DATA_ERROR_MESSAGES = Object.freeze({
         MISSING_REMOTE_CAPABILITY: 'Esta operação exige persistência atômica indisponível no serviço de dados. Contate o suporte.',
         NETWORK_UNAVAILABLE: 'A conexão foi interrompida. Seus dados foram preservados; verifique a rede e tente novamente.',
@@ -40,6 +49,7 @@
 
     function classifyError(error, fallbackCode = 'TRANSACTION_FAILED') {
         const code = String(error?.code || '').toUpperCase();
+        const postgresCode = String(error?.postgresCode || error?.details?.postgresCode || '').trim().toUpperCase();
         const status = Number(error?.status || error?.statusCode || 0);
         const message = String(error?.message || '').toLowerCase();
 
@@ -48,18 +58,20 @@
             || message.includes('jwt expired') || message.includes('session expired')) {
             return 'SESSION_EXPIRED';
         }
-        if (status === 403 || code === '42501' || message.includes('row-level security')
+        if (status === 403 || code === '42501' || postgresCode === '42501' || message.includes('row-level security')
             || message.includes('authorization_denied')) {
             return 'PERMISSION_DENIED';
         }
-        if (status === 409 || code === '23505' || message.includes('optimistic_conflict')) {
-            return 'OPTIMISTIC_CONFLICT';
-        }
-        if (code === 'VALIDATION_ERROR' || code === '23514' || code === '22P02' || code === '22023' || status === 422) {
+        if (code === 'VALIDATION_ERROR' || VALIDATION_POSTGRES_CODES.has(code)
+            || VALIDATION_POSTGRES_CODES.has(postgresCode) || status === 422) {
             return 'VALIDATION_FAILED';
         }
+        if (status === 409 || code === '23505' || postgresCode === '23505' || message.includes('optimistic_conflict')) {
+            return 'OPTIMISTIC_CONFLICT';
+        }
         if (code === 'IMPORT_RECONCILIATION_FAILED') return code;
-        if (status >= 500 || code === 'SUPABASE_OPERATION_FAILED' || code === 'PGRST000') {
+        if (status >= 500 || code === 'SUPABASE_OPERATION_FAILED' || code === 'PGRST000'
+            || code === '57014' || postgresCode === '57014') {
             return 'REMOTE_UNAVAILABLE';
         }
         if ((error instanceof TypeError || code === 'FETCH_ERROR')
@@ -114,8 +126,19 @@
         const rollbackConfirmed = context.rollbackConfirmed === true || error?.details?.rollbackConfirmed === true;
         const remoteCommitConfirmed = context.remoteCommitConfirmed === true || error?.details?.remoteCommitConfirmed === true;
         const businessMessage = context.businessMessage || null;
+        const pgCode = String(error?.postgresCode || error?.details?.postgresCode || error?.code || '').trim().toUpperCase();
         let message = context.message || businessMessage;
 
+        if (!message && code === 'VALIDATION_FAILED') {
+            if (pgCode === '22007' || pgCode === '22008') {
+                message = 'A data informada é inválida. Verifique o dia, o mês e o ano antes de tentar salvar novamente.';
+            } else if (pgCode === '23503') {
+                message = 'Um vínculo obrigatório do registro não foi encontrado ou foi alterado. Atualize a tela e confira os dados antes de salvar.';
+            }
+        }
+        if (!message && code === 'REMOTE_UNAVAILABLE' && pgCode === '57014') {
+            message = 'A operação excedeu o tempo limite do banco de dados. Aguarde alguns instantes e atualize a tela antes de tentar novamente.';
+        }
         if (!message && code === 'TRANSACTION_FAILED' && remoteCommitConfirmed) {
             message = 'A alteração foi confirmada no servidor, mas a tela não pôde ser atualizada. Recarregue os dados antes de repetir a operação.';
         }
