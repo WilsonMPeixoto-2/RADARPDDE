@@ -18,6 +18,7 @@
     'use strict';
 
     const MIN_REFRESH_INTERVAL_MS = 30000;
+    const SCHOOL_TIMEOUT_RETRY_MS = 2000;
 
     function text(value) {
         return value == null ? '' : String(value).trim();
@@ -176,6 +177,23 @@
         let pendingRefreshSchoolId = '';
         let cooldownTimer = null;
 
+        // Uma falha de leitura não informa o resultado de nenhuma gravação.
+        // Apenas este controlador agenda a recuperação de um timeout.
+        let timeoutRecovery = null;
+
+        function cancelCooldownFlush() {
+            if (cooldownTimer == null) return;
+            root.clearTimeout?.(cooldownTimer);
+            cooldownTimer = null;
+        }
+
+        function clearTimeoutRecovery() {
+            if (!timeoutRecovery) return;
+            cancelCooldownFlush();
+            timeoutRecovery?.notice?.remove?.();
+            timeoutRecovery = null;
+        }
+
         function remainingCooldownMs() {
             const cooldownAnchor = Math.max(lastRefreshAt, lastAttemptAt);
             if (cooldownAnchor <= 0) return 0;
@@ -244,6 +262,7 @@
             }
             if (!authenticated(root)) {
                 clearPending();
+                clearTimeoutRecovery();
                 return { skipped: true, reason: 'unauthenticated' };
             }
             if (editing(root)) {
@@ -257,10 +276,25 @@
             if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(competenceKey)) {
                 return { skipped: true, reason: 'invalid-competence' };
             }
+            if (timeoutRecovery && timeoutRecovery.competenceKey !== competenceKey) clearTimeoutRecovery();
             const now = Date.now();
+            // Agrupa novos Broadcasts durante a espera, inclusive os que pedem force.
+            // Troca de competência e comandos de gravação não passam por esta fila.
+            // Só a primeira recuperação da mesma escola pode abreviar a espera.
+            // Uma fila ampliada para várias escolas volta a respeitar o intervalo global.
+            const quickRetry = schoolId && timeoutRecovery?.schoolId === schoolId
+                && !timeoutRecovery.warned;
+            const retryAt = lastFailureAt + (quickRetry
+                ? Math.min(SCHOOL_TIMEOUT_RETRY_MS, minIntervalMs) : minIntervalMs);
+            if (timeoutRecovery && now < retryAt) {
+                const retryAfterMs = retryAt - now;
+                markPending(reason, { schoolId });
+                scheduleCooldownFlush(retryAfterMs);
+                return { skipped: true, reason: 'throttled', pending: true, retryAfterMs };
+            }
             const cooldownAnchor = Math.max(lastRefreshAt, lastAttemptAt);
             if (
-                refreshOptions.force !== true
+                !quickRetry && refreshOptions.force !== true
                 && cooldownAnchor > 0
                 && (now - cooldownAnchor) < minIntervalMs
             ) {
@@ -318,6 +352,7 @@
                 if (activeCompetence(root) !== competenceKey) return { ...result, stale: true };
 
                 lastFailureAt = 0;
+                clearTimeoutRecovery();
                 refreshCurrentView(root);
                 lastRefreshAt = Date.now();
                 if (!schoolId && typeof root.dispatchEvent === 'function' && typeof root.CustomEvent === 'function') {
@@ -332,8 +367,34 @@
                 }
                 return result;
             }).catch(error => {
+                const timedOut = String(error?.details?.postgresCode || error?.postgresCode || error?.code || '') === '57014';
+                if (timedOut && (!authenticated(root) || activeCompetence(root) !== competenceKey)) {
+                    clearTimeoutRecovery();
+                    return { stale: true, contextChanged: true, recoveryManaged: true };
+                }
                 lastFailureAt = Date.now();
                 markPending(reason, { schoolId });
+                if (timedOut) {
+                    const repeated = Boolean(timeoutRecovery);
+                    timeoutRecovery ??= { competenceKey, schoolId, warned: false, notice: null };
+                    cancelCooldownFlush();
+                    if (!repeated) {
+                        scheduleCooldownFlush(pendingRefreshSchoolId
+                            ? Math.min(SCHOOL_TIMEOUT_RETRY_MS, minIntervalMs) : minIntervalMs);
+                    } else if (!timeoutRecovery.warned) {
+                        timeoutRecovery.warned = true;
+                        try {
+                            timeoutRecovery.notice = root.RadarSharedInteractions?.notify?.({
+                                type: 'warning', duration: 0,
+                                message: 'Os dados podem estar desatualizados. Guarde o que digitou e atualize a página. Confira o registro antes de repetir um lançamento.'
+                            });
+                        } catch (noticeError) {
+                            root.console?.warn?.('Falha ao exibir o aviso de atualização.', noticeError);
+                        }
+                    }
+                    root.console?.warn?.('A atualização do contexto operacional excedeu o tempo limite.', error);
+                    return { ok: false, error, pending: true, recoveryManaged: true };
+                }
                 if (/^realtime(?:-school)?-retry(?:-|$)/.test(reason)) {
                     scheduleCooldownFlush(remainingCooldownMs());
                 }
@@ -355,6 +416,7 @@
             if (!pendingRefreshReason) return { skipped: true, reason: 'no-pending-refresh' };
             if (!authenticated(root)) {
                 clearPending();
+                clearTimeoutRecovery();
                 return { skipped: true, reason: 'unauthenticated' };
             }
             if (editing(root)) return { skipped: true, reason: 'editing', pending: true };
@@ -370,6 +432,8 @@
             const result = pendingSchoolId
                 ? await refreshSchool(pendingSchoolId, scopedReason, { force })
                 : await refresh(scopedReason, { force });
+            // A leitura antiga não pode devolver uma pendência à nova sessão ou ao novo mês.
+            if (result?.contextChanged === true) return result;
             if (
                 result?.ok === false
                 || result?.stale === true

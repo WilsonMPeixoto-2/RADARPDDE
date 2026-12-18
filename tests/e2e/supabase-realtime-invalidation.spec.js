@@ -472,3 +472,55 @@ test('degradação Realtime fica visível, não bloqueia interação e desaparec
   await expect(status).toBeHidden();
   await expect(status).toHaveAttribute('data-radar-realtime-status', 'subscribed');
 });
+
+test('dois timeouts no Prontuário exibem um aviso até a leitura se recuperar', async ({ page }, testInfo) => {
+  test.setTimeout(90000);
+  await signInInstitutional(page);
+  await openSchool(page);
+  await waitRealtimeSubscribed(page);
+  const original = await currentExtCC(page);
+  await expectVisibleExtCC(page, original);
+  let reads = 0;
+  let writes = 0;
+  page.on('request', request => {
+    if (request.url().includes('/rpc/save_verification_with_log')) writes += 1;
+  });
+  await page.route('**/rest/v1/rpc/read_school_operational_context', async route => {
+    if (route.request().method() !== 'POST') return route.continue();
+    reads += 1;
+    if (reads > 2) return route.continue();
+    await route.fulfill({ status: 500, contentType: 'application/json',
+      body: JSON.stringify({ code: '57014', message: 'Induced statement timeout for disposable E2E' }) });
+  });
+  await page.evaluate(() => window.RadarOperationalRealtimeInvalidationController
+    .scheduleRefresh('realtime-school', { schoolId: 'ESC-LOCAL' }));
+
+  const region = page.locator('#radar-feedback-region');
+  const notice = region.locator('.radar-feedback--warning').filter({ hasText: 'desatualizados' });
+  await expect(notice).toBeVisible({ timeout: 14000 });
+  await expect(region).toHaveAttribute('role', 'status');
+  await expect(notice).toContainText('antes de repetir');
+  expect(reads).toBe(2);
+  const viewport = page.viewportSize();
+  const layouts = [];
+  for (const size of [viewport, { width: 390, height: 844 }]) {
+    await page.setViewportSize(size);
+    await expect(notice).toBeInViewport({ ratio: 0.99 });
+    await expect(notice.getByRole('button', { name: 'Fechar mensagem' })).toBeVisible();
+    layouts.push({ viewport: size, notice: await notice.boundingBox() });
+    await testInfo.attach('prontuario-timeout-' + size.width + '.png', {
+      body: await page.screenshot({ animations: 'disabled' }), contentType: 'image/png'
+    });
+  }
+  await page.setViewportSize(viewport);
+  await page.evaluate(() => document.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+  await expect.poll(() => page.evaluate(() => {
+    const refresh = window.RadarOperationalContextRefreshController;
+    return !refresh.hasPendingRefresh() && refresh.getLastFailureAt() === 0;
+  }), { timeout: 42000 }).toBe(true);
+  await expect(notice).toHaveCount(0);
+  await expectVisibleExtCC(page, original);
+  expect(reads).toBe(3);
+  expect(writes).toBe(0);
+  fs.writeFileSync(testInfo.outputPath('aggregate-timeout-recovery.json'), JSON.stringify({ layouts, reads, writes }));
+});
