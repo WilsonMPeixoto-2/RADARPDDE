@@ -57,9 +57,12 @@ insert into auth.users (id, email) values
     ('00000000-0000-0000-0000-000000009911', 'opt-assistant@example.test'),
     ('00000000-0000-0000-0000-000000009912', 'opt-controller-other@example.test');
 
-insert into public.user_profiles (user_id, profile_id, cre_scope) values
-    ('00000000-0000-0000-0000-000000009911', 'federal_assistant', null),
-    ('00000000-0000-0000-0000-000000009912', 'controller', '99ª CRE');
+insert into public.controllers (id, name, email, user_id) values
+    ('ctrl-opt-99', 'Controlador Otimização 99', 'opt-controller-other@example.test', '00000000-0000-0000-0000-000000009912');
+
+insert into public.user_profiles (user_id, profile_id, controller_id, cre_scope) values
+    ('00000000-0000-0000-0000-000000009911', 'federal_assistant', null, null),
+    ('00000000-0000-0000-0000-000000009912', 'controller', 'ctrl-opt-99', '99ª CRE');
 
 insert into public.competences (id, label, exercise, bonus_deadline) values
     ('2026-04', 'Abril de 2026', 2026, '2026-05-15'),
