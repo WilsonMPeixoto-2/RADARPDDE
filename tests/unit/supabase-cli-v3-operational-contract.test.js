@@ -7,15 +7,15 @@ const ROOT = path.resolve(__dirname, '../..');
 const source = name => fs.readFileSync(path.join(ROOT, name), 'utf8');
 const wf = name => source('.github/workflows/' + name + '.yml');
 
-test('CLI 3.6.0 and configuration grants are explicitly pinned', () => {
+test('CLI 3.7.0 and configuration grants are explicitly pinned', () => {
   const pkg=JSON.parse(source('package.json'));
-  assert.equal(pkg.devDependencies.supabase, '3.6.0');
+  assert.equal(pkg.devDependencies.supabase, '3.7.0');
   const config=source('supabase/config.toml');
   assert.match(config, /major_version\s*=\s*17\b/);
   assert.match(config, /auto_expose_new_tables\s*=\s*false\b/);
   assert.match(config, /\[auth\.email\][\s\S]*?enabled\s*=\s*true\b/);
   assert.doesNotMatch(config.split('[auth.email]')[1].split('\n[')[0], /\benable_signup\s*=/);
-  assert.match(source('docs/TECHNOLOGY_CAPABILITIES_TRACKER.md'), /\x60supabase@3\.6\.0\x60/);
+  assert.match(source('docs/TECHNOLOGY_CAPABILITIES_TRACKER.md'), /\x60supabase@3\.7\.0\x60/);
 });
 
 test('remote CI workflows select an explicit remote and reject legacy linked flags', () => {
