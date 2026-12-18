@@ -473,22 +473,30 @@ test('degradação Realtime fica visível, não bloqueia interação e desaparec
   await expect(status).toHaveAttribute('data-radar-realtime-status', 'subscribed');
 });
 
-test('dois timeouts no Prontuário exibem um aviso até a leitura se recuperar', async ({ page }, testInfo) => {
+async function checkTimeoutRecovery(page, testInfo, changeTheme) {
   test.setTimeout(90000);
   await signInInstitutional(page);
   await openSchool(page);
   await waitRealtimeSubscribed(page);
   const original = await currentExtCC(page);
   await expectVisibleExtCC(page, original);
-  let reads = 0;
+  let schoolAttempts = 0;
+  const reads = [];
   let writes = 0;
+  page.on('response', response => {
+    if (response.request().method() !== 'POST') return;
+    const rpc = new URL(response.url()).pathname.split('/').pop();
+    if (rpc === 'read_school_operational_context' || rpc === 'read_operational_context') {
+      reads.push([rpc, response.status()]);
+    }
+  });
   page.on('request', request => {
     if (request.url().includes('/rpc/save_verification_with_log')) writes += 1;
   });
   await page.route('**/rest/v1/rpc/read_school_operational_context', async route => {
     if (route.request().method() !== 'POST') return route.continue();
-    reads += 1;
-    if (reads > 2) return route.continue();
+    schoolAttempts += 1;
+    if (schoolAttempts > 2) return route.continue();
     await route.fulfill({ status: 500, contentType: 'application/json',
       body: JSON.stringify({ code: '57014', message: 'Induced statement timeout for disposable E2E' }) });
   });
@@ -500,26 +508,28 @@ test('dois timeouts no Prontuário exibem um aviso até a leitura se recuperar',
   await expect(notice).toBeVisible({ timeout: 14000 });
   await expect(region).toHaveAttribute('role', 'status');
   await expect(notice).toContainText('antes de repetir');
-  expect(reads).toBe(2);
+  const failures = [['read_school_operational_context', 500], ['read_school_operational_context', 500]];
+  expect(reads).toEqual(failures);
   const viewport = page.viewportSize();
   const layouts = [];
-  for (const theme of ['claro', 'escuro']) {
-    await page.setViewportSize(viewport);
-    if (theme === 'escuro') await page.locator('#theme-toggle-btn').click();
-    for (const size of [viewport, { width: 390, height: 844 }]) {
-      await page.setViewportSize(size);
-      await expect(notice).toBeInViewport({ ratio: 0.99 });
-      await expect(notice.getByRole('button', { name: 'Fechar mensagem' })).toBeVisible();
-      const competence = await page.locator('#global-competence-select').boundingBox();
-      const message = await notice.boundingBox();
-      const content = await page.locator('#main-container').boundingBox();
-      expect(competence.y + competence.height).toBeLessThanOrEqual(message.y);
-      expect(message.y + message.height).toBeLessThanOrEqual(content.y + 1);
-      layouts.push({ theme, viewport: size, competence, notice: message, content });
-      await testInfo.attach('prontuario-timeout-' + size.width + '-' + theme + '.png', {
-        body: await page.screenshot({ animations: 'disabled' }), contentType: 'image/png'
-      });
-    }
+  // Trocar de tema gera uma gravação auditável. O DataService invalida
+  // a cobertura escolar e deve restabelecê-la por uma leitura geral.
+  if (changeTheme) await page.locator('#theme-toggle-btn').click();
+  const theme = changeTheme ? 'escuro' : 'claro';
+  await expect.poll(() => page.evaluate(() => document.body.classList.contains('dark-theme'))).toBe(changeTheme);
+  for (const size of [viewport, { width: 390, height: 844 }]) {
+    await page.setViewportSize(size);
+    await expect(notice).toBeInViewport({ ratio: 0.99 });
+    await expect(notice.getByRole('button', { name: 'Fechar mensagem' })).toBeVisible();
+    const competence = await page.locator('#global-competence-select').boundingBox();
+    const message = await notice.boundingBox();
+    const content = await page.locator('#main-container').boundingBox();
+    expect(competence.y + competence.height).toBeLessThanOrEqual(message.y);
+    expect(message.y + message.height).toBeLessThanOrEqual(content.y + 1);
+    layouts.push({ theme, viewport: size, competence, notice: message, content });
+    await testInfo.attach('prontuario-timeout-' + size.width + '-' + theme + '.png', {
+      body: await page.screenshot({ animations: 'disabled' }), contentType: 'image/png'
+    });
   }
   await page.setViewportSize(viewport);
   await page.evaluate(() => document.dispatchEvent(new MouseEvent('click', { bubbles: true })));
@@ -530,7 +540,16 @@ test('dois timeouts no Prontuário exibem um aviso até a leitura se recuperar',
   await expect(notice).toHaveCount(0);
   await expect(region).toBeHidden();
   await expectVisibleExtCC(page, original);
-  expect(reads).toBe(3);
+  const expectedRpc = changeTheme ? 'read_operational_context' : 'read_school_operational_context';
+  expect(reads).toEqual([...failures, [expectedRpc, 200]]);
   expect(writes).toBe(0);
-  fs.writeFileSync(testInfo.outputPath('aggregate-timeout-recovery.json'), JSON.stringify({ layouts, reads, writes }));
+  fs.writeFileSync(testInfo.outputPath('aggregate-timeout-' + theme + '.json'), JSON.stringify({ layouts, reads, writes }));
+}
+
+test('dois timeouts no Prontuário exibem aviso até a leitura escolar se recuperar', async ({ page }, testInfo) => {
+  await checkTimeoutRecovery(page, testInfo, false);
+});
+
+test('após dois timeouts e mudança de tema auditada, uma só leitura geral recupera a tela', async ({ page }, testInfo) => {
+  await checkTimeoutRecovery(page, testInfo, true);
 });
