@@ -165,9 +165,19 @@
         }
     }
 
+    const VALIDATION_POSTGRES_CODES = new Set([
+        '23514',
+        '22P02',
+        '22023',
+        '22007',
+        '22008',
+        '23502',
+        '23503'
+    ]);
+
     function classifyRemoteError(error) {
         const status = Number(error?.status || error?.context?.status || 0) || null;
-        const postgresCode = String(error?.code || '').trim();
+        const postgresCode = String(error?.code || '').trim().toUpperCase();
         const message = String(error?.message || '').trim();
         const normalized = message.toLowerCase();
         let code = 'SUPABASE_OPERATION_FAILED';
@@ -176,14 +186,15 @@
             code = 'SESSION_EXPIRED';
         } else if (status === 403 || postgresCode === '42501' || normalized.includes('row-level security')) {
             code = 'PERMISSION_DENIED';
+        } else if (VALIDATION_POSTGRES_CODES.has(postgresCode)) {
+            code = 'VALIDATION_FAILED';
         } else if (status === 409 || postgresCode === '23505' || normalized.includes('duplicate key')) {
             code = 'CONFLICT';
-        } else if (postgresCode === '23514' || postgresCode === '22P02' || postgresCode === '22023') {
-            code = 'VALIDATION_FAILED';
         } else if (status === 404 || postgresCode === 'PGRST116') {
             code = 'NOT_FOUND';
         } else if (
-            normalized.includes('failed to fetch')
+            postgresCode === '57014'
+            || normalized.includes('failed to fetch')
             || normalized.includes('network')
             || normalized.includes('timeout')
             || normalized.includes('load failed')
