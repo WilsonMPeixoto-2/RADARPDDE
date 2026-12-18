@@ -15,7 +15,7 @@ test('fixa e empacota as dependências de busca e posicionamento', () => {
     const pkg = JSON.parse(read('package.json'));
 
     assert.equal(pkg.devDependencies['fuse.js'], '7.5.0');
-    assert.equal(pkg.devDependencies['@floating-ui/dom'], '1.8.0');
+    assert.equal(pkg.devDependencies['@floating-ui/dom'], '1.8.1');
     assert.equal(pkg.scripts['build:search-ui-vendors'], 'node scripts/build-search-ui-vendors.mjs');
     assert.equal(pkg.scripts['check:search-ui-vendors'], 'node scripts/build-search-ui-vendors.mjs --check');
 
