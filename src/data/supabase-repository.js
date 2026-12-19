@@ -194,6 +194,7 @@
             code = 'NOT_FOUND';
         } else if (
             postgresCode === '57014'
+            || postgresCode === 'PGRST003'
             || normalized.includes('failed to fetch')
             || normalized.includes('network')
             || normalized.includes('timeout')

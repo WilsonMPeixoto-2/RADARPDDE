@@ -63,6 +63,11 @@ for (const scenario of [
         expected: { code: 'REMOTE_UNAVAILABLE', status: 500, postgresCode: '57014', requestId: 'req-timeout-57014' }
     },
     {
+        name: 'PGRST003 identifica espera pela conexão mesmo sem texto ou status HTTP',
+        error: { code: 'PGRST003' },
+        expected: { code: 'REMOTE_UNAVAILABLE', status: null, postgresCode: 'PGRST003', requestId: null }
+    },
+    {
         name: 'classifica falha de rede sem apagar causa',
         error: new TypeError('Failed to fetch'),
         expected: { code: 'REMOTE_UNAVAILABLE', status: null, postgresCode: null, requestId: null }

@@ -35,6 +35,10 @@ function fixture() {
                 persisted += 1;
                 assert.equal(args.p_expected_version, record.row_version);
                 assert.equal(args.p_verification.bonification.extCC, 'Sim');
+                if (mode === 'pool') {
+                    return Promise.resolve({error: {code: 'PGRST003',
+                        message: 'Timed out acquiring connection from connection pool.'}});
+                }
                 if (mode === 'timeout') {
                     return Promise.resolve({error: {status: 500, code: '57014',
                         message: 'canceling statement due to statement timeout'}});
@@ -241,4 +245,21 @@ test('bonificação confirmada continua disponível sem releitura global, inclus
     f.broken(false);
     await f.service.loadOperationalContext(start);
     assert.equal(f.memory().entities.verifications[0].bonification.extCC, 'Sim');
+});
+
+test('fila de conexões esgotada ao gravar preserva o estado anterior e não reenvia', async () => {
+    const f = fixture();
+    await f.service.bootstrap({competenceId: start});
+    await assert.rejects(f.changeBonus('pool'), error => {
+        assert.equal(error.code, 'REMOTE_UNAVAILABLE');
+        assert.equal(error.details.postgresCode, 'PGRST003');
+        assert.equal(error.details.remoteCommitConfirmed, false);
+        assert.equal(error.details.localRestoreConfirmed, true);
+        assert.match(publicMessageFor(error.code, error), /confira.*antes de repetir/i);
+        return true;
+    });
+    await f.service.loadOperationalContext(start);
+    assert.equal(f.writes(), 1);
+    assert.equal(f.memory().entities.verifications[0].row_version, 1);
+    assert.equal(f.memory().entities.verifications[0].bonification.extCC, undefined);
 });
