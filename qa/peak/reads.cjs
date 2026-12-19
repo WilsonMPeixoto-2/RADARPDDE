@@ -78,7 +78,7 @@ async function run(){
   report('CONTROL',before);json('before',before);
   if(before.some(x=>!x.valid))throw Error('Controle falhou');
   for(const [n,mode,reps] of [[1,'mixed',8],[4,'mixed',4],[8,'mixed',4],[12,'mixed',4],
-    [20,'mixed',4],[26,'mixed',4],[8,'global',3],[16,'global',3],[26,'global',3]]){
+    [20,'mixed',4],[26,'mixed',4],[8,'global',3],[16,'global',3],[26,'global',3],[32,'mixed',3],[40,'mixed',3],[50,'mixed',3],[32,'global',3],[40,'global',3],[50,'global',3]]){
     const group=[];
     for(let rep=0;rep<reps;rep++) {
       const rows=await wave(keys,n,mode,rep);
