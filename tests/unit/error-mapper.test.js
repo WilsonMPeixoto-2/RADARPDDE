@@ -78,3 +78,9 @@ test('RAD-05: classifica data inválida (22007/22008), FK (23503), NOT NULL (235
     assert.equal(timeoutError.code, 'REMOTE_UNAVAILABLE');
     assert.match(timeoutError.message, /tempo limite/i);
 });
+
+test('PGRST003 direto ou encapsulado indica indisponibilidade sem depender da mensagem', () => {
+    assert.equal(classifyError({code: 'PGRST003'}), 'REMOTE_UNAVAILABLE');
+    assert.equal(classifyError({details: {postgresCode: 'PGRST003'}}), 'REMOTE_UNAVAILABLE');
+    assert.equal(classifyError({status: 403, code: 'PGRST003'}), 'PERMISSION_DENIED');
+});

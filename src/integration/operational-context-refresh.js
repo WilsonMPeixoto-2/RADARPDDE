@@ -367,7 +367,9 @@
                 }
                 return result;
             }).catch(error => {
-                const timedOut = String(error?.details?.postgresCode || error?.postgresCode || error?.code || '') === '57014';
+                // A espera por conexão também pode saturar a fila se a leitura for repetida sem limite.
+                const remoteCode = String(error?.details?.postgresCode || error?.postgresCode || error?.code || '').trim().toUpperCase();
+                const timedOut = remoteCode === '57014' || remoteCode === 'PGRST003';
                 if (timedOut && (!authenticated(root) || activeCompetence(root) !== competenceKey)) {
                     clearTimeoutRecovery();
                     return { stale: true, contextChanged: true, recoveryManaged: true };

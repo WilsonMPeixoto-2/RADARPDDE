@@ -71,7 +71,8 @@
         }
         if (code === 'IMPORT_RECONCILIATION_FAILED') return code;
         if (status >= 500 || code === 'SUPABASE_OPERATION_FAILED' || code === 'PGRST000'
-            || code === '57014' || postgresCode === '57014') {
+            || code === '57014' || postgresCode === '57014'
+            || code === 'PGRST003' || postgresCode === 'PGRST003') {
             return 'REMOTE_UNAVAILABLE';
         }
         if ((error instanceof TypeError || code === 'FETCH_ERROR')
