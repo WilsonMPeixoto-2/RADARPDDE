@@ -69,6 +69,40 @@ async function remoteInvoice(page, number) {
     return result.data;
   }, number);
 }
+const misses=[];
+async function measureSubmit(page, modal, stage, index) {
+  const from=performance.now(), elapsed=()=>Math.round(performance.now()-from);
+  const submit=modal.locator('button[type="submit"]');
+  const result={stage,index,calls:0,acks:[],firstMiss:false};
+  const sent=r=>{if(r.url().endsWith('/rpc/save_invoice_with_effects_v2')&&r.method()==='POST'){
+    result.requestMs=elapsed(); result.calls++;
+  }};
+  const ack=r=>{if(r.url().endsWith('/rpc/save_invoice_with_effects_v2')&&r.request().method()==='POST'){
+    result.acks.push({at:elapsed(),status:r.status()});
+  }};
+  page.on('request',sent);page.on('response',ack);
+  try {
+    await submit.click();
+    // Manter a asserção original. Se falhar, investigar até onde chegou sem reenviar.
+    try {await expect(modal).not.toHaveClass(/show/);}
+    catch (error) {
+      result.firstMiss=true;result.firstMissMs=elapsed();
+      misses.push({index,stage});
+      result.pending=await modal.evaluate(el=>{
+        const b=el.querySelector('button[type="submit"]');
+        return {disabled:Boolean(b?.disabled),busy:el.getAttribute('aria-busy')==='true',
+          pendingLabel:/salvando|aguarde|enviando|processando|registrando/i.test(el.innerText)};
+      }).catch(()=>null);
+      await expect(modal).not.toHaveClass(/show/,{timeout:30000});
+    }
+    result.closedMs=elapsed();
+    await settle(page);
+    result.settledMs=elapsed();
+  } finally {
+    page.off('request',sent);page.off('response',ack);
+    report('SUBMIT',result);
+  }
+}
 async function invoiceCycle(page, index, fiscalTimings) {
   const number = `OPS-NF-${index}`;
   await row(page, 'notaFiscal').getByRole('button', { name: 'Adicionar Nota', exact: true }).click();
@@ -84,9 +118,7 @@ async function invoiceCycle(page, index, fiscalTimings) {
     has: page.getByText(`NF: ${number}`, { exact: true })
   });
   let startedAt = performance.now();
-  await modal.locator('button[type="submit"]').click();
-  await expect(modal).not.toHaveClass(/show/);
-  await settle(page);
+  await measureSubmit(page,modal,'create',index);
   await expect(visibleCard).toBeVisible();
   await expect(visibleCard.locator('.invoice-document-meta strong')).toHaveText(/250,00$/);
   fiscalTimings.push({ operation: 'create', durationMs: performance.now() - startedAt });
@@ -96,9 +128,7 @@ async function invoiceCycle(page, index, fiscalTimings) {
   await card.getByRole('button', { name: /^Editar (?:despesa:|lançamento:|NF:)/ }).click();
   await modal.locator('#nota-valor').fill('315.50');
   startedAt = performance.now();
-  await modal.locator('button[type="submit"]').click();
-  await expect(modal).not.toHaveClass(/show/);
-  await settle(page);
+  await measureSubmit(page,modal,'update',index);
   await expect(card.locator('.invoice-document-meta strong')).toHaveText(/315,50$/);
   fiscalTimings.push({ operation: 'update', durationMs: performance.now() - startedAt });
   expect((await remoteInvoice(page, number))[0].amount).toBe(315.5);
@@ -181,10 +211,54 @@ test('Prontuário, avaliação e nota fiscal durante rajadas de abertura de cont
     expect(events.filter(e=>e.name==='save_invoice_with_effects_v2'&&e.status===200)).toHaveLength(6);
     expect(events.filter(e=>e.name==='delete_invoice_with_effects'&&e.status===200)).toHaveLength(3);
     expect(errors).toHaveLength(0);
-    step='verified';report('UI_FINAL',{step,writes:12,convergence:3,reload:true});
+    step='verified';report('UI_FINAL',{step,writes:12,convergence:3,reload:true,misses});
+    expect(misses,'Preservar o limiar original de fechamento do formulário').toHaveLength(0);
   } finally {
     json('ui',{checks,events,errors,step});
     report('UI_WRITES',events.filter(e=>e.status>=400||/save_|delete_invoice/.test(e.name)));report('UI_STATUS',{step,pageErrors:errors.length,httpFailures:events.filter(e=>e.status>=400).length});
     await Promise.all(cs.map(c=>c.close()));
+  }
+});
+test('PGRST003 em uma atualização remota do Prontuário tem limite, aviso e recuperação',async({page})=>{
+  test.setTimeout(165000);
+  await signIn(page,'operational-1@radar.local','OPS-SESSION-1');
+  const hits=[],writes=[];
+  let blocked=true;
+  const initial=Date.now();
+  page.on('request',r=>{
+    if(/\/rpc\/(save_|delete_|apply_)/.test(r.url()))writes.push(r.method());
+  });
+  const alert=page.locator('.radar-feedback').filter({hasText:'Os dados podem estar desatualizados'});
+  await page.route('**/rest/v1/rpc/read_operational_context',async route=>{
+    if(route.request().method()!=='POST')return route.continue();
+    hits.push({blocked,ms:Date.now()-initial});
+    if(!blocked)return route.continue();
+    await route.fulfill({status:504,contentType:'application/json',
+      headers:{'access-control-allow-origin':'*'},body:JSON.stringify({code:'PGRST003',
+      message:'Timed out acquiring connection from connection pool.',details:null,hint:null})});
+  });
+  try {
+    const first=await page.evaluate(async()=>{
+      const r=await window.RadarOperationalContextRefreshController.refresh('realtime',{force:true});
+      return {managed:r?.recoveryManaged,code:r?.error?.details?.postgresCode,pending:r?.pending};
+    });
+    report('FIRST',first);
+    expect(first).toEqual({managed:true,code:'PGRST003',pending:true});
+    await expect(alert).toBeVisible({timeout:45000});
+    await expect(alert).toHaveCount(1);
+    await pause(33000);
+    expect(hits).toHaveLength(2);
+    expect(hits[1].ms-hits[0].ms).toBeGreaterThanOrEqual(29900);
+    await expect(alert).toBeVisible();
+    blocked=false;
+    const ok=page.waitForResponse(r=>r.url().endsWith('/rpc/read_operational_context')&&r.status()===200,{timeout:20000});
+    await alert.locator('span').first().click({timeout:3000}).catch(()=>page.locator('.radar-feedback').first().click({position:{x:12,y:10}}));
+    await ok;
+    await expect(alert).toHaveCount(0,{timeout:15000});
+    await expect.poll(()=>page.evaluate(()=>window.RadarOperationalContextRefreshController.hasPendingRefresh())).toBe(false);
+    expect(hits).toHaveLength(3);expect(writes).toHaveLength(0);
+  } finally {
+    const log={hits,writes:writes.length,visible:await alert.isVisible()};
+    json('feedback',log);report('FEEDBACK',log);
   }
 });
