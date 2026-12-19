@@ -131,7 +131,7 @@ test('Prontuário, avaliação e nota fiscal durante rajadas de abertura de cont
       await signIn(p,'operational-'+(i+1)+'@radar.local',i===1?'OPS-SESSION-2':'OPS-SESSION-1');
     }
     const [writer,cashier,viewer]=pages;
-    for(const [index,n] of [4,12,26].entries()){
+    for(const [index,n] of [26,40,50].entries()){
       step='mixed-'+n;
       const want=index%2?'Não':'Sim';
       const start=performance.now(),fiscal=[];
@@ -142,7 +142,7 @@ test('Prontuário, avaliação e nota fiscal durante rajadas de abertura de cont
           r.push(...await wave(clients,n,'mixed',j));
           if(j!==2)await pause(350);
         }
-        return stats(r);
+        return {...stats(r),pool:r.filter(x=>x.code==='PGRST003').length};
       })();
       await pause(100);
       const assessment=(async()=>{
@@ -184,7 +184,7 @@ test('Prontuário, avaliação e nota fiscal durante rajadas de abertura de cont
     step='verified';report('UI_FINAL',{step,writes:12,convergence:3,reload:true});
   } finally {
     json('ui',{checks,events,errors,step});
-    report('UI_STATUS',{step,pageErrors:errors.length,httpFailures:events.filter(e=>e.status>=400).length});
+    report('UI_WRITES',events.filter(e=>e.status>=400||/save_|delete_invoice/.test(e.name)));report('UI_STATUS',{step,pageErrors:errors.length,httpFailures:events.filter(e=>e.status>=400).length});
     await Promise.all(cs.map(c=>c.close()));
   }
 });

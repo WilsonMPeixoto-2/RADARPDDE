@@ -1,7 +1,7 @@
 name: Pico de dezembro em Supabase descartável
 on:
   push:
-    branches: ['qa/pico-operacional-20261219']
+    branches: ['qa/contraprova-pico-20261219']
     paths:
       - '.github/workflows/qa-pico-dez.yml'
       - 'qa/peak/**'
@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        produto: ['incidente','publicado']
+        produto: ['pareado']
         cpu: ['1.0','0.5']
     env:
       SUPABASE_TELEMETRY_DISABLED: '1'
@@ -90,9 +90,9 @@ jobs:
           RADAR_SUPABASE_REPOSITORY_ENABLED=true RADAR_SUPABASE_PUBLISHABLE_KEY="$ANON_KEY" \
           node "$GITHUB_WORKSPACE/scripts/generate-runtime-config.mjs" --output "$GITHUB_WORKSPACE/config.runtime.js"
           printf 'RADAR_AUTH_FIXTURE_PASSWORD=%s\n' "$FIXTURE_PASSWORD" >> "$GITHUB_ENV"
-      - name: Controle, rajadas sem injeção e recuperação
+      - name: Mesmo banco, ordem publicada e anterior invertida, rajadas e fila
         id: pulses
-        run: node qa/peak/reads.cjs
+        run: node qa/peak/paired.cjs
       - name: Conferir tempos e uso de disco temporário no PostgreSQL
         if: always() && steps.pulses.outcome != 'skipped'
         run: |
@@ -102,6 +102,16 @@ jobs:
         if: always() && steps.pulses.outcome != 'skipped'
         run: |
           npx playwright test tests/e2e/peak-local.spec.js --project=desktop-chromium --retries=0 --workers=1 --reporter=list
+      - name: Verificar resultado persistido mesmo quando o navegador falha
+        if: always() && steps.pulses.outcome != 'skipped'
+        run: |
+          docker exec -i supabase_db_radar-pdde psql -X -qAt -U postgres -d postgres -v ON_ERROR_STOP=1 <<'SQL' | tee peak-metrics/writes.json
+          select jsonb_build_object(
+            'assessments',(select count(*) from verifications where school_id='OPS-SESSION-1' and competence_id='2026-11'),
+            'version',(select max(row_version) from verifications where school_id='OPS-SESSION-1' and competence_id='2026-11'),
+            'invoices',(select count(*) from registered_invoices where school_id='OPS-SESSION-2' and competence_id='2026-11'),
+            'amount',(select sum(amount) from registered_invoices where school_id='OPS-SESSION-2' and competence_id='2026-11'));
+          SQL
       - name: Preservar somente medições sem credenciais, imagens ou corpos
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
