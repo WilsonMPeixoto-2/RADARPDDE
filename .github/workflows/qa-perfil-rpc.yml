@@ -1,0 +1,104 @@
+name: Perfil da RPC geral sob RLS em Supabase descartável
+on:
+  push:
+    branches: ['qa/perfil-rpc-geral-20261219']
+    paths:
+      - '.github/workflows/qa-perfil-rpc.yml'
+      - 'qa/peak/**'
+permissions:
+  contents: read
+jobs:
+  comparar:
+    name: '${{ matrix.produto }} com ${{ matrix.cpu }} CPU para PostgreSQL'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 23
+    strategy:
+      fail-fast: false
+      matrix:
+        produto: ['perfil']
+        cpu: ['1.0','0.5']
+    env:
+      SUPABASE_TELEMETRY_DISABLED: '1'
+      RADAR_E2E_SUPABASE_LOCAL: '1'
+      RADAR_E2E_SUSTAINED_OPERATIONAL: '1'
+      PEAK_VERSION: 'aa53dac34e21806ae669efe361a4db79630df9dc'
+    steps:
+      - name: Obter versões e instrumentos privados
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Configurar Node.js 26
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.15.0
+          cache: npm
+      - name: Reservar portas do Supabase fora das portas efêmeras do Linux
+        shell: bash
+        run: |
+          set -euo pipefail
+          # No Ubuntu 26, conexões efêmeras podem ocupar 54322 antes do Docker.
+          # Preserva reservas existentes e atua somente neste runner descartável.
+          current="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
+          reservation='54320-54323'
+          if [[ -n "$current" ]]; then
+            reservation="${current},${reservation}"
+          fi
+          sudo sysctl -w "net.ipv4.ip_local_reserved_ports=${reservation}"
+          sysctl -n net.ipv4.ip_local_reserved_ports
+      - name: Instalar ferramentas fixadas
+        run: npm ci
+      - name: Verificar obrigações e selecionar arquivos do produto
+        run: |
+          npm run decisions:impact -- --query --surface=tests
+          npm run decisions:impact -- --query --surface=db
+          git restore --source="$PEAK_VERSION" -- src supabase vendor
+          git diff --exit-code "$PEAK_VERSION" -- src supabase vendor app.js index.html
+          echo "Produto $PEAK_VERSION"
+          nproc
+      - name: Criar servidor local sem referência remota e limitar apenas sua CPU
+        run: |
+          bash scripts/start-disposable-supabase-ci.sh
+          npm run supabase:reset
+          docker exec -i supabase_db_radar-pdde psql -X -U postgres -d postgres -v ON_ERROR_STOP=1 -v radar_local_qa=1 < qa/peak/seed.sql
+          docker restart supabase_rest_radar-pdde
+          docker update --cpus="${{ matrix.cpu }}" supabase_db_radar-pdde
+          docker inspect -f '{{.HostConfig.NanoCpus}}' supabase_db_radar-pdde
+      - name: Preparar cadastros institucionais locais
+        run: docker exec -i supabase_db_radar-pdde psql -X -U postgres -d postgres -v ON_ERROR_STOP=1 < supabase/fixtures/operational-session-contexts.sql
+      - name: Preparar Controladores reais sem credenciais Production
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(PATH="${RADAR_BASELINE_BIN:+$RADAR_BASELINE_BIN:}$PATH" npx --no-install supabase status -o env | grep -E '^(API_URL|ANON_KEY|SERVICE_ROLE_KEY)=')"
+          test "$API_URL" = http://127.0.0.1:54321
+          echo "::add-mask::${ANON_KEY}"
+          printf 'PEAK_HOST=%s\nPEAK_ANON=%s\n' "$API_URL" "$ANON_KEY" >> "$GITHUB_ENV"
+          FIXTURE_PASSWORD="$(node --input-type=module -e "import { randomBytes } from 'node:crypto'; process.stdout.write(randomBytes(32).toString('base64url') + 'A1!')")"
+          echo "::add-mask::${FIXTURE_PASSWORD}"
+          echo "::add-mask::${SERVICE_ROLE_KEY}"
+          export RADAR_ALLOW_LOCAL_AUTH_BOOTSTRAP=true
+          export RADAR_SUPABASE_URL="$API_URL"
+          export RADAR_SUPABASE_ADMIN_KEY="$SERVICE_ROLE_KEY"
+          export RADAR_AUTH_FIXTURE_PASSWORD="$FIXTURE_PASSWORD"
+          node "$GITHUB_WORKSPACE/scripts/bootstrap-local-auth-fixtures.mjs"
+          node "$GITHUB_WORKSPACE/scripts/bootstrap-operational-session-fixtures.mjs"
+          unset RADAR_SUPABASE_ADMIN_KEY
+          RADAR_DATA_MODE=supabase-preview RADAR_ENVIRONMENT=test \
+          RADAR_SUPABASE_REPOSITORY_ENABLED=true RADAR_SUPABASE_PUBLISHABLE_KEY="$ANON_KEY" \
+          node "$GITHUB_WORKSPACE/scripts/generate-runtime-config.mjs" --output "$GITHUB_WORKSPACE/config.runtime.js"
+          printf 'RADAR_AUTH_FIXTURE_PASSWORD=%s\n' "$FIXTURE_PASSWORD" >> "$GITHUB_ENV"
+      - name: Provar equivalência do SELECT e localizar custo por nó da consulta
+        id: profile
+        run: node qa/peak/profile.cjs
+      - name: Preservar medições de plano sem credenciais ou corpos
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: perfil-rpc-${{ matrix.cpu }}-${{ github.run_attempt }}
+          path: peak-metrics/*.json
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Encerrar somente a pilha criada pelo job
+        if: always()
+        run: npx --no-install supabase stop --no-backup
