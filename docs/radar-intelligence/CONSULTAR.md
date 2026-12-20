@@ -2,6 +2,12 @@
 
 **Entrada para situação atual, histórico e preparação de comunicações.** Abra a versão de `main` e anote o commit. Use o Supabase do RADAR PDDE 2026 com a autorização disponível. Uma conta nova precisa de acesso às fontes institucionais. O histórico do chat é dispensável.
 
+## Antes de responder
+
+1. Abra o [índice da main](rodadas.json) e execute o [controle de versões](../../tools/radar-intelligence/consultas/controle.sql). Compare o marco e a revisão. Para verificar a publicação, confira o arquivo no commit indicado e na main. Uma rotina de leitura não publica no GitHub.
+2. Se houver mudança, identifique a origem e a abrangência. Para a situação atual, consulte o banco por escola e competência mesmo que o índice esteja atrasado. Informe a defasagem da publicação e verifique se afeta a resposta. Evite substituir a leitura atual por um relatório antigo.
+3. Para a posição de uma data passada, informe a hora e o fuso do corte. Para novos pedidos às escolas, use a situação atual e o controle de revisão da minuta.
+
 ## Escolha a pergunta
 
 | Pergunta | Consulta de leitura | Como interpretar |
@@ -10,7 +16,8 @@
 | O que estava registrado naquele momento? | [Posição histórica](../../tools/radar-intelligence/consultas/historico.sql) | Informe o mês e a data de corte com fuso. O último evento até o corte determina a competência da ocorrência naquele instante. |
 | O que mudou em uma ocorrência, ficha ou despesa? | [Trajetória](../../tools/radar-intelligence/consultas/trajetoria.sql) | Informe a tabela e o ID. Compare o antes e o depois, inclusive exclusões e mudanças de mês. |
 | O que a equipe registrou em uma rodada? | [Comparar a rodada](../../tools/radar-intelligence/consultas/corte.sql) | Informe o ID em [rodadas.json](rodadas.json). O resultado só abrange os registros incluídos naquele corte. |
-| Onde estão os rendimentos, relatórios e comunicações? | [Fontes por escola e mês](../../tools/radar-intelligence/consultas/fontes.sql) | Localize a revisão financeira, as evidências e as minutas com a data de observação. Consulte a [lista de relatórios](../auditoria-operacional/relatorios/README.md). |
+| Onde estão os rendimentos, relatórios e comunicações? | [Fontes por escola e mês](../../tools/radar-intelligence/consultas/fontes.sql) | Localize a revisão financeira, a página da escola no relatório, as evidências e as minutas com a data de observação. Consulte a [lista de relatórios](../auditoria-operacional/relatorios/README.md). |
+| Como recuperar o texto já produzido? | [Relatório e minuta de novembro](CONSULTAR.md#recuperar-a-ficha-do-relatório-e-a-minuta-de-novembro) | Use o código da unidade. A consulta preserva a separação entre o trabalho anterior e as providências vigentes. |
 | O banco mudou desde a publicação? | [Controle de versões](../../tools/radar-intelligence/consultas/controle.sql) | Leia a revisão, o último commit conferido e as quantidades de mudanças por origem. A versão atual prevalece para decisões de hoje. |
 | Os registros atuais coincidem com a auditoria? | [Confronto de conteúdo](../../tools/radar-intelligence/consultas/auditoria.sql) | Compare os seis conjuntos cobertos pela auditoria. Investigue diferenças de campos e de esquema antes de falar em erro. |
 
@@ -26,6 +33,31 @@ python3 tools/radar-intelligence/consulta.py controle
 python3 tools/radar-intelligence/consulta.py ligacoes
 ```
 
+## Exemplo de leitura de outubro
+
+Na 04.31.011, a posição de 19/12 às 23h59min59s, no horário de Brasília, tinha nove ocorrências abertas e duas canceladas em outubro. A [retificação posterior](../auditoria-operacional/handoffs/2026-12-19-retificacao-tecnica-38.md) explica a posição de 20/12 às 02h50. Seis extratos passaram a resolvidos. As três pendências abertas diziam respeito à mesma declaração do BB Gestão Ágil, que representa um único documento. Para reproduzir essa segunda leitura, use a consulta histórica com o corte `2026-12-20T02:50:40-03:00`. Para saber a situação de hoje, execute a consulta atual.
+
+## Como comparar os números da tela com o banco
+
+Na página Pendências, confirme o perfil, a competência global, as abas de histórico abertas e os filtros. Pela [consulta operacional](../../supabase/migrations/20261218053000_optimize_read_operational_context.sql), a carga inicial inclui as pendências abertas e aguardando reanálise de todas as competências e os demais registros do mês global. Ao abrir Resolvidas ou Canceladas, a [página carrega o histórico solicitado](../../src/integration/task-9-pendencias-page.js). A lista de uma escola pode incluir outras competências. Para um relatório exclusivo de novembro, aplique o filtro de origem.
+
+Em 20/12, com novembro selecionado, a tela apresentou 1.170 abertas e 28 aguardando reanálise. As 99 resolvidas e uma cancelada de novembro completaram as 1.298 linhas da carga inicial. Outras 506 encerradas de competências diferentes completavam o cadastro de 1.804. Para repetir a conferência com os dados do momento, use a mesma abrangência de acesso e deixe a busca e os filtros locais vazios.
+
+```sql
+with tela as (
+  select '2026-11'::text as mes, array[]::text[] as historicos
+)
+select status, count(*) as banco,
+       count(*) filter (where competence_origin = mes) as apenas_mes,
+       count(*) filter (where competence_origin = mes
+           or status in ('Aberta','Aguardando reanálise')
+           or status = any(historicos)) as carregadas
+from public.pendencies cross join tela
+group by status order by status;
+```
+
+Em `historicos`, informe as abas já carregadas, por exemplo `array['Resolvida','Cancelada']`. Só investigue divergência de persistência depois de comparar os mesmos IDs, versões, filtros e instante de leitura.
+
 ## Como preparar minutas sem repetir cobranças
 
 1. Consulte `atual` em modo `ficha`. Leia o motivo, o texto, as tentativas e a análise. Confira o último contato e alterações posteriores no Outlook ou no Drive quando pertinentes. Um pedido da direção precisa estar aberto, ter a escola como responsável e próximo ator e conter uma ação ainda necessária.
@@ -36,17 +68,65 @@ python3 tools/radar-intelligence/consulta.py ligacoes
 
 ## Reutilizar evidência e saber onde parar
 
-Na memória financeira, `rendimentos-jan-nov-2026-v2` guarda a conferência de 17/12 em **centavos**. A chave por escola, programa e competência leva ao extrato ou motivo da lacuna, demonstrativo, aba, célula, valores anterior e posterior e versão da cópia relida quando disponível. Sem movimento comprovado no mês completo corresponde a zero. Uma lacuna continua sem valor. O saldo de fórmula em uma cópia antiga pode estar sem recálculo. Confirme o saldo vigente antes de afirmar que persiste uma diferença.
+Na memória financeira, `rendimentos-jan-nov-2026-v2` guarda a conferência de 17/12 em **centavos**. A chave por escola, programa e competência leva ao extrato ou motivo da lacuna, demonstrativo, aba, célula, valores anterior e posterior e versão da cópia relida quando disponível. Sem movimento comprovado no mês completo corresponde a zero. Uma lacuna continua sem valor. O saldo de fórmula em uma cópia antiga pode estar sem recálculo. Para verificar a conciliação, compare o saldo recalculado da aba de memória do demonstrativo com a soma dos saldos da conta corrente e da aplicação na mesma data. Um rendimento lançado pela equipe do PDDE da GAD não deve ser cobrado de novo. Confirme o saldo vigente antes de afirmar que persiste uma diferença.
+
+Para depósito sem classificação comprovada, indique extrato, data, valor e documento associado. Solicite a relação com a situação ou orientação que o motivou. Não atribua a classificação de doação por inferência.
 
 Na consulta de comunicações, a rodada `2026-12-17-minutas-novembro-v4` preserva os textos no campo `draft_checklist` do catálogo privado. O estado de envio ficou sem apuração. A rodada de 03/12 tem escopo e provas próprios. O histórico do Bloco 2 é anual. Para uma ação, conferir a escola, a rodada e os campos em `radar_private.pdde_quality_amounts`. Não somar totais com parcelas.
 
 Para posição do RADAR, use as consultas acima. Para validar uma entrega ou valor documental, compare a identificação, versão ou SHA-256, o período, a cobertura e o critério da análise anterior. Reabra somente a peça que mudou, cuja identidade seja incerta ou cuja prova seja insuficiente para a pergunta. [Critérios de reaproveitamento](../../tools/radar-intelligence/REUSE.md). Uma pasta vazia em um corte anterior não comprova ausência hoje.
+
+## Recuperar a ficha do relatório e a minuta de novembro
+
+Para recuperar o trabalho de 17/12 pela escola, execute a consulta abaixo. Ela lê a seção da unidade no relatório v3 e o texto da minuta v4 no ambiente institucional. Assim, uma sessão com acesso ao catálogo privado pode recuperar o conteúdo mesmo que não tenha acesso à Biblioteca da conta de origem. Use a planilha estruturada para os valores mensais. A ordem visual das colunas do PDF não é preservada na extração de texto.
+
+```sql
+with pedido as (select '04.31.001'::text as escola)
+select p.escola, r.observed_on corte_relatorio,
+       r.source_refs->0->>'orientacao' limite,
+       r.source_refs->0->'fichas'->p.escola ficha_historica,
+       m.draft_checklist->0->>'texto' minuta_historica, m.status situacao_envio
+from pedido p
+left join radar_private.pdde_evidence_runs r
+  on r.run_id='2026-12-17-relatorio-conferencia-novembro-v3'
+left join radar_private.pdde_mail_dispatches m
+  on m.run_id='2026-12-17-minutas-novembro-v4' and m.school_code=p.escola;
+```
+
+As duas versões são históricas. A orientação posterior de Wilson restringiu a comunicação a novembro. Para reconstruir um achado, a referência do relatório traz o arquivo, o SHA-256, o índice das 25 escolas e a transcrição das 27 páginas. Para redigir uma nova minuta, comece pela situação vigente. Uma diferença entre a antiga lista de pedidos e a ficha de hoje pode decorrer de uma retificação ou resolução posterior.
 
 ## Limites do histórico
 
 A competência identifica o mês a que o lançamento se refere. O corte identifica o instante do registro no sistema. Uma retificação feita em dezembro pode mudar o que consta hoje em outubro. O histórico usa `audit_events.occurred_at` e o ID do evento para desempatar. A hora gravada não certifica o instante exato do commit. A reconstrução abrange fichas, despesas, bens, pendências, tentativas e contatos visíveis na trilha. Sem cobertura, não conclua que a escola estava regular. Saídas provisórias do Qualidade têm posição atual própria. Para histórico dessas saídas, consulte as operações e evidências datadas disponíveis. Não projete o saldo atual no passado.
 
 Para uma decisão técnica consulte a [passagem da retificação](../auditoria-operacional/handoffs/2026-12-19-retificacao-tecnica-38.md), a [decisão operacional vigente](../auditoria-operacional/DECISION_LOG.md), a [memória coletiva](../auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md) e os registros administrativos da ocorrência. Um plano de ajuste não comprova gravação.
+
+## Como conferir uma posição antiga sem reabrir pastas
+
+Em 20/12, antes da inclusão do marco, a conferência dos cinco cortes de pendências encontrou 3.229 posições. Todas tinham evento da respectiva versão, com a mesma unidade, competência, ação, documento, situação, próximo responsável e data da versão. Uma mesma ocorrência pode aparecer em mais de um corte. Esses números medem a fidelidade do histórico ao cadastro.
+
+```sql
+with vinculos as (
+  select b.*,h.new_record j
+  from radar_private.pdde_pendency_snapshots b
+  left join lateral (
+    select a.new_record from public.audit_events a
+    where a.table_name='pendencies' and a.record_id=b.pendency_id and a.action<>'DELETE'
+      and a.new_record->>'row_version'=b.source_version::text
+    order by a.id desc limit 1
+  ) h on true
+)
+select run_id,count(*) posicoes,
+  count(*) filter(where j is null) sem_evento,
+  count(*) filter(where j is not null and
+    (school_code,competence_origin,program_id,document_key,status,coalesce(next_actor,''),source_updated_at)
+      is distinct from
+    (j->>'school_id',j->>'competence_origin',j->>'program_id',j->>'document_key',j->>'status',
+     coalesce(j->>'next_actor',''),(j->>'updated_at')::timestamptz)) conferir
+from vinculos group by run_id order by run_id;
+```
+
+Se o resultado mudar, localize apenas os IDs afetados. Para uma alteração posterior legítima, mantenha a posição antiga e use a nova versão nas decisões atuais. Se a trilha de auditoria não cobrir o registro, assinale a lacuna. A conferência documental é necessária quando a conclusão também depender de prova que não esteja preservada ou atualizada.
 
 ## Fechar uma rodada e verificar o GitHub
 

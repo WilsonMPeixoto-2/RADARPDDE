@@ -425,8 +425,8 @@
     {
       "id": "round-registry",
       "path": "docs/auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md",
-      "sha256": "797cf895d579dd47453e729a1cd74011de37ed809e29cef8f2fe20d8dccde8bf",
-      "git_blob_sha1": "d360ba93f60279a47331048b9d88d3c1e03b36b0",
+      "sha256": "0a5f2d8ca7a3b4dffc64bcec910de06001d97a0878665227a87b5e999ed62f1c",
+      "git_blob_sha1": "5a30f5767163e885f3ee34f6dce0f2ad895087e9",
       "search_body": true,
       "title": "Registro de rodadas da auditoria",
       "title_line": 1,
@@ -453,13 +453,13 @@
           "date": "2026-11-28",
           "kind": "orientacao_do_proprietario",
           "label": "Qualidade da memória e identidade da rodada",
-          "line": 136
+          "line": 138
         },
         {
           "date": "2026-12-04",
           "kind": "rodada_historica_registrada",
           "label": "Retomada da rodada de correção do custeio do PROEC",
-          "line": 60
+          "line": 62
         }
       ],
       "headings": [
@@ -476,57 +476,57 @@
         {
           "level": 2,
           "text": "Consolidação documental de 17/12/2026 · carteira Alzira",
-          "line": 19
+          "line": 21
         },
         {
           "level": 2,
           "text": "Revisão documental de 17/12/2026",
-          "line": 27
+          "line": 29
         },
         {
           "level": 2,
           "text": "Rodadas encerradas",
-          "line": 31
+          "line": 33
         },
         {
           "level": 3,
           "text": "20/12/2026 · E.M. Raul Pederneiras · Extratos de outubro",
-          "line": 41
+          "line": 43
         },
         {
           "level": 3,
           "text": "04/12/2026 · Correção do custeio recebido em 2026 no PROEC",
-          "line": 60
+          "line": 62
         },
         {
           "level": 2,
           "text": "Rodadas em execução",
-          "line": 68
+          "line": 70
         },
         {
           "level": 2,
           "text": "Sequência documentada",
-          "line": 82
+          "line": 84
         },
         {
           "level": 2,
           "text": "O que registrar a cada avanço",
-          "line": 121
+          "line": 123
         },
         {
           "level": 2,
           "text": "Segunda conferência",
-          "line": 130
+          "line": 132
         },
         {
           "level": 2,
           "text": "Controle de qualidade da memória e identidade da rodada — orientação do proprietário de 28/11/2026",
-          "line": 136
+          "line": 138
         },
         {
           "level": 2,
           "text": "Verificação retrospectiva da frente Plus — 28/11/2026, após 21h57 (Brasília)",
-          "line": 148
+          "line": 150
         }
       ],
       "origin": {
@@ -2078,8 +2078,8 @@
     {
       "id": "current-queries",
       "path": "docs/radar-intelligence/CONSULTAR.md",
-      "sha256": "2adbfe6c27c94ed115b9515f7e79bf443cf5a58c81d54749c6a324828599105f",
-      "git_blob_sha1": "e3de473d5d6d9571387ab24cbe752583b2a105a2",
+      "sha256": "4aa0dd512c3f73d1732bf41a7e7aa1622bf6f21da28fc145416125f3fa6526a5",
+      "git_blob_sha1": "d8c684d0e97f8bd12eddd7e24be96dbe86b894e1",
       "search_body": true,
       "title": "Consultar o RADAR Intelligence em outra sessão",
       "title_line": 1,
@@ -2108,28 +2108,53 @@
         },
         {
           "level": 2,
-          "text": "Escolha a pergunta",
+          "text": "Antes de responder",
           "line": 5
         },
         {
           "level": 2,
+          "text": "Escolha a pergunta",
+          "line": 11
+        },
+        {
+          "level": 2,
+          "text": "Exemplo de leitura de outubro",
+          "line": 36
+        },
+        {
+          "level": 2,
+          "text": "Como comparar os números da tela com o banco",
+          "line": 40
+        },
+        {
+          "level": 2,
           "text": "Como preparar minutas sem repetir cobranças",
-          "line": 29
+          "line": 61
         },
         {
           "level": 2,
           "text": "Reutilizar evidência e saber onde parar",
-          "line": 37
+          "line": 69
+        },
+        {
+          "level": 2,
+          "text": "Recuperar a ficha do relatório e a minuta de novembro",
+          "line": 79
         },
         {
           "level": 2,
           "text": "Limites do histórico",
-          "line": 45
+          "line": 98
+        },
+        {
+          "level": 2,
+          "text": "Como conferir uma posição antiga sem reabrir pastas",
+          "line": 104
         },
         {
           "level": 2,
           "text": "Fechar uma rodada e verificar o GitHub",
-          "line": 51
+          "line": 131
         }
       ]
     },

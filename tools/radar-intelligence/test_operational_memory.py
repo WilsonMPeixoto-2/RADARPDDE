@@ -207,6 +207,17 @@ class QueryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 consulta.render("atual", mes=month, todas=True)
 
+    def test_report_source_checks_unit_and_month_and_keeps_old_text_out_of_requests(self):
+        sql = consulta.render("fontes", mes="2031-03", escolas=["99.99.001"])
+        report = sql.split("'relatorio_historico'", 1)[1].split("union all", 1)[0]
+        self.assertIn("relatorio_por_escola_v1", report)
+        self.assertIn("->'fichas') ? a.id", report)
+        self.assertIn("r.scope_start<a.inicio+interval '1 month'", report)
+        self.assertIn("r.scope_end>=a.inicio", report)
+        self.assertIn("->a.id->'pagina'", report)
+        self.assertNotIn("->>'texto'", report)
+        self.assertNotIn("relatorio_por_escola_v1", consulta.sql_file("atual"))
+
     def test_minuta_requires_matching_revision_and_cannot_use_history(self):
         for version in (None, "", "a"*63, "9"*64+"'"):
             with self.assertRaises(ValueError):
