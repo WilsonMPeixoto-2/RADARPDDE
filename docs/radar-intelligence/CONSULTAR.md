@@ -2,7 +2,64 @@
 
 **Entrada para situação atual, histórico e preparação de comunicações.** Abra a versão de `main` e anote o commit. Use o Supabase do RADAR PDDE 2026 com a autorização disponível. Uma conta nova precisa de acesso às fontes institucionais. O histórico do chat é dispensável.
 
-## Antes de responder
+## Comprovante de consulta entre contas
+
+O RADAR grava as ocorrências no Supabase. Cada consulta usa a situação registrada naquele instante. O GitHub reúne instruções, decisões e referências datadas. Uma gravação confirmada no banco já vale na próxima leitura, mesmo antes do próximo fechamento no GitHub. A chegada de um arquivo ao Drive ou de uma mensagem ao Outlook ainda exige registro e análise.
+
+**Instrução para outra sessão ou projeto**
+
+> Abra `docs/radar-intelligence/CONSULTAR.md` na `main` de `WilsonMPeixoto-2/RADARPDDE`. Consulte o Supabase institucional pela competência de origem e pelos códigos completos. Leia a ficha e valide o comprovante para a finalidade pedida. Registre cada atualização autorizada no RADAR e confira o resultado em nova leitura. Informe horário, escopo, comprovante e limites da análise. Sem acesso ou com validação pendente, identifique a lacuna e não emita cobranças.
+
+### Caminho rápido no Supabase
+
+Execute **uma etapa de cada vez** na conexão institucional autorizada a consultar a área privada. Substitua o mês e as escolas. Para a segunda etapa, use o UUID da primeira. Para a terceira, use o UUID da segunda. Os UUIDs ilustrativos abaixo não correspondem a comprovantes reais.
+
+```sql
+select * from radar_private.pdde_consultar('2026-11', array['04.31.003'], 'ficha');
+```
+
+```sql
+select * from radar_private.pdde_consultar('2026-11', array['04.31.003'], 'minuta',
+  '00000000-0000-0000-0000-000000000001');
+```
+
+```sql
+select * from radar_private.pdde_consultar('2026-11', array['04.31.003'], 'conferir',
+  '00000000-0000-0000-0000-000000000002');
+```
+
+| Finalidade | Entrada | Resultado esperado |
+| --- | --- | --- |
+| Contar | `resumo` | Quantidades por escola. Sem comprovante e sem lista de pedidos. |
+| Examinar | `ficha` | Ocorrências, versões e contexto. O mesmo UUID cobre todas as escolas solicitadas. |
+| Redigir | `minuta` + UUID da ficha | Somente candidatas. O campo `pedido` é liberado após conferência da revisão e da triagem. Lista vazia significa nenhum pedido liberado para aquela escola. |
+| Relatar a situação vigente | `relatorio` + UUID da ficha | Ficha atual completa, incluindo situações encerradas e itens internos identificados. |
+| Preparar uma correção | `preparar_alteracao` + UUID da ficha | Releitura antes da operação autorizada. Este passo não altera a ficha. |
+| Verificar em outra conta | `conferir` + UUID do uso | Compare finalidade em `modo`, escola, competência, `origem` e horário de emissão. Exija `controle = ok` e cobertura completa. Uma ficha sozinha não comprova uma minuta. |
+
+**Identifique a leitura.** Guarde na passagem interna a competência, as escolas, a hora de Brasília, a finalidade, o UUID de uso e a revisão. Mantenha esses dados fora da mensagem à escola e do repositório público. Use uma ficha por escola para atualizar minutas de forma independente. Se trabalhar em lote, a alteração de uma escola invalida o comprovante do lote. Confira se recebeu todas as linhas e se o conector não truncou a resposta. Em caso de truncamento, refaça em escopo menor.
+
+**Sem acesso ao chat anterior.** Para criar uma nova minuta, comece diretamente pela ficha de hoje. Para investigar uma leitura anterior, localize os [comprovantes de consulta](../../tools/radar-intelligence/consultas/recibos.sql) pelo mês e pela escola. O resultado informado é o da emissão. Se o recibo pertencer a um lote maior, o tamanho aparece sem revelar os demais códigos. Para revalidá-lo, informe o escopo original completo, se autorizado. Sem vínculo seguro entre a minuta e o recibo, refaça a seleção de pedidos.
+
+**Quando interromper o uso.** Se o controle indicar `desatualizada`, recupere a ficha, compare o que mudou e refaça o material afetado. Em `revisao_pendente`, consulte a fila `revisar_*` na ficha e apure a evidência ou a decisão faltante. Um item conflitante no mesmo documento comum também bloqueia o lote. Em qualquer outro resultado diferente de `ok`, verifique a competência, o acesso, os códigos completos e o comprovante apresentado. Ausência de ficha ou de evidência não comprova regularidade.
+
+**O que fica registrado.** A função privada registra em `radar_private.pdde_consulta_recibos` o escopo, a hora, a finalidade, a versão do roteiro, a revisão e o resultado, com um identificador e o vínculo à ficha. `resumo` e `conferir` não criam registro. O conector deve permitir a execução da função em transação normal. Os papéis de API do site não recebem acesso à função privada. Para leitura estrita, use os SQL históricos e de controle. Nenhum desses passos modifica dados escolares. Os comprovantes ficam fora do cálculo da revisão geral.
+
+A revisão do escopo considera cadastro, competência, vínculos, programas, fichas, ocorrências, tentativas, contatos, despesas, bens, saídas provisórias, referências financeiras, comunicações e decisões aplicáveis. Ela difere da revisão geral de `controle`. A validação comprova a consulta e a compatibilidade das versões naquele instante. Não certifica o conteúdo de um arquivo redigido separadamente, o mérito da análise, a identidade de quem leu ou o envio. Um agente sem acesso à área privada deve informar essa limitação.
+
+## Correção retroativa e novo envio
+
+A escola pode corrigir em dezembro uma pendência de novembro. Mantenha **novembro** como competência de origem e registre a data real em que o documento ficou disponível, conforme a evidência. Registre a reanálise na data em que for feita. Se o mês de origem estiver errado, use a retificação autorizada com histórico.
+
+1. Consulte a ficha atual. Localize o ID pelo conjunto escola, competência, programa ou ação, documento e, se aplicável, despesa ou bem. Confira todos os vínculos quando houver documento comum. Use a evidência anterior e reabra somente a peça alterada ou cuja prova seja insuficiente.
+2. Confirme `preparar_alteracao` com o UUID da ficha. Use o [fluxo de gravação do RADAR](../auditoria-operacional/runbooks/RADAR.md#grave-e-releia) com perfil autorizado, ID e versão esperada. Se outra pessoa já gravou, releia o registro, refaça a comparação e aplique somente o que ainda faltar. Não sobrescreva uma versão mais recente.
+3. Para um envio novo em pendência aberta, use **Registrar novo envio**. A situação **Aguardando reanálise** suspende a cobrança. Em **Reanalisar**, resolva o que foi atendido ou reabra o mesmo ID com a providência restante. Reserve nova ocorrência para um achado diferente e comprovado. Cancelamento exige fundamento e autorização. Preserve os demais lançamentos e a bonificação.
+4. Abra outra consulta `ficha`. Confira IDs, versões, análise, situação, próximo responsável, tentativas, evidência e histórico. Confira a projeção no site quando a sessão permitir. Comprove as alterações com [a comparação por ID](../../tools/radar-intelligence/consultas/alteracoes.sql) e, quando necessário, [a trajetória](../../tools/radar-intelligence/consultas/trajetoria.sql). Se houver dúvida sobre a gravação, verifique antes de repetir.
+5. Conclua a [passagem da rodada](CONSULTAR.md#fechar-uma-rodada-e-verificar-o-github). Para uma comunicação posterior, gere nova ficha e valide `minuta` sobre a situação então vigente. Se o agente só analisou uma peça e ainda não conseguiu registrar o resultado, declare a gravação pendente e suspenda o pedido afetado.
+
+A comparação por ID informa o **saldo de abertas entre dois instantes**. Em cada item, `impacto_abertas` mede a contribuição para a variação no recorte. Consulte os meses e estados nos dois instantes. Uma saída do recorte, exclusão ou mudança de versão não equivale a resolução. Uma mudança de mês pode ocorrer junto com uma mudança de situação. Use a trajetória para ver os eventos intermediários. Sem evidência no corte, o saldo histórico e a variação ficam indeterminados.
+
+## Como conferir a publicação antes de responder
 
 1. Abra o [índice da main](rodadas.json) e execute o [controle de versões](../../tools/radar-intelligence/consultas/controle.sql). Compare o marco e a revisão. Para verificar a publicação, confira o arquivo no commit indicado e na main. Uma rotina de leitura não publica no GitHub.
 2. Se houver mudança, identifique a origem e a abrangência. Para a situação atual, consulte o banco por escola e competência mesmo que o índice esteja atrasado. Informe a defasagem da publicação e verifique se afeta a resposta. Evite substituir a leitura atual por um relatório antigo.
@@ -10,10 +67,11 @@
 
 ## Escolha a pergunta
 
-| Pergunta | Consulta de leitura | Como interpretar |
+| Pergunta | Consulta | Como interpretar |
 | --- | --- | --- |
 | O que está registrado agora para um mês? | [Situação atual](../../tools/radar-intelligence/consultas/atual.sql) | Informe o mês de origem e as escolas. Comece com `resumo`. Use `ficha` para obter os documentos, os IDs, as versões e as providências. |
 | O que estava registrado naquele momento? | [Posição histórica](../../tools/radar-intelligence/consultas/historico.sql) | Informe o mês e a data de corte com fuso. O último evento até o corte determina a competência da ocorrência naquele instante. |
+| O que mudou desde ontem no mês consultado? | [Alterações de pendências](../../tools/radar-intelligence/consultas/alteracoes.sql) | Use o corte com fuso. Compare os mesmos IDs entre datas, incluindo reaberturas, resoluções e transferências de competência. |
 | O que mudou em uma ocorrência, ficha ou despesa? | [Trajetória](../../tools/radar-intelligence/consultas/trajetoria.sql) | Informe a tabela e o ID. Compare o antes e o depois, inclusive exclusões e mudanças de mês. |
 | O que a equipe registrou em uma rodada? | [Comparar a rodada](../../tools/radar-intelligence/consultas/corte.sql) | Informe o ID em [rodadas.json](rodadas.json). O resultado só abrange os registros incluídos naquele corte. |
 | Onde estão os rendimentos, relatórios e comunicações? | [Fontes por escola e mês](../../tools/radar-intelligence/consultas/fontes.sql) | Localize a revisão financeira, a página da escola no relatório, as evidências e as minutas com a data de observação. Consulte a [lista de relatórios](../auditoria-operacional/relatorios/README.md). |
@@ -27,6 +85,10 @@ Com o repositório disponível, o gerador imprime o SQL e valida os argumentos. 
 
 ```sh
 python3 tools/radar-intelligence/consulta.py atual --mes 2026-11 --escola 04.31.001 --modo ficha
+python3 tools/radar-intelligence/consulta.py atual --mes 2026-11 --escola 04.31.001 --modo minuta --comprovante "$UUID_DA_FICHA"
+python3 tools/radar-intelligence/consulta.py atual --mes 2026-11 --escola 04.31.001 --modo conferir --comprovante "$UUID_DA_MINUTA"
+python3 tools/radar-intelligence/consulta.py recibos --mes 2026-11 --escola 04.31.001
+python3 tools/radar-intelligence/consulta.py alteracoes --mes 2026-10 --escola 04.31.011 --corte 2026-12-19T23:59:59-03:00
 python3 tools/radar-intelligence/consulta.py historico --mes 2026-10 --escola 04.31.011 --corte 2026-12-19T23:59:59-03:00
 python3 tools/radar-intelligence/consulta.py fontes --mes 2026-11 --escola 04.31.021
 python3 tools/radar-intelligence/consulta.py controle
@@ -68,11 +130,11 @@ As consultas mensais de janeiro a dezembro foram confrontadas com 7.003 registro
 
 ## Como preparar minutas sem repetir cobranças
 
-1. Consulte `atual` em modo `ficha`. Leia o motivo, o texto, as tentativas e a análise. Confira também os contatos gerais da escola, inclusive os posteriores à análise, e as alterações posteriores no Outlook ou no Drive quando pertinentes. Um pedido da direção precisa estar aberto, ter a escola como responsável e próximo ator e conter uma ação ainda necessária.
+1. Consulte `atual` em modo `ficha`. Leia o motivo, o texto, as tentativas e a análise. Confira também os contatos gerais da escola, inclusive os posteriores à análise, e as alterações posteriores no Outlook ou no Drive quando pertinentes. Um pedido à direção precisa estar aberto, ter a escola como responsável e próximo ator e conter uma ação ainda necessária.
 2. Separe as filas. Resolvidas, canceladas, providências internas e reanálises ficam fora. As filas `revisar_*` exigem conferência individual. As anotações internas com responsabilidade escolar foram separadas por decisão registrada. A revisão de texto perde validade com alteração do ID, versão, texto ou novo contato ou tentativa. Um novo contato geral da escola também invalida a revisão anterior da minuta. Confira o assunto antes de associá-lo a um pedido. A classificação de candidata é uma triagem para revisão humana.
-3. Repita a mesma consulta, com o mesmo escopo, no modo `minuta`, informando em `revisao_esperada` a revisão recebida. Com o gerador, use `--modo minuta --revisao` seguido da revisão. Se o controle indicar mudança, a consulta não devolve pedidos. Recupere a ficha atual. Uma consulta antiga nunca autoriza o envio.
+3. Repita a consulta no mesmo escopo em `minuta` com o UUID da ficha em `--comprovante`. O banco compara a revisão vinculada ao UUID com a atual. O parâmetro `--revisao` é uma conferência adicional opcional. Só a revisão, sem comprovante, não libera pedidos. Se houver mudança ou conflito, recupere a ficha atual.
 4. Use apenas o campo `pedido` e confira o conteúdo. Reúna o mesmo documento por escola, competência e grupo, preservando todos os IDs. A declaração é comum e os extratos das ações do Qualidade compartilham conta. Confira se as solicitações coincidem antes de agrupar. Nunca junte despesas somente por fornecedor ou valor. Identifique arquivo, aba e campo por extenso e atribua os ajustes internos à equipe do PDDE da GAD. Aplique o [guia de redação](../auditoria-operacional/aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md).
-5. Confira novamente a revisão antes de entregar ou usar uma minuta salva. Uma autorização para preparar rascunho não inclui envio. Para afirmar envio, confirme Itens Enviados ou evidência individual correspondente. A revisão cobre o RADAR consultado. Uma resposta recebida por fora ou um documento novo exige sua própria conferência.
+5. Execute `conferir` com o UUID da minuta antes de entregar ou reutilizar o material. Confira a finalidade, o conteúdo e o escopo. Para rascunho antigo sem comprovante, refaça a seleção dos pedidos. Uma autorização para preparar rascunho não inclui envio. Para afirmar envio, confirme Itens Enviados ou evidência individual correspondente. A revisão cobre o RADAR consultado. Uma resposta recebida por fora ou um documento novo exige sua própria conferência.
 
 ## Reutilizar evidência e saber onde parar
 

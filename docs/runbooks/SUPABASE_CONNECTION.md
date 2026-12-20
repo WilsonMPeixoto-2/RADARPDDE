@@ -1,7 +1,7 @@
 # Runbook — conexão e operação controlada do Supabase
 
 **Estado:** vigente; Production conectada  
-**Atualizado em:** 8 de dezembro de 2026
+**Atualizado em:** 20 de dezembro de 2026
 
 ## 1. Objetivo
 
@@ -13,7 +13,15 @@ Este runbook não autoriza, por si só, migration, importação, alteração de 
 
 Consultar [`../CURRENT_STAGE.md`](../CURRENT_STAGE.md) e revalidar remotamente antes de operação dependente do ambiente.
 
-Por compatibilidade com o verificador de readiness, este runbook mantém um único espelho machine-readable da contagem versionada: O conjunto versionado contém atualmente **75** migrations. A [reconciliação de 08/12/2026](../audits/2026-12-08-integrity-audit/migration-backup-review.md) recuperou os SQL originais das versões `20261203193122`, `20261203194118` e `20261205013707` diretamente do histórico administrativo e confirmou a sequência completa de 72 versões. Os dois primeiros arquivos também são idênticos aos originais do PR #587. Essa recuperação versiona o que já estava aplicado, sem reaplicar SQL ou alterar o histórico remoto. A ordem vem de `supabase/migrations/`; o estado aplicado deve ser relido antes de nova intervenção. A 73ª versão, `20261208030446`, já está aplicada em Production (73 versões observadas em 18/12/2026). A versão `20261218053000` de `public.read_operational_context` e do índice FK foi confirmada em produção na releitura de 20/12/2026, com 74 versões. A 75ª cria a consulta e seus comprovantes em `radar_private`. Migrations corretivas posteriores exigem atualização exata do candidato e evidência própria de aplicação.
+Por compatibilidade com o verificador de readiness, este runbook mantém um único espelho machine-readable da contagem versionada: O conjunto versionado contém atualmente **75** migrations. A [reconciliação de 08/12/2026](../audits/2026-12-08-integrity-audit/migration-backup-review.md) recuperou os SQL originais das versões `20261203193122`, `20261203194118` e `20261205013707` diretamente do histórico administrativo e confirmou a sequência completa de 72 versões. Os dois primeiros arquivos também são idênticos aos originais do PR #587. Essa recuperação versiona o que já estava aplicado, sem reaplicar SQL ou alterar o histórico remoto. A ordem vem de `supabase/migrations/`; o estado aplicado deve ser relido antes de nova intervenção. A 73ª versão, `20261208030446`, já está aplicada em Production (73 versões observadas em 18/12/2026). A versão `20261218053000` de `public.read_operational_context` e do índice FK foi confirmada em produção na releitura de 20/12/2026, com 74 versões. A [75ª versão](../../supabase/migrations/20261220152351_pdde_consulta_comprovada.sql) foi aplicada em 20/12/2026 às 12h23 de Brasília, após a conferência das 74 anteriores e a homologação de SQL e pgTAP em banco descartável. O identificador `20261220152351` foi atribuído pelo Supabase. Migrations corretivas posteriores exigem atualização exata do candidato e evidência própria de aplicação.
+
+### Consulta privada entre sessões
+
+Wilson autorizou a função e o registro privado após validação. O [PR 646](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/646) contém o teste em banco descartável e o [procedimento de uso](../radar-intelligence/CONSULTAR.md). O SQL armazenado no histórico administrativo e o corpo da função instalada coincidiram integralmente com o arquivo validado no commit `9ec78567ecf2a6ac3cadf27640981a8a24530c5a`, renomeado para a versão do servidor. O preflight e a verificação após aplicação passaram, com 75 versões na ordem esperada.
+
+A função `radar_private.pdde_consultar` usa os privilégios de quem a executa. A tabela privada tem RLS sem políticas. Foi confirmada ausência de acesso de `anon`, `authenticated` e `service_role` aos novos objetos. Duas leituras separadas localizaram e validaram o comprovante. Comprovante ausente, outra escola, outro mês, finalidade errada ou revisão divergente impediram a devolução de detalhes. O teste não alterou o histórico das pendências. O registro dos comprovantes não interfere na revisão das fichas.
+
+Em caso de falha na conferência, suspender o reaproveitamento afetado, preservar os recibos, conferir a aplicação da migration e corrigir por nova versão. Sem alteração de rotas públicas, perfil, dados escolares ou interface. O acesso segue restrito à conexão institucional autorizada.
 
 Contratos estáveis:
 

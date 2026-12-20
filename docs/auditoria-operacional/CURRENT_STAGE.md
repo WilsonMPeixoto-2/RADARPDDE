@@ -4,7 +4,7 @@
 
 [Consulta em outra sessão](../radar-intelligence/CONSULTAR.md) · [Registro coletivo](missoes/REGISTRO_DE_RODADAS.md) · [Antes e depois da retificação das 38 unidades](handoffs/2026-12-19-retificacao-tecnica-38.md).
 
-Para retomar uma escola ou período, consultar o estado vigente e conferir a revisão antes de usar uma comunicação. As entradas abaixo identificam o momento de cada análise. A confirmação de que um arquivo mudou exige a versão da fonte correspondente.
+Para retomar uma escola ou período, obtenha o [comprovante de consulta](../radar-intelligence/CONSULTAR.md#comprovante-de-consulta-entre-contas) e valide a finalidade. A [comparação por ID](../../tools/radar-intelligence/consultas/alteracoes.sql) identifica o que mudou desde o corte escolhido. Uma entrega posterior altera a posição da competência de origem assim que registrada. As entradas abaixo identificam o momento de cada análise. A confirmação de que um arquivo mudou exige a versão da fonte correspondente.
 
 ## Consolidação de 17/12/2026 · Alzira, novembro
 
