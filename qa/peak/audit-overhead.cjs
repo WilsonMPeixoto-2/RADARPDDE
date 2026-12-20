@@ -126,13 +126,17 @@ async function measure(keys, actor, label) {
         begin read only;
         set local role authenticated;
         set local request.jwt.claims = '${JSON.stringify({ sub: actor, role: 'authenticated' })}';
-        select md5(public.read_operational_context('2026-11', array[]::text[])::text);
+        select md5(payload::text)
+        from (select public.read_operational_context('2026-11', array[]::text[]) as payload) result
+        where payload->>'competenceId' = '2026-11'
+          and jsonb_array_length(payload->'entities'->'verifications') > 0;
         rollback;
     `);
-    assert.match(currentSnapshot, /^[0-9a-f]{32}$/);
+    assert.match(currentSnapshot, /^[0-9a-f]{32}$/, 'Contexto SQL de novembro sem avaliações');
     for (let attempt = 0; attempt < 7; attempt++) {
-        const operational = await read(keys, 'global', 0, '2026-11', true);
-        assert.equal(operational.valid, true);
+        const operational = await read(keys, 'global', 0, '2026-11', false);
+        assert.equal(operational.status, 200, `Leitura geral com ${label} retornou ${operational.code || operational.status}`);
+        assert.ok(operational.bytes > 0, 'A resposta da leitura geral veio vazia');
         const logPage = await readLogPage(keys[0]);
         if (attempt === 0) continue;
         globalReads.push(operational);
@@ -161,6 +165,7 @@ async function run() {
     addHistoricalLogs(actor);
     const after = await measure(keys, actor, 'historico-ampliado');
     assert.equal(after.currentSnapshot, before.currentSnapshot, 'Leitura operacional mudou ao acrescentar auditoria antiga');
+    assert.equal(after.summary.global.bytes, before.summary.global.bytes, 'A resposta HTTP geral mudou de tamanho');
     assert.deepEqual(after.pageIds, before.pageIds, 'A primeira página da auditoria mudou ao acrescentar registros anteriores');
     json('audit-overhead', { auditRowsAddedPerTable: auditRows, sameOperationalContent: true,
         sameFirstAuditPage: true, before: before.summary, after: after.summary });

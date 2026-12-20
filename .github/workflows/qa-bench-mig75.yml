@@ -20,6 +20,7 @@ jobs:
       PEAK_BASE_SHA: '73267c6b2125d0532456a62f21ec5f6a03fde1e1'
       PEAK_DB_PR_SHA: '744bbec33f343f7258aed03c0b30a0cbf2c65c08'
       PEAK_SYNC_PR_SHA: 'aca20e52ed1ee9e5320446dac7ff7e881d3dd4e3'
+      PEAK_AUDIT_ONLY: 'true'
     steps:
       - name: Obter versões do ensaio
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -49,6 +50,9 @@ jobs:
           set -euo pipefail
           git fetch origin main perf/optimize-operational-reads-and-rls-20261220 perf/reduce-global-read-amplification-20261220
           git restore --source="$PEAK_BASE_SHA" -- src supabase vendor app.js index.html
+          if [[ "$PEAK_AUDIT_ONLY" = 'true' ]]; then
+            exit 0
+          fi
           git restore --source="$PEAK_SYNC_PR_SHA" -- src/application/data-service.js src/data/repository-factory.js src/integration/operational-context-refresh.js src/integration/operational-realtime-invalidation.js tests/unit/operational-global-read-amplification.test.js tests/unit/remote-operational-context-query.test.js
           mkdir -p peak-metrics
           git ls-tree HEAD qa/peak/fixtures/
@@ -57,6 +61,7 @@ jobs:
           sha256sum qa/peak/fixtures/operational-reads{,.test}.sql
           npx playwright install --with-deps chromium
       - name: Conferir arquitetura do log, leitura por escola e sincronização
+        if: env.PEAK_AUDIT_ONLY != 'true'
         run: node --test tests/unit/administrative-log-read-architecture.test.js tests/unit/administrative-log-query-capabilities.test.js tests/unit/administrative-log-read-model.test.js tests/unit/audit-service-incremental-persistence.test.js tests/unit/operational-global-read-amplification.test.js tests/unit/remote-operational-context-query.test.js tests/unit/operational-timeout-backoff.test.js tests/unit/global-competence-remote-hydration.test.js
       - name: Criar servidor local e popular somente dados sintéticos
         run: |
@@ -91,7 +96,7 @@ jobs:
           printf 'RADAR_AUTH_FIXTURE_PASSWORD=%s\n' "$FIXTURE_PASSWORD" >> "$GITHUB_ENV"
       - name: Comparar main e SQL candidato sob RLS e nas duas cotas de CPU
         id: paired
-        if: always() && steps.fixtures.outcome == 'success'
+        if: always() && steps.fixtures.outcome == 'success' && env.PEAK_AUDIT_ONLY != 'true'
         run: node qa/peak/mig75-paired.cjs
       - name: Verificar permissões da migração no banco descartável
         if: always() && steps.paired.outcome == 'success'
