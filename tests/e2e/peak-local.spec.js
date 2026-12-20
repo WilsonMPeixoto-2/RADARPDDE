@@ -1,8 +1,9 @@
 'use strict';
 // Jornada real da suíte operacional. Mês alvo novembro. Sem interceptar HTTP, sem repetir gravações.
 const {test,expect}=require('@playwright/test');
-const {auth,read,stats,wave,json,report,pause}=require('../../qa/peak/reads.cjs');
+const {auth,stats,wave,json,report,pause}=require('../../qa/peak/reads.cjs');
 const password=process.env.RADAR_AUTH_FIXTURE_PASSWORD;
+const cpu = process.env.PEAK_UI_CPU || 'original';
 const row = (page, key = 'extCC') => page.locator(
   `#prontuario-verif-rows tr[data-program-id="BASIC"][data-document-key="${key}"]`
 );
@@ -70,7 +71,7 @@ async function remoteInvoice(page, number) {
   }, number);
 }
 async function invoiceCycle(page, index, fiscalTimings) {
-  const number = `OPS-NF-${index}`;
+  const number = `OPS-NF-${cpu.replace('.', '')}-${index}`;
   await row(page, 'notaFiscal').getByRole('button', { name: 'Adicionar Nota', exact: true }).click();
   const modal = page.locator('#modal-dados-nota');
   await expect(modal).toHaveClass(/show/);
@@ -90,7 +91,9 @@ async function invoiceCycle(page, index, fiscalTimings) {
   await expect(visibleCard).toBeVisible();
   await expect(visibleCard.locator('.invoice-document-meta strong')).toHaveText(/250,00$/);
   fiscalTimings.push({ operation: 'create', durationMs: performance.now() - startedAt });
-  const [invoice] = await remoteInvoice(page, number);
+  const persistedInvoices = await remoteInvoice(page, number);
+  expect(persistedInvoices).toHaveLength(1);
+  const [invoice] = persistedInvoices;
   expect(invoice).toMatchObject({ amount: 250, expense_type: 'consumo' });
   const card = page.locator(`.invoice-document-row[data-invoice-id="${invoice.id}"]`);
   await card.getByRole('button', { name: /^Editar (?:despesa:|lançamento:|NF:)/ }).click();
@@ -131,9 +134,46 @@ test('Prontuário, avaliação e nota fiscal durante rajadas de abertura de cont
       await signIn(p,'operational-'+(i+1)+'@radar.local',i===1?'OPS-SESSION-2':'OPS-SESSION-1');
     }
     const [writer,cashier,viewer]=pages;
+    step = 'abertura-e-competencia';
+    const arrivingContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    cs.push(arrivingContext);
+    const arrivingPage = await arrivingContext.newPage();
+    const openedAt = performance.now();
+    const contextChanged = viewer.waitForResponse(response => {
+      const rpc = new URL(response.url()).pathname;
+      return rpc.endsWith('/read_operational_context_json')
+        && response.request().postDataJSON()?.p_competence_id === '2026-10';
+    });
+    const updatedMonth = (async () => {
+      await viewer.locator('#global-competence-select').selectOption('2026-10');
+      expect((await contextChanged).status()).toBe(200);
+      await expect(viewer.locator('#global-competence-select')).toHaveValue('2026-10');
+      await expect(viewer.locator('#main-container')).toHaveAttribute('aria-busy', 'false');
+      await expect(row(viewer)).toBeVisible();
+      return Math.round(performance.now() - openedAt);
+    })();
+    const opening = signIn(arrivingPage, 'operational-4@radar.local', 'OPS-SESSION-1')
+      .then(() => Math.round(performance.now() - openedAt));
+    const background = wave(clients, 26, 'mixed', 0, 'read_operational_context_json');
+    const [opened, switched, parallel] = await Promise.allSettled([opening, updatedMonth, background]);
+    report('UI_OPEN', {
+      cpu, opening: opened.status, switch: switched.status,
+      openingMs: opened.value, switchMs: switched.value,
+      surroundingReads: parallel.status === 'fulfilled' ? stats(parallel.value) : null
+    });
+    if (opened.status === 'rejected') throw opened.reason;
+    if (switched.status === 'rejected') throw switched.reason;
+    if (parallel.status === 'rejected') throw parallel.reason;
+    await viewer.locator('#global-competence-select').selectOption('2026-11');
+    await expect(viewer.locator('#main-container')).toHaveAttribute('aria-busy', 'false');
+    await expect(row(viewer)).toBeVisible();
+
+    const currentSim = await row(writer).getByRole('button', { name: 'Sim', exact: true }).getAttribute('class');
+    let lastChoice = /active-sim/.test(currentSim || '') ? 'Sim' : 'Não';
     for(const [index,n] of [26,40,50].entries()){
       step='mixed-'+n;
-      const want=index%2?'Não':'Sim';
+      const want = lastChoice === 'Sim' ? 'Não' : 'Sim';
+      lastChoice = want;
       const start=performance.now(),fiscal=[];
       const offset=events.length;
       const load=(async()=>{
@@ -163,7 +203,7 @@ test('Prontuário, avaliação e nota fiscal durante rajadas de abertura de cont
       })();
       const [burst,save,invoice]=await Promise.allSettled([load,assessment,invoiceCycle(cashier,index+1,fiscal)]);
       const good=x=>x.status==='fulfilled';
-      const summary={n,burst:burst.value,assessment:save.value||null,invoice:good(invoice),
+      const summary={cpu,n,burst:burst.value,assessment:save.value||null,invoice:good(invoice),
         fiscal:fiscal.map(x=>[x.operation,Math.round(x.durationMs)]),
         rpcErrors:events.slice(offset).filter(e=>e.status>=400).length};
       checks.push(summary);report('UI',summary);
@@ -175,17 +215,18 @@ test('Prontuário, avaliação e nota fiscal durante rajadas de abertura de cont
     step='reload';
     await viewer.reload();await ready(viewer);
     await viewer.locator('#global-competence-select').selectOption('2026-11');
-    await expect(row(viewer).getByRole('button',{name:'Sim',exact:true})).toHaveClass(/active-sim/);
+    await expect(row(viewer).getByRole('button',{name:lastChoice,exact:true}))
+      .toHaveClass(lastChoice === 'Sim' ? /active-sim/ : /active-nao/);
     expect(await observedVerification(viewer)).toEqual({version:checks.at(-1).assessment.version,visibleMatchesState:true});
     expect(events.some(e=>e.name==='read_operational_context_json'&&e.status===200)).toBe(true);
     expect(events.filter(e=>e.name==='save_verification_with_log'&&e.status===200)).toHaveLength(3);
     expect(events.filter(e=>e.name==='save_invoice_with_effects_v2'&&e.status===200)).toHaveLength(6);
     expect(events.filter(e=>e.name==='delete_invoice_with_effects'&&e.status===200)).toHaveLength(3);
     expect(errors).toHaveLength(0);
-    step='verified';report('UI_FINAL',{step,writes:12,convergence:3,reload:true});
+    step='verified';report('UI_FINAL',{cpu,step,writes:12,convergence:3,reload:true});
   } finally {
-    json('ui',{checks,events,errors,step});
-    report('UI_WRITES',events.filter(e=>e.status>=400||/save_|delete_invoice/.test(e.name)));report('UI_STATUS',{step,pageErrors:errors.length,httpFailures:events.filter(e=>e.status>=400).length});
+    json(`ui-${cpu}`,{cpu,checks,events,errors,step});
+    report('UI_WRITES',events.filter(e=>e.status>=400||/save_|delete_invoice/.test(e.name)));report('UI_STATUS',{cpu,step,pageErrors:errors.length,httpFailures:events.filter(e=>e.status>=400).length});
     await Promise.all(cs.map(c=>c.close()));
   }
 });

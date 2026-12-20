@@ -1,6 +1,5 @@
 'use strict';
-// Contraprova pareada A-B-B-A na mesma máquina (1.0 e 0.5 CPU) entre main (aa53dac3)
-// e Migration 75 candidata (396ce5d6): paridade JSONB, EXPLAIN sob RLS e rajadas concorrentes.
+// Alterna código e cota de CPU no mesmo runner para reduzir efeito da ordem.
 const { auth, read, wave, stats, report, json, pause } = require('./reads.cjs');
 const { execFileSync } = require('node:child_process');
 const { readFileSync } = require('node:fs');
@@ -153,10 +152,23 @@ async function run() {
     const keys = await auth();
     const firstUser = JSON.parse(Buffer.from(keys[0].split('.')[1], 'base64url')).sub;
     const output = [];
+    const checked = new Set();
+    const rounds = [
+        ['published', '0.5', 0], ['published', '1.0', 0],
+        ['candidate', '1.0', 0], ['candidate', '0.5', 0],
+        ['candidate', '0.5', 1], ['candidate', '1.0', 1],
+        ['published', '1.0', 1], ['published', '0.5', 1]
+    ];
     let baseline;
 
     try {
-        for (const [idx, variant] of ['published', 'candidate', 'candidate', 'published'].entries()) {
+        for (const [idx, [variant, cpu, trial]] of rounds.entries()) {
+            execFileSync('docker', ['update', '--cpus', cpu, 'supabase_db_radar-pdde']);
+            const actualCpu = execFileSync('docker', [
+                'inspect', '-f', '{{.HostConfig.NanoCpus}}', 'supabase_db_radar-pdde'
+            ], { encoding: 'utf8' }).trim();
+            assert.equal(Number(actualCpu), Number(cpu) * 1e9, 'Cota de CPU não aplicada');
+            report('CPU', { idx, variant, cpu, nanoCpus: Number(actualCpu) });
             const globalRpc = variant === 'candidate' ? 'read_operational_context_json' : 'read_operational_context';
             db(variant === 'published' ? publishedBundle : (candidateMig75Sql + "\nnotify pgrst, 'reload schema';"));
             const controlGlobal = await readWithSchemaWait(keys, 'global', 0, '2026-11', true, globalRpc);
@@ -164,12 +176,13 @@ async function run() {
             assert.equal(controlGlobal.valid, true, 'controle global RPC/RLS falhou: ' + variant + ' (' + (controlGlobal.code || controlGlobal.status) + ')');
             assert.equal(controlSchool.valid, true, 'controle escolar RPC/RLS falhou: ' + variant);
 
-            if (idx < 2) {
+            const caseKey = `${variant}/${cpu}`;
+            if (!checked.has(caseKey)) {
                 const digest = await hashes(keys, variant === 'candidate');
                 assert.equal(digest.length, 12);
-                if (idx === 0) baseline = digest;
+                if (baseline === undefined) baseline = digest;
                 else assert.deepEqual(digest, baseline, 'conteúdo JSONB global ou escolar divergiu sob RLS!');
-                report('MIG75_PARITY', { variant, globalRpc, identities: 4, contexts: 3, globalAndSchoolExact: true });
+                report('MIG75_PARITY', { variant, cpu, globalRpc, identities: 4, contexts: 3, globalAndSchoolExact: true });
 
                 const tpl = variant === 'published' ? publishedSelect : candidateSelect;
                 const plans = [];
@@ -177,16 +190,17 @@ async function run() {
                     plans.push(explainAs(firstUser, tpl, '2026-11', []));
                 }
                 const historyPlan = explainAs(firstUser, tpl, '2026-11', ['Resolvida', 'Cancelada']);
-                report('MIG75_EXPLAIN', { variant, globalRpc, regular: plans, history: historyPlan });
+                report('MIG75_EXPLAIN', { variant, cpu, globalRpc, regular: plans, history: historyPlan });
+                checked.add(caseKey);
             }
 
             const before = stat();
             for (const [n, mode] of [[1, 'global'], [1, 'school'], [26, 'mixed'], [50, 'global'], [50, 'mixed']]) {
                 const rows = mode === 'school'
                     ? [await read(keys, 'school', idx, '2026-11', false, globalRpc)]
-                    : await wave(keys, n, mode, idx < 2 ? 0 : 1, globalRpc);
+                    : await wave(keys, n, mode, trial, globalRpc);
                 const summary = {
-                    idx, variant, globalRpc, n, mode,
+                    idx, variant, cpu, trial, globalRpc, n, mode,
                     ...stats(rows),
                     pool: rows.filter(x => x.code === 'PGRST003').length
                 };
@@ -199,7 +213,7 @@ async function run() {
             for (const rpc of ['global', 'school']) {
                 const calls = sumByRpc(after, rpc, 'calls') - sumByRpc(before, rpc, 'calls');
                 report('MIG75_PG', {
-                    idx, variant, rpc, calls,
+                    idx, variant, cpu, rpc, calls,
                     meanMs: Math.round((sumByRpc(after, rpc, 'totalExecMs') - sumByRpc(before, rpc, 'totalExecMs')) / Math.max(1, calls)),
                     tempWritten: sumByRpc(after, rpc, 'tempWrite') - sumByRpc(before, rpc, 'tempWrite'),
                     sharedRead: sumByRpc(after, rpc, 'blocksRead') - sumByRpc(before, rpc, 'blocksRead')
