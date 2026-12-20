@@ -1,0 +1,616 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+
+const { DataService, REMOTE_CONTEXT_ENTITIES } = require('../../src/application/data-service.js');
+const { createSnapshotEnvelope } = require('../../src/data/repository-contract.js');
+const {
+    MAX_SCOPED_SCHOOL_REFRESHES,
+    createController: createRefreshController
+} = require('../../src/integration/operational-context-refresh.js');
+const {
+    TOPIC,
+    EVENT,
+    DEFAULT_DEBOUNCE_MS,
+    DEFAULT_JITTER_MS,
+    MAX_SCOPED_SCHOOLS,
+    createController: createRealtimeController,
+    install: installRealtime
+} = require('../../src/integration/operational-realtime-invalidation.js');
+
+const settle = () => new Promise(resolve => setImmediate(resolve));
+
+function snapshot(entities = {}) {
+    return createSnapshotEnvelope({
+        verifications: [],
+        pendencies: [],
+        pendencyAttempts: [],
+        pendencyContacts: [],
+        assets: [],
+        registeredInvoices: [],
+        administrativeLogs: [],
+        schools: [],
+        ...structuredClone(entities)
+    }, {
+        version: '1',
+        importId: 'global-read-amplification-test',
+        exportedAt: '2026-12-20T00:00:00.000Z'
+    });
+}
+
+function schoolEnvelope(schoolId, data = {}, competenceId = '2026-11') {
+    return {
+        schemaVersion: 1,
+        schoolId,
+        competenceId,
+        historyStatuses: [],
+        coverage: {
+            kind: 'competence-and-dependencies',
+            complete: true,
+            contacts: 'selected-pendencies',
+            collections: [...REMOTE_CONTEXT_ENTITIES]
+        },
+        fallback: null,
+        entities: {
+            verifications: [],
+            pendencies: [],
+            pendencyAttempts: [],
+            pendencyContacts: [],
+            assets: [],
+            registeredInvoices: [],
+            ...structuredClone(data)
+        }
+    };
+}
+
+function createDataServiceHarness(initialEntities = {}) {
+    let current = snapshot(initialEntities);
+    let globalReads = 0;
+    const schoolReads = [];
+    let schoolHandler = async ({ schoolId, competenceId }) => schoolEnvelope(schoolId, {}, competenceId);
+
+    const repository = {
+        capabilities: () => ({
+            mode: 'supabase',
+            remote: true,
+            writable: true,
+            schoolOperationalContext: true
+        }),
+        load: async () => [],
+        save: async () => [],
+        remove: async () => ({ removed: 0 }),
+        exportSnapshot: async () => snapshot({}),
+        restoreSnapshot: async () => undefined,
+        healthCheck: async () => ({ ok: true }),
+        queryOperationalContext: async ({ competenceId }) => {
+            globalReads += 1;
+            return { competenceId, entities: structuredClone(current.entities) };
+        },
+        querySchoolOperationalContext: async request => {
+            schoolReads.push(request.schoolId);
+            return schoolHandler(request);
+        },
+        querySchoolContacts: async () => []
+    };
+
+    const statePort = {
+        capture: async () => structuredClone(current),
+        restore: async captured => { current = structuredClone(captured); },
+        exportCanonical: async () => structuredClone(current),
+        applyCanonical: async next => { current = structuredClone(next); },
+        exportCanonicalEntities: async requested => createSnapshotEnvelope(
+            Object.fromEntries(requested.map(entity => [entity, structuredClone(current.entities[entity] || [])])),
+            { version: '1', importId: 'export', exportedAt: '2026-12-20T00:00:00.000Z' }
+        ),
+        applyEntities: async (next, requested) => {
+            for (const entity of requested) {
+                current.entities[entity] = structuredClone(next.entities?.[entity] || []);
+            }
+            return structuredClone(current);
+        }
+    };
+
+    const service = new DataService({ repository, statePort });
+    return {
+        service,
+        getCurrent: () => structuredClone(current),
+        mutateCurrent(fn) { fn(current); },
+        getGlobalReads: () => globalReads,
+        schoolReads,
+        setSchoolHandler(fn) { schoolHandler = fn; }
+    };
+}
+
+test('gravação operacional autoritativa preserva a cobertura escolar e evita fallback global no próximo Broadcast', async () => {
+    const harness = createDataServiceHarness({
+        verifications: [
+            { id: 'v-s1', school_id: 'S1', competence_id: '2026-11', program_id: 'BASIC', bonification: {}, analysis: {}, payload: {}, row_version: 1 },
+            { id: 'v-s2', school_id: 'S2', competence_id: '2026-11', program_id: 'BASIC', bonification: {}, analysis: {}, payload: {}, row_version: 1 }
+        ]
+    });
+
+    await harness.service.loadOperationalContext('2026-11');
+    assert.equal(harness.getGlobalReads(), 1);
+
+    // Escrita operacional (verifications + administrativeLogs) confirma e aplica localmente.
+    const write = await harness.service.execute({
+        name: 'verification:bonification',
+        changedEntities: ['verifications', 'administrativeLogs'],
+        remoteResultIsAuthoritative: true,
+        mutate: () => {
+            harness.mutateCurrent(draft => {
+                draft.entities.verifications.push({
+                    id: 'v-s1-new',
+                    school_id: 'S1',
+                    competence_id: '2026-11',
+                    program_id: 'QUALIDADE',
+                    bonification: { extCC: 'Sim' },
+                    analysis: {},
+                    payload: {},
+                    row_version: 1
+                });
+            });
+            return { updated: true };
+        },
+        persist: async () => ({
+            verification: {
+                id: 'v-s1-new',
+                school_id: 'S1',
+                competence_id: '2026-11',
+                program_id: 'QUALIDADE',
+                bonification: { extCC: 'Sim' },
+                analysis: {},
+                payload: {},
+                row_version: 1
+            },
+            administrative_log: { id: 'log-1', school_id: 'S1', event_at: '2026-12-20T00:00:00.000Z', payload: {} }
+        })
+    });
+    assert.equal(write.ok, true);
+    assert.equal(write.refreshPending, false);
+
+    // Próximo Broadcast da escola S2 usa leitura escolar sem cair em MISSING_BASELINE_COVERAGE.
+    harness.setSchoolHandler(async () => schoolEnvelope('S2', {
+        verifications: [
+            { id: 'v-s2', school_id: 'S2', competence_id: '2026-11', program_id: 'BASIC', bonification: { extCC: 'Sim' }, analysis: {}, payload: {}, row_version: 2 }
+        ]
+    }));
+    const s2Read = await harness.service.loadSchoolOperationalContext('S2', '2026-11');
+    assert.equal(s2Read.applied, true);
+    assert.equal(s2Read.fallback, undefined);
+    assert.deepEqual(harness.schoolReads, ['S2']);
+
+    // E uma releitura posterior de S1 substitui inclusive o registro criado na escrita local.
+    harness.setSchoolHandler(async () => schoolEnvelope('S1', {
+        verifications: [
+            { id: 'v-s1', school_id: 'S1', competence_id: '2026-11', program_id: 'BASIC', bonification: {}, analysis: {}, payload: {}, row_version: 1 }
+        ]
+    }));
+    const s1Read = await harness.service.loadSchoolOperationalContext('S1', '2026-11');
+    assert.equal(s1Read.applied, true);
+    assert.deepEqual(
+        harness.getCurrent().entities.verifications.map(item => item.id).sort(),
+        ['v-s1', 'v-s2']
+    );
+    assert.equal(harness.getGlobalReads(), 1, 'nenhuma leitura global extra foi necessária');
+});
+
+test('gravação somente auditável (administrativeLogs), contato ou falha preserva fallback global conservador', async () => {
+    for (const scenario of ['audit-only', 'contact', 'failed-write']) {
+        const harness = createDataServiceHarness({
+            verifications: [
+                { id: 'v-s1', school_id: 'S1', competence_id: '2026-11', program_id: 'BASIC', bonification: {}, analysis: {}, payload: {}, row_version: 1 }
+            ]
+        });
+        await harness.service.loadOperationalContext('2026-11');
+
+        if (scenario === 'audit-only') {
+            await harness.service.execute({
+                name: 'audit:theme',
+                changedEntities: ['administrativeLogs'],
+                remoteResultIsAuthoritative: true,
+                mutate: () => ({ ok: true }),
+                persist: async () => ({
+                    administrative_log: { id: 'log-theme', school_id: null, event_at: '2026-12-20T00:00:00.000Z', payload: {} }
+                })
+            });
+        } else if (scenario === 'contact') {
+            await harness.service.execute({
+                name: 'pendency:contact',
+                changedEntities: ['pendencyContacts', 'administrativeLogs'],
+                remoteResultIsAuthoritative: true,
+                mutate: () => ({ ok: true }),
+                persist: async () => ({
+                    contact: { id: 'c-1', school_id: 'S1', pendency_id: null, contact_type: 'E-mail', contact_date: '2026-12-20', description: 'Teste', payload: {} }
+                })
+            });
+        } else {
+            await assert.rejects(harness.service.execute({
+                name: 'verification:timeout',
+                changedEntities: ['verifications', 'administrativeLogs'],
+                remoteResultIsAuthoritative: true,
+                mutate: () => ({ ok: true }),
+                persist: async () => { throw Object.assign(new Error('timeout'), { code: '57014' }); }
+            }));
+        }
+
+        const nextRead = await harness.service.loadSchoolOperationalContext('S1', '2026-11');
+        assert.equal(nextRead.applied, false, scenario);
+        assert.equal(nextRead.fallback?.reason, 'MISSING_BASELINE_COVERAGE', scenario);
+    }
+});
+
+test('duas escritas operacionais enfileiradas só restabelecem a cobertura após a última concluir', async () => {
+    const harness = createDataServiceHarness({
+        verifications: [
+            { id: 'v-s1', school_id: 'S1', competence_id: '2026-11', program_id: 'BASIC', bonification: {}, analysis: {}, payload: {}, row_version: 1 }
+        ]
+    });
+    await harness.service.loadOperationalContext('2026-11');
+
+    let releaseFirst;
+    const firstGate = new Promise(resolve => { releaseFirst = resolve; });
+    let releaseSecond;
+    const secondGate = new Promise(resolve => { releaseSecond = resolve; });
+
+    const first = harness.service.execute({
+        name: 'write-1',
+        changedEntities: ['verifications'],
+        remoteCommitIsAuthoritative: true,
+        mutate: () => ({ step: 1 }),
+        persist: async () => { await firstGate; return { ok: true }; }
+    });
+    const second = harness.service.execute({
+        name: 'write-2',
+        changedEntities: ['verifications'],
+        remoteCommitIsAuthoritative: true,
+        mutate: () => ({ step: 2 }),
+        persist: async () => { await secondGate; return { ok: true }; }
+    });
+
+    releaseFirst();
+    await first;
+    assert.equal(harness.service.schoolOperationalCoverage, null, 'cobertura não deve voltar enquanto a segunda escrita está em curso');
+
+    releaseSecond();
+    await second;
+    assert.ok(harness.service.schoolOperationalCoverage, 'cobertura volta após drenar a fila de escritas');
+});
+
+function createSyncHarness(t, { route = { view: 'dashboard', param: null }, debounceMs = 2000, jitterMs = 0, random } = {}) {
+    let now = 200000;
+    let timerId = 0;
+    let broadcastHandler = null;
+    const timers = new Map();
+    const listeners = new Map();
+    t.mock.method(Date, 'now', () => now);
+
+    const paints = [];
+    const calls = [];
+    let inflight = 0;
+    let maxConcurrency = 0;
+    let schoolHandler = async schoolId => ({ schoolId, stale: false, applied: true });
+    let globalHandler = async () => ({ stale: false });
+
+    const root = {
+        RadarAuthContext: { user: { id: 'u-1' }, authorization: { role: 'controller' } },
+        RadarCompetenceContext: { getState: () => ({ activeKey: '2026-11' }) },
+        RadarNavigationHistory: { currentRoute: () => ({ ...route }) },
+        RadarGlobalCompetenceSelector: { refreshCurrentView: () => paints.push(now) },
+        document: { querySelectorAll: () => [], activeElement: null, getElementById: () => null },
+        addEventListener(type, fn) {
+            const list = listeners.get(type) || [];
+            list.push(fn);
+            listeners.set(type, list);
+        },
+        removeEventListener(type, fn) {
+            listeners.set(type, (listeners.get(type) || []).filter(item => item !== fn));
+        },
+        setTimeout(fn, delay) {
+            const id = ++timerId;
+            timers.set(id, { fn, at: now + delay, delay });
+            return id;
+        },
+        clearTimeout(id) { timers.delete(id); },
+        console: { warn() {} }
+    };
+
+    const service = {
+        async loadSchoolOperationalContext(schoolId) {
+            inflight += 1;
+            maxConcurrency = Math.max(maxConcurrency, inflight);
+            calls.push({ kind: 'school', schoolId, at: now - 200000 });
+            try {
+                return await schoolHandler(schoolId);
+            } finally {
+                inflight -= 1;
+            }
+        },
+        async loadOperationalContext() {
+            inflight += 1;
+            maxConcurrency = Math.max(maxConcurrency, inflight);
+            calls.push({ kind: 'global', at: now - 200000 });
+            try {
+                return await globalHandler();
+            } finally {
+                inflight -= 1;
+            }
+        }
+    };
+
+    const refresh = createRefreshController(root, service, { minIntervalMs: 30000 });
+    const realtime = createRealtimeController(root, {
+        refreshController: refresh,
+        debounceMs,
+        jitterMs,
+        random,
+        client: {
+            realtime: { async setAuth() {} },
+            channel(topic) {
+                assert.equal(topic, TOPIC);
+                return {
+                    on(type, filter, cb) {
+                        assert.equal(type, 'broadcast');
+                        assert.deepEqual(filter, { event: EVENT });
+                        broadcastHandler = cb;
+                        return this;
+                    },
+                    subscribe(cb) { cb('SUBSCRIBED'); return this; }
+                };
+            }
+        }
+    });
+
+    return {
+        root,
+        refresh,
+        realtime,
+        calls,
+        paints,
+        timers,
+        getMaxConcurrency: () => maxConcurrency,
+        setSchoolHandler(fn) { schoolHandler = fn; },
+        setGlobalHandler(fn) { globalHandler = fn; },
+        emit(payload) { broadcastHandler?.({ payload }); },
+        navigate(nextRoute) {
+            route = { ...nextRoute };
+            for (const fn of listeners.get('radar:navigation-committed') || []) {
+                fn({ detail: { route: { ...route } } });
+            }
+        },
+        async advance(ms) {
+            const until = now + ms;
+            for (let step = 0; step < 300; step += 1) {
+                await settle();
+                const next = [...timers].filter(([, item]) => item.at <= until).sort((a, b) => a[1].at - b[1].at)[0];
+                if (!next) break;
+                now = next[1].at;
+                timers.delete(next[0]);
+                next[1].fn();
+                await settle();
+            }
+            now = until;
+            await settle();
+        }
+    };
+}
+
+test('rajada de 2 a 5 escolas no Dashboard reconcilia sequencialmente por escola sem escalar para leitura global', async t => {
+    assert.equal(MAX_SCOPED_SCHOOLS, 5);
+    assert.equal(MAX_SCOPED_SCHOOL_REFRESHES, 5);
+    const h = createSyncHarness(t);
+    await h.realtime.start();
+
+    h.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S1' });
+    h.emit({ entity: 'registered_invoices', operation: 'INSERT', schoolId: 'S2' });
+    h.emit({ entity: 'pendencies', operation: 'UPDATE', schoolId: 'S3' });
+    h.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S2' });
+
+    await h.advance(2100);
+
+    assert.deepEqual(
+        h.calls.map(item => `${item.kind}:${item.schoolId || ''}`),
+        ['school:S1', 'school:S2', 'school:S3']
+    );
+    assert.equal(h.getMaxConcurrency(), 1, 'lote escolar executa uma consulta por vez sem fan-out paralelo');
+    assert.equal(h.paints.length, 1, 'a tela é repintada uma única vez ao fim do lote');
+    assert.equal(h.refresh.hasPendingRefresh(), false);
+});
+
+test('rajada acima de 5 escolas distintas ou com evento global escala para uma única leitura global', async t => {
+    const h = createSyncHarness(t);
+    await h.realtime.start();
+
+    for (const id of ['S1', 'S2', 'S3', 'S4', 'S5', 'S6']) {
+        h.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: id });
+    }
+    await h.advance(2100);
+
+    assert.deepEqual(h.calls.map(item => item.kind), ['global']);
+    assert.equal(h.paints.length, 1);
+});
+
+test('navegação diferida do Prontuário ao Dashboard com 3 escolas sujas reconcilia só as 3 escolas', async t => {
+    const h = createSyncHarness(t, { route: { view: 'prontuario', param: 'S0' } });
+    await h.realtime.start();
+
+    h.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S1' });
+    h.emit({ entity: 'assets', operation: 'UPDATE', schoolId: 'S2' });
+    h.emit({ entity: 'pendencies', operation: 'UPDATE', schoolId: 'S3' });
+    await h.advance(2100);
+    assert.equal(h.calls.length, 0);
+    assert.deepEqual(h.realtime.getMetrics().dirtySchoolIds, ['S1', 'S2', 'S3']);
+
+    h.navigate({ view: 'dashboard', param: null });
+    await h.advance(2100);
+
+    assert.deepEqual(
+        h.calls.map(item => `${item.kind}:${item.schoolId || ''}`),
+        ['school:S1', 'school:S2', 'school:S3']
+    );
+    assert.deepEqual(h.realtime.getMetrics().dirtySchoolIds, []);
+    assert.equal(h.paints.length, 1);
+});
+
+test('fallback na segunda escola do lote interrompe imediatamente e executa uma única leitura global', async t => {
+    const h = createSyncHarness(t);
+    h.setSchoolHandler(async schoolId => (
+        schoolId === 'S2'
+            ? { schoolId, stale: false, applied: false, fallback: { kind: 'global', reason: 'NON_ISOLATABLE_RELATION' } }
+            : { schoolId, stale: false, applied: true }
+    ));
+    await h.realtime.start();
+
+    h.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S1' });
+    h.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S2' });
+    h.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S3' });
+    await h.advance(2100);
+
+    assert.deepEqual(
+        h.calls.map(item => `${item.kind}:${item.schoolId || ''}`),
+        ['school:S1', 'school:S2', 'global:']
+    );
+    assert.equal(h.paints.length, 1);
+});
+
+test('jitter distribui agendamentos dentro de [debounceMs, debounceMs + jitterMs] sem ultrapassar o teto de rajada', async t => {
+    const early = createSyncHarness(t, { debounceMs: DEFAULT_DEBOUNCE_MS, jitterMs: DEFAULT_JITTER_MS, random: () => 0 });
+    const late = createSyncHarness(t, { debounceMs: DEFAULT_DEBOUNCE_MS, jitterMs: DEFAULT_JITTER_MS, random: () => 0.9999 });
+    await early.realtime.start();
+    await late.realtime.start();
+
+    early.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S1' });
+    late.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S1' });
+
+    const earlyDelay = [...early.timers.values()][0].delay;
+    const lateDelay = [...late.timers.values()][0].delay;
+    assert.equal(earlyDelay, DEFAULT_DEBOUNCE_MS);
+    assert.equal(lateDelay, DEFAULT_DEBOUNCE_MS + DEFAULT_JITTER_MS);
+
+    await early.advance(2100);
+    await late.advance(2100);
+    assert.equal(early.calls.length, 1);
+    assert.equal(late.calls.length, 0, 'sessão com jitter alto ainda não disparou no mesmo milissegundo');
+
+    await late.advance(1000);
+    assert.equal(late.calls.length, 1);
+});
+
+test('install configura jitter padrão nas sessões de navegador sem quebrar contratos de canal', async () => {
+    const delays = [];
+    const channel = {
+        on() { return this; },
+        subscribe(cb) { cb('SUBSCRIBED'); return this; }
+    };
+    const root = {
+        document: {},
+        RadarAuthContext: { user: { id: 'u-1' } },
+        RadarSessionContext: {
+            service: {
+                client: {
+                    realtime: { async setAuth() {} },
+                    channel() { return channel; }
+                }
+            }
+        },
+        RadarOperationalContextRefreshController: {
+            async refresh() { return { stale: false }; },
+            async refreshSchool() { return { stale: false, applied: true }; },
+            async refreshSchools() { return { stale: false, applied: true }; }
+        },
+        setTimeout(fn, delay) { delays.push(delay); return setTimeout(fn, 100000); },
+        clearTimeout(id) { clearTimeout(id); },
+        console: { warn() {} }
+    };
+
+    assert.equal(installRealtime(root), true);
+    await settle();
+    root.RadarOperationalRealtimeInvalidationController.scheduleRefresh('realtime-school', { schoolId: 'S1' });
+    assert.equal(delays.length, 1);
+    assert.ok(
+        delays[0] >= DEFAULT_DEBOUNCE_MS && delays[0] <= DEFAULT_DEBOUNCE_MS + DEFAULT_JITTER_MS,
+        `delay ${delays[0]} fora da faixa [${DEFAULT_DEBOUNCE_MS}, ${DEFAULT_DEBOUNCE_MS + DEFAULT_JITTER_MS}]`
+    );
+    await root.RadarOperationalRealtimeInvalidationController.stop();
+});
+
+test('edição ativa acumula até 5 escolas distintas e drena por escola sem leitura global', async t => {
+    const h = createSyncHarness(t);
+    let editing = true;
+    h.root.document.activeElement = { matches: () => editing };
+    await h.realtime.start();
+
+    h.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S1' });
+    h.emit({ entity: 'assets', operation: 'UPDATE', schoolId: 'S2' });
+    h.emit({ entity: 'pendencies', operation: 'UPDATE', schoolId: 'S3' });
+    await h.advance(2100);
+
+    assert.equal(h.calls.length, 0);
+    assert.equal(h.refresh.hasPendingRefresh(), true);
+
+    editing = false;
+    await h.refresh.flushPending('editing-ended');
+    assert.deepEqual(
+        h.calls.map(item => `${item.kind}:${item.schoolId || ''}`),
+        ['school:S1', 'school:S2', 'school:S3']
+    );
+    assert.equal(h.paints.length, 1);
+    assert.equal(h.refresh.hasPendingRefresh(), false);
+});
+
+test('stale na segunda escola do lote preserva somente as escolas restantes para recuperação', async t => {
+    const h = createSyncHarness(t);
+    let failSecondOnce = true;
+    h.setSchoolHandler(async schoolId => {
+        if (schoolId === 'S2' && failSecondOnce) {
+            failSecondOnce = false;
+            return { schoolId, stale: true, applied: false };
+        }
+        return { schoolId, stale: false, applied: true };
+    });
+    await h.realtime.start();
+
+    h.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S1' });
+    h.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S2' });
+    h.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S3' });
+    await h.advance(2100);
+    // Primeira tentativa: S1 ok, S2 stale -> agenda retry controlado.
+    assert.deepEqual(
+        h.calls.map(item => `${item.kind}:${item.schoolId || ''}`),
+        ['school:S1', 'school:S2']
+    );
+    assert.equal(h.paints.length, 0);
+
+    await h.advance(2500);
+    assert.equal(h.paints.length, 1);
+    assert.equal(h.refresh.hasPendingRefresh(), false);
+    assert.ok(h.calls.every(item => item.kind === 'school'), 'recuperação permanece escolar sem escalar para global');
+});
+
+test('57014 em lote multiescola entra em backoff limitado sem loop infinito', async t => {
+    const h = createSyncHarness(t);
+    let fail = true;
+    h.setSchoolHandler(async schoolId => {
+        if (fail && schoolId === 'S2') {
+            throw Object.assign(new Error('timeout'), { code: 'REMOTE_UNAVAILABLE', details: { postgresCode: '57014' } });
+        }
+        return { schoolId, stale: false, applied: true };
+    });
+    await h.realtime.start();
+
+    h.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S1' });
+    h.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S2' });
+    h.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S3' });
+    await h.advance(300000);
+
+    // Tentativa inicial (S1 ok, S2 57014) + 1 retry único após cooldown de 30s (S2 57014) -> para!
+    assert.equal(h.calls.filter(c => c.schoolId === 'S2').length, 2);
+    assert.equal(h.timers.size, 0);
+    assert.equal(h.refresh.hasPendingRefresh(), true);
+
+    fail = false;
+    await h.refresh.flushPending('click');
+    assert.equal(h.paints.length, 1);
+    assert.equal(h.refresh.hasPendingRefresh(), false);
+});

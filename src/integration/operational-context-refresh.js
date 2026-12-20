@@ -19,9 +19,24 @@
 
     const MIN_REFRESH_INTERVAL_MS = 30000;
     const SCHOOL_TIMEOUT_RETRY_MS = 2000;
+    const MAX_SCOPED_SCHOOL_REFRESHES = 5;
 
     function text(value) {
         return value == null ? '' : String(value).trim();
+    }
+
+    function normalizeSchoolIds(schoolId, schoolIds) {
+        const list = [];
+        const seen = new Set();
+        const push = value => {
+            const normalized = text(value);
+            if (!normalized || seen.has(normalized)) return;
+            seen.add(normalized);
+            list.push(normalized);
+        };
+        push(schoolId);
+        if (Array.isArray(schoolIds)) schoolIds.forEach(push);
+        return list;
     }
 
     function isRemoteDataService(service) {
@@ -174,7 +189,8 @@
         let refreshPromise = null;
         let pendingRefreshReason = '';
         let pendingRefreshCanForce = false;
-        let pendingRefreshSchoolId = '';
+        let pendingRefreshGlobal = false;
+        let pendingRefreshSchoolIds = new Set();
         let cooldownTimer = null;
 
         // Uma falha de leitura não informa o resultado de nenhuma gravação.
@@ -216,28 +232,60 @@
             }, Math.max(0, Number(delayMs) || 0) + 50);
         }
 
+        function singlePendingSchoolId() {
+            if (pendingRefreshGlobal || pendingRefreshSchoolIds.size !== 1) return '';
+            return [...pendingRefreshSchoolIds][0];
+        }
+
+        function pendingScopedSchoolIds() {
+            if (
+                pendingRefreshGlobal
+                || pendingRefreshSchoolIds.size === 0
+                || pendingRefreshSchoolIds.size > MAX_SCOPED_SCHOOL_REFRESHES
+            ) {
+                return [];
+            }
+            return [...pendingRefreshSchoolIds];
+        }
+
         function clearPending() {
             pendingRefreshReason = '';
             pendingRefreshCanForce = false;
-            pendingRefreshSchoolId = '';
+            pendingRefreshGlobal = false;
+            pendingRefreshSchoolIds = new Set();
         }
 
-        function markPending(reason, { canForce = false, schoolId = '' } = {}) {
+        function markPending(reason, { canForce = false, schoolId = '', schoolIds = null } = {}) {
             const normalizedReason = text(reason);
-            const normalizedSchoolId = text(schoolId);
+            const requestedIds = normalizeSchoolIds(schoolId, schoolIds);
+            const requestedGlobal = requestedIds.length === 0
+                || requestedIds.length > MAX_SCOPED_SCHOOL_REFRESHES;
             const hadPending = Boolean(pendingRefreshReason);
 
             if (!hadPending) {
                 pendingRefreshReason = normalizedReason || 'editing';
-                pendingRefreshSchoolId = normalizedSchoolId;
+                if (requestedGlobal) {
+                    pendingRefreshGlobal = true;
+                    pendingRefreshSchoolIds = new Set();
+                } else {
+                    pendingRefreshGlobal = false;
+                    pendingRefreshSchoolIds = new Set(requestedIds);
+                }
             } else {
                 pendingRefreshReason = normalizedReason || pendingRefreshReason;
-                if (
-                    !pendingRefreshSchoolId
-                    || !normalizedSchoolId
-                    || pendingRefreshSchoolId !== normalizedSchoolId
-                ) {
-                    pendingRefreshSchoolId = '';
+                if (pendingRefreshGlobal || requestedGlobal) {
+                    pendingRefreshGlobal = true;
+                    pendingRefreshSchoolIds = new Set();
+                } else {
+                    const merged = new Set(pendingRefreshSchoolIds);
+                    requestedIds.forEach(id => merged.add(id));
+                    if ((timeoutRecovery && merged.size > 1)
+                        || merged.size > MAX_SCOPED_SCHOOL_REFRESHES) {
+                        pendingRefreshGlobal = true;
+                        pendingRefreshSchoolIds = new Set();
+                    } else {
+                        pendingRefreshSchoolIds = merged;
+                    }
                 }
             }
             pendingRefreshCanForce = pendingRefreshCanForce || canForce;
@@ -245,16 +293,39 @@
         }
 
         async function refresh(reason = 'resume', refreshOptions = {}) {
-            let schoolId = typeof service.loadSchoolOperationalContext === 'function'
-                ? text(refreshOptions.schoolId) : '';
+            const supportsSchoolRead = typeof service.loadSchoolOperationalContext === 'function';
+            let requestedSchoolIds = supportsSchoolRead
+                ? normalizeSchoolIds(refreshOptions.schoolId, refreshOptions.schoolIds)
+                : [];
+            let scopeGlobal = requestedSchoolIds.length === 0
+                || requestedSchoolIds.length > MAX_SCOPED_SCHOOL_REFRESHES;
             // O pedido novo não pode estreitar uma pendência já mais ampla.
-            if (pendingRefreshReason && pendingRefreshSchoolId !== schoolId) schoolId = '';
+            if (pendingRefreshReason) {
+                if (pendingRefreshGlobal || scopeGlobal) {
+                    scopeGlobal = true;
+                    requestedSchoolIds = [];
+                } else {
+                    const merged = new Set(pendingRefreshSchoolIds);
+                    requestedSchoolIds.forEach(id => merged.add(id));
+                    if ((timeoutRecovery && merged.size > 1)
+                        || merged.size > MAX_SCOPED_SCHOOL_REFRESHES) {
+                        scopeGlobal = true;
+                        requestedSchoolIds = [];
+                    } else {
+                        requestedSchoolIds = [...merged];
+                    }
+                }
+            }
+            const singleSchoolId = !scopeGlobal && requestedSchoolIds.length === 1
+                ? requestedSchoolIds[0]
+                : '';
+            const scopeOption = scopeGlobal ? {} : { schoolIds: requestedSchoolIds };
             if (refreshPromise) {
                 const queueAfterInflight = refreshOptions.force === true
                     || refreshOptions.resumeAfterHidden === true
                     || refreshOptions.resumeAfterBlur === true;
                 if (!queueAfterInflight) return refreshPromise;
-                markPending(reason, { canForce: true, schoolId });
+                markPending(reason, { canForce: true, ...scopeOption });
                 const currentRefresh = refreshPromise;
                 return currentRefresh.then(result => flushPending('inflight-finished', {
                     force: result?.ok !== false && result?.stale !== true
@@ -266,10 +337,13 @@
                 return { skipped: true, reason: 'unauthenticated' };
             }
             if (editing(root)) {
-                markPending(reason, { canForce: /^realtime(?:-|$)/.test(reason)
-                    || refreshOptions.force === true
-                    || refreshOptions.resumeAfterHidden === true
-                    || refreshOptions.resumeAfterBlur === true, schoolId });
+                markPending(reason, {
+                    canForce: /^realtime(?:-|$)/.test(reason)
+                        || refreshOptions.force === true
+                        || refreshOptions.resumeAfterHidden === true
+                        || refreshOptions.resumeAfterBlur === true,
+                    ...scopeOption
+                });
                 return { skipped: true, reason: 'editing', pending: true };
             }
             const competenceKey = activeCompetence(root);
@@ -282,13 +356,14 @@
             // Troca de competência e comandos de gravação não passam por esta fila.
             // Só a primeira recuperação da mesma escola pode abreviar a espera.
             // Uma fila ampliada para várias escolas volta a respeitar o intervalo global.
-            const quickRetry = schoolId && timeoutRecovery?.schoolId === schoolId
+            const quickRetry = Boolean(singleSchoolId)
+                && timeoutRecovery?.schoolId === singleSchoolId
                 && !timeoutRecovery.warned;
             const retryAt = lastFailureAt + (quickRetry
                 ? Math.min(SCHOOL_TIMEOUT_RETRY_MS, minIntervalMs) : minIntervalMs);
             if (timeoutRecovery && now < retryAt) {
                 const retryAfterMs = retryAt - now;
-                markPending(reason, { schoolId });
+                markPending(reason, scopeOption);
                 scheduleCooldownFlush(retryAfterMs);
                 return { skipped: true, reason: 'throttled', pending: true, retryAfterMs };
             }
@@ -304,7 +379,7 @@
                     && refreshOptions.resumeAfterBlur !== true) {
                     return { skipped: true, reason: 'throttled', pending: false, retryAfterMs };
                 }
-                markPending(reason, { schoolId });
+                markPending(reason, scopeOption);
                 scheduleCooldownFlush(retryAfterMs);
                 return {
                     skipped: true,
@@ -318,6 +393,8 @@
             clearPending();
 
             const startedAt = now;
+            let executedGlobal = scopeGlobal;
+            let remainingSchoolIds = [...requestedSchoolIds];
             let run = null;
             run = Promise.resolve().then(async () => {
                 const readOptions = {
@@ -328,17 +405,36 @@
                         && (typeof refreshOptions.shouldApply !== 'function' || refreshOptions.shouldApply())
                 };
                 let result;
-                if (schoolId) {
-                    result = await service.loadSchoolOperationalContext(schoolId, competenceKey, readOptions);
+                if (!executedGlobal) {
+                    for (let index = 0; index < requestedSchoolIds.length; index += 1) {
+                        const currentSchoolId = requestedSchoolIds[index];
+                        result = await service.loadSchoolOperationalContext(
+                            currentSchoolId,
+                            competenceKey,
+                            readOptions
+                        );
+                        if (result?.fallback) {
+                            executedGlobal = true;
+                            remainingSchoolIds = [];
+                            break;
+                        }
+                        if (result?.stale === true) {
+                            remainingSchoolIds = requestedSchoolIds.slice(index);
+                            break;
+                        }
+                        remainingSchoolIds = requestedSchoolIds.slice(index + 1);
+                    }
                 }
-                if (!schoolId || result?.fallback) {
-                    schoolId = '';
+                if (executedGlobal) {
                     result = await service.loadOperationalContext(competenceKey, readOptions);
                 }
+                const pendingAfterOutcome = executedGlobal
+                    ? {}
+                    : { schoolIds: remainingSchoolIds.length ? remainingSchoolIds : requestedSchoolIds };
                 if (result?.stale === true) {
                     if (authenticated(root) && activeCompetence(root) === competenceKey) {
-                        markPending(reason, { schoolId });
-                        if (/^realtime(?:-school)?-retry(?:-|$)/.test(reason)) {
+                        markPending(reason, pendingAfterOutcome);
+                        if (/^realtime(?:-schools?)?-retry(?:-|$)/.test(reason)) {
                             scheduleCooldownFlush(remainingCooldownMs());
                         }
                     }
@@ -346,7 +442,7 @@
                 }
                 if (!authenticated(root)) return { ...result, stale: true };
                 if (editing(root)) {
-                    markPending(reason, { schoolId });
+                    markPending(reason, pendingAfterOutcome);
                     return { ...result, stale: true, pending: true };
                 }
                 if (activeCompetence(root) !== competenceKey) return { ...result, stale: true };
@@ -355,7 +451,7 @@
                 clearTimeoutRecovery();
                 refreshCurrentView(root);
                 lastRefreshAt = Date.now();
-                if (!schoolId && typeof root.dispatchEvent === 'function' && typeof root.CustomEvent === 'function') {
+                if (executedGlobal && typeof root.dispatchEvent === 'function' && typeof root.CustomEvent === 'function') {
                     root.dispatchEvent(new root.CustomEvent('radar:operational-context-refreshed', {
                         detail: {
                             competenceKey,
@@ -374,14 +470,22 @@
                     clearTimeoutRecovery();
                     return { stale: true, contextChanged: true, recoveryManaged: true };
                 }
+                const failedSchoolIds = executedGlobal
+                    ? []
+                    : (remainingSchoolIds.length ? remainingSchoolIds : requestedSchoolIds);
                 lastFailureAt = Date.now();
-                markPending(reason, { schoolId });
+                markPending(reason, failedSchoolIds.length ? { schoolIds: failedSchoolIds } : {});
                 if (timedOut) {
                     const repeated = Boolean(timeoutRecovery);
-                    timeoutRecovery ??= { competenceKey, schoolId, warned: false, notice: null };
+                    timeoutRecovery ??= {
+                        competenceKey,
+                        schoolId: failedSchoolIds.length === 1 ? failedSchoolIds[0] : '',
+                        warned: false,
+                        notice: null
+                    };
                     cancelCooldownFlush();
                     if (!repeated) {
-                        scheduleCooldownFlush(pendingRefreshSchoolId
+                        scheduleCooldownFlush(singlePendingSchoolId()
                             ? Math.min(SCHOOL_TIMEOUT_RETRY_MS, minIntervalMs) : minIntervalMs);
                     } else if (!timeoutRecovery.warned) {
                         timeoutRecovery.warned = true;
@@ -397,7 +501,7 @@
                     root.console?.warn?.('A atualização do contexto operacional excedeu o tempo limite.', error);
                     return { ok: false, error, pending: true, recoveryManaged: true };
                 }
-                if (/^realtime(?:-school)?-retry(?:-|$)/.test(reason)) {
+                if (/^realtime(?:-schools?)?-retry(?:-|$)/.test(reason)) {
                     scheduleCooldownFlush(remainingCooldownMs());
                 }
                 root.console?.warn?.('Não foi possível atualizar o contexto operacional ao retomar a sessão.', error);
@@ -414,6 +518,17 @@
             return refresh(reason, { force: true, ...refreshOptions, schoolId });
         }
 
+        function refreshSchools(schoolIds, reason = 'realtime-schools', refreshOptions = {}) {
+            const normalized = normalizeSchoolIds('', schoolIds);
+            if (normalized.length === 1) {
+                return refreshSchool(normalized[0], reason, refreshOptions);
+            }
+            if (normalized.length === 0 || normalized.length > MAX_SCOPED_SCHOOL_REFRESHES) {
+                return refresh(reason, { force: true, ...refreshOptions });
+            }
+            return refresh(reason, { force: true, ...refreshOptions, schoolIds: normalized });
+        }
+
         async function flushPending(reason = 'editing-ended', flushOptions = {}) {
             if (!pendingRefreshReason) return { skipped: true, reason: 'no-pending-refresh' };
             if (!authenticated(root)) {
@@ -426,14 +541,19 @@
 
             const pendingReason = pendingRefreshReason;
             const pendingCanForce = pendingRefreshCanForce;
-            const pendingSchoolId = pendingRefreshSchoolId;
+            const scopedSchoolIds = pendingScopedSchoolIds();
             const now = Date.now();
             const failureCooldownActive = lastFailureAt > 0 && (now - lastFailureAt) < minIntervalMs;
             const force = flushOptions.force === true || (pendingCanForce && !failureCooldownActive);
             const scopedReason = `${pendingReason}-${reason}`;
-            const result = pendingSchoolId
-                ? await refreshSchool(pendingSchoolId, scopedReason, { force })
-                : await refresh(scopedReason, { force });
+            let result;
+            if (scopedSchoolIds.length === 1) {
+                result = await refreshSchool(scopedSchoolIds[0], scopedReason, { force });
+            } else if (scopedSchoolIds.length > 1) {
+                result = await refreshSchools(scopedSchoolIds, scopedReason, { force });
+            } else {
+                result = await refresh(scopedReason, { force });
+            }
             // A leitura antiga não pode devolver uma pendência à nova sessão ou ao novo mês.
             if (result?.contextChanged === true) return result;
             if (
@@ -441,12 +561,18 @@
                 || result?.stale === true
                 || (result?.skipped === true && ['editing', 'throttled'].includes(result.reason))
             ) {
-                markPending(pendingReason, {
-                    canForce: pendingCanForce
-                        && result?.skipped === true
-                        && ['editing', 'throttled'].includes(result.reason),
-                    schoolId: pendingSchoolId
-                });
+                const preserveCanForce = pendingCanForce
+                    && result?.skipped === true
+                    && ['editing', 'throttled'].includes(result.reason);
+                if (pendingRefreshReason) {
+                    pendingRefreshReason = text(pendingReason) || pendingRefreshReason;
+                    pendingRefreshCanForce = pendingRefreshCanForce || preserveCanForce;
+                } else {
+                    markPending(pendingReason, {
+                        canForce: preserveCanForce,
+                        ...(scopedSchoolIds.length ? { schoolIds: scopedSchoolIds } : {})
+                    });
+                }
             }
             return result;
         }
@@ -454,6 +580,7 @@
         return Object.freeze({
             refresh,
             refreshSchool,
+            refreshSchools,
             flushPending,
             hasPendingRefresh: () => Boolean(pendingRefreshReason),
             getLastRefreshAt: () => lastRefreshAt,
@@ -473,6 +600,7 @@
             root.RadarOperationalContextRefreshController = Object.freeze({
                 refresh: async () => ({ skipped: true, reason: 'local-mode' }),
                 refreshSchool: async () => ({ skipped: true, reason: 'local-mode' }),
+                refreshSchools: async () => ({ skipped: true, reason: 'local-mode' }),
                 flushPending: async () => ({ skipped: true, reason: 'local-mode' }),
                 hasPendingRefresh: () => false
             });
@@ -559,6 +687,7 @@
 
     return Object.freeze({
         MIN_REFRESH_INTERVAL_MS,
+        MAX_SCOPED_SCHOOL_REFRESHES,
         activeCompetence,
         hiddenByState,
         dialogActuallyOpen,
