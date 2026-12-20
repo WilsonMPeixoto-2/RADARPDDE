@@ -207,6 +207,17 @@ class QueryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 consulta.render("atual", mes=month, todas=True)
 
+    def test_report_source_checks_unit_and_month_and_keeps_old_text_out_of_requests(self):
+        sql = consulta.render("fontes", mes="2031-03", escolas=["99.99.001"])
+        report = sql.split("'relatorio_historico'", 1)[1].split("union all", 1)[0]
+        self.assertIn("relatorio_por_escola_v1", report)
+        self.assertIn("->'fichas') ? a.id", report)
+        self.assertIn("r.scope_start<a.inicio+interval '1 month'", report)
+        self.assertIn("r.scope_end>=a.inicio", report)
+        self.assertIn("->a.id->'pagina'", report)
+        self.assertNotIn("->>'texto'", report)
+        self.assertNotIn("relatorio_por_escola_v1", consulta.sql_file("atual"))
+
     def test_minuta_requires_matching_revision_and_cannot_use_history(self):
         for version in (None, "", "a"*63, "9"*64+"'"):
             with self.assertRaises(ValueError):
@@ -219,6 +230,20 @@ class QueryTests(unittest.TestCase):
             consulta.render("historico", mes="2031-03", todas=True, modo="minuta",
                             corte="2031-03-11T09:00:00-03:00")
 
+    def test_general_contacts_invalidate_drafts_and_stay_outside_monthly_items(self):
+        current = consulta.sql_file("atual")
+        self.assertIn("where c.pendency_id is null", current)
+        self.assertIn("select 'contato_geral',id,row_version from gerais", current)
+        self.assertIn("g.school_id=o.school_id and g.updated_at>d.recorded_at", current)
+        self.assertIn("'contatos_sem_vinculo'", current)
+        history = consulta.sql_file("historico")
+        general = history.split("), gerais as (", 1)[1].split("), por_escola", 1)[0]
+        self.assertIn("from ultimos u", general)
+        self.assertIn("a.new_record->>'pendency_id' is null", general)
+        self.assertIn("u.action<>'DELETE'", general)
+        self.assertNotIn("from gerais", history.split("), registros as (")[1].split("), gerais as (")[0])
+        self.assertIn("qtd_contatos_sem_vinculo", history)
+
     def test_date_and_timeline_limits(self):
         for time in ("2031-01-05", "2031-02-31T00:00:00Z", "2031-04-03T00:00:00"):
             with self.assertRaises(ValueError):
@@ -226,6 +251,20 @@ class QueryTests(unittest.TestCase):
         for table, code in (("profiles","abc"),("pendencies","x'--")):
             with self.assertRaises(ValueError):
                 consulta.render("trajetoria", tabela=table, registro=code)
+
+    def test_schema_transition_keeps_both_versions_and_only_accepts_exact_null_addition(self):
+        q = consulta.render("trajetoria", tabela="pendencies", registro="exemplo")
+        self.assertIn("a.instante_anterior<'2026-08-23", q)
+        self.assertIn("a.occurred_at>='2026-08-23", q)
+        self.assertIn("a.action='INSERT' and a.acao_anterior='DELETE'", q)
+        self.assertIn("reinclusao_apos_exclusao", q)
+        self.assertNotIn("jsonb_strip_nulls", q)
+        for table, key in (("pendencies", "registered_invoice_id"),
+                           ("pendency_attempts", "available_at")):
+            self.assertIn(f"e.tabela='{table}' and not (a.anterior ? '{key}')", q)
+            self.assertIn("a.old_record = (a.anterior || '" +
+                          json.dumps({key: None}, separators=(",", ":")) + "'::jsonb)", q)
+        self.assertIn("a.old_record is distinct from a.anterior", q)
 
     def test_publication_paths_and_guide_references(self):
         index = consulta.read_map()

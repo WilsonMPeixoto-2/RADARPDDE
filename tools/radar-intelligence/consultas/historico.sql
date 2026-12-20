@@ -24,6 +24,21 @@ with entrada as (
   from ultimos u join public.audit_events a on a.id=u.id
   join recorte p on p.table_name='pendencies' and p.record_id=a.new_record->>'pendency_id'
   where u.action<>'DELETE' and u.table_name in ('pendency_attempts','pendency_contacts')
+), gerais as (
+  -- Contatos conhecidos até o corte e sem ocorrência vinculada, fora dos totais do mês.
+  select a.new_record->>'school_id' escola,count(*) quantidade,
+    case when e.modo='ficha' then jsonb_agg(jsonb_build_object(
+      'id',u.record_id,'evento',u.id,'data_evento',u.occurred_at,
+      'contact_date',a.new_record->>'contact_date','contact_type',a.new_record->>'contact_type',
+      'row_version',a.new_record->'row_version','official_charge',a.new_record->'official_charge')
+      order by a.new_record->>'contact_date' desc,u.record_id) end contatos
+  from ultimos u join public.audit_events a on a.id=u.id cross join entrada e
+  where u.table_name='pendency_contacts' and u.action<>'DELETE'
+    and a.new_record->>'pendency_id' is null
+    and (e.escolas is null or a.new_record->>'school_id'=any(e.escolas))
+    and e.corte<=statement_timestamp() and e.mes ~ '^[0-9]{4}-(0[1-9]|1[0-2])$'
+    and e.modo in ('resumo','ficha')
+  group by 1,e.modo
 ), por_escola as (
   select escola,count(*) registros,
     count(*) filter(where table_name='verifications') fichas,
@@ -42,6 +57,7 @@ with entrada as (
 ), solicitadas as (
   select unnest(escolas) as escola from entrada
   union select escola from por_escola
+  union select escola from gerais
 )
 select e.mes, e.corte, s.escola codigo,
   case when e.corte is null or e.corte>statement_timestamp() then 'corte_invalido'
@@ -49,6 +65,8 @@ select e.mes, e.corte, s.escola codigo,
        when p.registros is null then 'sem_evidencia_no_corte'
        else 'reconstrucao_por_eventos' end as controle,
   case when e.corte<=statement_timestamp() and e.modo in ('resumo','ficha') and e.mes ~ '^[0-9]{4}-(0[1-9]|1[0-2])$'
-       then to_jsonb(p)-'escola' end as posicao
+       then to_jsonb(p)-'escola' end as posicao,
+  case when e.corte<=statement_timestamp() and e.modo in ('resumo','ficha') and e.mes ~ '^[0-9]{4}-(0[1-9]|1[0-2])$'
+       then coalesce(g.quantidade,0) end qtd_contatos_sem_vinculo,g.contatos contatos_sem_vinculo
 from entrada e left join solicitadas s on true left join por_escola p on p.escola=s.escola
-order by 3;
+left join gerais g on g.escola=s.escola order by 3;

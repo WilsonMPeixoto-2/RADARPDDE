@@ -24,8 +24,13 @@ with entrada as (
   select a.id,a.pendency_id,a.attempt_number,a.result,a.row_version,a.updated_at
   from public.pendency_attempts a join ocorrencias o on o.id=a.pendency_id
 ), contatos as materialized (
-  select c.id,c.pendency_id,c.contact_date,c.official_charge,c.row_version,c.updated_at
+  select c.id,c.pendency_id,c.contact_date,c.contact_type,c.official_charge,c.row_version,c.updated_at
   from public.pendency_contacts c join ocorrencias o on o.id=c.pendency_id
+), gerais as materialized (
+  -- Contexto da escola em todas as datas. Não atribuir ao mês nem a uma pendência.
+  select c.school_id,c.id,c.row_version,c.contact_date,c.contact_type,c.official_charge,c.updated_at
+  from public.pendency_contacts c join unidades u on u.id=c.school_id
+  where c.pendency_id is null
 ), despesas as materialized (
   select i.id,i.school_id,i.program_id,i.invoice_number,i.description,i.amount,i.expense_type,
     i.linked_asset_id,i.row_version,i.updated_at
@@ -52,7 +57,8 @@ with entrada as (
     (d.versao=o.row_version::text and d.escola=o.school_id and d.mes=o.mes
      and d.original=encode(sha256(convert_to(o.notes,'UTF8')),'hex')
      and not exists(select from tentativas t where t.pendency_id=o.id and t.updated_at>d.recorded_at)
-     and not exists(select from contatos t where t.pendency_id=o.id and t.updated_at>d.recorded_at)) valido
+     and not exists(select from contatos t where t.pendency_id=o.id and t.updated_at>d.recorded_at)
+     and not exists(select from gerais g where g.school_id=o.school_id and g.updated_at>d.recorded_at)) valido
   from ocorrencias o left join decisoes d on d.id=o.id
 ), base as (
   -- Um item por ID. O agrupamento sugere juntar pedidos, nunca descarta os vínculos.
@@ -97,11 +103,12 @@ with entrada as (
   union all select 'pendencia',id,row_version from ocorrencias
   union all select 'tentativa',id,row_version from tentativas
   union all select 'contato',id,row_version from contatos
+  union all select 'contato_geral',id,row_version from gerais
   union all select 'despesa',id,row_version from despesas
   union all select 'bem',id,row_version from bens
   union all select 'saida',id::text,row_version from saidas
 ), selo as (
-  select encode(sha256(convert_to(jsonb_build_array('consulta-1',e.mes,
+  select encode(sha256(convert_to(jsonb_build_array('consulta-2',e.mes,
     (select jsonb_agg(jsonb_build_array(origem,id,versao) order by origem,id) from versoes),
     (select jsonb_agg(jsonb_build_array(id,notes,status,next_actor,responsible_area,fila,run_id,pedido) order by id) from triagem),
     (select jsonb_agg(jsonb_build_array(id,active,email) order by id) from unidades)
@@ -139,12 +146,17 @@ select statement_timestamp() as consultado_em, c.mes,c.controle,c.revisao,u.id a
       'internas_documentadas',count(*) filter(where fila='interna_documentada'),
       'reanalise',count(*) filter(where fila='reanalise'),
       'resolvidas',count(*) filter(where status='Resolvida'),'canceladas',count(*) filter(where status='Cancelada'),
+      'contatos_sem_vinculo',(select count(*) from gerais g where g.school_id=u.id),
       'fichas',(select count(*) from fichas f where f.school_id=u.id))
      from triagem t where t.school_id=u.id) end as cobertura,
   case when c.modo in ('minuta','ficha') and c.controle='ok' then
     coalesce((select jsonb_agg(i.dados order by i.grupo,i.id) from itens i
       where i.school_id=u.id and (c.modo='ficha' or i.fila='candidata')),'[]'::jsonb) end as ocorrencias,
   case when c.modo='ficha' and c.controle='ok' then jsonb_build_object(
+    'contatos_das_ocorrencias',(select jsonb_agg(to_jsonb(k) order by k.contact_date desc,k.id)
+       from contatos k join ocorrencias o on o.id=k.pendency_id where o.school_id=u.id),
+    'contatos_sem_vinculo',(select coalesce(jsonb_agg(to_jsonb(g) order by g.contact_date desc,g.id),'[]'::jsonb)
+       from gerais g where g.school_id=u.id),
     'fichas',(select jsonb_agg(to_jsonb(f) order by f.id) from fichas f where f.school_id=u.id),
     'despesas',(select jsonb_agg(to_jsonb(d) order by d.id) from despesas d where d.school_id=u.id),
     'bens',(select jsonb_agg(to_jsonb(b) order by b.id) from bens b where b.school_id=u.id),

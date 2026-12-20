@@ -21,6 +21,15 @@ with entrada as (
   join radar_private.pdde_evidence_runs r using(run_id) left join public.pendencies p on p.id=b.pendency_id
   group by a.id,r.run_id,r.observed_on,r.recorded_at
   union all
+  select a.id,'relatorio_historico',r.run_id,r.observed_on,r.recorded_at,
+    jsonb_build_object('arquivo',r.source_refs->0->>'name','sha256',r.source_refs->0->>'sha256',
+      'pagina',r.source_refs->0->'fichas'->a.id->'pagina','guia',r.source_refs->0->>'git',
+      'limite',r.source_refs->0->>'orientacao')
+  from alvo a join radar_private.pdde_evidence_runs r
+    on r.source_refs->0->>'role'='relatorio_por_escola_v1'
+    and (r.source_refs->0->'fichas') ? a.id
+    and r.scope_start<a.inicio+interval '1 month' and r.scope_end>=a.inicio
+  union all
   select a.id,'comunicacao',r.run_id,r.observed_on,r.recorded_at,
     jsonb_build_object('periodo',jsonb_build_array(r.scope_start,r.scope_end),'arquivo',m.draft_file,'sha256',m.draft_sha256,
       'situacao',m.status,'envio_comprovado_em',m.sent_at,'assunto_minuta',m.draft_subject)

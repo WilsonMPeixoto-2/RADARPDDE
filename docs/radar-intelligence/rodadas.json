@@ -1,7 +1,7 @@
 {
   "esquema": 1,
-  "marco": "2026-12-20-continuidade-pdde-01",
-  "revisao": "e65e00a87996e0f45d6728ed4cfbec9a59a6355dfb38e75cb328313a1a1b5c85",
+  "marco": "2026-12-20-continuidade-pdde-02",
+  "revisao": "3cb9922621274f146fe60bf00e2a9298ce7a4bfa9398395267961a9c70b699ed",
   "referencia": "docs/radar-intelligence/CONSULTAR.md",
   "rodadas": [
     {
@@ -83,6 +83,16 @@
         "2026-11-30"
       ],
       "caminho": "docs/auditoria-operacional/handoffs/2026-12-17-revisao-de-pendencias-novembro.md"
+    },
+    {
+      "id": "2026-12-17-relatorio-conferencia-novembro-v3",
+      "tipo": "relatorio",
+      "data": "2026-12-17",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/radar-intelligence/CONSULTAR.md"
     },
     {
       "id": "2026-12-19-radar-retificacao-tecnica-38-01",
