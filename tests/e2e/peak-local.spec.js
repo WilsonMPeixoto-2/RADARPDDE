@@ -6,6 +6,114 @@ const password=process.env.RADAR_AUTH_FIXTURE_PASSWORD;
 const row = (page, key = 'extCC') => page.locator(
   `#prontuario-verif-rows tr[data-program-id="BASIC"][data-document-key="${key}"]`
 );
+async function installTimelineObserver(page) {
+  await page.addInitScript(() => {
+    const log = { net: [], modal: [], clicks: [] };
+    window.__peakTimeline = log;
+    const origFetch = window.fetch.bind(window);
+    window.fetch = async function observedFetch(input, init) {
+      const url = typeof input === 'string' ? input : (input && input.url) || '';
+      const rpcMatch = url.match(/\/rest\/v1\/rpc\/([a-z0-9_]+)/);
+      if (!rpcMatch) return origFetch(input, init);
+      const entry = {
+        rpc: rpcMatch[1],
+        tStart: performance.now(),
+        tHeaders: null,
+        tBodyDone: null,
+        status: null,
+        error: null
+      };
+      log.net.push(entry);
+      try {
+        const res = await origFetch(input, init);
+        entry.status = res.status;
+        entry.tHeaders = performance.now();
+        const origText = res.text.bind(res);
+        res.text = async function observedText() {
+          const out = await origText();
+          entry.tBodyDone = performance.now();
+          return out;
+        };
+        const origJson = res.json.bind(res);
+        res.json = async function observedJson() {
+          const out = await origJson();
+          entry.tBodyDone = performance.now();
+          return out;
+        };
+        return res;
+      } catch (err) {
+        entry.error = String(err?.name || err);
+        entry.tBodyDone = performance.now();
+        throw err;
+      }
+    };
+    const attachDom = () => {
+      document.addEventListener('click', ev => {
+        const btn = ev.target?.closest?.('#modal-dados-nota button[type="submit"], #prontuario-verif-rows button');
+        if (!btn) return;
+        log.clicks.push({
+          at: performance.now(),
+          kind: btn.closest('#modal-dados-nota') ? 'modal-submit' : 'verif-btn',
+          label: (btn.textContent || '').trim().slice(0, 40)
+        });
+      }, true);
+      const observeModal = () => {
+        const modal = document.getElementById('modal-dados-nota');
+        if (!modal || modal.__peakObserved) return;
+        modal.__peakObserved = true;
+        new MutationObserver(() => {
+          log.modal.push({ at: performance.now(), open: modal.classList.contains('show') });
+        }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+      };
+      observeModal();
+      new MutationObserver(observeModal).observe(document.documentElement, { childList: true, subtree: true });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', attachDom);
+    else attachDom();
+  });
+}
+async function timelineCursor(page) {
+  return page.evaluate(() => ({
+    now: performance.now(),
+    net: window.__peakTimeline?.net?.length || 0,
+    modal: window.__peakTimeline?.modal?.length || 0,
+    clicks: window.__peakTimeline?.clicks?.length || 0
+  }));
+}
+async function readTimelineSince(page, cursor, rpcName) {
+  return page.evaluate(({ since, rpc }) => {
+    const tl = window.__peakTimeline || { net: [], modal: [], clicks: [] };
+    const now = performance.now();
+    const clicks = tl.clicks.slice(since.clicks);
+    const net = tl.net.slice(since.net);
+    const modal = tl.modal.slice(since.modal);
+    const click = clicks[0] || null;
+    const req = net.find(x => x.rpc === rpc) || null;
+    const close = modal.find(x => x.open === false) || null;
+    const r = v => (typeof v === 'number' && Number.isFinite(v) ? Math.round(v) : null);
+    const bodyEnd = req ? (req.tBodyDone ?? req.tHeaders) : null;
+    return {
+      rpc,
+      status: req?.status ?? null,
+      error: req?.error ?? null,
+      modalStillOpenNow: Boolean(document.getElementById('modal-dados-nota')?.classList.contains('show')),
+      clickToRequestMs: click && req ? r(req.tStart - click.at) : null,
+      httpHeadersMs: req && req.tHeaders != null ? r(req.tHeaders - req.tStart) : null,
+      httpRpcMs: req && bodyEnd != null ? r(bodyEnd - req.tStart) : null,
+      post200ToModalClosedMs: close && bodyEnd != null ? r(close.at - bodyEnd) : null,
+      clickToModalClosedMs: click && close ? r(close.at - click.at) : null,
+      clickToNowMs: click ? r(now - click.at) : null,
+      rpcCount: net.length,
+      rpcs: net.map(x => ({
+        rpc: x.rpc,
+        status: x.status,
+        startOffMs: click ? r(x.tStart - click.at) : r(x.tStart - since.now),
+        headersOffMs: x.tHeaders != null ? (click ? r(x.tHeaders - click.at) : r(x.tHeaders - since.now)) : null,
+        doneOffMs: x.tBodyDone != null ? (click ? r(x.tBodyDone - click.at) : r(x.tBodyDone - since.now)) : null
+      }))
+    };
+  }, { since: cursor, rpc: rpcName });
+}
 async function ready(page) {
   await page.waitForFunction(() => window.RadarDataContext?.ready === true
     && window.RadarAuthContext?.authorization?.role === 'controller'
@@ -38,10 +146,12 @@ async function settle(page) {
   await page.evaluate(() => window.RadarApplicationServices.data.remoteExecutionTail);
 }
 async function setDelivery(page, value) {
+  const cursor = await timelineCursor(page);
   await row(page).getByRole('button', { name: value, exact: true }).click();
   await settle(page);
   await expect(row(page).getByRole('button', { name: value, exact: true }))
     .toHaveClass(value === 'Sim' ? /active-sim/ : /active-nao/);
+  return readTimelineSince(page, cursor, 'save_verification_with_log');
 }
 // Snapshot da mesma avaliação nas duas sessões, sem requisição adicional.
 async function observedVerification(page) {
@@ -83,30 +193,64 @@ async function invoiceCycle(page, index, fiscalTimings) {
   const visibleCard = page.locator('.invoice-document-row').filter({
     has: page.getByText(`NF: ${number}`, { exact: true })
   });
+  let cursor = await timelineCursor(page);
   let startedAt = performance.now();
   await modal.locator('button[type="submit"]').click();
-  await expect(modal).not.toHaveClass(/show/);
+  try {
+    await expect(modal).not.toHaveClass(/show/);
+  } catch (err) {
+    const atTimeout = await readTimelineSince(page, cursor, 'save_invoice_with_effects_v2');
+    await page.waitForFunction(
+      () => !document.getElementById('modal-dados-nota')?.classList.contains('show'),
+      null,
+      { timeout: 15000 }
+    ).catch(() => {});
+    const afterWait = await readTimelineSince(page, cursor, 'save_invoice_with_effects_v2');
+    const diag = { operation: 'create', index, atTimeout, afterWait, elapsedWallMs: Math.round(performance.now() - startedAt) };
+    fiscalTimings.push({ operation: 'create-timeout', durationMs: performance.now() - startedAt, diag });
+    report('INVOICE_TIMEOUT_DIAG', diag);
+    throw err;
+  }
   await settle(page);
   await expect(visibleCard).toBeVisible();
   await expect(visibleCard.locator('.invoice-document-meta strong')).toHaveText(/250,00$/);
-  fiscalTimings.push({ operation: 'create', durationMs: performance.now() - startedAt });
+  const createTimeline = await readTimelineSince(page, cursor, 'save_invoice_with_effects_v2');
+  fiscalTimings.push({ operation: 'create', durationMs: performance.now() - startedAt, timeline: createTimeline });
   const [invoice] = await remoteInvoice(page, number);
   expect(invoice).toMatchObject({ amount: 250, expense_type: 'consumo' });
   const card = page.locator(`.invoice-document-row[data-invoice-id="${invoice.id}"]`);
   await card.getByRole('button', { name: /^Editar (?:despesa:|lançamento:|NF:)/ }).click();
   await modal.locator('#nota-valor').fill('315.50');
+  cursor = await timelineCursor(page);
   startedAt = performance.now();
   await modal.locator('button[type="submit"]').click();
-  await expect(modal).not.toHaveClass(/show/);
+  try {
+    await expect(modal).not.toHaveClass(/show/);
+  } catch (err) {
+    const atTimeout = await readTimelineSince(page, cursor, 'save_invoice_with_effects_v2');
+    await page.waitForFunction(
+      () => !document.getElementById('modal-dados-nota')?.classList.contains('show'),
+      null,
+      { timeout: 15000 }
+    ).catch(() => {});
+    const afterWait = await readTimelineSince(page, cursor, 'save_invoice_with_effects_v2');
+    const diag = { operation: 'update', index, atTimeout, afterWait, elapsedWallMs: Math.round(performance.now() - startedAt) };
+    fiscalTimings.push({ operation: 'update-timeout', durationMs: performance.now() - startedAt, diag });
+    report('INVOICE_TIMEOUT_DIAG', diag);
+    throw err;
+  }
   await settle(page);
   await expect(card.locator('.invoice-document-meta strong')).toHaveText(/315,50$/);
-  fiscalTimings.push({ operation: 'update', durationMs: performance.now() - startedAt });
+  const updateTimeline = await readTimelineSince(page, cursor, 'save_invoice_with_effects_v2');
+  fiscalTimings.push({ operation: 'update', durationMs: performance.now() - startedAt, timeline: updateTimeline });
   expect((await remoteInvoice(page, number))[0].amount).toBe(315.5);
+  cursor = await timelineCursor(page);
   startedAt = performance.now();
   await card.getByRole('button', { name: /^Excluir NF:/ }).click();
   await settle(page);
   await expect(card).toHaveCount(0);
-  fiscalTimings.push({ operation: 'delete', durationMs: performance.now() - startedAt });
+  const deleteTimeline = await readTimelineSince(page, cursor, 'delete_invoice_with_effects');
+  fiscalTimings.push({ operation: 'delete', durationMs: performance.now() - startedAt, timeline: deleteTimeline });
   expect(await remoteInvoice(page, number)).toEqual([]);
   return 3;
 }
@@ -122,6 +266,7 @@ test('Prontuário, avaliação e nota fiscal durante rajadas de abertura de cont
       const c=await browser.newContext({viewport:{width:1440,height:900}});
       cs.push(c);
       const p=await c.newPage();pages.push(p);
+      await installTimelineObserver(p);
       p.on('response',r=>{
         const name=new URL(r.url()).pathname.split('/rpc/')[1];
         if(name&&/^[a-z0-9_]+$/.test(name))events.push({step,i,name,status:r.status()});
@@ -146,7 +291,7 @@ test('Prontuário, avaliação e nota fiscal durante rajadas de abertura de cont
       })();
       await pause(100);
       const assessment=(async()=>{
-        await setDelivery(writer,want);
+        const timeline=await setDelivery(writer,want);
         const savedMs=Math.round(performance.now()-start);
         const w=await observedVerification(writer);
         const latest=await writer.evaluate(async()=>{
@@ -159,12 +304,13 @@ test('Prontuário, avaliação e nota fiscal durante rajadas de abertura de cont
         await expect.poll(async()=>observedVerification(viewer).catch(()=>null),
           {timeout:45000,intervals:[100,200,400,600]}).toEqual({version:w.version,visibleMatchesState:true});
         await expect(row(viewer).getByRole('button',{name:want,exact:true})).toHaveClass(want==='Sim'?/active-sim/:/active-nao/);
-        return {savedMs,seenMs:Math.round(performance.now()-start),version:w.version};
+        return {savedMs,seenMs:Math.round(performance.now()-start),version:w.version,timeline};
       })();
       const [burst,save,invoice]=await Promise.allSettled([load,assessment,invoiceCycle(cashier,index+1,fiscal)]);
       const good=x=>x.status==='fulfilled';
       const summary={n,burst:burst.value,assessment:save.value||null,invoice:good(invoice),
         fiscal:fiscal.map(x=>[x.operation,Math.round(x.durationMs)]),
+        fiscalDetails:fiscal,
         rpcErrors:events.slice(offset).filter(e=>e.status>=400).length};
       checks.push(summary);report('UI',summary);
       if(!good(save)||!good(invoice)||!good(burst)) {
