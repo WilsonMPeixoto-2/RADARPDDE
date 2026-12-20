@@ -70,6 +70,7 @@ function createDataServiceHarness(initialEntities = {}) {
     const schoolReads = [];
     const exportedEntityBatches = [];
     let schoolHandler = async ({ schoolId, competenceId }) => schoolEnvelope(schoolId, {}, competenceId);
+    let applyEntitiesHook = null;
 
     const repository = {
         capabilities: () => ({
@@ -107,9 +108,12 @@ function createDataServiceHarness(initialEntities = {}) {
                 { version: '1', importId: 'export', exportedAt: '2026-12-20T00:00:00.000Z' }
             );
         },
-        applyEntities: async (next, requested) => {
+        applyEntities: async (next, requested, options) => {
             for (const entity of requested) {
                 current.entities[entity] = structuredClone(next.entities?.[entity] || []);
+            }
+            if (typeof applyEntitiesHook === 'function') {
+                await applyEntitiesHook({ next, requested, options });
             }
             return structuredClone(current);
         }
@@ -123,7 +127,8 @@ function createDataServiceHarness(initialEntities = {}) {
         getGlobalReads: () => globalReads,
         schoolReads,
         exportedEntityBatches,
-        setSchoolHandler(fn) { schoolHandler = fn; }
+        setSchoolHandler(fn) { schoolHandler = fn; },
+        setApplyEntitiesHook(fn) { applyEntitiesHook = fn; }
     };
 }
 
@@ -1141,4 +1146,235 @@ test('createOperationalCoverage em passagem única preserva cobertura exata de c
         assets: [],
         registeredInvoices: []
     });
+});
+
+test('avaliação e consulta à Assessoria com incrementalStateEntities completo atualizam cobertura sem reexportar 6 entidades', async () => {
+    const harness = createDataServiceHarness({
+        verifications: [
+            { id: 'v-s1', school_id: 'S1', competence_id: '2026-11', program_id: 'BASIC', bonification: { extCC: '' }, analysis: {}, payload: {}, row_version: 1 }
+        ],
+        pendencies: [
+            { id: 'p-s1', school_id: 'S1', competence_origin: '2026-11', program_id: 'BASIC', document_key: 'notaFiscal', status: 'Aberta', payload: {}, row_version: 1 }
+        ],
+        registeredInvoices: [
+            { id: 'nf-s1', school_id: 'S1', competence_id: '2026-11', program_id: 'BASIC', expense_type: 'servico', invoice_number: '10', description: 'Serviço', amount: 120, payload: {}, row_version: 1 }
+        ]
+    });
+
+    await harness.service.loadOperationalContext('2026-11');
+    harness.exportedEntityBatches.length = 0;
+
+    // 1) Contrato real de verification-service.js: incrementalStateEntities === changedEntities
+    const verificationResult = await harness.service.execute({
+        name: 'verification:set-bonification',
+        changedEntities: ['verifications', 'administrativeLogs'],
+        incrementalStateEntities: ['verifications', 'administrativeLogs'],
+        remoteResultIsAuthoritative: true,
+        mutate: () => {
+            harness.mutateCurrent(draft => {
+                draft.entities.verifications.push({
+                    id: 'v-s2', school_id: 'S2', competence_id: '2026-11', program_id: 'BASIC',
+                    bonification: { extCC: 'Sim' }, analysis: {}, payload: {}, row_version: 1
+                });
+            });
+            return { ok: true };
+        },
+        persist: async () => ({
+            verification: {
+                id: 'v-s2', school_id: 'S2', competence_id: '2026-11', program_id: 'BASIC',
+                bonification: { extCC: 'Sim' }, analysis: {}, payload: {}, row_version: 1
+            }
+        })
+    });
+    assert.equal(verificationResult.ok, true);
+    assert.equal(
+        harness.exportedEntityBatches.some(batch => batch.length === REMOTE_CONTEXT_ENTITIES.length),
+        false,
+        'verification:set-bonification com incrementalStateEntities completo não deve reexportar as 6 entidades pós-HTTP 200'
+    );
+    assert.deepEqual(harness.service.schoolOperationalCoverageFor('S2', '2026-11').verifications, ['v-s2']);
+    assert.deepEqual(harness.service.schoolOperationalCoverageFor('S1', '2026-11').pendencies, ['p-s1']);
+
+    // 2) Contrato real de invoice-service.js (updateServiceAdvisory): incrementalStateEntities === changedEntities
+    harness.exportedEntityBatches.length = 0;
+    const advisoryResult = await harness.service.execute({
+        name: 'invoice:update-service-advisory',
+        changedEntities: ['registeredInvoices', 'verifications', 'administrativeLogs'],
+        incrementalStateEntities: ['registeredInvoices', 'verifications', 'administrativeLogs'],
+        remoteCommitIsAuthoritative: true,
+        mutate: () => {
+            harness.mutateCurrent(draft => {
+                draft.entities.registeredInvoices.push({
+                    id: 'nf-s2', school_id: 'S2', competence_id: '2026-11', program_id: 'BASIC',
+                    expense_type: 'servico', invoice_number: '20', description: 'Serviço 2', amount: 200, payload: {}, row_version: 1
+                });
+            });
+            return { ok: true };
+        },
+        persist: async () => ({
+            invoice: {
+                id: 'nf-s2', school_id: 'S2', competence_id: '2026-11', program_id: 'BASIC',
+                expense_type: 'servico', invoice_number: '20', description: 'Serviço 2', amount: 200, payload: {}, row_version: 1
+            }
+        })
+    });
+    assert.equal(advisoryResult.ok, true);
+    assert.equal(
+        harness.exportedEntityBatches.some(batch => batch.length === REMOTE_CONTEXT_ENTITIES.length),
+        false,
+        'invoice:update-service-advisory com incrementalStateEntities completo não deve reexportar as 6 entidades pós-HTTP 200'
+    );
+    assert.deepEqual(harness.service.schoolOperationalCoverageFor('S2', '2026-11').registeredInvoices, ['nf-s2']);
+});
+
+test('incrementalStateEntities parcial que omite entidade operacional alterada cai para reexportação completa das 6 entidades', async () => {
+    const harness = createDataServiceHarness({
+        verifications: [
+            { id: 'v-s1', school_id: 'S1', competence_id: '2026-11', program_id: 'BASIC', bonification: {}, analysis: {}, payload: {}, row_version: 1 }
+        ],
+        registeredInvoices: []
+    });
+
+    await harness.service.loadOperationalContext('2026-11');
+    harness.exportedEntityBatches.length = 0;
+
+    await harness.service.execute({
+        name: 'partial:incremental-apply',
+        changedEntities: ['registeredInvoices', 'verifications', 'administrativeLogs'],
+        incrementalStateEntities: ['verifications', 'administrativeLogs'],
+        remoteCommitIsAuthoritative: true,
+        mutate: () => ({ ok: true }),
+        persist: async () => ({
+            verification: {
+                id: 'v-s1', school_id: 'S1', competence_id: '2026-11', program_id: 'BASIC',
+                bonification: { extCC: 'Sim' }, analysis: {}, payload: {}, row_version: 2
+            }
+        })
+    });
+
+    assert.equal(
+        harness.exportedEntityBatches.some(batch => batch.length === REMOTE_CONTEXT_ENTITIES.length),
+        true,
+        'aplicação incremental parcial que omite registeredInvoices deve reconstruir cobertura completa a partir do estado aplicado'
+    );
+});
+
+test('escrita direta que interrompe applyRemoteState de loadSchoolOperationalContext não deixa registro fantasma na cobertura', async () => {
+    const harness = createDataServiceHarness({
+        verifications: [
+            { id: 'v-s1', school_id: 'S1', competence_id: '2026-11', program_id: 'BASIC', bonification: {}, analysis: {}, payload: {}, row_version: 1 },
+            { id: 'v-s2', school_id: 'S2', competence_id: '2026-11', program_id: 'BASIC', bonification: {}, analysis: {}, payload: {}, row_version: 1 }
+        ],
+        pendencies: []
+    });
+
+    await harness.service.loadOperationalContext('2026-11');
+    harness.exportedEntityBatches.length = 0;
+
+    harness.setSchoolHandler(async ({ schoolId, competenceId }) => schoolEnvelope(schoolId, {
+        verifications: [
+            { id: 'v-s2', school_id: 'S2', competence_id: '2026-11', program_id: 'BASIC', bonification: {}, analysis: {}, payload: {}, row_version: 1 }
+        ],
+        pendencies: [
+            { id: 'p-s2-new', school_id: 'S2', competence_origin: '2026-11', program_id: 'BASIC', document_key: 'notaFiscal', status: 'Aberta', payload: {}, row_version: 1 }
+        ]
+    }, competenceId));
+
+    let writePromise = null;
+    let releasePersist;
+    const persistGate = new Promise(resolve => { releasePersist = resolve; });
+
+    harness.setApplyEntitiesHook(async ({ options }) => {
+        if (options?.source !== 'remote-school-operational-context') return;
+        // Simula escrita direta em S1 iniciada enquanto loadSchoolOperationalContext(S2)
+        // já aplicou p-s2-new na memória e ainda está aguardando o fim de applyRemoteState.
+        writePromise = harness.service.execute({
+            name: 'invoice:save',
+            changedEntities: ['registeredInvoices', 'verifications', 'administrativeLogs'],
+            remoteRefreshExemptEntities: ['administrativeLogs'],
+            remoteCommitIsAuthoritative: true,
+            mutate: () => ({ ok: true }),
+            persist: async () => {
+                await persistGate;
+                return {
+                    verification: {
+                        id: 'v-s1', school_id: 'S1', competence_id: '2026-11', program_id: 'BASIC',
+                        bonification: { extCC: 'Sim' }, analysis: {}, payload: {}, row_version: 2
+                    }
+                };
+            }
+        });
+    });
+
+    const staleRead = await harness.service.loadSchoolOperationalContext('S2', '2026-11');
+    assert.equal(staleRead.stale, true);
+    assert.equal(staleRead.applied, true);
+    assert.ok(writePromise, 'escrita concorrente deve ter iniciado durante applyRemoteState');
+
+    harness.setApplyEntitiesHook(null);
+    releasePersist();
+    await writePromise;
+
+    // A cobertura de S2 precisa refletir p-s2-new já aplicado em memória (via reexportação completa).
+    const covS2 = harness.service.schoolOperationalCoverageFor('S2', '2026-11');
+    assert.ok(covS2, 'cobertura deve estar reconstruída após escrita encerrar');
+    assert.deepEqual(covS2.pendencies, ['p-s2-new']);
+
+    // Próxima leitura escolar de S2 removendo p-s2-new deve removê-lo sem registro fantasma.
+    harness.setSchoolHandler(async ({ schoolId, competenceId }) => schoolEnvelope(schoolId, {
+        verifications: [
+            { id: 'v-s2', school_id: 'S2', competence_id: '2026-11', program_id: 'BASIC', bonification: {}, analysis: {}, payload: {}, row_version: 1 }
+        ],
+        pendencies: []
+    }, competenceId));
+    const cleanupRead = await harness.service.loadSchoolOperationalContext('S2', '2026-11');
+    assert.equal(cleanupRead.applied, true);
+    assert.deepEqual(harness.getCurrent().entities.pendencies, []);
+});
+
+test('se escrita direta concluir antes de applyRemoteState obsoleto retornar, cobertura obsoleta é invalidada com segurança', async () => {
+    const harness = createDataServiceHarness({
+        verifications: [
+            { id: 'v-s1', school_id: 'S1', competence_id: '2026-11', program_id: 'BASIC', bonification: {}, analysis: {}, payload: {}, row_version: 1 },
+            { id: 'v-s2', school_id: 'S2', competence_id: '2026-11', program_id: 'BASIC', bonification: {}, analysis: {}, payload: {}, row_version: 1 }
+        ],
+        pendencies: []
+    });
+
+    await harness.service.loadOperationalContext('2026-11');
+    harness.setSchoolHandler(async ({ schoolId, competenceId }) => schoolEnvelope(schoolId, {
+        verifications: [
+            { id: 'v-s2', school_id: 'S2', competence_id: '2026-11', program_id: 'BASIC', bonification: {}, analysis: {}, payload: {}, row_version: 1 }
+        ],
+        pendencies: [
+            { id: 'p-s2-raced', school_id: 'S2', competence_origin: '2026-11', program_id: 'BASIC', document_key: 'notaFiscal', status: 'Aberta', payload: {}, row_version: 1 }
+        ]
+    }, competenceId));
+
+    harness.setApplyEntitiesHook(async ({ options }) => {
+        if (options?.source !== 'remote-school-operational-context') return;
+        // Escrita direta conclui totalmente antes de applyRemoteState da leitura escolar resolver.
+        await harness.service.execute({
+            name: 'invoice:save',
+            changedEntities: ['registeredInvoices', 'verifications', 'administrativeLogs'],
+            remoteRefreshExemptEntities: ['administrativeLogs'],
+            remoteCommitIsAuthoritative: true,
+            mutate: () => ({ ok: true }),
+            persist: async () => ({
+                verification: {
+                    id: 'v-s1', school_id: 'S1', competence_id: '2026-11', program_id: 'BASIC',
+                    bonification: { extCC: 'Sim' }, analysis: {}, payload: {}, row_version: 2
+                }
+            })
+        });
+    });
+
+    const staleRead = await harness.service.loadSchoolOperationalContext('S2', '2026-11');
+    assert.equal(staleRead.stale, true);
+    assert.equal(staleRead.applied, true);
+
+    // Não pode permanecer uma cobertura publicada sem p-s2-raced; deve invalidar para fallback global seguro.
+    assert.equal(harness.service.schoolOperationalCoverageFor('S2', '2026-11'), null);
+    const nextRead = await harness.service.loadSchoolOperationalContext('S2', '2026-11');
+    assert.deepEqual(nextRead.fallback, { kind: 'global', reason: 'MISSING_BASELINE_COVERAGE' });
 });

@@ -833,6 +833,14 @@
                 next, REMOTE_CONTEXT_ENTITIES, options.source || 'remote-school-operational-context'
             );
             if (!canApply()) {
+                // O estado local já recebeu o recorte da escola; qualquer cobertura
+                // capturada ou republicada sem essa fatia fica obsoleta.
+                this.pendingSchoolOperationalCoverage = null;
+                if (this.schoolOperationalCoverage) {
+                    this.schoolOperationalCoverage = null;
+                    this.schoolOperationalCoverageMeta = null;
+                    this.schoolOperationalCoverageGeneration += 1;
+                }
                 return { schoolId, competenceId, stale: true, applied: true, snapshot: cloneValue(next) };
             }
 
@@ -1356,7 +1364,9 @@
                     const operationalChangedEntities = changedEntities.filter(entity => (
                         REMOTE_CONTEXT_ENTITIES.includes(entity)
                     ));
-                    const patchedCoverage = incrementalStateEntities.length === 0
+                    const allOperationalChangedApplied = operationalChangedEntities.length > 0
+                        && operationalChangedEntities.every(entity => stateApplyEntities.includes(entity));
+                    const patchedCoverage = allOperationalChangedApplied
                         && coverageMatches(
                             this.pendingSchoolOperationalCoverage,
                             this.currentOperationalCompetence,
