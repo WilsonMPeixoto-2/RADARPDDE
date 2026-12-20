@@ -29,6 +29,7 @@ create function radar_private.pdde_consultar(
 language sql volatile security invoker
 set search_path = pg_catalog
 set timezone = 'UTC'
+set datestyle = 'ISO, YMD'
 as $consulta$
 with entrada as (
   select p_mes as mes,p_escolas as escolas,p_modo as modo,p_comprovante as comprovante,
@@ -140,8 +141,20 @@ with entrada as (
   select b.*,case when destino='candidata' and bool_or(destino not in ('candidata','encerrada') or status='Resolvida')
     over(partition by school_id,grupo) then 'revisar_grupo' else destino end as fila
   from base b
+), vinculos as materialized (
+  select a.id,a.school_id,a.program_id,a.active,a.starts_on,a.ends_on,a.row_version,a.updated_at
+  from public.school_programs a join unidades u on a.school_id=u.id
+  where (a.starts_on is null or to_char(a.starts_on,'YYYY-MM')<=u.mes)
+    and (a.ends_on is null or to_char(a.ends_on,'YYYY-MM')>=u.mes)
+), programas as materialized (
+  select p.id,p.name,p.active,p.row_version,p.updated_at from public.programs p
+  where p.id in (select program_id from vinculos union select program_id from fichas
+                 union select program_id from ocorrencias union select program_id from despesas)
 ), versoes as (
   select 'escola' origem,id,row_version versao,updated_at from unidades
+  union all select 'competencia',k.id,k.row_version,k.updated_at from public.competences k join entrada e on e.mes=k.id
+  union all select 'programa',id,row_version,updated_at from programas
+  union all select 'vinculo',id,row_version,updated_at from vinculos
   union all select 'ficha',id,row_version,updated_at from fichas
   union all select 'pendencia',id,row_version,updated_at from ocorrencias
   union all select 'tentativa',id,row_version,updated_at from tentativas
@@ -225,6 +238,8 @@ select statement_timestamp() as consultado_em, c.mes,c.controle,
     coalesce((select jsonb_agg(i.dados order by i.grupo,i.id) from itens i
       where i.school_id=u.id and (c.modo<>'minuta' or i.fila='candidata')),'[]'::jsonb) end as ocorrencias,
   case when c.modo in ('ficha','relatorio','preparar_alteracao') and c.controle='ok' then jsonb_build_object(
+    'vinculos',(select jsonb_agg(to_jsonb(v)||jsonb_build_object('nome',p.name,'programa_ativo',p.active)
+       order by v.id) from vinculos v join programas p on p.id=v.program_id where v.school_id=u.id),
     'memorias',(select jsonb_agg(to_jsonb(m) order by m.memory_key) from memorias m where m.school_id=u.id),
     'comunicacoes',(select jsonb_agg(to_jsonb(d) order by d.run_id) from comunicacoes d where d.school_code=u.id),
     'contatos_das_ocorrencias',(select jsonb_agg(to_jsonb(k) order by k.contact_date desc,k.id)

@@ -4,7 +4,7 @@ set local role postgres;
 create extension if not exists pgtap with schema extensions;
 set local search_path = extensions, public, pg_catalog;
 
-select plan(18);
+select plan(23);
 select ok((select relrowsecurity from pg_class where oid='radar_private.pdde_consulta_recibos'::regclass),
     'registro privado com RLS');
 select ok(not exists (
@@ -79,5 +79,25 @@ select is((select controle from radar_private.pdde_consultar('2026-11',(select i
     (select comprovante from inicial limit 1))),'desatualizada','reabertura não ressuscita comprovante antigo');
 select is((select ocorrencias->0->>'id' from radar_private.pdde_consultar('2026-11',array['04.99.961'],'ficha')),
     'pd-04.99.961','reabertura mantém o ID original');
+create temp table retomada as select * from radar_private.pdde_consultar('2026-11',(select ids from esc),'ficha');
+insert into public.school_programs (id,school_id,program_id,active,starts_on)
+    values ('sp-prova-ri','04.99.961','PROVA_RI',true,'2026-11-01');
+select is((select controle from radar_private.pdde_consultar('2026-11',(select ids from esc),'conferir',
+    (select comprovante from retomada limit 1))),'desatualizada','vínculo aplicável altera a revisão do conjunto');
+create temp table vinculada as select * from radar_private.pdde_consultar('2026-11',array['04.99.961'],'ficha');
+select is((select contexto->'vinculos'->0->>'program_id' from vinculada),
+    'PROVA_RI','a ficha mostra os vínculos do mês');
+set local timezone = 'America/Sao_Paulo';
+set local datestyle = 'SQL, DMY';
+select is((select controle from radar_private.pdde_consultar('2026-11',array['04.99.961'],'relatorio',
+    (select comprovante from vinculada))), 'ok','o fuso e o formato local não invalidam a leitura de outra conta');
+update public.pendencies set notes='Ajuste interno da equipe.',row_version=row_version+1 where id='pd-04.99.961';
+create temp table divergencia as select * from radar_private.pdde_consultar('2026-11',array['04.99.961'],'ficha');
+select ok((select controle='revisao_pendente' and ocorrencias is null and contexto is null from
+    radar_private.pdde_consultar('2026-11',array['04.99.961'],'minuta',(select comprovante from divergencia))),
+    'ficha e texto divergentes impedem cobrança');
+select is((select controle from radar_private.pdde_consultar('2026-11',array['04.99.961'],'conferir',
+    (select id from radar_private.pdde_consulta_recibos where origem=(select comprovante from divergencia)))),
+    'comprovante_incompativel','um comprovante de bloqueio nunca valida uma entrega');
 select * from finish();
 rollback;
