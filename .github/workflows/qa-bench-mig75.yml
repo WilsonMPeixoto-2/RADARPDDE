@@ -1,28 +1,29 @@
-name: Pico de dezembro em Supabase descartável
+name: Contraprova pareada Migration 75 e amplificação sob pico
 on:
   push:
-    branches: ['qa/contraprova-pico-20261219']
+    branches: ['qa/bench-mig75-e-sync-20261220']
     paths:
-      - '.github/workflows/qa-pico-dez.yml'
+      - '.github/workflows/qa-bench-mig75.yml'
       - 'qa/peak/**'
       - 'tests/e2e/peak-local.spec.js'
 permissions:
   contents: read
 jobs:
   comparar:
-    name: '${{ matrix.produto }} com ${{ matrix.cpu }} CPU para PostgreSQL'
+    name: 'Migration 75 + Sync com ${{ matrix.cpu }} CPU para PostgreSQL'
     runs-on: ubuntu-26.04
-    timeout-minutes: 23
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        produto: ['pareado']
-        cpu: ['1.0','0.5']
+        cpu: ['1.0', '0.5']
     env:
       SUPABASE_TELEMETRY_DISABLED: '1'
       RADAR_E2E_SUPABASE_LOCAL: '1'
       RADAR_E2E_SUSTAINED_OPERATIONAL: '1'
-      PEAK_VERSION: ${{ matrix.produto == 'incidente' && '11f7797eaff5572e6c981b6db5d3636a1963156e' || 'd921845ee06694cd3e00856a5e85715ea92e519d' }}
+      PEAK_BASE_SHA: 'aa53dac34e21806ae669efe361a4db79630df9dc'
+      PEAK_DB_PR_SHA: '396ce5d6ac90e09cfb3de0ddd85d3d2594571e59'
+      PEAK_SYNC_PR_SHA: '675cffc6e43426440c979deeafc91d4b7ed58517'
     steps:
       - name: Obter versões e instrumentos privados
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -38,8 +39,6 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # No Ubuntu 26, conexões efêmeras podem ocupar 54322 antes do Docker.
-          # Preserva reservas existentes e atua somente neste runner descartável.
           current="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
           reservation='54320-54323'
           if [[ -n "$current" ]]; then
@@ -49,14 +48,14 @@ jobs:
           sysctl -n net.ipv4.ip_local_reserved_ports
       - name: Instalar ferramentas fixadas
         run: npm ci
-      - name: Verificar obrigações e selecionar arquivos do produto
+      - name: Montar baseline publicada + arquivos dos PRs 640 e 641
         run: |
-          npm run decisions:impact -- --query --surface=tests
-          npm run decisions:impact -- --query --surface=db
-          git restore --source="$PEAK_VERSION" -- src supabase vendor
-          git diff --exit-code "$PEAK_VERSION" -- src supabase vendor app.js index.html
-          echo "Produto $PEAK_VERSION"
-          nproc
+          set -euo pipefail
+          git fetch origin perf/optimize-operational-reads-and-rls-20261220 perf/reduce-global-read-amplification-20261220
+          git restore --source="$PEAK_BASE_SHA" -- src supabase vendor app.js index.html
+          git restore --source="$PEAK_SYNC_PR_SHA" -- src/application/data-service.js src/integration/operational-context-refresh.js src/integration/operational-realtime-invalidation.js
+          mkdir -p peak-metrics
+          git show "${PEAK_DB_PR_SHA}:supabase/migrations/20261220003000_optimize_operational_reads_and_rls_helpers.sql" > peak-metrics/mig75-candidate.sql
           npx playwright install --with-deps chromium
       - name: Criar servidor local sem referência remota e limitar apenas sua CPU
         run: |
@@ -72,7 +71,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          eval "$(PATH="${RADAR_BASELINE_BIN:+$RADAR_BASELINE_BIN:}$PATH" npx --no-install supabase status -o env | grep -E '^(API_URL|ANON_KEY|SERVICE_ROLE_KEY)=')"
+          eval "$(npx --no-install supabase status -o env | grep -E '^(API_URL|ANON_KEY|SERVICE_ROLE_KEY)=')"
           test "$API_URL" = http://127.0.0.1:54321
           echo "::add-mask::${ANON_KEY}"
           printf 'PEAK_HOST=%s\nPEAK_ANON=%s\n' "$API_URL" "$ANON_KEY" >> "$GITHUB_ENV"
@@ -90,33 +89,17 @@ jobs:
           RADAR_SUPABASE_REPOSITORY_ENABLED=true RADAR_SUPABASE_PUBLISHABLE_KEY="$ANON_KEY" \
           node "$GITHUB_WORKSPACE/scripts/generate-runtime-config.mjs" --output "$GITHUB_WORKSPACE/config.runtime.js"
           printf 'RADAR_AUTH_FIXTURE_PASSWORD=%s\n' "$FIXTURE_PASSWORD" >> "$GITHUB_ENV"
-      - name: Mesmo banco, ordem publicada e anterior invertida, rajadas e fila
-        id: pulses
-        run: node qa/peak/paired.cjs
-      - name: Conferir tempos e uso de disco temporário no PostgreSQL
-        if: always() && steps.pulses.outcome != 'skipped'
-        run: |
-          mkdir -p peak-metrics
-          docker exec -i supabase_db_radar-pdde psql -X -qAt -U postgres -d postgres -v ON_ERROR_STOP=1 < qa/peak/stats.sql | tee peak-metrics/pg.json
-      - name: Gravar e reler pelo Prontuário em três navegadores durante rajadas
-        if: always() && steps.pulses.outcome != 'skipped'
-        run: |
-          npx playwright test tests/e2e/peak-local.spec.js --project=desktop-chromium --retries=0 --workers=1 --reporter=list
-      - name: Verificar resultado persistido mesmo quando o navegador falha
-        if: always() && steps.pulses.outcome != 'skipped'
-        run: |
-          docker exec -i supabase_db_radar-pdde psql -X -qAt -U postgres -d postgres -v ON_ERROR_STOP=1 <<'SQL' | tee peak-metrics/writes.json
-          select jsonb_build_object(
-            'assessments',(select count(*) from verifications where school_id='OPS-SESSION-1' and competence_id='2026-11'),
-            'version',(select max(row_version) from verifications where school_id='OPS-SESSION-1' and competence_id='2026-11'),
-            'invoices',(select count(*) from registered_invoices where school_id='OPS-SESSION-2' and competence_id='2026-11'),
-            'amount',(select sum(amount) from registered_invoices where school_id='OPS-SESSION-2' and competence_id='2026-11'));
-          SQL
-      - name: Preservar somente medições sem credenciais, imagens ou corpos
+      - name: Comparação pareada A-B-B-A (aa53dac3 vs Migration 75) sob RLS
+        id: paired
+        run: node qa/peak/mig75-paired.cjs
+      - name: Gravar e reler pelo Prontuário em três navegadores durante rajadas (Migration 75 + Sync PR 641)
+        if: always() && steps.paired.outcome == 'success'
+        run: npx playwright test tests/e2e/peak-local.spec.js --project=desktop-chromium --retries=0 --workers=1 --reporter=list
+      - name: Preservar medições sem credenciais
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: pico-${{ matrix.produto }}-${{ matrix.cpu }}-${{ github.run_attempt }}
+          name: mig75-bench-${{ matrix.cpu }}-${{ github.run_attempt }}
           path: peak-metrics/*.json
           retention-days: 14
           if-no-files-found: warn

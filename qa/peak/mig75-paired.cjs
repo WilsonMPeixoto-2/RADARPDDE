@@ -1,0 +1,175 @@
+'use strict';
+// Contraprova pareada A-B-B-A na mesma máquina (1.0 e 0.5 CPU) entre main (aa53dac3)
+// e Migration 75 candidata (396ce5d6): paridade JSONB, EXPLAIN sob RLS e rajadas concorrentes.
+const { auth, read, wave, stats, report, json, pause } = require('./reads.cjs');
+const { execFileSync } = require('node:child_process');
+const { readFileSync } = require('node:fs');
+const assert = require('node:assert/strict');
+
+const publishedRlsSql = readFileSync('supabase/migrations/20260919234500_rls_set_based_access.sql', 'utf8');
+const publishedGlobalSql = readFileSync('supabase/migrations/20261218053000_optimize_read_operational_context.sql', 'utf8');
+const publishedSchoolSql = readFileSync('supabase/migrations/20261004132755_read_school_operational_context.sql', 'utf8');
+const candidateMig75Sql = readFileSync('peak-metrics/mig75-candidate.sql', 'utf8');
+
+function extractSlice(source, startMarker, endMarker) {
+    const start = source.indexOf(startMarker);
+    const end = source.indexOf(endMarker, start);
+    assert.ok(start >= 0 && end > start, 'Bloco SQL não localizado: ' + startMarker);
+    return source.slice(start, end + endMarker.length);
+}
+
+const publishedHelpers = [
+    extractSlice(publishedRlsSql, 'create or replace function radar_private.accessible_school_ids()', '$function$;'),
+    extractSlice(publishedRlsSql, 'create or replace function radar_private.writable_school_ids()', '$function$;'),
+    extractSlice(publishedRlsSql, 'create or replace function radar_private.inventory_cre_school_ids()', '$function$;')
+].join('\n\n');
+
+const publishedGlobal = extractSlice(
+    publishedGlobalSql,
+    'create or replace function public.read_operational_context(',
+    '$function$;'
+);
+const publishedSchool = extractSlice(
+    publishedSchoolSql,
+    'create or replace function public.read_school_operational_context(',
+    '$function$;'
+);
+const publishedBundle = ['begin;', publishedHelpers, publishedGlobal, publishedSchool, 'commit;'].join('\n');
+
+const publishedSelect = extractSlice(publishedGlobalSql.replace(/\r\n/g, '\n'), '    with\n', '    into v_result;')
+    .replace(/\s*into v_result;$/, '')
+    .trim();
+const candidateSelect = extractSlice(candidateMig75Sql.replace(/\r\n/g, '\n'), '    with\n', '    into v_result;')
+    .replace(/\s*into v_result;$/, '')
+    .trim();
+
+const db = input => execFileSync(
+    'docker',
+    ['exec', '-i', 'supabase_db_radar-pdde', 'psql', '-X', '-qAt', '-U', 'postgres', '-d', 'postgres', '-v', 'ON_ERROR_STOP=1'],
+    { input, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 }
+).trim();
+
+const quote = s => "'" + String(s).replaceAll("'", "''") + "'";
+
+function explainAs(identity, selectTemplate, month, history) {
+    const m = quote(month) + '::text';
+    const h = 'array[' + history.map(quote).join(',') + ']::text[]';
+    const select = selectTemplate.replace(/\bp_competence_id\b/g, m).replace(/\bv_history_statuses\b/g, h);
+    const sql = [
+        'begin isolation level repeatable read read only;',
+        'set local role authenticated;',
+        "set local statement_timeout='8s';",
+        'set local search_path=pg_catalog,public;',
+        "set local work_mem='8MB';",
+        'set local request.jwt.claims=' + quote(JSON.stringify({ sub: identity, role: 'authenticated' })) + ';',
+        'explain (analyze, buffers, format json, timing on, summary on) ' + select + ';',
+        'rollback;'
+    ].join('\n');
+    const raw = JSON.parse(db(sql))[0];
+    return {
+        executionMs: Math.round(raw['Execution Time'] * 100) / 100,
+        planningMs: Math.round(raw['Planning Time'] * 100) / 100,
+        sharedHit: raw.Plan['Shared Hit Blocks'] || 0,
+        sharedRead: raw.Plan['Shared Read Blocks'] || 0,
+        tempRead: raw.Plan['Temp Read Blocks'] || 0,
+        tempWritten: raw.Plan['Temp Written Blocks'] || 0
+    };
+}
+
+async function hashes(keys) {
+    const output = [];
+    for (const key of keys) {
+        const user = JSON.parse(Buffer.from(key.split('.')[1], 'base64url')).sub;
+        assert.match(user, /^[0-9a-f-]{36}$/i);
+        const claims = quote(JSON.stringify({ sub: user, role: 'authenticated' }));
+        for (const [m, h] of [['2026-11', []], ['2026-10', []], ['2026-11', ['Resolvida', 'Cancelada']]]) {
+            const arr = 'array[' + h.map(quote).join(',') + ']::text[]';
+            output.push(db(
+                'begin read only; set local role authenticated; set local request.jwt.claims=' + claims
+                + "; set local statement_timeout='8s'; select md5(public.read_operational_context("
+                + quote(m) + ',' + arr + ")::text) || ':' || md5(public.read_school_operational_context('PERF-ESC-001',"
+                + quote(m) + ',' + arr + ')::text); rollback;'
+            ));
+        }
+    }
+    return output;
+}
+
+function stat() {
+    return JSON.parse(db(readFileSync('qa/peak/stats.sql', 'utf8')));
+}
+
+function sumByRpc(rows, rpc, key) {
+    return rows.filter(x => x.rpc === rpc).reduce((acc, x) => acc + x[key], 0);
+}
+
+async function run() {
+    const keys = await auth();
+    const firstUser = JSON.parse(Buffer.from(keys[0].split('.')[1], 'base64url')).sub;
+    const output = [];
+    let baseline;
+
+    try {
+        for (const [idx, variant] of ['published', 'candidate', 'candidate', 'published'].entries()) {
+            db(variant === 'published' ? publishedBundle : candidateMig75Sql);
+            const controlGlobal = await read(keys, 'global', 0, '2026-11', true);
+            const controlSchool = await read(keys, 'school', 0, '2026-11', true);
+            assert.equal(controlGlobal.valid, true, 'controle global RPC/RLS falhou: ' + variant);
+            assert.equal(controlSchool.valid, true, 'controle escolar RPC/RLS falhou: ' + variant);
+
+            if (idx < 2) {
+                const digest = await hashes(keys);
+                assert.equal(digest.length, 12);
+                if (idx === 0) baseline = digest;
+                else assert.deepEqual(digest, baseline, 'conteúdo JSONB global ou escolar divergiu sob RLS!');
+                report('MIG75_PARITY', { variant, identities: 4, contexts: 3, globalAndSchoolExact: true });
+
+                const tpl = variant === 'published' ? publishedSelect : candidateSelect;
+                const plans = [];
+                for (let r = 0; r < 3; r += 1) {
+                    plans.push(explainAs(firstUser, tpl, '2026-11', []));
+                }
+                const historyPlan = explainAs(firstUser, tpl, '2026-11', ['Resolvida', 'Cancelada']);
+                report('MIG75_EXPLAIN', { variant, regular: plans, history: historyPlan });
+            }
+
+            const before = stat();
+            for (const [n, mode] of [[1, 'global'], [1, 'school'], [26, 'mixed'], [50, 'global'], [50, 'mixed']]) {
+                const rows = mode === 'school'
+                    ? [await read(keys, 'school', idx, '2026-11', false)]
+                    : await wave(keys, n, mode, idx < 2 ? 0 : 1);
+                const summary = {
+                    idx, variant, n, mode,
+                    ...stats(rows),
+                    pool: rows.filter(x => x.code === 'PGRST003').length
+                };
+                report('MIG75_PAIR', summary);
+                output.push({ ...summary, rows });
+                json('mig75-paired', output);
+                await pause(1000);
+            }
+            const after = stat();
+            for (const rpc of ['global', 'school']) {
+                const calls = sumByRpc(after, rpc, 'calls') - sumByRpc(before, rpc, 'calls');
+                report('MIG75_PG', {
+                    idx, variant, rpc, calls,
+                    meanMs: Math.round((sumByRpc(after, rpc, 'totalExecMs') - sumByRpc(before, rpc, 'totalExecMs')) / Math.max(1, calls)),
+                    tempWritten: sumByRpc(after, rpc, 'tempWrite') - sumByRpc(before, rpc, 'tempWrite'),
+                    sharedRead: sumByRpc(after, rpc, 'blocksRead') - sumByRpc(before, rpc, 'blocksRead')
+                });
+            }
+        }
+    } finally {
+        // Deixa Migration 75 instalada para o teste E2E peak-local.spec.js subsequente.
+        db(candidateMig75Sql);
+    }
+
+    const recovery = await read(keys, 'global', 0, '2026-11', true);
+    assert.equal(recovery.valid, true);
+    report('MIG75_RECOVERY', { valid: true, ms: recovery.ms });
+}
+
+run().catch(error => {
+    console.error(error.name, String(error.message).slice(0, 300));
+    process.exitCode = 1;
+});
