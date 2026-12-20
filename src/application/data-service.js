@@ -398,6 +398,11 @@
 
         async bootstrap(options = {}) {
             const capabilities = this.repository.capabilities();
+            if (capabilities.remote === true) {
+                this.invalidateSchoolOperationalCoverage();
+                this.abortOperationalContextRead();
+                this.operationalContextSequence += 1;
+            }
             const requestedEntities = Array.isArray(options.entities)
                 ? options.entities
                 : (capabilities.remote === true ? REMOTE_BOOTSTRAP_ENTITIES : null);
@@ -565,10 +570,16 @@
                     { operation: 'loadSchoolOperationalContext' });
             }
 
-            const previousCoverage = this.schoolOperationalCoverageFor(
-                targetSchool, targetCompetence, historyStatuses
+            const hasBaselineCoverage = Boolean(
+                this.schoolOperationalCoverageFor(targetSchool, targetCompetence, historyStatuses)
             );
-            if (!previousCoverage) {
+            const pendingCoverageMatch = !hasBaselineCoverage
+                && coverageMatches(
+                    this.schoolOperationalCoverageMeta,
+                    targetCompetence,
+                    historyStatuses
+                );
+            if (!hasBaselineCoverage && !pendingCoverageMatch) {
                 return {
                     schoolId: targetSchool, competenceId: targetCompetence,
                     stale: false, applied: false,
@@ -581,13 +592,34 @@
             const controller = AbortControllerCtor ? new AbortControllerCtor() : null;
             this.schoolOperationalContextAbortController = controller;
             const sequence = ++this.schoolOperationalContextSequence;
-            const coverageGeneration = this.schoolOperationalCoverageGeneration;
             const writeBarrier = this.remoteWriteTail;
             const readOptions = controller ? { ...options, signal: controller.signal } : options;
-            const run = writeBarrier.then(() => this.readSchoolOperationalContext(
-                targetSchool, targetCompetence, historyStatuses, previousCoverage,
-                readOptions, sequence, coverageGeneration
-            ));
+            const run = writeBarrier.then(() => {
+                if (sequence !== this.schoolOperationalContextSequence || controller?.signal?.aborted) {
+                    return {
+                        schoolId: targetSchool,
+                        competenceId: targetCompetence,
+                        stale: true,
+                        aborted: Boolean(controller?.signal?.aborted),
+                        applied: false
+                    };
+                }
+                const previousCoverage = this.schoolOperationalCoverageFor(
+                    targetSchool, targetCompetence, historyStatuses
+                );
+                if (!previousCoverage) {
+                    return {
+                        schoolId: targetSchool, competenceId: targetCompetence,
+                        stale: false, applied: false,
+                        fallback: { kind: 'global', reason: 'MISSING_BASELINE_COVERAGE' }
+                    };
+                }
+                const coverageGeneration = this.schoolOperationalCoverageGeneration;
+                return this.readSchoolOperationalContext(
+                    targetSchool, targetCompetence, historyStatuses, previousCoverage,
+                    readOptions, sequence, coverageGeneration
+                );
+            });
             return run.finally(() => {
                 if (this.schoolOperationalContextAbortController === controller) {
                     this.schoolOperationalContextAbortController = null;
@@ -1107,6 +1139,7 @@
                 let refreshPending = false;
                 let stateApplyError = null;
                 let localStateApplied = !remote;
+                let canCommitWithoutRefresh = !remote;
                 if (remote) {
                     const merged = mergePersistedResult(result.snapshot, result.persisted);
                     committedSnapshot = merged.snapshot;
@@ -1116,7 +1149,7 @@
                             || remoteRefreshExemptEntities.has(entity)
                         ));
                     const authoritativeCommitConfirmed = authoritativeRemoteCommit && !usedDefaultPersist;
-                    const canCommitWithoutRefresh = authoritativeEntitiesComplete || authoritativeCommitConfirmed;
+                    canCommitWithoutRefresh = authoritativeEntitiesComplete || authoritativeCommitConfirmed;
                     if (merged.appliedEntities.length > 0 || authoritativeCommitConfirmed) {
                         try {
                             await this.applyRemoteState(
@@ -1201,6 +1234,7 @@
 
                 const canReestablishCoverage = remote
                     && executionMeta.preserveCoverageMeta === true
+                    && canCommitWithoutRefresh === true
                     && Number.isInteger(executionMeta.writeSequence)
                     && executionMeta.writeSequence === this.operationalContextSequence
                     && remoteCommitConfirmed === true
@@ -1238,6 +1272,7 @@
                     }
                 } else if (remote && (
                     executionMeta.preserveCoverageMeta !== true
+                    || canCommitWithoutRefresh !== true
                     || refreshPending
                     || stateApplyError
                     || remoteCommitConfirmed !== true

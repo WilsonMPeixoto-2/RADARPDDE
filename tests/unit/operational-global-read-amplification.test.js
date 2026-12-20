@@ -583,9 +583,261 @@ test('stale na segunda escola do lote preserva somente as escolas restantes para
     assert.equal(h.paints.length, 0);
 
     await h.advance(2500);
+    assert.deepEqual(
+        h.calls.map(item => `${item.kind}:${item.schoolId || ''}`),
+        ['school:S1', 'school:S2', 'school:S2', 'school:S3'],
+        'retry deve reler apenas S2 e S3 sem repetir S1 já aplicada'
+    );
     assert.equal(h.paints.length, 1);
     assert.equal(h.refresh.hasPendingRefresh(), false);
     assert.ok(h.calls.every(item => item.kind === 'school'), 'recuperação permanece escolar sem escalar para global');
+});
+
+test('leitura escolar durante escrita operacional em voo aguarda writeBarrier e evita fallback global', async () => {
+    const harness = createDataServiceHarness({
+        verifications: [
+            { id: 'v-s1', school_id: 'S1', competence_id: '2026-11', program_id: 'BASIC', bonification: {}, analysis: {}, payload: {}, row_version: 1 },
+            { id: 'v-s2', school_id: 'S2', competence_id: '2026-11', program_id: 'BASIC', bonification: {}, analysis: {}, payload: {}, row_version: 1 }
+        ]
+    });
+
+    await harness.service.loadOperationalContext('2026-11');
+    assert.equal(harness.getGlobalReads(), 1);
+
+    let releaseWrite;
+    const writeGate = new Promise(resolve => { releaseWrite = resolve; });
+    const writePromise = harness.service.execute({
+        name: 'verification:bonification',
+        changedEntities: ['verifications', 'administrativeLogs'],
+        remoteResultIsAuthoritative: true,
+        mutate: () => ({ updated: true }),
+        persist: async () => {
+            await writeGate;
+            return {
+                verification: {
+                    id: 'v-s1',
+                    school_id: 'S1',
+                    competence_id: '2026-11',
+                    program_id: 'BASIC',
+                    bonification: { extCC: 'Sim' },
+                    analysis: {},
+                    payload: {},
+                    row_version: 2
+                },
+                administrative_log: { id: 'log-1', school_id: 'S1', event_at: '2026-12-20T00:00:00.000Z', payload: {} }
+            };
+        }
+    });
+
+    harness.setSchoolHandler(async () => schoolEnvelope('S2', {
+        verifications: [
+            { id: 'v-s2', school_id: 'S2', competence_id: '2026-11', program_id: 'BASIC', bonification: { extCC: 'Não' }, analysis: {}, payload: {}, row_version: 2 }
+        ]
+    }));
+
+    // Broadcast de S2 chega enquanto a escrita de S1 ainda está em curso.
+    const schoolReadPromise = harness.service.loadSchoolOperationalContext('S2', '2026-11');
+    assert.deepEqual(harness.schoolReads, [], 'leitura escolar deve aguardar o término da escrita pendente');
+
+    releaseWrite();
+    await writePromise;
+    const schoolResult = await schoolReadPromise;
+
+    assert.equal(schoolResult.applied, true);
+    assert.equal(schoolResult.fallback, undefined);
+    assert.deepEqual(harness.schoolReads, ['S2']);
+    assert.equal(harness.getGlobalReads(), 1, 'não deve cair em MISSING_BASELINE_COVERAGE durante escrita operacional em voo');
+});
+
+test('falha da escrita em voo ou refresh corretivo parcial preserva fallback global conservador', async () => {
+    // 1) Escrita em voo falha -> leitura escolar que aguardava writeBarrier recebe fallback global.
+    const failingHarness = createDataServiceHarness({
+        verifications: [
+            { id: 'v-s1', school_id: 'S1', competence_id: '2026-11', program_id: 'BASIC', bonification: {}, analysis: {}, payload: {}, row_version: 1 }
+        ]
+    });
+    await failingHarness.service.loadOperationalContext('2026-11');
+
+    let rejectWrite;
+    const writeGate = new Promise((_resolve, reject) => { rejectWrite = reject; });
+    const failedWrite = failingHarness.service.execute({
+        name: 'verification:timeout',
+        changedEntities: ['verifications', 'administrativeLogs'],
+        remoteResultIsAuthoritative: true,
+        mutate: () => ({ ok: true }),
+        persist: async () => writeGate
+    });
+    const waitingSchoolRead = failingHarness.service.loadSchoolOperationalContext('S1', '2026-11');
+    rejectWrite(Object.assign(new Error('timeout'), { code: '57014' }));
+    await assert.rejects(failedWrite);
+    const fallbackResult = await waitingSchoolRead;
+    assert.equal(fallbackResult.applied, false);
+    assert.equal(fallbackResult.fallback?.reason, 'MISSING_BASELINE_COVERAGE');
+
+    // 2) Escrita não-autoritativa (com refresh corretivo parcial) não forja baseline escolar completa.
+    const partialHarness = createDataServiceHarness({
+        verifications: [
+            { id: 'v-s1', school_id: 'S1', competence_id: '2026-11', program_id: 'BASIC', bonification: {}, analysis: {}, payload: {}, row_version: 1 }
+        ]
+    });
+    await partialHarness.service.loadOperationalContext('2026-11');
+    await partialHarness.service.execute({
+        name: 'verification:non-authoritative',
+        changedEntities: ['verifications'],
+        mutate: () => ({ ok: true }),
+        persist: async () => ({ ok: true })
+    });
+    const afterPartial = await partialHarness.service.loadSchoolOperationalContext('S1', '2026-11');
+    assert.equal(afterPartial.applied, false);
+    assert.equal(afterPartial.fallback?.reason, 'MISSING_BASELINE_COVERAGE');
+});
+
+test('erro transitório na segunda escola do lote diferido confirma S1 e retenta somente S2 e S3', async t => {
+    const h = createSyncHarness(t, { route: { view: 'prontuario', param: 'S0' } });
+    let failSecondOnce = true;
+    h.setSchoolHandler(async schoolId => {
+        if (schoolId === 'S2' && failSecondOnce) {
+            failSecondOnce = false;
+            throw Object.assign(new Error('temporary 500'), { code: 'REMOTE_UNAVAILABLE', status: 500 });
+        }
+        return { schoolId, stale: false, applied: true };
+    });
+    await h.realtime.start();
+
+    h.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S1' });
+    h.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S2' });
+    h.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S3' });
+    await h.advance(2100);
+    assert.deepEqual(h.realtime.getMetrics().dirtySchoolIds, ['S1', 'S2', 'S3']);
+
+    h.navigate({ view: 'dashboard', param: null });
+    await h.advance(2100);
+    // S1 aplicada já pode sair de dirtySchoolIds; S2 e S3 permanecem sujas até o retry.
+    assert.deepEqual(
+        h.calls.map(item => `${item.kind}:${item.schoolId || ''}`),
+        ['school:S1', 'school:S2']
+    );
+    assert.deepEqual(h.realtime.getMetrics().dirtySchoolIds, ['S2', 'S3']);
+
+    await h.advance(2500);
+    assert.deepEqual(
+        h.calls.map(item => `${item.kind}:${item.schoolId || ''}`),
+        ['school:S1', 'school:S2', 'school:S2', 'school:S3']
+    );
+    assert.deepEqual(h.realtime.getMetrics().dirtySchoolIds, []);
+    assert.equal(h.paints.length, 1);
+});
+
+test('segunda escola recebida enquanto S1 está em voo não amplifica para global quando S1 sofre 57014 ou PGRST003', async t => {
+    for (const remoteCode of ['57014', 'PGRST003']) {
+        const h = createSyncHarness(t);
+        let rejectS1;
+        let firstCall = true;
+        h.setSchoolHandler(async schoolId => {
+            if (schoolId === 'S1' && firstCall) {
+                firstCall = false;
+                return new Promise((_resolve, reject) => { rejectS1 = reject; });
+            }
+            return { schoolId, stale: false, applied: true };
+        });
+
+        const first = h.refresh.refreshSchool('S1', 'realtime-school', { force: true });
+        await settle();
+        const second = h.refresh.refreshSchool('S2', 'realtime-school', { force: true });
+        rejectS1(Object.assign(new Error(remoteCode), {
+            code: 'REMOTE_UNAVAILABLE',
+            details: { postgresCode: remoteCode }
+        }));
+        await Promise.all([first, second]);
+
+        await h.advance(35000);
+        assert.equal(h.calls.some(item => item.kind === 'global'), false, `${remoteCode}: não deve escalar para global`);
+        assert.deepEqual(
+            h.calls.map(item => `${item.kind}:${item.schoolId || ''}`),
+            ['school:S1', 'school:S2', 'school:S1'],
+            remoteCode
+        );
+        assert.equal(h.paints.length, 1, remoteCode);
+        assert.equal(h.refresh.hasPendingRefresh(), false, remoteCode);
+    }
+});
+
+test('fallback global por ausência de refreshSchools confirma todas as escolas diferidas', async t => {
+    let now = 250000;
+    let timerId = 0;
+    let broadcastHandler = null;
+    const timers = new Map();
+    const listeners = new Map();
+    t.mock.method(Date, 'now', () => now);
+    let route = { view: 'prontuario', param: 'S0' };
+    const globalCalls = [];
+
+    const root = {
+        RadarAuthContext: { user: { id: 'u-1' }, authorization: { role: 'controller' } },
+        RadarNavigationHistory: { currentRoute: () => ({ ...route }) },
+        addEventListener(type, fn) {
+            const list = listeners.get(type) || [];
+            list.push(fn);
+            listeners.set(type, list);
+        },
+        removeEventListener(type, fn) {
+            listeners.set(type, (listeners.get(type) || []).filter(item => item !== fn));
+        },
+        setTimeout(fn, delay) {
+            const id = ++timerId;
+            timers.set(id, { fn, at: now + delay });
+            return id;
+        },
+        clearTimeout(id) { timers.delete(id); },
+        console: { warn() {} }
+    };
+
+    const refreshControllerWithoutMulti = {
+        async refresh(reason) {
+            globalCalls.push(reason);
+            return { stale: false, applied: true };
+        },
+        async refreshSchool() {
+            throw new Error('não deveria executar refreshSchool para múltiplas escolas');
+        }
+    };
+
+    const realtime = createRealtimeController(root, {
+        refreshController: refreshControllerWithoutMulti,
+        debounceMs: 2000,
+        client: {
+            realtime: { async setAuth() {} },
+            channel() {
+                return {
+                    on(_type, _filter, cb) { broadcastHandler = cb; return this; },
+                    subscribe(cb) { cb('SUBSCRIBED'); return this; }
+                };
+            }
+        }
+    });
+    await realtime.start();
+
+    broadcastHandler({ payload: { entity: 'verifications', schoolId: 'S1' } });
+    broadcastHandler({ payload: { entity: 'verifications', schoolId: 'S2' } });
+    broadcastHandler({ payload: { entity: 'verifications', schoolId: 'S3' } });
+    assert.deepEqual(realtime.getMetrics().dirtySchoolIds, ['S1', 'S2', 'S3']);
+
+    // Navega para Dashboard e recebe também S4 no mesmo lote -> cai em refresh() global por ausência de refreshSchools.
+    route = { view: 'dashboard', param: null };
+    realtime.scheduleRefresh('realtime-school', { schoolIds: ['S1', 'S2'] });
+    const next = [...timers.values()][0];
+    now = next.at;
+    timers.clear();
+    next.fn();
+    await settle();
+    await settle();
+
+    assert.equal(globalCalls.length, 1);
+    assert.deepEqual(
+        realtime.getMetrics().dirtySchoolIds,
+        [],
+        'refresh global efetivo deve limpar todas as escolas diferidas, inclusive S3'
+    );
 });
 
 test('57014 e PGRST003 em lote multiescola entram em backoff limitado sem escalar para global nem entrar em loop', async t => {

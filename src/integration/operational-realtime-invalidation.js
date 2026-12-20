@@ -173,6 +173,18 @@
             }
         }
 
+        function acknowledgeDirtySubset(snapshot, schoolIds) {
+            if (!Array.isArray(schoolIds) || schoolIds.length === 0) return;
+            const partial = new Map();
+            for (const rawId of schoolIds) {
+                const normalized = text(rawId);
+                if (!normalized) continue;
+                const generation = snapshot.get(normalized);
+                if (generation != null) partial.set(normalized, generation);
+            }
+            acknowledgeDirty(partial);
+        }
+
         function resultIsAuthoritative(result) {
             return result?.ok !== false
                 && result?.stale !== true
@@ -261,21 +273,28 @@
                 scheduledGlobal = false;
                 scheduledSchoolIds = new Set();
                 metrics.refreshAttempts += 1;
-                const dirtyAtAttempt = captureDirtySnapshot(attemptSchoolIds);
+                const useSingleSchool = attemptSchoolIds.length === 1
+                    && typeof refreshController.refreshSchool === 'function';
+                const useMultiSchool = attemptSchoolIds.length > 1
+                    && typeof refreshController.refreshSchools === 'function';
+                const effectiveSchoolIds = useSingleSchool
+                    ? [attemptSchoolIds[0]]
+                    : (useMultiSchool ? attemptSchoolIds : []);
+                const dirtyAtAttempt = captureDirtySnapshot(effectiveSchoolIds);
                 beginReconciliation(dirtyAtAttempt);
                 let runRefresh;
-                if (attemptSchoolIds.length === 1 && typeof refreshController.refreshSchool === 'function') {
+                if (useSingleSchool) {
                     runRefresh = () => refreshController.refreshSchool(attemptSchoolIds[0], reason, { force: true });
-                } else if (attemptSchoolIds.length > 1 && typeof refreshController.refreshSchools === 'function') {
+                } else if (useMultiSchool) {
                     runRefresh = () => refreshController.refreshSchools(attemptSchoolIds, reason, { force: true });
                 } else {
                     runRefresh = () => refreshController.refresh(reason, { force: true });
                 }
-                const scheduleRetry = () => {
-                    if (attemptSchoolIds.length === 1) {
-                        scheduleRefresh('realtime-school-retry', { schoolId: attemptSchoolIds[0] });
-                    } else if (attemptSchoolIds.length > 1 && typeof refreshController.refreshSchools === 'function') {
-                        scheduleRefresh('realtime-schools-retry', { schoolIds: attemptSchoolIds });
+                const scheduleRetry = (retrySchoolIds = effectiveSchoolIds) => {
+                    if (retrySchoolIds.length === 1 && typeof refreshController.refreshSchool === 'function') {
+                        scheduleRefresh('realtime-school-retry', { schoolId: retrySchoolIds[0] });
+                    } else if (retrySchoolIds.length > 1 && typeof refreshController.refreshSchools === 'function') {
+                        scheduleRefresh('realtime-schools-retry', { schoolIds: retrySchoolIds });
                     } else {
                         scheduleRefresh('realtime-retry', {});
                     }
@@ -287,9 +306,25 @@
                         const needsRetry = result?.ok === false || result?.stale === true;
                         if (needsRetry) metrics.refreshFailed += 1;
                         else metrics.refreshSucceeded += 1;
-                        if (resultIsAuthoritative(result)) acknowledgeDirty(dirtyAtAttempt);
+                        if (resultIsAuthoritative(result)) {
+                            acknowledgeDirty(dirtyAtAttempt);
+                        } else if (
+                            useMultiSchool
+                            && result?.contextChanged !== true
+                            && Array.isArray(result?.appliedSchoolIds)
+                            && result.appliedSchoolIds.length > 0
+                            && Array.isArray(result?.remainingSchoolIds)
+                            && result.remainingSchoolIds.length > 0
+                        ) {
+                            acknowledgeDirtySubset(dirtyAtAttempt, result.appliedSchoolIds);
+                        }
                         if (!needsRetry || result?.recoveryManaged === true || /-retry$/.test(reason)) return;
-                        scheduleRetry();
+                        const retrySchoolIds = useMultiSchool
+                            && Array.isArray(result?.remainingSchoolIds)
+                            && result.remainingSchoolIds.length > 0
+                            ? result.remainingSchoolIds
+                            : effectiveSchoolIds;
+                        scheduleRetry(retrySchoolIds);
                     })
                     .catch(error => {
                         metrics.lastRefreshAt = new Date().toISOString();

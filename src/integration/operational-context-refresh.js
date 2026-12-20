@@ -394,6 +394,7 @@
 
             const startedAt = now;
             let executedGlobal = scopeGlobal;
+            const appliedSchoolIds = [];
             let remainingSchoolIds = [...requestedSchoolIds];
             let run = null;
             run = Promise.resolve().then(async () => {
@@ -415,6 +416,7 @@
                         );
                         if (result?.fallback) {
                             executedGlobal = true;
+                            appliedSchoolIds.length = 0;
                             remainingSchoolIds = [];
                             break;
                         }
@@ -422,6 +424,7 @@
                             remainingSchoolIds = requestedSchoolIds.slice(index);
                             break;
                         }
+                        appliedSchoolIds.push(currentSchoolId);
                         remainingSchoolIds = requestedSchoolIds.slice(index + 1);
                     }
                 }
@@ -438,12 +441,28 @@
                             scheduleCooldownFlush(remainingCooldownMs());
                         }
                     }
-                    return result;
+                    return executedGlobal
+                        ? result
+                        : {
+                            ...result,
+                            appliedSchoolIds: [...appliedSchoolIds],
+                            remainingSchoolIds: [...remainingSchoolIds]
+                        };
                 }
                 if (!authenticated(root)) return { ...result, stale: true };
                 if (editing(root)) {
                     markPending(reason, pendingAfterOutcome);
-                    return { ...result, stale: true, pending: true };
+                    return executedGlobal
+                        ? { ...result, stale: true, pending: true }
+                        : {
+                            ...result,
+                            stale: true,
+                            pending: true,
+                            appliedSchoolIds: [...appliedSchoolIds],
+                            remainingSchoolIds: remainingSchoolIds.length
+                                ? [...remainingSchoolIds]
+                                : [...requestedSchoolIds]
+                        };
                 }
                 if (activeCompetence(root) !== competenceKey) return { ...result, stale: true };
 
@@ -473,13 +492,19 @@
                 const failedSchoolIds = executedGlobal
                     ? []
                     : (remainingSchoolIds.length ? remainingSchoolIds : requestedSchoolIds);
+                const scopeSummary = executedGlobal
+                    ? {}
+                    : {
+                        appliedSchoolIds: [...appliedSchoolIds],
+                        remainingSchoolIds: [...failedSchoolIds]
+                    };
                 lastFailureAt = Date.now();
                 markPending(reason, failedSchoolIds.length ? { schoolIds: failedSchoolIds } : {});
                 if (timedOut) {
                     const repeated = Boolean(timeoutRecovery);
                     timeoutRecovery ??= {
                         competenceKey,
-                        schoolId: failedSchoolIds.length === 1 ? failedSchoolIds[0] : '',
+                        schoolId: singlePendingSchoolId(),
                         warned: false,
                         notice: null
                     };
@@ -499,13 +524,13 @@
                         }
                     }
                     root.console?.warn?.('A atualização do contexto operacional excedeu o tempo limite.', error);
-                    return { ok: false, error, pending: true, recoveryManaged: true };
+                    return { ok: false, error, pending: true, recoveryManaged: true, ...scopeSummary };
                 }
                 if (/^realtime(?:-schools?)?-retry(?:-|$)/.test(reason)) {
                     scheduleCooldownFlush(remainingCooldownMs());
                 }
                 root.console?.warn?.('Não foi possível atualizar o contexto operacional ao retomar a sessão.', error);
-                return { ok: false, error, pending: true };
+                return { ok: false, error, pending: true, ...scopeSummary };
             }).finally(() => {
                 if (refreshPromise === run) refreshPromise = null;
             });
