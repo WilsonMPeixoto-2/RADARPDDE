@@ -1,0 +1,48 @@
+-- Por escola e competência, com a data de observação de cada fonte. Em uma série anual,
+-- o período coberto não prova uma entrega em cada mês. Nunca derive pendência deste arquivo.
+with entrada as (
+  select '2026-11'::text as mes, array['04.31.001']::text[] as escolas
+), alvo as (
+  select s.id,s.designation,e.mes,to_date(e.mes||'-01','YYYY-MM-DD') inicio
+  from entrada e join public.schools s on e.escolas is null or s.id=any(e.escolas)
+  where e.mes ~ '^[0-9]{4}-(0[1-9]|1[0-2])$'
+), memoria as (
+  select distinct on (m.school_id,m.memory_key) m.*,a.mes
+  from radar_private.pdde_financial_memory m join alvo a on a.id=m.school_id
+  where m.period_start<a.inicio+interval '1 month' and m.period_end>=a.inicio
+  order by m.school_id,m.memory_key,m.revision desc
+), fontes as (
+  select a.id escola,'corte'::text tipo,r.run_id referencia,r.observed_on,r.recorded_at,
+    jsonb_build_object('ocorrencias',count(*),'versoes_diferentes',
+      count(*) filter(where p.row_version is distinct from b.source_version or p.updated_at is distinct from b.source_updated_at),
+      'fora_da_base_atual',count(*) filter(where p.id is null),
+      'abertas_na_epoca',count(*) filter(where b.status='Aberta')) info
+  from alvo a join radar_private.pdde_pendency_snapshots b on (a.designation,a.mes)=(b.school_code,b.competence_origin)
+  join radar_private.pdde_evidence_runs r using(run_id) left join public.pendencies p on p.id=b.pendency_id
+  group by a.id,r.run_id,r.observed_on,r.recorded_at
+  union all
+  select a.id,'comunicacao',r.run_id,r.observed_on,r.recorded_at,
+    jsonb_build_object('periodo',jsonb_build_array(r.scope_start,r.scope_end),'arquivo',m.draft_file,'sha256',m.draft_sha256,
+      'situacao',m.status,'envio_comprovado_em',m.sent_at,'assunto_minuta',m.draft_subject)
+  from alvo a join radar_private.pdde_mail_dispatches m on m.school_code=a.designation
+  join radar_private.pdde_evidence_runs r using(run_id)
+  where r.scope_start<a.inicio+interval '1 month' and r.scope_end>=a.inicio
+  union all
+  select a.id,'bloco_2',r.run_id,r.observed_on,r.recorded_at,
+    jsonb_build_object('documento',q.document_name,'versao',q.document_version_at,'sha256',q.document_sha256,
+      'periodo',jsonb_build_array(r.scope_start,r.scope_end))
+  from alvo a join radar_private.pdde_quality_sources q on q.school_code=a.designation
+  join radar_private.pdde_evidence_runs r using(run_id)
+  where r.scope_start<a.inicio+interval '1 month' and r.scope_end>=a.inicio
+  union all
+  select m.school_id,'memoria_financeira',m.memory_key,m.observed_on,m.recorded_at,
+    jsonb_build_object('revisao',m.revision,'titulo',m.title,'nota',m.revision_note,
+      'programas',(select jsonb_object_agg(p.key,jsonb_build_object(
+        'arquivo',p.value->>'arquivo','aba',p.value->>'aba','sha256',p.value->>'sha256_copia_relida',
+        'mes',p.value->'meses'->m.mes))
+        from jsonb_each(case when jsonb_typeof(m.snapshot->'programas')='object' then m.snapshot->'programas' else '{}'::jsonb end) p
+        where (p.value->'meses') ? m.mes))
+  from memoria m
+)
+select a.id escola,a.mes,f.tipo,f.referencia,f.observed_on,f.recorded_at,f.info
+from alvo a left join fontes f on a.id=f.escola order by a.id,f.recorded_at desc,f.referencia;

@@ -1,0 +1,128 @@
+{
+  "esquema": 1,
+  "marco": "2026-12-20-continuidade-pdde-01",
+  "revisao": "e65e00a87996e0f45d6728ed4cfbec9a59a6355dfb38e75cb328313a1a1b5c85",
+  "referencia": "docs/radar-intelligence/CONSULTAR.md",
+  "rodadas": [
+    {
+      "id": "2026-12-03-outlook-pendencias-set-nov",
+      "tipo": "envios",
+      "data": "2026-12-03",
+      "periodo": [
+        "2026-09-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/auditoria-operacional/relatorios/2026/2026-12-03-outlook-drive-radar.md"
+    },
+    {
+      "id": "2026-12-03-qualidade-bloco-2",
+      "tipo": "bloco_2",
+      "data": "2026-12-03",
+      "periodo": [
+        "2026-01-01",
+        "2026-12-31"
+      ],
+      "caminho": "docs/auditoria-operacional/relatorios/2026/2026-12-03-outlook-drive-radar.md"
+    },
+    {
+      "id": "2026-12-03-radar-pendencias",
+      "tipo": "corte",
+      "data": "2026-12-03",
+      "periodo": [
+        "2026-01-01",
+        "2026-12-31"
+      ],
+      "caminho": "docs/auditoria-operacional/relatorios/2026/2026-12-03-outlook-drive-radar.md"
+    },
+    {
+      "id": "2026-12-04-qualidade-bloco-2-pos-correcao-proec",
+      "tipo": "bloco_2",
+      "data": "2026-12-04",
+      "periodo": [
+        "2026-01-01",
+        "2026-12-31"
+      ],
+      "caminho": "docs/auditoria-operacional/aprendizados/REUTILIZACAO_E_HISTORICO_PDDE_2026-12-04.md"
+    },
+    {
+      "id": "2026-12-04-qualidade-bloco-2-reconferencia",
+      "tipo": "bloco_2",
+      "data": "2026-12-04",
+      "periodo": [
+        "2026-01-01",
+        "2026-12-31"
+      ],
+      "caminho": "docs/auditoria-operacional/aprendizados/REUTILIZACAO_E_HISTORICO_PDDE_2026-12-04.md"
+    },
+    {
+      "id": "2026-12-17-minutas-novembro-v4",
+      "tipo": "minutas",
+      "data": "2026-12-17",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/radar-intelligence/CONSULTAR.md"
+    },
+    {
+      "id": "2026-12-17-radar-pendencias-nov-alzira-13-02",
+      "tipo": "corte",
+      "data": "2026-12-17",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-17-revisao-de-pendencias-novembro.md"
+    },
+    {
+      "id": "2026-12-17-radar-pendencias-nov-revisao-01",
+      "tipo": "corte",
+      "data": "2026-12-17",
+      "periodo": [
+        "2026-10-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-17-revisao-de-pendencias-novembro.md"
+    },
+    {
+      "id": "2026-12-19-radar-retificacao-tecnica-38-01",
+      "tipo": "corte",
+      "data": "2026-12-20",
+      "periodo": [
+        "2026-07-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-19-retificacao-tecnica-38.md"
+    },
+    {
+      "id": "2026-12-19-radar-retificacao-tecnica-38-01-antes",
+      "tipo": "corte",
+      "data": "2026-12-19",
+      "periodo": [
+        "2026-07-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-19-retificacao-tecnica-38.md"
+    },
+    {
+      "id": "2026-12-19-radar-retificacao-tecnica-38-01-plano",
+      "tipo": "plano",
+      "data": "2026-12-19",
+      "periodo": [
+        "2026-07-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-19-retificacao-tecnica-38.md"
+    },
+    {
+      "id": "2026-12-20-triagem-novembro-01",
+      "tipo": "triagem",
+      "data": "2026-12-20",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/radar-intelligence/CONSULTAR.md"
+    }
+  ]
+}
