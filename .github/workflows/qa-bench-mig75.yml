@@ -340,7 +340,10 @@ jobs:
       - name: Produzir comparação combinada
         run: |
           node --test tests/unit/operational-session-comparison.test.js
-          node scripts/compare-operational-sessions.mjs --baseline "comparison-input/combined-operational-metrics-baseline-${GITHUB_RUN_ID}" --candidate "comparison-input/combined-operational-metrics-candidate-${GITHUB_RUN_ID}" --output comparison-output
+          mkdir -p comparison-staged/baseline/operational-sustained comparison-staged/candidate/operational-sustained
+          cp -r "comparison-input/combined-operational-metrics-baseline-${GITHUB_RUN_ID}/." comparison-staged/baseline/operational-sustained/
+          cp -r "comparison-input/combined-operational-metrics-candidate-${GITHUB_RUN_ID}/." comparison-staged/candidate/operational-sustained/
+          node scripts/compare-operational-sessions.mjs --baseline comparison-staged/baseline --candidate comparison-staged/candidate --output comparison-output
           cat comparison-output/comparison.md
           cat comparison-output/comparison.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
