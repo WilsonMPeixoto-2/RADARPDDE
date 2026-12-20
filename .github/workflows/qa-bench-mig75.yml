@@ -1,4 +1,4 @@
-name: Contraprova pareada Migration 75 e amplificação sob pico
+name: Contraprova combinada Migration 76 + Sync (73267c6b + PR #640 + PR #641)
 on:
   push:
     branches: ['qa/bench-mig75-e-sync-20261220']
@@ -8,9 +8,13 @@ on:
       - 'tests/e2e/peak-local.spec.js'
 permissions:
   contents: read
+env:
+  PEAK_BASE_SHA: '73267c6b2125d0532456a62f21ec5f6a03fde1e1'
+  PEAK_DB_PR_SHA: 'bccf07fc5271782997cd4b8443b3b3b0e1d842de'
+  PEAK_SYNC_PR_SHA: 'afa2d64cc0a63b468247a4343412f979c3715ec4'
 jobs:
   comparar:
-    name: 'Migration 75 + Sync com ${{ matrix.cpu }} CPU para PostgreSQL'
+    name: 'Migration 76 + Sync com ${{ matrix.cpu }} CPU para PostgreSQL'
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     strategy:
@@ -21,9 +25,6 @@ jobs:
       SUPABASE_TELEMETRY_DISABLED: '1'
       RADAR_E2E_SUPABASE_LOCAL: '1'
       RADAR_E2E_SUSTAINED_OPERATIONAL: '1'
-      PEAK_BASE_SHA: '73267c6b2125d0532456a62f21ec5f6a03fde1e1'
-      PEAK_DB_PR_SHA: 'bccf07fc5271782997cd4b8443b3b3b0e1d842de'
-      PEAK_SYNC_PR_SHA: 'aca20e52ed1ee9e5320446dac7ff7e881d3dd4e3'
     steps:
       - name: Obter versões e instrumentos privados
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -48,7 +49,7 @@ jobs:
           sysctl -n net.ipv4.ip_local_reserved_ports
       - name: Instalar ferramentas fixadas
         run: npm ci
-      - name: Montar baseline publicada + arquivos dos PRs 640 e 641
+      - name: Montar baseline publicada (73267c6b) + arquivos dos PRs 640 e 641
         run: |
           set -euo pipefail
           git fetch origin main perf/optimize-operational-reads-and-rls-20261220 perf/reduce-global-read-amplification-20261220
@@ -89,10 +90,10 @@ jobs:
           RADAR_SUPABASE_REPOSITORY_ENABLED=true RADAR_SUPABASE_PUBLISHABLE_KEY="$ANON_KEY" \
           node "$GITHUB_WORKSPACE/scripts/generate-runtime-config.mjs" --output "$GITHUB_WORKSPACE/config.runtime.js"
           printf 'RADAR_AUTH_FIXTURE_PASSWORD=%s\n' "$FIXTURE_PASSWORD" >> "$GITHUB_ENV"
-      - name: Comparação pareada A-B-B-A (aa53dac3 vs Migration 75) sob RLS
+      - name: Comparação pareada A-B-B-A (73267c6b vs Migration 76) sob RLS
         id: paired
         run: node qa/peak/mig75-paired.cjs
-      - name: Gravar e reler pelo Prontuário em três navegadores durante rajadas (Migration 75 + Sync PR 641)
+      - name: Gravar, trocar competência e reler pelo Prontuário durante rajadas (Migration 76 + Sync PR 641)
         if: always() && steps.paired.outcome == 'success'
         run: npx playwright test tests/e2e/peak-local.spec.js --project=desktop-chromium --retries=0 --workers=1 --reporter=list
       - name: Preservar medições sem credenciais
@@ -106,3 +107,245 @@ jobs:
       - name: Encerrar somente a pilha criada pelo job
         if: always()
         run: npx --no-install supabase stop --no-backup
+
+  combined-rls-pgtap:
+    name: 'RLS, pgTAP completo e contratos combinados (73267c6b + PR 640 + PR 641)'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    env:
+      SUPABASE_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Obter repositório
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Configurar Node.js 26
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.15.0
+          cache: npm
+      - name: Reservar portas do Supabase fora das portas efêmeras do Linux
+        shell: bash
+        run: |
+          set -euo pipefail
+          current="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
+          reservation='54320-54323'
+          if [[ -n "$current" ]]; then
+            reservation="${current},${reservation}"
+          fi
+          sudo sysctl -w "net.ipv4.ip_local_reserved_ports=${reservation}"
+      - name: Montar árvore combinada (73267c6b + PR 640 + PR 641)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main perf/optimize-operational-reads-and-rls-20261220 perf/reduce-global-read-amplification-20261220
+          git checkout --detach "$PEAK_BASE_SHA"
+          git checkout "$PEAK_DB_PR_SHA" -- \
+            docs/runbooks/SUPABASE_CONNECTION.md \
+            scripts/check-supabase-final-alignment-current.js \
+            src/types/database.types.ts \
+            supabase/migrations/20261220163000_optimize_operational_reads_and_rls_helpers.sql \
+            supabase/tests/database/operational-reads-and-rls-optimization.test.sql \
+            supabase/verification/remote-post-apply.sql
+          git checkout "$PEAK_SYNC_PR_SHA" -- \
+            scripts/compare-operational-sessions.mjs \
+            src/application/data-service.js \
+            src/data/repository-factory.js \
+            src/integration/operational-context-refresh.js \
+            src/integration/operational-realtime-invalidation.js \
+            tests/unit/operational-global-read-amplification.test.js \
+            tests/unit/operational-session-comparison.test.js \
+            tests/unit/remote-operational-context-query.test.js
+      - name: Instalar dependências
+        run: npm ci
+      - name: Validar alinhamento, tipagem e unitários combinados
+        run: |
+          npm run check:supabase
+          npm run check:supabase-final
+          npm run typecheck:database
+          node --test tests/unit/operational-global-read-amplification.test.js tests/unit/remote-operational-context-query.test.js tests/unit/operational-session-comparison.test.js
+      - name: Iniciar Supabase descartável com 76 migrations e rodar pgTAP + remote-post-apply
+        run: |
+          bash scripts/start-disposable-supabase-ci.sh
+          npm run supabase:reset
+          npx --no-install supabase db query --local --file supabase/verification/remote-post-apply.sql
+          npm run supabase:test:db
+      - name: Encerrar pilha descartável
+        if: always()
+        run: npx --no-install supabase stop --no-backup
+
+  combined-six-sessions:
+    name: 'Seis sessões reais combinadas (${{ matrix.variant }})'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [baseline, candidate]
+    env:
+      SUPABASE_TELEMETRY_DISABLED: '1'
+      RADAR_OPERATIONAL_VARIANT: ${{ matrix.variant }}
+      RADAR_E2E_SUPABASE_LOCAL: '1'
+      RADAR_E2E_SUSTAINED_OPERATIONAL: '1'
+      RADAR_OPERATIONAL_ROUNDS: '400'
+    steps:
+      - name: Obter repositório
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Preparar Node exclusivo do produto histórico
+        if: matrix.variant == 'baseline'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Guardar o caminho do Node histórico
+        if: matrix.variant == 'baseline'
+        run: echo "RADAR_BASELINE_BIN=$(dirname "$(command -v node)")" >> "$GITHUB_ENV"
+      - name: Configurar Node.js 26
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.15.0
+          cache: npm
+      - name: Reservar portas do Supabase fora das portas efêmeras do Linux
+        shell: bash
+        run: |
+          set -euo pipefail
+          current="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
+          reservation='54320-54323'
+          if [[ -n "$current" ]]; then
+            reservation="${current},${reservation}"
+          fi
+          sudo sysctl -w "net.ipv4.ip_local_reserved_ports=${reservation}"
+      - name: Montar árvore combinada (73267c6b + PR 640 + PR 641)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main perf/optimize-operational-reads-and-rls-20261220 perf/reduce-global-read-amplification-20261220
+          git checkout --detach "$PEAK_BASE_SHA"
+          git checkout "$PEAK_DB_PR_SHA" -- \
+            docs/runbooks/SUPABASE_CONNECTION.md \
+            scripts/check-supabase-final-alignment-current.js \
+            src/types/database.types.ts \
+            supabase/migrations/20261220163000_optimize_operational_reads_and_rls_helpers.sql \
+            supabase/tests/database/operational-reads-and-rls-optimization.test.sql \
+            supabase/verification/remote-post-apply.sql
+          git checkout "$PEAK_SYNC_PR_SHA" -- \
+            scripts/compare-operational-sessions.mjs \
+            src/application/data-service.js \
+            src/data/repository-factory.js \
+            src/integration/operational-context-refresh.js \
+            src/integration/operational-realtime-invalidation.js \
+            tests/e2e/operational-sustained-sessions.spec.js \
+            tests/support/operational-session-observer.js \
+            tests/unit/operational-session-comparison.test.js
+      - name: Instalar ferramentas fixadas
+        run: npm ci
+      - name: Fixar a raiz do produto testado
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$RADAR_OPERATIONAL_VARIANT" == baseline ]]; then
+            runtime_root="${GITHUB_WORKSPACE}/.operational-baseline"
+            git worktree add --detach "$runtime_root" d9bf67f7d8a1ce2e468ec3c793ff992d8e10dfd6
+            (cd "$runtime_root" && PATH="${RADAR_BASELINE_BIN:?}:$PATH" npm ci)
+          else
+            runtime_root="$GITHUB_WORKSPACE"
+          fi
+          printf 'RADAR_OPERATIONAL_ROOT=%s\n' "$runtime_root" >> "$GITHUB_ENV"
+          printf 'RADAR_SERVE_ROOT=%s\n' "$runtime_root" >> "$GITHUB_ENV"
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Iniciar backend correspondente ao produto
+        working-directory: ${{ env.RADAR_OPERATIONAL_ROOT }}
+        run: |
+          export PATH="${RADAR_BASELINE_BIN:+$RADAR_BASELINE_BIN:}$PATH"
+          bash "$GITHUB_WORKSPACE/scripts/start-disposable-supabase-ci.sh"
+          npm run supabase:reset
+      - name: Preparar volume calibrado
+        run: node scripts/prepare-operational-session-volume.mjs
+      - name: Preparar cadastros institucionais locais
+        run: docker exec -i supabase_db_radar-pdde psql -X -U postgres -d postgres -v ON_ERROR_STOP=1 < supabase/fixtures/operational-session-contexts.sql
+      - name: Preparar Controladores reais sem credenciais Production
+        working-directory: ${{ env.RADAR_OPERATIONAL_ROOT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(PATH="${RADAR_BASELINE_BIN:+$RADAR_BASELINE_BIN:}$PATH" npx --no-install supabase status -o env | grep -E '^(API_URL|ANON_KEY|SERVICE_ROLE_KEY)=')"
+          FIXTURE_PASSWORD="$(node --input-type=module -e "import { randomBytes } from 'node:crypto'; process.stdout.write(randomBytes(32).toString('base64url') + 'A1!')")"
+          echo "::add-mask::${FIXTURE_PASSWORD}"
+          echo "::add-mask::${SERVICE_ROLE_KEY}"
+          export RADAR_ALLOW_LOCAL_AUTH_BOOTSTRAP=true
+          export RADAR_SUPABASE_URL="$API_URL"
+          export RADAR_SUPABASE_ADMIN_KEY="$SERVICE_ROLE_KEY"
+          export RADAR_AUTH_FIXTURE_PASSWORD="$FIXTURE_PASSWORD"
+          node "$GITHUB_WORKSPACE/scripts/bootstrap-local-auth-fixtures.mjs"
+          node "$GITHUB_WORKSPACE/scripts/bootstrap-operational-session-fixtures.mjs"
+          unset RADAR_SUPABASE_ADMIN_KEY
+          RADAR_DATA_MODE=supabase-preview RADAR_ENVIRONMENT=test \
+          RADAR_SUPABASE_REPOSITORY_ENABLED=true RADAR_SUPABASE_PUBLISHABLE_KEY="$ANON_KEY" \
+          node "$GITHUB_WORKSPACE/scripts/generate-runtime-config.mjs" --output "$RADAR_OPERATIONAL_ROOT/config.runtime.js"
+          printf 'RADAR_AUTH_FIXTURE_PASSWORD=%s\n' "$FIXTURE_PASSWORD" >> "$GITHUB_ENV"
+      - name: Registrar baseline SQL sem reset
+        id: sql-baseline
+        run: |
+          docker exec supabase_db_radar-pdde psql -X -q -U postgres -d postgres -v ON_ERROR_STOP=1 -c 'create extension if not exists pg_stat_statements'
+          docker exec -i supabase_db_radar-pdde psql -X -qAt -U postgres -d postgres -v ON_ERROR_STOP=1 < scripts/operational-stat-snapshot.sql > "$RUNNER_TEMP/operational-pg-stat-before.json"
+      - name: Executar gestos concorrentes e medir a cadeia completa
+        run: npx playwright test tests/e2e/operational-sustained-sessions.spec.js --project=desktop-chromium --workers=1 --retries=0
+      - name: Preservar delta SQL
+        if: ${{ always() && steps.sql-baseline.outcome == 'success' }}
+        run: |
+          mkdir -p test-results/operational-sustained
+          cp "$RUNNER_TEMP/operational-pg-stat-before.json" test-results/operational-sustained/pg-stat-before.json
+          docker exec -i supabase_db_radar-pdde psql -X -qAt -U postgres -d postgres -v ON_ERROR_STOP=1 < scripts/operational-stat-snapshot.sql > test-results/operational-sustained/pg-stat-after.json
+      - name: Preservar métricas combinadas
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: combined-operational-metrics-${{ matrix.variant }}-${{ github.run_id }}
+          overwrite: true
+          path: test-results/operational-sustained/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Encerrar pilha descartável
+        if: always()
+        working-directory: ${{ env.RADAR_OPERATIONAL_ROOT }}
+        run: |
+          PATH="${RADAR_BASELINE_BIN:+$RADAR_BASELINE_BIN:}$PATH" npx --no-install supabase stop --no-backup
+
+  combined-six-sessions-comparison:
+    name: 'Comparação 6 sessões combinadas (73267c6b + PR 640 + PR 641)'
+    needs: combined-six-sessions
+    if: always()
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.15.0
+      - name: Restaurar comparador do PR 641
+        run: |
+          git fetch origin perf/reduce-global-read-amplification-20261220
+          git checkout "$PEAK_SYNC_PR_SHA" -- scripts/compare-operational-sessions.mjs tests/unit/operational-session-comparison.test.js
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: combined-operational-metrics-*
+          path: comparison-input
+      - name: Produzir comparação combinada
+        run: |
+          node --test tests/unit/operational-session-comparison.test.js
+          node scripts/compare-operational-sessions.mjs --baseline "comparison-input/combined-operational-metrics-baseline-${GITHUB_RUN_ID}" --candidate "comparison-input/combined-operational-metrics-candidate-${GITHUB_RUN_ID}" --output comparison-output
+          cat comparison-output/comparison.md
+          cat comparison-output/comparison.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: combined-operational-comparison-${{ github.run_id }}
+          path: comparison-output/
+          retention-days: 14

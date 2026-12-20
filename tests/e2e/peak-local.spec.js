@@ -259,7 +259,7 @@ async function invoiceCycle(page, index, fiscalTimings) {
 test('Prontuário, avaliação e nota fiscal durante rajadas de abertura de contexto',async({browser})=>{
   test.setTimeout(480000);
   const clients=await auth();
-  const cs=[],pages=[],events=[],checks=[],errors=[];
+  const cs=[],pages=[],events=[],checks=[],errors=[],competenceSwitches=[];
   let step='login';
   try {
     for (const i of [0,1,2]) {
@@ -318,6 +318,27 @@ test('Prontuário, avaliação e nota fiscal durante rajadas de abertura de cont
         throw Error('Falha de jornada em '+step);
       }
     }
+    step='competence-switch-peak';
+    for(const [roundIdx,targetMonth] of ['2026-10','2026-11'].entries()){
+      const swBurst=(async()=>{
+        const r=await wave(clients,26,'mixed',roundIdx,'read_operational_context_json');
+        return {...stats(r),pool:r.filter(x=>x.code==='PGRST003').length};
+      })();
+      await pause(100);
+      const swCursor=await timelineCursor(viewer);
+      const swStart=performance.now();
+      await viewer.locator('#global-competence-select').selectOption(targetMonth);
+      await viewer.waitForFunction(m=>document.getElementById('main-container')?.inert!==true
+        && window.RadarApplicationServices?.data?.currentOperationalCompetence===m,targetMonth,{timeout:20000});
+      await expect(row(viewer)).toBeVisible();
+      const swMs=Math.round(performance.now()-swStart);
+      const swTl=await readTimelineSince(viewer,swCursor,'read_operational_context_json');
+      const swBurstStats=await swBurst;
+      competenceSwitches.push({targetMonth,swMs,httpRpcMs:swTl.httpRpcMs,status:swTl.status,burst:swBurstStats});
+    }
+    await expect(row(viewer).getByRole('button',{name:'Sim',exact:true})).toHaveClass(/active-sim/);
+    expect(await observedVerification(viewer)).toEqual({version:checks.at(-1).assessment.version,visibleMatchesState:true});
+    report('COMPETENCE_SWITCH_PEAK',competenceSwitches);
     step='reload';
     await viewer.reload();await ready(viewer);
     await viewer.locator('#global-competence-select').selectOption('2026-11');
@@ -328,9 +349,9 @@ test('Prontuário, avaliação e nota fiscal durante rajadas de abertura de cont
     expect(events.filter(e=>e.name==='save_invoice_with_effects_v2'&&e.status===200)).toHaveLength(6);
     expect(events.filter(e=>e.name==='delete_invoice_with_effects'&&e.status===200)).toHaveLength(3);
     expect(errors).toHaveLength(0);
-    step='verified';report('UI_FINAL',{step,writes:12,convergence:3,reload:true});
+    step='verified';report('UI_FINAL',{step,writes:12,convergence:3,competenceSwitches:competenceSwitches.length,reload:true});
   } finally {
-    json('ui',{checks,events,errors,step});
+    json('ui',{checks,competenceSwitches,events,errors,step});
     report('UI_WRITES',events.filter(e=>e.status>=400||/save_|delete_invoice/.test(e.name)));report('UI_STATUS',{step,pageErrors:errors.length,httpFailures:events.filter(e=>e.status>=400).length});
     await Promise.all(cs.map(c=>c.close()));
   }
