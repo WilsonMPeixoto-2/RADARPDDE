@@ -139,7 +139,7 @@ test('Prontuário, avaliação e nota fiscal durante rajadas de abertura de cont
       const load=(async()=>{
         const r=[];
         for(let j=0;j<3;j++){
-          r.push(...await wave(clients,n,'mixed',j));
+          r.push(...await wave(clients,n,'mixed',j,'read_operational_context_json'));
           if(j!==2)await pause(350);
         }
         return {...stats(r),pool:r.filter(x=>x.code==='PGRST003').length};
@@ -177,6 +177,7 @@ test('Prontuário, avaliação e nota fiscal durante rajadas de abertura de cont
     await viewer.locator('#global-competence-select').selectOption('2026-11');
     await expect(row(viewer).getByRole('button',{name:'Sim',exact:true})).toHaveClass(/active-sim/);
     expect(await observedVerification(viewer)).toEqual({version:checks.at(-1).assessment.version,visibleMatchesState:true});
+    expect(events.some(e=>e.name==='read_operational_context_json'&&e.status===200)).toBe(true);
     expect(events.filter(e=>e.name==='save_verification_with_log'&&e.status===200)).toHaveLength(3);
     expect(events.filter(e=>e.name==='save_invoice_with_effects_v2'&&e.status===200)).toHaveLength(6);
     expect(events.filter(e=>e.name==='delete_invoice_with_effects'&&e.status===200)).toHaveLength(3);

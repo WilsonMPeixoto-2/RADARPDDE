@@ -34,12 +34,25 @@ const publishedSchool = extractSlice(
     'create or replace function public.read_school_operational_context(',
     '$function$;'
 );
-const publishedBundle = ['begin;', publishedHelpers, publishedGlobal, publishedSchool, 'commit;'].join('\n');
+const publishedBundle = [
+    'begin;',
+    'drop function if exists public.read_operational_context_json(text, text[]);',
+    publishedHelpers,
+    publishedGlobal,
+    publishedSchool,
+    "notify pgrst, 'reload schema';",
+    'commit;'
+].join('\n');
 
 const publishedSelect = extractSlice(publishedGlobalSql.replace(/\r\n/g, '\n'), '    with\n', '    into v_result;')
     .replace(/\s*into v_result;$/, '')
     .trim();
-const candidateSelect = extractSlice(candidateMig75Sql.replace(/\r\n/g, '\n'), '    with\n', '    into v_result;')
+const candidateJsonFunction = extractSlice(
+    candidateMig75Sql.replace(/\r\n/g, '\n'),
+    'create or replace function public.read_operational_context_json(',
+    '$function$;'
+);
+const candidateSelect = extractSlice(candidateJsonFunction, '    with\n', '    into v_result;')
     .replace(/\s*into v_result;$/, '')
     .trim();
 
@@ -76,7 +89,7 @@ function explainAs(identity, selectTemplate, month, history) {
     };
 }
 
-async function hashes(keys) {
+async function hashes(keys, includeJsonVariant = false) {
     const output = [];
     for (const key of keys) {
         const user = JSON.parse(Buffer.from(key.split('.')[1], 'base64url')).sub;
@@ -84,15 +97,34 @@ async function hashes(keys) {
         const claims = quote(JSON.stringify({ sub: user, role: 'authenticated' }));
         for (const [m, h] of [['2026-11', []], ['2026-10', []], ['2026-11', ['Resolvida', 'Cancelada']]]) {
             const arr = 'array[' + h.map(quote).join(',') + ']::text[]';
-            output.push(db(
+            const legacyDigest = db(
                 'begin read only; set local role authenticated; set local request.jwt.claims=' + claims
                 + "; set local statement_timeout='8s'; select md5(public.read_operational_context("
                 + quote(m) + ',' + arr + ")::text) || ':' || md5(public.read_school_operational_context('PERF-ESC-001',"
                 + quote(m) + ',' + arr + ')::text); rollback;'
-            ));
+            );
+            if (includeJsonVariant) {
+                const jsonDigest = db(
+                    'begin read only; set local role authenticated; set local request.jwt.claims=' + claims
+                    + "; set local statement_timeout='8s'; select md5(public.read_operational_context_json("
+                    + quote(m) + ',' + arr + ")::jsonb::text) || ':' || md5(public.read_school_operational_context('PERF-ESC-001',"
+                    + quote(m) + ',' + arr + ')::text); rollback;'
+                );
+                assert.equal(jsonDigest, legacyDigest, 'read_operational_context_json::jsonb divergiu de read_operational_context!');
+            }
+            output.push(legacyDigest);
         }
     }
     return output;
+}
+
+async function readWithSchemaWait(keys, kind, i, month, check, globalRpc) {
+    for (let attempt = 0; attempt < 25; attempt += 1) {
+        const res = await read(keys, kind, i, month, check, globalRpc);
+        if (res.code !== 'PGRST202') return res;
+        await pause(100);
+    }
+    return read(keys, kind, i, month, check, globalRpc);
 }
 
 function stat() {
@@ -111,18 +143,19 @@ async function run() {
 
     try {
         for (const [idx, variant] of ['published', 'candidate', 'candidate', 'published'].entries()) {
-            db(variant === 'published' ? publishedBundle : candidateMig75Sql);
-            const controlGlobal = await read(keys, 'global', 0, '2026-11', true);
-            const controlSchool = await read(keys, 'school', 0, '2026-11', true);
-            assert.equal(controlGlobal.valid, true, 'controle global RPC/RLS falhou: ' + variant);
+            const globalRpc = variant === 'candidate' ? 'read_operational_context_json' : 'read_operational_context';
+            db(variant === 'published' ? publishedBundle : (candidateMig75Sql + "\nnotify pgrst, 'reload schema';"));
+            const controlGlobal = await readWithSchemaWait(keys, 'global', 0, '2026-11', true, globalRpc);
+            const controlSchool = await read(keys, 'school', 0, '2026-11', true, globalRpc);
+            assert.equal(controlGlobal.valid, true, 'controle global RPC/RLS falhou: ' + variant + ' (' + (controlGlobal.code || controlGlobal.status) + ')');
             assert.equal(controlSchool.valid, true, 'controle escolar RPC/RLS falhou: ' + variant);
 
             if (idx < 2) {
-                const digest = await hashes(keys);
+                const digest = await hashes(keys, variant === 'candidate');
                 assert.equal(digest.length, 12);
                 if (idx === 0) baseline = digest;
                 else assert.deepEqual(digest, baseline, 'conteúdo JSONB global ou escolar divergiu sob RLS!');
-                report('MIG75_PARITY', { variant, identities: 4, contexts: 3, globalAndSchoolExact: true });
+                report('MIG75_PARITY', { variant, globalRpc, identities: 4, contexts: 3, globalAndSchoolExact: true });
 
                 const tpl = variant === 'published' ? publishedSelect : candidateSelect;
                 const plans = [];
@@ -130,16 +163,16 @@ async function run() {
                     plans.push(explainAs(firstUser, tpl, '2026-11', []));
                 }
                 const historyPlan = explainAs(firstUser, tpl, '2026-11', ['Resolvida', 'Cancelada']);
-                report('MIG75_EXPLAIN', { variant, regular: plans, history: historyPlan });
+                report('MIG75_EXPLAIN', { variant, globalRpc, regular: plans, history: historyPlan });
             }
 
             const before = stat();
             for (const [n, mode] of [[1, 'global'], [1, 'school'], [26, 'mixed'], [50, 'global'], [50, 'mixed']]) {
                 const rows = mode === 'school'
-                    ? [await read(keys, 'school', idx, '2026-11', false)]
-                    : await wave(keys, n, mode, idx < 2 ? 0 : 1);
+                    ? [await read(keys, 'school', idx, '2026-11', false, globalRpc)]
+                    : await wave(keys, n, mode, idx < 2 ? 0 : 1, globalRpc);
                 const summary = {
-                    idx, variant, n, mode,
+                    idx, variant, globalRpc, n, mode,
                     ...stats(rows),
                     pool: rows.filter(x => x.code === 'PGRST003').length
                 };
@@ -160,13 +193,13 @@ async function run() {
             }
         }
     } finally {
-        // Deixa Migration 75 instalada para o teste E2E peak-local.spec.js subsequente.
-        db(candidateMig75Sql);
+        // Deixa Migration 75 instalada e o schema cache do PostgREST atualizado para o peak-local.spec.js subsequente.
+        db(candidateMig75Sql + "\nnotify pgrst, 'reload schema';");
     }
 
-    const recovery = await read(keys, 'global', 0, '2026-11', true);
+    const recovery = await readWithSchemaWait(keys, 'global', 0, '2026-11', true, 'read_operational_context_json');
     assert.equal(recovery.valid, true);
-    report('MIG75_RECOVERY', { valid: true, ms: recovery.ms });
+    report('MIG75_RECOVERY', { valid: true, rpc: 'read_operational_context_json', ms: recovery.ms });
 }
 
 run().catch(error => {

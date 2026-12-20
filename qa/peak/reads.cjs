@@ -33,9 +33,9 @@ async function auth(){
 const fmt=n=>String(n).padStart(3,'0');
 const signature=data=>Object.fromEntries(Object.entries(data.entities).map(([k,x])=>[k,x.length]));
 const canonical={verifications:962,registeredInvoices:1146,pendencies:1303,pendencyAttempts:189,pendencyContacts:1,assets:247};
-async function read(keys,kind,i,month,check){
+async function read(keys,kind,i,month,check,globalRpc='read_operational_context'){
   const school=kind==='school',unit='PERF-ESC-'+fmt(1+(i*7)%88);
-  const rpc=school?'read_school_operational_context':'read_operational_context';
+  const rpc=school?'read_school_operational_context':globalRpc;
   const args={p_competence_id:month,p_history_statuses:[],...(school?{p_school_id:unit}:{})};
   const t=performance.now();
   try {
@@ -65,10 +65,10 @@ function stats(rows) {
     tmo:rows.filter(x=>x.code==='57014').length,f5:rows.filter(x=>x.status>=500).length,
     over8:rows.filter(x=>x.ms>8000).length,transport:rows.filter(x=>!x.status).length};
 }
-async function wave(keys,n,mode,round) {
+async function wave(keys,n,mode,round,globalRpc='read_operational_context') {
   return Promise.all(Array.from({length:n},(_,j)=>read(keys,
     mode==='global'||(j+round)%2===0?'global':'school',j+round*17,
-    (round+j)%4===2?'2026-10':'2026-11',false)));
+    (round+j)%4===2?'2026-10':'2026-11',false,globalRpc)));
 }
 async function run(){
   const keys=await auth();
