@@ -101,6 +101,17 @@ A competência identifica o mês a que o lançamento se refere. O corte identifi
 
 Para uma decisão técnica consulte a [passagem da retificação](../auditoria-operacional/handoffs/2026-12-19-retificacao-tecnica-38.md), a [decisão operacional vigente](../auditoria-operacional/DECISION_LOG.md), a [memória coletiva](../auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md) e os registros administrativos da ocorrência. Um plano de ajuste não comprova gravação.
 
+### Por que a estrutura de duas versões pode mudar
+
+A conferência de 20/12, entre 02h55 e 02h58, percorreu 37.016 eventos de 7.395 registros nas seis tabelas auditadas. Os 7.395 primeiros eventos eram inclusões. Das 29.621 transições seguintes, 29.598 tinham conteúdo idêntico entre o fim de uma versão e o início da próxima. Em nove casos o mesmo ID foi incluído novamente após uma exclusão, em sete fichas e dois bens. A consulta identifica esses eventos como `reinclusao_apos_exclusao` e mantém os dois ciclos. Nas outras 14 transições, a única diferença era uma coluna nova com valor nulo. Foram confirmadas no banco as duas alterações de estrutura de 23/08.
+
+| Tabela | Coluna criada | Transições |
+| --- | --- | --- |
+| Pendências | [Vínculo com nota fiscal](../../supabase/migrations/20260823032000_service_advisory_pendency_invoice.sql) | 13 |
+| Tentativas | [Disponibilização do documento](../../supabase/migrations/20260823010000_pendency_attempt_availability.sql) | 1 |
+
+A consulta de trajetória identifica `coluna_nova_sem_valor` somente ao cruzar essa data, quando a chave estava ausente, passou a existir com valor nulo e todos os demais campos coincidem. Ela preserva os dois registros. Outra diferença exige examinar as duas versões e a alteração de estrutura aplicável. A cobertura começa com os eventos disponíveis no banco. Uma análise feita antes do primeiro lançamento só pode ser reconstruída se houver evidência anterior preservada.
+
 ## Como conferir uma posição antiga sem reabrir pastas
 
 Em 20/12, antes da inclusão do marco, a conferência dos cinco cortes de pendências encontrou 3.229 posições. Todas tinham evento da respectiva versão, com a mesma unidade, competência, ação, documento, situação, próximo responsável e data da versão. Uma mesma ocorrência pode aparecer em mais de um corte. Esses números medem a fidelidade do histórico ao cadastro.

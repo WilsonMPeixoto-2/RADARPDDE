@@ -238,6 +238,20 @@ class QueryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 consulta.render("trajetoria", tabela=table, registro=code)
 
+    def test_schema_transition_keeps_both_versions_and_only_accepts_exact_null_addition(self):
+        q = consulta.render("trajetoria", tabela="pendencies", registro="exemplo")
+        self.assertIn("a.instante_anterior<'2026-08-23", q)
+        self.assertIn("a.occurred_at>='2026-08-23", q)
+        self.assertIn("a.action='INSERT' and a.acao_anterior='DELETE'", q)
+        self.assertIn("reinclusao_apos_exclusao", q)
+        self.assertNotIn("jsonb_strip_nulls", q)
+        for table, key in (("pendencies", "registered_invoice_id"),
+                           ("pendency_attempts", "available_at")):
+            self.assertIn(f"e.tabela='{table}' and not (a.anterior ? '{key}')", q)
+            self.assertIn("a.old_record = (a.anterior || '" +
+                          json.dumps({key: None}, separators=(",", ":")) + "'::jsonb)", q)
+        self.assertIn("a.old_record is distinct from a.anterior", q)
+
     def test_publication_paths_and_guide_references(self):
         index = consulta.read_map()
         doc = ROOT / index["referencia"]

@@ -2078,8 +2078,8 @@
     {
       "id": "current-queries",
       "path": "docs/radar-intelligence/CONSULTAR.md",
-      "sha256": "4aa0dd512c3f73d1732bf41a7e7aa1622bf6f21da28fc145416125f3fa6526a5",
-      "git_blob_sha1": "d8c684d0e97f8bd12eddd7e24be96dbe86b894e1",
+      "sha256": "4d03dcdc9f3913258aa334674b8747acb5b8c3f8c3c65399e36e81452084e0e6",
+      "git_blob_sha1": "06a9ad8836406d2cedbc8615cf10bd314d40205f",
       "search_body": true,
       "title": "Consultar o RADAR Intelligence em outra sessão",
       "title_line": 1,
@@ -2147,14 +2147,19 @@
           "line": 98
         },
         {
-          "level": 2,
-          "text": "Como conferir uma posição antiga sem reabrir pastas",
+          "level": 3,
+          "text": "Por que a estrutura de duas versões pode mudar",
           "line": 104
         },
         {
           "level": 2,
+          "text": "Como conferir uma posição antiga sem reabrir pastas",
+          "line": 115
+        },
+        {
+          "level": 2,
           "text": "Fechar uma rodada e verificar o GitHub",
-          "line": 131
+          "line": 142
         }
       ]
     },
