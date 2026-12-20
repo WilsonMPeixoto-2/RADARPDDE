@@ -1,5 +1,7 @@
 # RADAR PDDE 2026
 
+**Para consultar uma escola, recuperar um mês ou preparar uma minuta**, abra [Consultas do RADAR Intelligence](docs/radar-intelligence/CONSULTAR.md).
+
 Sistema institucional de gestão, controle, acompanhamento e apoio à decisão do PDDE da 4ª CRE/SME-Rio.
 
 O produto organiza, em um mesmo domínio, competência mensal, carteira de escolas, Prontuário, bonificação, análise documental, Pendências, Notas Fiscais, Consulta Assessoria, patrimônio, Gestão de Equipe, histórico, acompanhamento gerencial e exportações.

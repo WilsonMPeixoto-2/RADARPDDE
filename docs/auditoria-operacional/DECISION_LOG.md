@@ -96,3 +96,11 @@ O proprietário pediu que o confronto com os documentos atuais do Drive instituc
 - **Redação para quem executa a providência.** Use português brasileiro direto e cordial. Em correções de planilha, indique o nome do arquivo, a aba, o nome do campo e a célula ou linha pertinente, seguidos da ação e do dado correto quando comprovado. Em pedidos de documento, identifique a peça, o que falta e onde incluí-la quando o local estiver definido. Separe instruções de arquivos distintos e organize por programa e mês quando facilitar a localização.
 
 As orientações foram incorporadas ao [Prompt Mestre](PROMPT_MESTRE.md), às etapas de inventário, pendências e redação do [protocolo integral](PROMPT_MESTRE_INTEGRAL.md), à [metodologia por escola](METODOLOGIA.md) e ao [roteiro de comunicação com a direção](aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md).
+
+## Continuidade das consultas em 20/12/2026
+
+**Origem** · Orientação de Wilson no projeto RADAR PDDE em 20/12. O pedido abrange consultas atuais e retroativas entre contas, histórico, relatórios e minutas. A conversa não tem endereço permanente confirmado.
+
+A posição vigente vem dos registros oficiais. Uma rodada anterior documenta o que se sabia na data indicada. Manter cada referência, conferir se chegou à main e registrar a revisão consultada. Reutilizar a evidência compatível. Direcionar nova leitura somente ao fato afetado por alteração ou lacuna material. Aplicar o [procedimento de consulta](../radar-intelligence/CONSULTAR.md).
+
+O proprietário autorizou retificar o texto de um depósito sem classificação comprovada e retirar o pedido repetido de rendimento de seis outras ocorrências, sem encerrar a conciliação. Preservar os estados, as versões e a bonificação. Para esses registros, consultar a trilha anterior e posterior por ID. Tratar os ajustes da equipe do PDDE da GAD separadamente dos pedidos à escola. A autorização não inclui envio de e-mails.

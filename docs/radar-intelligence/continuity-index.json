@@ -4,8 +4,8 @@
   "scope": "Metodologia e governança do Radar Intelligence. O índice guarda referências, títulos e cabeçalhos. A busca local lê o texto apenas das fontes com search_body ativo. Relatórios individuais e arquivos institucionais ficam de fora.",
   "manifest": {
     "path": "docs/radar-intelligence/continuity-sources.json",
-    "sha256": "157ed5a5f17c85c3efb10097aa66d38317691f18c8b75e9485d5966f0f8465cb",
-    "git_blob_sha1": "f68438d6e8c42a36300e5db52ed7d21ada56987d"
+    "sha256": "8b83a7a8714a6e0b220990517bc70d06fc9125f69738d7044b1a20fd0fd4cb04",
+    "git_blob_sha1": "687c705e576870d4e592558980cdc89dcbbe74dc"
   },
   "always_read": [
     "agent-router",
@@ -16,8 +16,8 @@
     {
       "id": "agent-router",
       "path": "AGENTS.md",
-      "sha256": "8b1a227d34c6ddf9f95d89e18b28353e1c3464d3bac7e4a8c36e041fcb1047d4",
-      "git_blob_sha1": "ea9521e06e91b47443202a9be8205c873fbc5b31",
+      "sha256": "c301f139ede46b3da0bf3073466c826a20b2968e721eb66650a9ba4340d8a6c8",
+      "git_blob_sha1": "0c0c8f6af673b2e51cbef5686d2a9668125500d0",
       "search_body": false,
       "title": "AGENTS.md — RADAR PDDE 2026",
       "title_line": 5,
@@ -139,8 +139,8 @@
     {
       "id": "operational-entry",
       "path": "docs/auditoria-operacional/README.md",
-      "sha256": "8c3ddc501b615a6cb49b50d0e4a251d74af40a1b237ac92cc54b9394a3c413f4",
-      "git_blob_sha1": "0b625b404de4af26e46043e271e5c5a798061ae1",
+      "sha256": "11b9d2ff352e7c17433c594a64802c6603ee03a4efbff5be582e2574f08558e4",
+      "git_blob_sha1": "26552628b0404fa5ad786c08775bd2fdd44da935",
       "search_body": true,
       "title": "Auditoria operacional do RADAR PDDE",
       "title_line": 1,
@@ -173,45 +173,45 @@
         {
           "level": 2,
           "text": "Tarefas canônicas",
-          "line": 15
+          "line": 17
         },
         {
           "level": 2,
           "text": "Roteiro de leitura e aplicação",
-          "line": 34
+          "line": 36
         },
         {
           "level": 2,
           "text": "Encontrar uma solução pelo problema",
-          "line": 55
+          "line": 57
         },
         {
           "level": 2,
           "text": "Como registrar um aprendizado",
-          "line": 72
+          "line": 74
         },
         {
           "level": 2,
           "text": "Referências integrais e cobertura",
-          "line": 76
+          "line": 78
         },
         {
           "level": 2,
           "text": "Nova competência",
-          "line": 84
+          "line": 86
         },
         {
           "level": 3,
           "text": "Da evidência à decisão",
-          "line": 94
+          "line": 96
         }
       ]
     },
     {
       "id": "operational-decisions",
       "path": "docs/auditoria-operacional/DECISION_LOG.md",
-      "sha256": "870716d1a8f83e24c90e3abef2d0e906dce697ea69a69e1e13e8031b7c69ce1b",
-      "git_blob_sha1": "c82b4f6e1901b834bb15d41966b814db638c31f9",
+      "sha256": "9bc6878d0a2d0397884278ebfa775f8b29afc8854746b9388f0ed672b63a7065",
+      "git_blob_sha1": "95c6fd9813a92b12a5e9f1f2edbb02934f9a92f1",
       "search_body": true,
       "title": "Decisões da auditoria operacional",
       "title_line": 1,
@@ -319,6 +319,11 @@
           "level": 2,
           "text": "Cobrança documental e redação para as escolas",
           "line": 90
+        },
+        {
+          "level": 2,
+          "text": "Continuidade das consultas em 20/12/2026",
+          "line": 100
         }
       ]
     },
@@ -420,8 +425,8 @@
     {
       "id": "round-registry",
       "path": "docs/auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md",
-      "sha256": "da9b90b818d082100db3540fa19b5cd6d103e113c7efb81ba40ab4f29bc1c187",
-      "git_blob_sha1": "73cb92e042b26bcd13c7c5f876593c4f7b4f349a",
+      "sha256": "797cf895d579dd47453e729a1cd74011de37ed809e29cef8f2fe20d8dccde8bf",
+      "git_blob_sha1": "d360ba93f60279a47331048b9d88d3c1e03b36b0",
       "search_body": true,
       "title": "Registro de rodadas da auditoria",
       "title_line": 1,
@@ -448,13 +453,13 @@
           "date": "2026-11-28",
           "kind": "orientacao_do_proprietario",
           "label": "Qualidade da memória e identidade da rodada",
-          "line": 120
+          "line": 136
         },
         {
           "date": "2026-12-04",
           "kind": "rodada_historica_registrada",
           "label": "Retomada da rodada de correção do custeio do PROEC",
-          "line": 44
+          "line": 60
         }
       ],
       "headings": [
@@ -465,58 +470,63 @@
         },
         {
           "level": 2,
+          "text": "Continuidade entre contas em 20/12/2026",
+          "line": 3
+        },
+        {
+          "level": 2,
           "text": "Consolidação documental de 17/12/2026 · carteira Alzira",
-          "line": 5
+          "line": 19
         },
         {
           "level": 2,
           "text": "Revisão documental de 17/12/2026",
-          "line": 13
+          "line": 27
         },
         {
           "level": 2,
           "text": "Rodadas encerradas",
-          "line": 17
+          "line": 31
         },
         {
           "level": 3,
           "text": "20/12/2026 · E.M. Raul Pederneiras · Extratos de outubro",
-          "line": 27
+          "line": 41
         },
         {
           "level": 3,
           "text": "04/12/2026 · Correção do custeio recebido em 2026 no PROEC",
-          "line": 44
+          "line": 60
         },
         {
           "level": 2,
           "text": "Rodadas em execução",
-          "line": 52
+          "line": 68
         },
         {
           "level": 2,
           "text": "Sequência documentada",
-          "line": 66
+          "line": 82
         },
         {
           "level": 2,
           "text": "O que registrar a cada avanço",
-          "line": 105
+          "line": 121
         },
         {
           "level": 2,
           "text": "Segunda conferência",
-          "line": 114
+          "line": 130
         },
         {
           "level": 2,
           "text": "Controle de qualidade da memória e identidade da rodada — orientação do proprietário de 28/11/2026",
-          "line": 120
+          "line": 136
         },
         {
           "level": 2,
           "text": "Verificação retrospectiva da frente Plus — 28/11/2026, após 21h57 (Brasília)",
-          "line": 132
+          "line": 148
         }
       ],
       "origin": {
@@ -735,8 +745,8 @@
     {
       "id": "pendency-review",
       "path": "docs/auditoria-operacional/aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md",
-      "sha256": "9e717d2c84b0606c8e164da6b1e6c3761528172bd9bd92340b27770727e0aaed",
-      "git_blob_sha1": "02db109a6cd61988606923ad456e40723283a48a",
+      "sha256": "acddc5f29e8062327d710152f051ef1a7f6211c0914b313a2b00e71ec28bd6fa",
+      "git_blob_sha1": "ef9f366fb15420c506fc99ac45382a3e16f485fe",
       "search_body": true,
       "title": "Revisão de pendências e e-mail à unidade escolar",
       "title_line": 1,
@@ -764,13 +774,13 @@
           "date": "2026-12-03",
           "kind": "orientacao_do_proprietario",
           "label": "Revisão de comunicados com evidências atuais",
-          "line": 3
+          "line": 5
         },
         {
           "date": "2026-12-04",
           "kind": "decisao_referenciada",
           "label": "Critério de exigibilidade aplicado à redação",
-          "line": 3
+          "line": 5
         }
       ],
       "headings": [
@@ -782,35 +792,35 @@
         {
           "level": 2,
           "text": "Como escrever a providência",
-          "line": 5
+          "line": 7
         },
         {
           "level": 2,
           "text": "Antes de escrever",
-          "line": 20
+          "line": 22
         },
         {
           "level": 2,
           "text": "O que os casos ensinaram",
-          "line": 39
+          "line": 41
         },
         {
           "level": 2,
           "text": "Redação para a direção",
-          "line": 49
+          "line": 51
         },
         {
           "level": 2,
           "text": "Checklist para a direção",
-          "line": 68
+          "line": 70
         }
       ]
     },
     {
       "id": "analytical-queries",
       "path": "docs/auditoria-operacional/runbooks/CONSULTAS_ANALITICAS.md",
-      "sha256": "ba3c12fbd08027ce4ad4a651e5d018ca106ce23e02f1a50328ca4ab03dfe1237",
-      "git_blob_sha1": "69fd890ca50f9c542467df3b806364a78fc377d0",
+      "sha256": "ec61dd3d1ec942c0778e7c29fabc30c25c2f99a2a397c98610bc73bcba031112",
+      "git_blob_sha1": "e2501dd6408624d81e7af50d2417fc783450a2f2",
       "search_body": true,
       "title": "Consultas analíticas imediatas do RADAR — procedimento de execução por agentes",
       "title_line": 1,
@@ -839,7 +849,7 @@
           "date": "2026-11-29",
           "kind": "direcao_referenciada",
           "label": "Complementação da direção analítica ADR-057",
-          "line": 3
+          "line": 5
         }
       ],
       "headings": [
@@ -851,42 +861,42 @@
         {
           "level": 2,
           "text": "1. Regra central",
-          "line": 5
+          "line": 7
         },
         {
           "level": 2,
           "text": "2. Fontes e recortes",
-          "line": 9
+          "line": 11
         },
         {
           "level": 2,
           "text": "3. Fluxo de análise e entrega",
-          "line": 22
+          "line": 24
         },
         {
           "level": 2,
           "text": "4. Perguntas que podem ser respondidas com os dados atuais",
-          "line": 31
+          "line": 33
         },
         {
           "level": 2,
           "text": "5. Consultas reutilizáveis: exemplos verificados em leitura",
-          "line": 39
+          "line": 41
         },
         {
           "level": 2,
           "text": "6. Gestão financeira antes da implementação nativa",
-          "line": 68
+          "line": 70
         },
         {
           "level": 3,
           "text": "Memória financeira para consultas",
-          "line": 74
+          "line": 76
         },
         {
           "level": 2,
           "text": "7. Produtos e evolução",
-          "line": 93
+          "line": 95
         }
       ]
     },
@@ -1813,8 +1823,8 @@
     {
       "id": "operational-stage",
       "path": "docs/auditoria-operacional/CURRENT_STAGE.md",
-      "sha256": "d13ba01500058fcdaffc7f1c91e37a520a95d245a550621e4e2e02f64bea0652",
-      "git_blob_sha1": "007894cdc1407e88814df8196f127101b0947e18",
+      "sha256": "2091f39fb184e864aabccdce33e696ba918a4d214e474605c245a1bac06ea584",
+      "git_blob_sha1": "ba630cd307217d0143ec1e3a4d34ee82e650d1db",
       "search_body": true,
       "title": "Estado atual da auditoria operacional",
       "title_line": 1,
@@ -1839,33 +1849,38 @@
         },
         {
           "level": 2,
-          "text": "Consolidação de 17/12/2026 · Alzira, novembro",
+          "text": "Continuidade de 20/12/2026",
           "line": 3
         },
         {
           "level": 2,
-          "text": "Revisão de 17/12/2026 · pendências de novembro",
+          "text": "Consolidação de 17/12/2026 · Alzira, novembro",
           "line": 9
         },
         {
           "level": 2,
+          "text": "Revisão de 17/12/2026 · pendências de novembro",
+          "line": 15
+        },
+        {
+          "level": 2,
           "text": "Atribuições históricas de novembro",
-          "line": 13
+          "line": 19
         },
         {
           "level": 2,
           "text": "Outras missões registradas",
-          "line": 29
-        },
-        {
-          "level": 2,
-          "text": "Referências da posição atual",
           "line": 35
         },
         {
           "level": 2,
-          "text": "Controle de continuidade — esclarecimento de 28/11/2026",
+          "text": "Referências da posição atual",
           "line": 41
+        },
+        {
+          "level": 2,
+          "text": "Controle de continuidade — esclarecimento de 28/11/2026",
+          "line": 47
         }
       ]
     },
@@ -2057,6 +2072,140 @@
           "level": 2,
           "text": "16 · Verificação · Como detectar perda de capacidade antes de uma nova rodada",
           "line": 218
+        }
+      ]
+    },
+    {
+      "id": "current-queries",
+      "path": "docs/radar-intelligence/CONSULTAR.md",
+      "sha256": "2adbfe6c27c94ed115b9515f7e79bf443cf5a58c81d54749c6a324828599105f",
+      "git_blob_sha1": "e3de473d5d6d9571387ab24cbe752583b2a105a2",
+      "search_body": true,
+      "title": "Consultar o RADAR Intelligence em outra sessão",
+      "title_line": 1,
+      "role": "consultas em fontes autorizadas e revalidação de minutas",
+      "topics": [
+        "posição vigente",
+        "pendências atuais",
+        "posição histórica",
+        "corte histórico",
+        "revisão de minutas",
+        "rendimentos",
+        "consulta entre contas",
+        "versões",
+        "Supabase"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "analytical-queries"
+      ],
+      "declared_dates": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Consultar o RADAR Intelligence em outra sessão",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "text": "Escolha a pergunta",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "text": "Como preparar minutas sem repetir cobranças",
+          "line": 29
+        },
+        {
+          "level": 2,
+          "text": "Reutilizar evidência e saber onde parar",
+          "line": 37
+        },
+        {
+          "level": 2,
+          "text": "Limites do histórico",
+          "line": 45
+        },
+        {
+          "level": 2,
+          "text": "Fechar uma rodada e verificar o GitHub",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "id": "technical-amendment",
+      "path": "docs/auditoria-operacional/handoffs/2026-12-19-retificacao-tecnica-38.md",
+      "sha256": "1a993bfc4cee1aef1446cc58b6466cee7a87c96df8d38c5bc1a0c214507587ed",
+      "git_blob_sha1": "bbd048df28bf2ab3756b82515042653564e63152",
+      "search_body": true,
+      "title": "Retificação técnica das 38 escolas da 04.31",
+      "title_line": 1,
+      "role": "cortes da retificação técnica de 38 escolas",
+      "topics": [
+        "retificação técnica",
+        "04.31.011",
+        "extratos de outubro",
+        "alteração de competência"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "analytical-queries"
+      ],
+      "declared_dates": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Retificação técnica das 38 escolas da 04.31",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "text": "Qual posição consultar",
+          "line": 7
+        },
+        {
+          "level": 2,
+          "text": "Efeito sobre a consulta de outubro",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "id": "amendment-guidance",
+      "path": "docs/auditoria-operacional/handoffs/2026-12-20-preservacao-historico-tecnico.md",
+      "sha256": "bfafd1529088cd9b65f458cb76efc78bbdfd4c830cd530fc663ab62951edb433",
+      "git_blob_sha1": "def96e0048f4d206482b0e17384625f474aa009e",
+      "search_body": true,
+      "title": "Como consultar uma análise técnica após retificação",
+      "title_line": 1,
+      "role": "preservação do histórico técnico",
+      "topics": [
+        "histórico técnico",
+        "retificação",
+        "competência",
+        "bonificação"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "analytical-queries"
+      ],
+      "declared_dates": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Como consultar uma análise técnica após retificação",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "text": "Para localizar o registro",
+          "line": 5
+        },
+        {
+          "level": 2,
+          "text": "Para conferir uma correção autorizada",
+          "line": 12
         }
       ]
     }

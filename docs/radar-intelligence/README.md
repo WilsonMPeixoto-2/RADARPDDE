@@ -1,5 +1,7 @@
 # Radar Intelligence — memória analítica e ambiente dos agentes
 
+**Consulta imediata** · [Situação vigente, posição histórica, versões e minutas](CONSULTAR.md) · [Índice das rodadas registradas](rodadas.json). O catálogo de aprendizados ajuda a encontrar decisões. O estado de cada ocorrência vem do RADAR.
+
 **Classe:** guia da preparação entregue e registro de possibilidades preliminares. As regras continuam nos documentos canônicos, na ADR-057 e nas decisões operacionais. **Origem:** [esclarecimento do proprietário em 07/12/2026](../DECISION_LOG.md#esclarecimento-da-adr-057--radar-intelligence-e-memória-compartilhada). **Estado da entrega:** [checkpoint e provas](../audits/2026-12-07-radar-intelligence-foundation.md).
 
 A etapa de preparação de 07/12 foi encerrada. A [recuperação da memória operacional](#recuperar-um-aprendizado) evoluiu em 12/12 por solicitação do proprietário. A integração e suas provas estão no [fechamento da etapa](../audits/2026-12-07-maintenance-closure/README.md). As ideias futuras não constituem plano formal nem fila de execução aprovada.
@@ -156,7 +158,7 @@ Os manifestos do exemplo são sintéticos. O comparador retorna código zero qua
 
 O catálogo derivado localiza documentos metodológicos e suas revisões por SHA-256 e hash de blob Git. A seleção é explícita: títulos, papéis, tópicos e cabeçalhos ajudam a busca; os relatórios individualizados não são copiados para o índice. A busca é lexical e devolve referências, acompanhadas das fontes de autoridade. Não interpreta automaticamente o mérito de uma regra.
 
-Arquivos: `continuity-sources.json`, `continuity-index.json` e `tools/radar-intelligence/continuity_catalog.py`. São 25 fontes, incluindo o mapa interno. A verificação recusa índice desatualizado, fonte ausente e caminhos fora do repositório. As origens pinadas no catálogo são metadados declarados: a comparação de blob não atesta, sozinha, a relação commit–caminho. As quatro incorporações do #587 tiveram essa relação verificada separadamente e documentada no manifesto de proveniência. Regerar o índice após uma mudança de fonte não substitui a leitura crítica da mudança.
+Arquivos: `continuity-sources.json`, `continuity-index.json` e `tools/radar-intelligence/continuity_catalog.py`. A quantidade de fontes, incluindo o mapa interno, consta no índice gerado. A verificação recusa índice desatualizado, fonte ausente e caminhos fora do repositório. As origens pinadas no catálogo são metadados declarados: a comparação de blob não atesta, sozinha, a relação commit–caminho. As quatro incorporações do #587 tiveram essa relação verificada separadamente e documentada no manifesto de proveniência. Regerar o índice após uma mudança de fonte não substitui a leitura crítica da mudança.
 
 ### 2. Comparação das dependências de uma análise
 

@@ -1,14 +1,22 @@
 """Check routing against published guides. Never open a school file or an account."""
+import json
+import re
+import tempfile
 import unittest
 from pathlib import Path
 
 import continuity_catalog as catalog
+import consulta
+import preparar_marco
 
 
 ROOT = Path(__file__).resolve().parents[2]
 
 # Each query must reach a useful source, not just return a non-empty list.
 ROUTES = {
+    "posição vigente": "current-queries",
+    "retificação técnica": "technical-amendment",
+    "minutas": "current-queries",
     "SharePoint": "source-reading",
     "prévia em branco": "source-reading",
     "atesto": "full-protocol",
@@ -175,6 +183,78 @@ class OperationalMemoryTests(unittest.TestCase):
                               "e depois confira a área interna",
                               "a bonificação está encerrada. preserve"):
                     self.assertNotIn(stale, body, msg=source)
+
+class QueryTests(unittest.TestCase):
+    def test_readers_are_separate_from_writes(self):
+        for name in consulta.READS:
+            sql = consulta.sql_file(name)
+            code = re.sub(r"--.*", "", sql).lower()
+            self.assertIsNone(re.search(r"\b(insert|update|delete|alter|drop|truncate|grant|revoke|call|copy)\b",
+                                        re.sub(r"'[^']*'", "", code)), name)
+            self.assertEqual(code.count(";"), 1)
+
+    def test_select_specific_month_without_defaults(self):
+        for name in ("atual", "historico", "fontes", "corte"):
+            q = consulta.render(name, mes="2031-03", escolas=["99.99.001","99.99.002"],
+                                corte="2031-05-01T00:00:00-03:00", rodada="registro-teste")
+            self.assertIn("'2031-03'::text as mes", q)
+            self.assertIn("array['99.99.001','99.99.002']", q)
+            self.assertNotIn("04.31.", q)
+        for schools in (None, ["99.99.001","99.99.001"], ["99.99.001' or true --"]):
+            with self.assertRaises(ValueError):
+                consulta.render("atual", mes="2031-03", escolas=schools)
+        for month in ("03","2031-13","2031-00","2031-01'"):
+            with self.assertRaises(ValueError):
+                consulta.render("atual", mes=month, todas=True)
+
+    def test_minuta_requires_matching_revision_and_cannot_use_history(self):
+        for version in (None, "", "a"*63, "9"*64+"'"):
+            with self.assertRaises(ValueError):
+                consulta.render("atual", mes="2031-03", todas=True, modo="minuta", revisao=version)
+        q = consulta.render("atual", mes="2031-03", todas=True, modo="minuta", revisao="a"*64)
+        self.assertIn("'"+("a"*64)+"'::text as revisao_esperada", q)
+        self.assertIn("s.revisao<>e.revisao_esperada", q)
+        self.assertIn("i.fila='candidata'", q)
+        with self.assertRaises(ValueError):
+            consulta.render("historico", mes="2031-03", todas=True, modo="minuta",
+                            corte="2031-03-11T09:00:00-03:00")
+
+    def test_date_and_timeline_limits(self):
+        for time in ("2031-01-05", "2031-02-31T00:00:00Z", "2031-04-03T00:00:00"):
+            with self.assertRaises(ValueError):
+                consulta.render("historico", mes="2031-01", todas=True, corte=time)
+        for table, code in (("profiles","abc"),("pendencies","x'--")):
+            with self.assertRaises(ValueError):
+                consulta.render("trajetoria", tabela=table, registro=code)
+
+    def test_publication_paths_and_guide_references(self):
+        index = consulta.read_map()
+        doc = ROOT / index["referencia"]
+        for target in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
+            path = (doc.parent / target.split("#")[0]).resolve()
+            self.assertTrue(path.is_relative_to(ROOT) and path.is_file(), target)
+        query = consulta.render("ligacoes")
+        for r in index["rodadas"]:
+            self.assertIn(r["id"], query)
+            self.assertIn(r["caminho"], query)
+        for path in ("../outside.md", "docs/missing-not-a-file.md", "docs/../README.md"):
+            index["rodadas"][0]["caminho"] = path
+            with tempfile.TemporaryDirectory() as d:
+                f = Path(d) / "map.json"
+                f.write_text(json.dumps(index), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    consulta.read_map(f)
+
+    def test_receipt_uses_same_inventory_and_checked_references(self):
+        data = consulta.read_map()
+        sql = preparar_marco.prepare("a"*40, "b"*40, data)
+        self.assertTrue(consulta.sql_file("controle").split("-- RESULTADO DE LEITURA")[0] in sql)
+        self.assertIn(data["revisao"], sql)
+        self.assertIn("on conflict(run_id) do nothing", sql)
+        self.assertIn("controle<>'mapeada'", sql)
+        with self.assertRaises(ValueError):
+            preparar_marco.prepare("main", "b"*40, data)
+
 
 if __name__ == "__main__":
     unittest.main()

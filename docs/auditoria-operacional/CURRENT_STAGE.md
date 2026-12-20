@@ -1,5 +1,11 @@
 # Estado atual da auditoria operacional
 
+## Continuidade de 20/12/2026
+
+[Consulta em outra sessão](../radar-intelligence/CONSULTAR.md) · [Registro coletivo](missoes/REGISTRO_DE_RODADAS.md) · [Antes e depois da retificação das 38 unidades](handoffs/2026-12-19-retificacao-tecnica-38.md).
+
+Para retomar uma escola ou período, consultar o estado vigente e conferir a revisão antes de usar uma comunicação. As entradas abaixo identificam o momento de cada análise. A confirmação de que um arquivo mudou exige a versão da fonte correspondente.
+
 ## Consolidação de 17/12/2026 · Alzira, novembro
 
 [Passagem das 13 unidades](handoffs/2026-12-17-revisao-de-pendencias-novembro.md#consolidação-superveniente--17122026) · [Redação para a direção](aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md#como-escrever-a-providência). A rodada privada `2026-12-17-radar-pendencias-nov-alzira-13-02` reúne 26 fichas e 69 registros abertos (55 providências das unidades e 14 da CRE), no Básico e no Qualidade, ação Educação Conectada. A rodada anterior das cinco creches e seu recorte parcial de outubro continuam preservados.
