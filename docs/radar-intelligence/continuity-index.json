@@ -2078,8 +2078,8 @@
     {
       "id": "current-queries",
       "path": "docs/radar-intelligence/CONSULTAR.md",
-      "sha256": "4d03dcdc9f3913258aa334674b8747acb5b8c3f8c3c65399e36e81452084e0e6",
-      "git_blob_sha1": "06a9ad8836406d2cedbc8615cf10bd314d40205f",
+      "sha256": "8fadeb30c24f8554a7f813e0fb8277a62b4a08631f22cd2350e4585dbd431374",
+      "git_blob_sha1": "0bc21f5a81bc0e3f83f9959a127d775c7f198028",
       "search_body": true,
       "title": "Consultar o RADAR Intelligence em outra sessão",
       "title_line": 1,
@@ -2128,38 +2128,43 @@
         },
         {
           "level": 2,
-          "text": "Como preparar minutas sem repetir cobranças",
+          "text": "Onde estão os contatos sem vínculo com uma ocorrência?",
           "line": 61
         },
         {
           "level": 2,
-          "text": "Reutilizar evidência e saber onde parar",
+          "text": "Como preparar minutas sem repetir cobranças",
           "line": 69
         },
         {
           "level": 2,
+          "text": "Reutilizar evidência e saber onde parar",
+          "line": 77
+        },
+        {
+          "level": 2,
           "text": "Recuperar a ficha do relatório e a minuta de novembro",
-          "line": 79
+          "line": 87
         },
         {
           "level": 2,
           "text": "Limites do histórico",
-          "line": 98
+          "line": 106
         },
         {
           "level": 3,
           "text": "Por que a estrutura de duas versões pode mudar",
-          "line": 104
+          "line": 112
         },
         {
           "level": 2,
           "text": "Como conferir uma posição antiga sem reabrir pastas",
-          "line": 115
+          "line": 123
         },
         {
           "level": 2,
           "text": "Fechar uma rodada e verificar o GitHub",
-          "line": 142
+          "line": 150
         }
       ]
     },

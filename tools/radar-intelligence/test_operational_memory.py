@@ -230,6 +230,20 @@ class QueryTests(unittest.TestCase):
             consulta.render("historico", mes="2031-03", todas=True, modo="minuta",
                             corte="2031-03-11T09:00:00-03:00")
 
+    def test_general_contacts_invalidate_drafts_and_stay_outside_monthly_items(self):
+        current = consulta.sql_file("atual")
+        self.assertIn("where c.pendency_id is null", current)
+        self.assertIn("select 'contato_geral',id,row_version from gerais", current)
+        self.assertIn("g.school_id=o.school_id and g.updated_at>d.recorded_at", current)
+        self.assertIn("'contatos_sem_vinculo'", current)
+        history = consulta.sql_file("historico")
+        general = history.split("), gerais as (", 1)[1].split("), por_escola", 1)[0]
+        self.assertIn("from ultimos u", general)
+        self.assertIn("a.new_record->>'pendency_id' is null", general)
+        self.assertIn("u.action<>'DELETE'", general)
+        self.assertNotIn("from gerais", history.split("), registros as (")[1].split("), gerais as (")[0])
+        self.assertIn("qtd_contatos_sem_vinculo", history)
+
     def test_date_and_timeline_limits(self):
         for time in ("2031-01-05", "2031-02-31T00:00:00Z", "2031-04-03T00:00:00"):
             with self.assertRaises(ValueError):
