@@ -359,5 +359,37 @@ class QueryTests(unittest.TestCase):
             preparar_marco.prepare("main", "b"*40, data)
 
 
+class EntregaTests(unittest.TestCase):
+    def setUp(self):
+        self.args = dict(mes="2031-03", escolas=["99.99.001", "99.99.002"], modo="minuta",
+                         comprovante="20000000-0000-4000-8000-000000000002",
+                         origem="10000000-0000-4000-8000-000000000001", revisao="a"*64)
+
+    def test_finalidade_explicita_e_conferencia_no_banco(self):
+        for modo in consulta.USOS:
+            q = consulta.render("entrega", **dict(self.args, modo=modo))
+            for value in (self.args["mes"], *self.args["escolas"], modo,
+                          self.args["comprovante"], self.args["origem"], self.args["revisao"]):
+                self.assertIn("'" + value + "'", q)
+            for guard in ("radar_private.pdde_consultar(", "'conferir'", "u.modalidade<>a.finalidade",
+                          "u.origem<>f.id", "f.revisao<>u.revisao", "l.escolas_lidas is distinct from v.escopo",
+                          "case when controle='ok' then", "'sem_pedidos'"):
+                self.assertIn(guard, q)
+            for forbidden in ("04.31.", "q.ocorrencias", "q.contexto"):
+                self.assertNotIn(forbidden, q)
+
+    def test_rejeita_escopo_ambiguo_ou_incompleto(self):
+        for override in [dict(modo=x) for x in ("resumo", "ficha", "conferir", "minuta;")]+[
+                dict(origem=self.args["comprovante"]), dict(origem=None), dict(comprovante=None),
+                dict(revisao=""), dict(revisao=None), dict(escolas=None, todas=True),
+                dict(escolas=self.args["escolas"]*2), dict(escolas=["99.99.002;"]),
+                dict(origem=self.args["origem"]+"'"), dict(comprovante=self.args["comprovante"]+"'"),
+                dict(desafio="';select 1")]:
+            with self.subTest(override=override), self.assertRaises(ValueError):
+                consulta.render("entrega", **dict(self.args, **override))
+        with self.assertRaises(ValueError):
+            consulta.render("atual", **self.args)
+
+
 if __name__ == "__main__":
     unittest.main()
