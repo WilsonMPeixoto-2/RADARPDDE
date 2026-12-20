@@ -33,6 +33,18 @@ As gravações de teste foram revertidas na transação descartável. A ordem fo
 
 A primeira execução parou na preparação. A segunda concluiu CPU, permissões e navegador e parou na validação da contagem original da massa, que a própria jornada de gravação alterou. A rodada específica passou com validação da igualdade do conteúdo antes e depois do acréscimo de auditoria. [Primeira execução](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/50689667012)
 
+## Conferência das revisões atuais dos PRs
+
+O SQL e os testes pgTAP do #640 em `bccf07fc` são idênticos aos arquivos usados na comparação de CPU. O #641 em `afa2d64c` alterou a atualização da cobertura escolar após gravações. A [jornada integrada com essa revisão](https://github.com/WilsonMPeixoto-2/RADARPDDE/actions/runs/50691603664/job/156419938448) passou nas duas cotas, com 68 testes unitários, 37 asserções pgTAP, 12 gravações confirmadas por cota e 348/348 respostas no pico misto por cota, além das 26 leituras durante abertura e troca de competência.
+
+| Medida com `afa2d64c` | 0,5 CPU | 1 CPU |
+| --- | ---: | ---: |
+| Abertura com leituras em paralelo | 5,72 s | 3,00 s |
+| Troca de competência com leituras em paralelo | 2,05 s | 1,37 s |
+| p95 das 150 leituras mistas durante a jornada com 50 concorrentes | 6,02 s | 3,02 s |
+
+A Vercel servia `73267c6b` na conferência final. O histórico institucional apresentava 75 migrações aplicadas. A evidência e os instrumentos ficaram na branch de QA.
+
 ## Retomada
 
 A cota de 1 CPU é uma referência de homologação. O laboratório com 0,5 CPU expõe o risco residual nas rajadas exclusivamente gerais. O provedor documenta CPU compartilhada até Medium e 2 vCPUs no menor tamanho dedicado. A capacidade efetiva em produção deve ser avaliada pelos indicadores de pico do serviço antes de decidir por redimensionamento. [Documentação do Supabase](https://supabase.com/docs/guides/platform/compute-and-disk#dedicated-vs-shared-cpu)
