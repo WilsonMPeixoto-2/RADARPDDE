@@ -11,7 +11,7 @@ permissions:
 env:
   PEAK_BASE_SHA: '73267c6b2125d0532456a62f21ec5f6a03fde1e1'
   PEAK_DB_PR_SHA: 'bccf07fc5271782997cd4b8443b3b3b0e1d842de'
-  PEAK_SYNC_PR_SHA: 'afa2d64cc0a63b468247a4343412f979c3715ec4'
+  PEAK_SYNC_PR_SHA: '6ddb2780836e9ab56e4790fc482ebc970385faf4'
 jobs:
   comparar:
     name: 'Migration 76 + Sync com ${{ matrix.cpu }} CPU para PostgreSQL'
