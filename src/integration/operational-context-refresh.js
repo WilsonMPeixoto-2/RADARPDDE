@@ -279,7 +279,7 @@
                 } else {
                     const merged = new Set(pendingRefreshSchoolIds);
                     requestedIds.forEach(id => merged.add(id));
-                    if ((timeoutRecovery && merged.size > 1)
+                    if ((timeoutRecovery?.schoolId && merged.size > 1)
                         || merged.size > MAX_SCOPED_SCHOOL_REFRESHES) {
                         pendingRefreshGlobal = true;
                         pendingRefreshSchoolIds = new Set();
@@ -307,7 +307,7 @@
                 } else {
                     const merged = new Set(pendingRefreshSchoolIds);
                     requestedSchoolIds.forEach(id => merged.add(id));
-                    if ((timeoutRecovery && merged.size > 1)
+                    if ((timeoutRecovery?.schoolId && merged.size > 1)
                         || merged.size > MAX_SCOPED_SCHOOL_REFRESHES) {
                         scopeGlobal = true;
                         requestedSchoolIds = [];

@@ -588,29 +588,36 @@ test('stale na segunda escola do lote preserva somente as escolas restantes para
     assert.ok(h.calls.every(item => item.kind === 'school'), 'recuperação permanece escolar sem escalar para global');
 });
 
-test('57014 em lote multiescola entra em backoff limitado sem loop infinito', async t => {
-    const h = createSyncHarness(t);
-    let fail = true;
-    h.setSchoolHandler(async schoolId => {
-        if (fail && schoolId === 'S2') {
-            throw Object.assign(new Error('timeout'), { code: 'REMOTE_UNAVAILABLE', details: { postgresCode: '57014' } });
-        }
-        return { schoolId, stale: false, applied: true };
-    });
-    await h.realtime.start();
+test('57014 e PGRST003 em lote multiescola entram em backoff limitado sem escalar para global nem entrar em loop', async t => {
+    for (const remoteCode of ['57014', 'PGRST003']) {
+        const h = createSyncHarness(t);
+        let fail = true;
+        h.setSchoolHandler(async schoolId => {
+            if (fail && schoolId === 'S2') {
+                throw Object.assign(new Error(remoteCode), {
+                    code: 'REMOTE_UNAVAILABLE',
+                    details: { postgresCode: remoteCode }
+                });
+            }
+            return { schoolId, stale: false, applied: true };
+        });
+        await h.realtime.start();
 
-    h.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S1' });
-    h.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S2' });
-    h.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S3' });
-    await h.advance(300000);
+        h.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S1' });
+        h.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S2' });
+        h.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S3' });
+        await h.advance(300000);
 
-    // Tentativa inicial (S1 ok, S2 57014) + 1 retry único após cooldown de 30s (S2 57014) -> para!
-    assert.equal(h.calls.filter(c => c.schoolId === 'S2').length, 2);
-    assert.equal(h.timers.size, 0);
-    assert.equal(h.refresh.hasPendingRefresh(), true);
+        // Tentativa inicial (S1 ok, S2 falha) + 1 retry único após cooldown de 30s (S2 falha) -> para!
+        assert.equal(h.calls.filter(c => c.schoolId === 'S2').length, 2, remoteCode);
+        assert.equal(h.calls.some(c => c.kind === 'global'), false, `${remoteCode}: não deve amplificar para leitura global`);
+        assert.equal(h.timers.size, 0, remoteCode);
+        assert.equal(h.refresh.hasPendingRefresh(), true, remoteCode);
 
-    fail = false;
-    await h.refresh.flushPending('click');
-    assert.equal(h.paints.length, 1);
-    assert.equal(h.refresh.hasPendingRefresh(), false);
+        fail = false;
+        await h.refresh.flushPending('click');
+        assert.equal(h.paints.length, 1, remoteCode);
+        assert.equal(h.refresh.hasPendingRefresh(), false, remoteCode);
+        assert.equal(h.calls.some(c => c.kind === 'global'), false, `${remoteCode}: recuperação permanece escolar`);
+    }
 });
