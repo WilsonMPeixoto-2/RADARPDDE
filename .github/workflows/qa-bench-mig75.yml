@@ -23,7 +23,7 @@ jobs:
       RADAR_E2E_SUSTAINED_OPERATIONAL: '1'
       PEAK_BASE_SHA: 'aa53dac34e21806ae669efe361a4db79630df9dc'
       PEAK_DB_PR_SHA: '396ce5d6ac90e09cfb3de0ddd85d3d2594571e59'
-      PEAK_SYNC_PR_SHA: '4dc97c1a0944e9dc5732194754ab348bda1c4ea8'
+      PEAK_SYNC_PR_SHA: 'ae4148ad355327c5b3a40c4db73a55d12f07b8ec'
     steps:
       - name: Obter versões e instrumentos privados
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
