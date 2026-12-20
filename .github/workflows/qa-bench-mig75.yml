@@ -22,7 +22,7 @@ jobs:
       RADAR_E2E_SUPABASE_LOCAL: '1'
       RADAR_E2E_SUSTAINED_OPERATIONAL: '1'
       PEAK_BASE_SHA: 'aa53dac34e21806ae669efe361a4db79630df9dc'
-      PEAK_DB_PR_SHA: '9a6d9632c741ad6286d69f4b2e738b696a6858ed'
+      PEAK_DB_PR_SHA: '744bbec33f343f7258aed03c0b30a0cbf2c65c08'
       PEAK_SYNC_PR_SHA: 'aca20e52ed1ee9e5320446dac7ff7e881d3dd4e3'
     steps:
       - name: Obter versões e instrumentos privados
@@ -55,7 +55,7 @@ jobs:
           git restore --source="$PEAK_BASE_SHA" -- src supabase vendor app.js index.html
           git restore --source="$PEAK_SYNC_PR_SHA" -- src/application/data-service.js src/data/repository-factory.js src/integration/operational-context-refresh.js src/integration/operational-realtime-invalidation.js
           mkdir -p peak-metrics
-          git show "${PEAK_DB_PR_SHA}:supabase/migrations/20261220003000_optimize_operational_reads_and_rls_helpers.sql" > peak-metrics/mig75-candidate.sql
+          git show "${PEAK_DB_PR_SHA}:supabase/migrations/20261220163000_optimize_operational_reads_and_rls_helpers.sql" > peak-metrics/mig75-candidate.sql
           npx playwright install --with-deps chromium
       - name: Criar servidor local sem referência remota e limitar apenas sua CPU
         run: |

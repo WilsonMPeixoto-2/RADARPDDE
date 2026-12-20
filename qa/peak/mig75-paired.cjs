@@ -18,11 +18,24 @@ function extractSlice(source, startMarker, endMarker) {
     return source.slice(start, end + endMarker.length);
 }
 
+function extractBefore(source, startMarker, beforeMarker) {
+    const start = source.indexOf(startMarker);
+    const end = source.indexOf(beforeMarker, start);
+    assert.ok(start >= 0 && end > start, 'Intervalo SQL não localizado: ' + startMarker);
+    return source.slice(start, end).trim();
+}
+
 const publishedHelpers = [
     extractSlice(publishedRlsSql, 'create or replace function radar_private.accessible_school_ids()', '$function$;'),
     extractSlice(publishedRlsSql, 'create or replace function radar_private.writable_school_ids()', '$function$;'),
     extractSlice(publishedRlsSql, 'create or replace function radar_private.inventory_cre_school_ids()', '$function$;')
 ].join('\n\n');
+
+const publishedPolicies = extractBefore(
+    publishedRlsSql,
+    'alter policy assets_read on public.assets',
+    'alter policy verifications_insert on public.verifications'
+);
 
 const publishedGlobal = extractSlice(
     publishedGlobalSql,
@@ -38,6 +51,7 @@ const publishedBundle = [
     'begin;',
     'drop function if exists public.read_operational_context_json(text, text[]);',
     publishedHelpers,
+    publishedPolicies,
     publishedGlobal,
     publishedSchool,
     "notify pgrst, 'reload schema';",
