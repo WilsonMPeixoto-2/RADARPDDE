@@ -1,4 +1,4 @@
-﻿name: Contraprova pareada Migration 75 e amplificaÃ§Ã£o sob pico
+name: Contraprova pareada Migration 75 e amplificação sob pico
 on:
   push:
     branches: ['qa/bench-mig75-e-sync-20261220']
@@ -25,7 +25,7 @@ jobs:
       PEAK_DB_PR_SHA: '396ce5d6ac90e09cfb3de0ddd85d3d2594571e59'
       PEAK_SYNC_PR_SHA: '4dc97c1a0944e9dc5732194754ab348bda1c4ea8'
     steps:
-      - name: Obter versÃµes e instrumentos privados
+      - name: Obter versões e instrumentos privados
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
@@ -35,7 +35,7 @@ jobs:
         with:
           node-version: 26.15.0
           cache: npm
-      - name: Reservar portas do Supabase fora das portas efÃªmeras do Linux
+      - name: Reservar portas do Supabase fora das portas efêmeras do Linux
         shell: bash
         run: |
           set -euo pipefail
@@ -57,7 +57,7 @@ jobs:
           mkdir -p peak-metrics
           git show "${PEAK_DB_PR_SHA}:supabase/migrations/20261220003000_optimize_operational_reads_and_rls_helpers.sql" > peak-metrics/mig75-candidate.sql
           npx playwright install --with-deps chromium
-      - name: Criar servidor local sem referÃªncia remota e limitar apenas sua CPU
+      - name: Criar servidor local sem referência remota e limitar apenas sua CPU
         run: |
           bash scripts/start-disposable-supabase-ci.sh
           npm run supabase:reset
@@ -89,13 +89,13 @@ jobs:
           RADAR_SUPABASE_REPOSITORY_ENABLED=true RADAR_SUPABASE_PUBLISHABLE_KEY="$ANON_KEY" \
           node "$GITHUB_WORKSPACE/scripts/generate-runtime-config.mjs" --output "$GITHUB_WORKSPACE/config.runtime.js"
           printf 'RADAR_AUTH_FIXTURE_PASSWORD=%s\n' "$FIXTURE_PASSWORD" >> "$GITHUB_ENV"
-      - name: ComparaÃ§Ã£o pareada A-B-B-A (aa53dac3 vs Migration 75) sob RLS
+      - name: Comparação pareada A-B-B-A (aa53dac3 vs Migration 75) sob RLS
         id: paired
         run: node qa/peak/mig75-paired.cjs
-      - name: Gravar e reler pelo ProntuÃ¡rio em trÃªs navegadores durante rajadas (Migration 75 + Sync PR 641)
+      - name: Gravar e reler pelo Prontuário em três navegadores durante rajadas (Migration 75 + Sync PR 641)
         if: always() && steps.paired.outcome == 'success'
         run: npx playwright test tests/e2e/peak-local.spec.js --project=desktop-chromium --retries=0 --workers=1 --reporter=list
-      - name: Preservar mediÃ§Ãµes sem credenciais
+      - name: Preservar medições sem credenciais
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
