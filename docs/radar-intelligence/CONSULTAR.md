@@ -8,7 +8,9 @@ O RADAR grava as ocorrências no Supabase. Cada consulta usa a situação regist
 
 **Instrução para outra sessão ou projeto**
 
-> Abra `docs/radar-intelligence/CONSULTAR.md` na `main` de `WilsonMPeixoto-2/RADARPDDE`. Consulte o Supabase institucional pela competência de origem e pelos códigos completos. Leia a ficha e valide o comprovante para a finalidade pedida. Registre cada atualização autorizada no RADAR e confira o resultado em nova leitura. Informe horário, escopo, comprovante e limites da análise. Sem acesso ou com validação pendente, identifique a lacuna e não emita cobranças.
+> Abra `docs/radar-intelligence/CONSULTAR.md` na `main` de `WilsonMPeixoto-2/RADARPDDE`. Consulte o Supabase institucional pela competência de origem e pelos códigos completos. Leia a ficha e valide o comprovante para a finalidade pedida. Antes de entregar ou reutilizar o resultado, faça a conferência final entre contas. Confira também a versão do arquivo se houver. Registre cada atualização autorizada no RADAR e confira o resultado em nova leitura. Informe horário, escopo, comprovante e limites da análise. Sem acesso ou com validação pendente, identifique a lacuna e não emita cobranças.
+
+**Antes de entregar ou aplicar o resultado**, faça a [conferência final entre contas](CONSULTAR.md#conferência-final-entre-contas). A consulta simples `conferir` recupera a finalidade usada. A verificação final compara essa finalidade com a solicitada.
 
 ### Caminho rápido no Supabase
 
@@ -47,12 +49,58 @@ select * from radar_private.pdde_consultar('2026-11', array['04.31.003'], 'confe
 
 A revisão do escopo considera cadastro, competência, vínculos, programas, fichas, ocorrências, tentativas, contatos, despesas, bens, saídas provisórias, referências financeiras, comunicações e decisões aplicáveis. Ela difere da revisão geral de `controle`. A validação comprova a consulta e a compatibilidade das versões naquele instante. Não certifica o conteúdo de um arquivo redigido separadamente, o mérito da análise, a identidade de quem leu ou o envio. Um agente sem acesso à área privada deve informar essa limitação.
 
+## Conferência final entre contas
+
+A conferência final protege a **finalidade**. Uma leitura válida para relatório não libera uma minuta. Um resumo, uma ficha isolada ou um comprovante de outra consulta também não bastam. O banco confronta o lote completo, inclusive as unidades sem pedido. A ordem dos códigos pode mudar.
+
+1. Defina competência, códigos completos e finalidade a partir da solicitação. Abra a `ficha` do escopo exato. Examine dados, contatos e evidências, resolva lacunas e execute o uso pretendido. Se faltar parte do resultado, reduza o lote e recomece. Para minutas independentes, prefira uma ficha por escola.
+2. Para uma resposta em texto ou antes de uma operação autorizada, abra [entrega.sql](../../tools/radar-intelligence/consultas/entrega.sql). Na primeira expressão, preencha `mes`, `escolas`, `finalidade`, `comprovante` do uso, `origem` da ficha e `revisao_esperada` completa. Deixe `desafio` nulo na consulta manual. Execute na conexão privada autorizada. O [gerador](../../tools/radar-intelligence/consulta.py) prepara a mesma consulta. Use o mês e os códigos pedidos e confira os UUIDs no retorno original.
+3. Aceite somente **uma linha** com `controle = ok` e `verificacao` completa. Para minuta, cada destino precisa constar em `escolas_com_pedidos`. Em `sem_pedidos`, encerre sem cobrança. Em `desatualizada`, refaça a seleção desde a ficha. Em divergência de finalidade, escopo ou origem, localize o uso correto ou refaça a consulta. Na falta de acesso, identifique a parte sem validação. Não substitua o resultado por um corte antigo.
+4. Registre internamente fonte, mês, escolas, finalidade, horário de Brasília, revisão e comprovante. Um resultado válido refere-se ao instante verificado. Confira novamente antes de reutilizar ou de um envio autorizado. A revisão humana do conteúdo e a consulta seletiva às fontes externas continuam necessárias. Para alteração, confira também ID e versão esperada na operação do RADAR, depois releia o registro.
+
+```sh
+python3 tools/radar-intelligence/consulta.py entrega --mes "$MES" --escola "$ESCOLA" \
+  --modo relatorio --comprovante "$USO" --origem "$FICHA" --revisao "$REVISAO"
+```
+
+### Conferir o arquivo final
+
+Use [entrega.py](../../tools/radar-intelligence/entrega.py) para arquivos. O exemplo usa uma unidade e um relatório. Substitua a finalidade em todas as etapas por `minuta` ou `preparar_alteracao` quando couber. Nos lotes, repita `--escola` para cada código. Para uma minuta de lote, indique também `--destino` com o código da única unidade destinatária do arquivo.
+
+Trabalhe em pasta privada fora do repositório. `RI` indica o caminho absoluto de `tools/radar-intelligence`. O conector institucional executa o SQL de cada etapa e devolve uma lista JSON de linhas completas. Transfira somente essa lista, sem o invólucro do conector. As fichas e os textos são restritos. Não publique os parâmetros reais, os resultados ou os arquivos de conferência no GitHub.
+
+```sh
+python3 "$RI/consulta.py" atual --mes "$MES" --escola "$ESCOLA" --modo ficha
+# Examine a resposta e use a lista de linhas na entrada do próximo comando.
+python3 "$RI/consulta.py" atual --mes "$MES" --escola "$ESCOLA" --modo relatorio --da-ficha < ficha.json
+# Execute o SQL retornado, examine uso.json e prepare a versão final do relatório.
+python3 "$RI/entrega.py" iniciar --mes "$MES" --escola "$ESCOLA" --modo relatorio \
+  --arquivo relatorio.pdf --pendente pedido.json < uso.json
+# Execute o SQL retornado na conexão institucional e use a resposta desta conferência.
+python3 "$RI/entrega.py" concluir --arquivo relatorio.pdf --pendente pedido.json \
+  --recibo recibo.json < resposta.json
+```
+
+O recibo privado reúne escopo, versões, horários, contagens, identificadores e SHA-256 do arquivo. Guarde o recibo junto do original em destino interno autorizado. Para outra sessão, recupere os dois em fonte confiável e gere uma nova consulta. Informe o escopo que a tarefa atual exige. Não copie os parâmetros automaticamente do documento recebido.
+
+```sh
+python3 "$RI/entrega.py" revalidar --mes "$MES" --escola "$ESCOLA" --modo relatorio \
+  --arquivo relatorio.pdf --recibo recibo.json --pendente nova-conferencia.json
+# Execute o novo SQL e finalize com a resposta nova.
+python3 "$RI/entrega.py" concluir --arquivo relatorio.pdf --pendente nova-conferencia.json \
+  --recibo novo-recibo.json < nova-resposta.json
+```
+
+O identificador de cada conferência impede aceitar por engano a resposta de outra execução. Preserve o recibo anterior. Se o arquivo mudar, reveja a nova versão e reinicie a conferência. O arquivo e seu resumo digital ficam fora do banco. A comparação detecta trocas acidentais quando o recibo original foi preservado. Ela não autentica quem redigiu, não assina o conteúdo e não protege contra a adulteração conjunta dos arquivos ou da resposta do conector. Sem o verificador, confira os dados pela consulta final e informe que a identidade do arquivo permanece sem confirmação.
+
+A verificação aplica-se ao fluxo dos agentes. Não cria bloqueio nas exportações nativas do site, em SQL administrativo independente ou em textos produzidos fora deste fluxo. Não registra envio, não altera permissões, não reserva registros e não substitui a conferência das respostas no Outlook e dos originais novos ou alterados no Drive.
+
 ## Correção retroativa e novo envio
 
 A escola pode corrigir em dezembro uma pendência de novembro. Mantenha **novembro** como competência de origem e registre a data real em que o documento ficou disponível, conforme a evidência. Registre a reanálise na data em que for feita. Se o mês de origem estiver errado, use a retificação autorizada com histórico.
 
 1. Consulte a ficha atual. Localize o ID pelo conjunto escola, competência, programa ou ação, documento e, se aplicável, despesa ou bem. Confira todos os vínculos quando houver documento comum. Use a evidência anterior e reabra somente a peça alterada ou cuja prova seja insuficiente.
-2. Confirme `preparar_alteracao` com o UUID da ficha. Use o [fluxo de gravação do RADAR](../auditoria-operacional/runbooks/RADAR.md#grave-e-releia) com perfil autorizado, ID e versão esperada. Se outra pessoa já gravou, releia o registro, refaça a comparação e aplique somente o que ainda faltar. Não sobrescreva uma versão mais recente.
+2. Obtenha `preparar_alteracao` com o UUID da ficha e valide o uso na [conferência final](CONSULTAR.md#conferência-final-entre-contas). Use o [fluxo de gravação do RADAR](../auditoria-operacional/runbooks/RADAR.md#grave-e-releia) com perfil autorizado, ID e versão esperada. Se outra pessoa já gravou, releia o registro, refaça a comparação e aplique somente o que ainda faltar. Não sobrescreva uma versão mais recente.
 3. Para um envio novo em pendência aberta, use **Registrar novo envio**. A situação **Aguardando reanálise** suspende a cobrança. Em **Reanalisar**, resolva o que foi atendido ou reabra o mesmo ID com a providência restante. Reserve nova ocorrência para um achado diferente e comprovado. Cancelamento exige fundamento e autorização. Preserve os demais lançamentos e a bonificação.
 4. Abra outra consulta `ficha`. Confira IDs, versões, análise, situação, próximo responsável, tentativas, evidência e histórico. Confira a projeção no site quando a sessão permitir. Comprove as alterações com [a comparação por ID](../../tools/radar-intelligence/consultas/alteracoes.sql) e, quando necessário, [a trajetória](../../tools/radar-intelligence/consultas/trajetoria.sql). Se houver dúvida sobre a gravação, verifique antes de repetir.
 5. Conclua a [passagem da rodada](CONSULTAR.md#fechar-uma-rodada-e-verificar-o-github). Para uma comunicação posterior, gere nova ficha e valide `minuta` sobre a situação então vigente. Se o agente só analisou uma peça e ainda não conseguiu registrar o resultado, declare a gravação pendente e suspenda o pedido afetado.
@@ -134,7 +182,7 @@ As consultas mensais de janeiro a dezembro foram confrontadas com 7.003 registro
 2. Separe as filas. Resolvidas, canceladas, providências internas e reanálises ficam fora. As filas `revisar_*` exigem conferência individual. As anotações internas com responsabilidade escolar foram separadas por decisão registrada. A revisão de texto perde validade com alteração do ID, versão, texto ou novo contato ou tentativa. Um novo contato geral da escola também invalida a revisão anterior da minuta. Confira o assunto antes de associá-lo a um pedido. A classificação de candidata é uma triagem para revisão humana.
 3. Repita a consulta no mesmo escopo em `minuta` com o UUID da ficha em `--comprovante`. O banco compara a revisão vinculada ao UUID com a atual. O parâmetro `--revisao` é uma conferência adicional opcional. Só a revisão, sem comprovante, não libera pedidos. Se houver mudança ou conflito, recupere a ficha atual.
 4. Use apenas o campo `pedido` e confira o conteúdo. Reúna o mesmo documento por escola, competência e grupo, preservando todos os IDs. A declaração é comum e os extratos das ações do Qualidade compartilham conta. Confira se as solicitações coincidem antes de agrupar. Nunca junte despesas somente por fornecedor ou valor. Identifique arquivo, aba e campo por extenso e atribua os ajustes internos à equipe do PDDE da GAD. Aplique o [guia de redação](../auditoria-operacional/aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md).
-5. Execute `conferir` com o UUID da minuta antes de entregar ou reutilizar o material. Confira a finalidade, o conteúdo e o escopo. Para rascunho antigo sem comprovante, refaça a seleção dos pedidos. Uma autorização para preparar rascunho não inclui envio. Para afirmar envio, confirme Itens Enviados ou evidência individual correspondente. A revisão cobre o RADAR consultado. Uma resposta recebida por fora ou um documento novo exige sua própria conferência.
+5. Execute a [conferência final](CONSULTAR.md#conferência-final-entre-contas) com a finalidade `minuta` antes de entregar ou reutilizar o material. Confira a finalidade, o conteúdo e o escopo. Para rascunho antigo sem comprovante, refaça a seleção dos pedidos. Uma autorização para preparar rascunho não inclui envio. Para afirmar envio, confirme Itens Enviados ou evidência individual correspondente. A revisão cobre o RADAR consultado. Uma resposta recebida por fora ou um documento novo exige sua própria conferência.
 
 ## Reutilizar evidência e saber onde parar
 
