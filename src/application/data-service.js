@@ -65,6 +65,12 @@
         'assets'
     ]);
     const SCHOOL_SCOPED_WRITE_ENTITY_SET = new Set(SCHOOL_SCOPED_WRITE_ENTITIES);
+    const DIRECT_SCHOOL_COVERAGE_ENTITIES = Object.freeze([
+        'verifications',
+        'assets',
+        'registeredInvoices'
+    ]);
+    const DIRECT_SCHOOL_COVERAGE_ENTITY_SET = new Set(DIRECT_SCHOOL_COVERAGE_ENTITIES);
 
     function isSchoolScopedOperationalWrite(changedEntities) {
         const list = Array.isArray(changedEntities) ? changedEntities : [];
@@ -328,19 +334,113 @@
     }
 
     function createOperationalCoverage(snapshotValue, competenceId, historyStatuses = []) {
-        const schoolIds = new Set();
-        ['verifications', 'pendencies', 'pendencyContacts', 'assets', 'registeredInvoices']
-            .forEach(entity => normalizedRecords(snapshotValue?.entities?.[entity]).forEach(record => {
-                const id = String(record?.school_id || '').trim();
-                if (id) schoolIds.add(id);
-            }));
+        const source = snapshotValue?.entities || {};
         const bySchool = {};
-        schoolIds.forEach(schoolId => {
-            bySchool[schoolId] = schoolCoverageForSnapshot(snapshotValue, schoolId);
+        const ensureSchool = rawSchoolId => {
+            const schoolId = String(rawSchoolId || '').trim();
+            if (!schoolId) return null;
+            if (!bySchool[schoolId]) bySchool[schoolId] = emptySchoolCoverage();
+            return bySchool[schoolId];
+        };
+
+        const pendencySchoolsById = new Map();
+        const seenPendencyBySchool = new Map();
+        normalizedRecords(source.pendencies).forEach(record => {
+            const schoolId = String(record?.school_id || '').trim();
+            const entry = ensureSchool(schoolId);
+            if (!entry) return;
+            const id = recordId(record);
+            if (!id) return;
+            let seen = seenPendencyBySchool.get(schoolId);
+            if (!seen) {
+                seen = new Set();
+                seenPendencyBySchool.set(schoolId, seen);
+            }
+            if (!seen.has(id)) {
+                seen.add(id);
+                entry.pendencies.push(id);
+            }
+            let schools = pendencySchoolsById.get(id);
+            if (!schools) {
+                schools = new Set();
+                pendencySchoolsById.set(id, schools);
+            }
+            schools.add(schoolId);
         });
+
+        DIRECT_SCHOOL_COVERAGE_ENTITIES.forEach(entity => {
+            normalizedRecords(source[entity]).forEach(record => {
+                const entry = ensureSchool(record?.school_id);
+                if (!entry) return;
+                const id = recordId(record);
+                if (id) entry[entity].push(id);
+            });
+        });
+
+        normalizedRecords(source.pendencyAttempts).forEach(record => {
+            const id = recordId(record);
+            if (!id) return;
+            const schools = pendencySchoolsById.get(String(record?.pendency_id || ''));
+            if (!schools) return;
+            schools.forEach(schoolId => {
+                bySchool[schoolId].pendencyAttempts.push(id);
+            });
+        });
+
+        normalizedRecords(source.pendencyContacts).forEach(record => {
+            ensureSchool(record?.school_id);
+            const id = recordId(record);
+            if (!id) return;
+            const schools = pendencySchoolsById.get(String(record?.pendency_id || ''));
+            if (!schools) return;
+            schools.forEach(schoolId => {
+                bySchool[schoolId].pendencyContacts.push(id);
+            });
+        });
+
         return {
             competenceId: String(competenceId || ''),
             historyStatuses: normalizedHistoryStatuses(historyStatuses),
+            bySchool
+        };
+    }
+
+    function patchDirectEntitiesInOperationalCoverage(coverage, snapshotValue, entities = []) {
+        if (!coverage || typeof coverage !== 'object' || !coverage.bySchool) return null;
+        const targetEntities = [...new Set(entities)];
+        if (targetEntities.length === 0) return null;
+        if (!targetEntities.every(entity => (
+            DIRECT_SCHOOL_COVERAGE_ENTITY_SET.has(entity)
+            && Array.isArray(snapshotValue?.entities?.[entity])
+        ))) {
+            return null;
+        }
+        const bySchool = {};
+        Object.entries(coverage.bySchool).forEach(([schoolId, slice]) => {
+            bySchool[schoolId] = {
+                verifications: [...(slice?.verifications || [])],
+                pendencies: [...(slice?.pendencies || [])],
+                pendencyAttempts: [...(slice?.pendencyAttempts || [])],
+                pendencyContacts: [...(slice?.pendencyContacts || [])],
+                assets: [...(slice?.assets || [])],
+                registeredInvoices: [...(slice?.registeredInvoices || [])]
+            };
+            targetEntities.forEach(entity => {
+                bySchool[schoolId][entity] = [];
+            });
+        });
+        targetEntities.forEach(entity => {
+            normalizedRecords(snapshotValue.entities[entity]).forEach(record => {
+                const schoolId = String(record?.school_id || '').trim();
+                if (!schoolId) return;
+                if (!bySchool[schoolId]) bySchool[schoolId] = emptySchoolCoverage();
+                const id = recordId(record);
+                if (id) bySchool[schoolId][entity].push(id);
+            });
+        });
+        return {
+            competenceId: coverage.competenceId,
+            historyStatuses: [...coverage.historyStatuses],
             bySchool
         };
     }
@@ -393,6 +493,7 @@
             this.schoolOperationalContextAbortController = null;
             this.schoolOperationalCoverage = null;
             this.schoolOperationalCoverageMeta = null;
+            this.pendingSchoolOperationalCoverage = null;
             this.schoolOperationalCoverageGeneration = 0;
         }
 
@@ -521,11 +622,16 @@
         invalidateSchoolOperationalCoverage(options = {}) {
             this.abortSchoolOperationalContextRead();
             this.schoolOperationalContextSequence += 1;
+            if (options.preserveMeta === true) {
+                if (this.schoolOperationalCoverage) {
+                    this.pendingSchoolOperationalCoverage = this.schoolOperationalCoverage;
+                }
+            } else {
+                this.schoolOperationalCoverageMeta = null;
+                this.pendingSchoolOperationalCoverage = null;
+            }
             this.schoolOperationalCoverage = null;
             this.schoolOperationalCoverageGeneration += 1;
-            if (options.preserveMeta !== true) {
-                this.schoolOperationalCoverageMeta = null;
-            }
         }
 
         establishSchoolOperationalCoverage(snapshotValue, competenceId, historyStatuses = []) {
@@ -536,6 +642,7 @@
                 competenceId: String(competenceId || ''),
                 historyStatuses: normalizedHistoryStatuses(historyStatuses)
             };
+            this.pendingSchoolOperationalCoverage = null;
             this.schoolOperationalCoverageGeneration += 1;
             return this.schoolOperationalCoverageGeneration;
         }
@@ -1232,11 +1339,10 @@
                         refreshRequired: false
                     };
 
-                const canReestablishCoverage = remote
+                const coveragePreservedForWrite = remote
                     && executionMeta.preserveCoverageMeta === true
                     && canCommitWithoutRefresh === true
                     && Number.isInteger(executionMeta.writeSequence)
-                    && executionMeta.writeSequence === this.operationalContextSequence
                     && remoteCommitConfirmed === true
                     && localStateApplied === true
                     && !refreshPending
@@ -1246,29 +1352,57 @@
                         this.currentOperationalCompetence,
                         this.currentHistoricalStatuses
                     );
-                if (canReestablishCoverage) {
-                    try {
-                        const currentOperational = typeof this.statePort.exportCanonicalEntities === 'function'
-                            ? await this.statePort.exportCanonicalEntities(REMOTE_CONTEXT_ENTITIES, {
-                                version: '1',
-                                importId: 'school-coverage-sync-' + Date.now(),
-                                exportedAt: new Date().toISOString()
-                            })
-                            : await this.statePort.exportCanonical();
-                        if (executionMeta.writeSequence === this.operationalContextSequence
-                            && coverageMatches(
-                                this.schoolOperationalCoverageMeta,
-                                this.currentOperationalCompetence,
-                                this.currentHistoricalStatuses
-                            )) {
-                            this.establishSchoolOperationalCoverage(
-                                currentOperational,
-                                this.currentOperationalCompetence,
-                                this.currentHistoricalStatuses
-                            );
+                if (coveragePreservedForWrite) {
+                    const operationalChangedEntities = changedEntities.filter(entity => (
+                        REMOTE_CONTEXT_ENTITIES.includes(entity)
+                    ));
+                    const patchedCoverage = incrementalStateEntities.length === 0
+                        && coverageMatches(
+                            this.pendingSchoolOperationalCoverage,
+                            this.currentOperationalCompetence,
+                            this.currentHistoricalStatuses
+                        )
+                        ? patchDirectEntitiesInOperationalCoverage(
+                            this.pendingSchoolOperationalCoverage,
+                            committedSnapshot,
+                            operationalChangedEntities
+                        )
+                        : null;
+                    if (patchedCoverage) {
+                        this.pendingSchoolOperationalCoverage = patchedCoverage;
+                        if (executionMeta.writeSequence === this.operationalContextSequence) {
+                            this.schoolOperationalCoverage = patchedCoverage;
+                            this.pendingSchoolOperationalCoverage = null;
+                            this.schoolOperationalCoverageGeneration += 1;
                         }
-                    } catch (_coverageError) {
-                        this.schoolOperationalCoverageMeta = null;
+                    } else {
+                        this.pendingSchoolOperationalCoverage = null;
+                        if (executionMeta.writeSequence === this.operationalContextSequence) {
+                            try {
+                                const currentOperational = typeof this.statePort.exportCanonicalEntities === 'function'
+                                    ? await this.statePort.exportCanonicalEntities(REMOTE_CONTEXT_ENTITIES, {
+                                        version: '1',
+                                        importId: 'school-coverage-sync-' + Date.now(),
+                                        exportedAt: new Date().toISOString()
+                                    })
+                                    : await this.statePort.exportCanonical();
+                                if (executionMeta.writeSequence === this.operationalContextSequence
+                                    && coverageMatches(
+                                        this.schoolOperationalCoverageMeta,
+                                        this.currentOperationalCompetence,
+                                        this.currentHistoricalStatuses
+                                    )) {
+                                    this.establishSchoolOperationalCoverage(
+                                        currentOperational,
+                                        this.currentOperationalCompetence,
+                                        this.currentHistoricalStatuses
+                                    );
+                                }
+                            } catch (_coverageError) {
+                                this.schoolOperationalCoverageMeta = null;
+                                this.pendingSchoolOperationalCoverage = null;
+                            }
+                        }
                     }
                 } else if (remote && (
                     executionMeta.preserveCoverageMeta !== true
@@ -1279,6 +1413,7 @@
                     || localStateApplied !== true
                 )) {
                     this.schoolOperationalCoverageMeta = null;
+                    this.pendingSchoolOperationalCoverage = null;
                 }
 
                 return {
@@ -1294,6 +1429,7 @@
             } catch (error) {
                 if (remote) {
                     this.schoolOperationalCoverageMeta = null;
+                    this.pendingSchoolOperationalCoverage = null;
                     if (error instanceof RepositoryError
                         && error.details?.unitOfWorkPhase === 'mutate') {
                         throw error;

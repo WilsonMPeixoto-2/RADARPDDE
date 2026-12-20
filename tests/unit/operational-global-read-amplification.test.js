@@ -68,6 +68,7 @@ function createDataServiceHarness(initialEntities = {}) {
     let current = snapshot(initialEntities);
     let globalReads = 0;
     const schoolReads = [];
+    const exportedEntityBatches = [];
     let schoolHandler = async ({ schoolId, competenceId }) => schoolEnvelope(schoolId, {}, competenceId);
 
     const repository = {
@@ -99,10 +100,13 @@ function createDataServiceHarness(initialEntities = {}) {
         restore: async captured => { current = structuredClone(captured); },
         exportCanonical: async () => structuredClone(current),
         applyCanonical: async next => { current = structuredClone(next); },
-        exportCanonicalEntities: async requested => createSnapshotEnvelope(
-            Object.fromEntries(requested.map(entity => [entity, structuredClone(current.entities[entity] || [])])),
-            { version: '1', importId: 'export', exportedAt: '2026-12-20T00:00:00.000Z' }
-        ),
+        exportCanonicalEntities: async requested => {
+            exportedEntityBatches.push([...requested]);
+            return createSnapshotEnvelope(
+                Object.fromEntries(requested.map(entity => [entity, structuredClone(current.entities[entity] || [])])),
+                { version: '1', importId: 'export', exportedAt: '2026-12-20T00:00:00.000Z' }
+            );
+        },
         applyEntities: async (next, requested) => {
             for (const entity of requested) {
                 current.entities[entity] = structuredClone(next.entities?.[entity] || []);
@@ -118,6 +122,7 @@ function createDataServiceHarness(initialEntities = {}) {
         mutateCurrent(fn) { fn(current); },
         getGlobalReads: () => globalReads,
         schoolReads,
+        exportedEntityBatches,
         setSchoolHandler(fn) { schoolHandler = fn; }
     };
 }
@@ -872,4 +877,268 @@ test('57014 e PGRST003 em lote multiescola entram em backoff limitado sem escala
         assert.equal(h.refresh.hasPendingRefresh(), false, remoteCode);
         assert.equal(h.calls.some(c => c.kind === 'global'), false, `${remoteCode}: recuperação permanece escolar`);
     }
+});
+
+test('escrita fiscal/avaliação atualiza cobertura escolar incrementalmente sem reexportar as 6 entidades pós-HTTP 200', async () => {
+    const harness = createDataServiceHarness({
+        verifications: [
+            { id: 'v-s1', school_id: 'S1', competence_id: '2026-11', program_id: 'BASIC', bonification: {}, analysis: {}, payload: {}, row_version: 1 }
+        ],
+        pendencies: [
+            { id: 'p-s1', school_id: 'S1', competence_origin: '2026-11', program_id: 'BASIC', document_key: 'notaFiscal', status: 'Aberta', payload: {}, row_version: 1 }
+        ],
+        pendencyAttempts: [
+            { id: 'a-s1', pendency_id: 'p-s1', attempt_number: 1, payload: {}, row_version: 1 }
+        ],
+        pendencyContacts: [
+            { id: 'c-s1', school_id: 'S1', pendency_id: 'p-s1', contact_type: 'E-mail', contact_date: '2026-11-10', description: 'Cobrança', payload: {} }
+        ],
+        registeredInvoices: []
+    });
+
+    await harness.service.loadOperationalContext('2026-11');
+    harness.exportedEntityBatches.length = 0;
+
+    // 1) Criar NF (registeredInvoices + verifications + administrativeLogs) não deve reexportar REMOTE_CONTEXT_ENTITIES.
+    const created = await harness.service.execute({
+        name: 'invoice:save',
+        changedEntities: ['registeredInvoices', 'verifications', 'administrativeLogs'],
+        remoteRefreshExemptEntities: ['administrativeLogs'],
+        remoteCommitIsAuthoritative: true,
+        mutate: () => {
+            harness.mutateCurrent(draft => {
+                draft.entities.registeredInvoices.push({
+                    id: 'nf-1', school_id: 'S1', competence_id: '2026-11', program_id: 'BASIC',
+                    expense_type: 'consumo', invoice_number: '100', description: 'Material', amount: 250, payload: {}, row_version: 1
+                });
+            });
+            return { operation: 'create' };
+        },
+        persist: async () => ({
+            invoice: {
+                id: 'nf-1', school_id: 'S1', competence_id: '2026-11', program_id: 'BASIC',
+                expense_type: 'consumo', invoice_number: '100', description: 'Material', amount: 250, payload: {}, row_version: 1
+            }
+        })
+    });
+    assert.equal(created.ok, true);
+    assert.equal(
+        harness.exportedEntityBatches.some(batch => batch.length === REMOTE_CONTEXT_ENTITIES.length),
+        false,
+        'não deve reexportar todas as 6 entidades operacionais pós-HTTP 200 em escrita direta'
+    );
+
+    const covAfterCreate = harness.service.schoolOperationalCoverageFor('S1', '2026-11');
+    assert.deepEqual(covAfterCreate.registeredInvoices, ['nf-1']);
+    assert.deepEqual(covAfterCreate.pendencies, ['p-s1']);
+    assert.deepEqual(covAfterCreate.pendencyAttempts, ['a-s1']);
+    assert.deepEqual(covAfterCreate.pendencyContacts, ['c-s1']);
+
+    // 2) Excluir a mesma NF remove o id da cobertura sem reexportar as 6 entidades.
+    harness.exportedEntityBatches.length = 0;
+    await harness.service.execute({
+        name: 'invoice:remove',
+        changedEntities: ['registeredInvoices', 'verifications', 'administrativeLogs'],
+        remoteRefreshExemptEntities: ['administrativeLogs'],
+        remoteCommitIsAuthoritative: true,
+        mutate: () => {
+            harness.mutateCurrent(draft => {
+                draft.entities.registeredInvoices = [];
+            });
+            return { operation: 'delete' };
+        },
+        persist: async () => ({ removed_invoice_id: 'nf-1' })
+    });
+    assert.equal(
+        harness.exportedEntityBatches.some(batch => batch.length === REMOTE_CONTEXT_ENTITIES.length),
+        false
+    );
+    assert.deepEqual(harness.service.schoolOperationalCoverageFor('S1', '2026-11').registeredInvoices, []);
+});
+
+test('duas escritas diretas enfileiradas acumulam ambas na cobertura sem reexportar 6 entidades', async () => {
+    const harness = createDataServiceHarness({
+        verifications: [
+            { id: 'v-s1', school_id: 'S1', competence_id: '2026-11', program_id: 'BASIC', bonification: {}, analysis: {}, payload: {}, row_version: 1 }
+        ],
+        registeredInvoices: []
+    });
+    await harness.service.loadOperationalContext('2026-11');
+    harness.exportedEntityBatches.length = 0;
+
+    let releaseFirst;
+    const firstGate = new Promise(resolve => { releaseFirst = resolve; });
+
+    const first = harness.service.execute({
+        name: 'verification:bonification',
+        changedEntities: ['verifications', 'administrativeLogs'],
+        remoteResultIsAuthoritative: true,
+        mutate: () => {
+            harness.mutateCurrent(draft => {
+                draft.entities.verifications.push({
+                    id: 'v-s2', school_id: 'S2', competence_id: '2026-11', program_id: 'BASIC',
+                    bonification: {}, analysis: {}, payload: {}, row_version: 1
+                });
+            });
+            return { step: 1 };
+        },
+        persist: async () => {
+            await firstGate;
+            return {
+                verification: {
+                    id: 'v-s2', school_id: 'S2', competence_id: '2026-11', program_id: 'BASIC',
+                    bonification: {}, analysis: {}, payload: {}, row_version: 1
+                }
+            };
+        }
+    });
+    const second = harness.service.execute({
+        name: 'invoice:save',
+        changedEntities: ['registeredInvoices', 'administrativeLogs'],
+        remoteCommitIsAuthoritative: true,
+        mutate: () => {
+            harness.mutateCurrent(draft => {
+                draft.entities.registeredInvoices.push({
+                    id: 'nf-s2', school_id: 'S2', competence_id: '2026-11', program_id: 'BASIC',
+                    expense_type: 'consumo', invoice_number: '200', description: 'Teste', amount: 50, payload: {}, row_version: 1
+                });
+            });
+            return { step: 2 };
+        },
+        persist: async () => ({
+            invoice: {
+                id: 'nf-s2', school_id: 'S2', competence_id: '2026-11', program_id: 'BASIC',
+                expense_type: 'consumo', invoice_number: '200', description: 'Teste', amount: 50, payload: {}, row_version: 1
+            }
+        })
+    });
+
+    releaseFirst();
+    await Promise.all([first, second]);
+
+    assert.equal(
+        harness.exportedEntityBatches.some(batch => batch.length === REMOTE_CONTEXT_ENTITIES.length),
+        false
+    );
+    const covS2 = harness.service.schoolOperationalCoverageFor('S2', '2026-11');
+    assert.deepEqual(covS2.verifications, ['v-s2']);
+    assert.deepEqual(covS2.registeredInvoices, ['nf-s2']);
+});
+
+test('escrita em pendencies seguida de escrita direta enfileirada cai para reexportação completa ao final', async () => {
+    const harness = createDataServiceHarness({
+        verifications: [
+            { id: 'v-s1', school_id: 'S1', competence_id: '2026-11', program_id: 'BASIC', bonification: {}, analysis: {}, payload: {}, row_version: 1 }
+        ],
+        pendencies: [],
+        pendencyContacts: [
+            { id: 'c-new', school_id: 'S1', pendency_id: 'p-new', contact_type: 'E-mail', contact_date: '2026-11-10', description: 'Vínculo', payload: {} }
+        ]
+    });
+    await harness.service.loadOperationalContext('2026-11');
+    harness.exportedEntityBatches.length = 0;
+
+    let releaseFirst;
+    const firstGate = new Promise(resolve => { releaseFirst = resolve; });
+
+    const first = harness.service.execute({
+        name: 'pendency:open',
+        changedEntities: ['pendencies', 'administrativeLogs'],
+        remoteResultIsAuthoritative: true,
+        mutate: () => {
+            harness.mutateCurrent(draft => {
+                draft.entities.pendencies.push({
+                    id: 'p-new', school_id: 'S1', competence_origin: '2026-11', program_id: 'BASIC',
+                    document_key: 'notaFiscal', status: 'Aberta', payload: {}, row_version: 1
+                });
+            });
+            return { step: 1 };
+        },
+        persist: async () => {
+            await firstGate;
+            return {
+                pendency: {
+                    id: 'p-new', school_id: 'S1', competence_origin: '2026-11', program_id: 'BASIC',
+                    document_key: 'notaFiscal', status: 'Aberta', payload: {}, row_version: 1
+                }
+            };
+        }
+    });
+    const second = harness.service.execute({
+        name: 'verification:bonification',
+        changedEntities: ['verifications', 'administrativeLogs'],
+        remoteResultIsAuthoritative: true,
+        mutate: () => ({ step: 2 }),
+        persist: async () => ({
+            verification: {
+                id: 'v-s1', school_id: 'S1', competence_id: '2026-11', program_id: 'BASIC',
+                bonification: { extCC: 'Sim' }, analysis: {}, payload: {}, row_version: 2
+            }
+        })
+    });
+
+    releaseFirst();
+    await Promise.all([first, second]);
+
+    assert.equal(
+        harness.exportedEntityBatches.some(batch => batch.length === REMOTE_CONTEXT_ENTITIES.length),
+        true,
+        'escrita em pendencies deve invalidar fast-path incremental e reconstruir cobertura completa no último commit'
+    );
+    const covS1 = harness.service.schoolOperationalCoverageFor('S1', '2026-11');
+    assert.deepEqual(covS1.pendencies, ['p-new']);
+    assert.deepEqual(covS1.pendencyContacts, ['c-new']);
+});
+
+test('createOperationalCoverage em passagem única preserva cobertura exata de contatos vinculados, gerais e múltiplas escolas', async () => {
+    const harness = createDataServiceHarness({
+        verifications: [
+            { id: 'v-1', school_id: 'S1', competence_id: '2026-11', program_id: 'BASIC', bonification: {}, analysis: {}, payload: {}, row_version: 1 }
+        ],
+        pendencies: [
+            { id: 'p-1', school_id: 'S1', competence_origin: '2026-11', program_id: 'BASIC', document_key: 'notaFiscal', status: 'Aberta', payload: {}, row_version: 1 },
+            { id: 'p-1', school_id: 'S1', competence_origin: '2026-11', program_id: 'BASIC', document_key: 'notaFiscal', status: 'Aberta', payload: {}, row_version: 1 }
+        ],
+        pendencyAttempts: [
+            { id: 'att-1', pendency_id: 'p-1', attempt_number: 1, payload: {}, row_version: 1 },
+            { id: 'att-orphan', pendency_id: 'p-other', attempt_number: 1, payload: {}, row_version: 1 }
+        ],
+        pendencyContacts: [
+            { id: 'c-linked', school_id: 'S1', pendency_id: 'p-1', contact_type: 'E-mail', contact_date: '2026-11-10', description: 'Ligado', payload: {} },
+            { id: 'c-general', school_id: 'S1', pendency_id: null, contact_type: 'Telefone', contact_date: '2026-11-11', description: 'Geral', payload: {} },
+            { id: 'c-only-general', school_id: 'S3', pendency_id: null, contact_type: 'Telefone', contact_date: '2026-11-12', description: 'Geral S3', payload: {} }
+        ],
+        assets: [
+            { id: 'bem-1', school_id: 'S2', competence_id: '2026-11', description: 'Notebook', amount: 3000, status: 'Pendente', payload: {}, row_version: 1 }
+        ],
+        registeredInvoices: [
+            { id: 'nf-1', school_id: 'S2', competence_id: '2026-11', program_id: 'BASIC', expense_type: 'permanente', invoice_number: '55', description: 'Notebook', amount: 3000, payload: {}, row_version: 1 }
+        ]
+    });
+
+    await harness.service.loadOperationalContext('2026-11');
+    assert.deepEqual(harness.service.schoolOperationalCoverageFor('S1', '2026-11'), {
+        verifications: ['v-1'],
+        pendencies: ['p-1'],
+        pendencyAttempts: ['att-1'],
+        pendencyContacts: ['c-linked'],
+        assets: [],
+        registeredInvoices: []
+    });
+    assert.deepEqual(harness.service.schoolOperationalCoverageFor('S2', '2026-11'), {
+        verifications: [],
+        pendencies: [],
+        pendencyAttempts: [],
+        pendencyContacts: [],
+        assets: ['bem-1'],
+        registeredInvoices: ['nf-1']
+    });
+    assert.deepEqual(harness.service.schoolOperationalCoverageFor('S3', '2026-11'), {
+        verifications: [],
+        pendencies: [],
+        pendencyAttempts: [],
+        pendencyContacts: [],
+        assets: [],
+        registeredInvoices: []
+    });
 });
