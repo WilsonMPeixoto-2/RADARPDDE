@@ -33,6 +33,16 @@ O proprietário esclareceu que a dificuldade de entender o pedido sobre um inven
 4. **Quem resolve.** Classifique como erro ou pendência apenas o que Wilson já indicou expressamente como tal e se aplica ao caso. Uma regra já confirmada continua reutilizável no mesmo contexto. Uma referência normativa, anomalia automática ou analogia com outra escola sozinha não cria uma nova cobrança. Se houver dúvida, pergunte antes de classificar. Só vai à fila da direção ou ao e-mail o que ela puder sanar. Na missão que admite intervenção, corrija o erro interno comprovado assim que possível, sem uma nova rodada de aprovação para cada ajuste seguro. Preserve escopo, autoria, histórico e permissões. Uma consulta em leitura permanece em leitura.
 5. **Continuidade.** Recupere a [tarefa completa](README.md#tarefas-canônicas), confira fatos e exceções da unidade e adapte a execução ao pedido. Guarde na ficha o critério aplicado, a ação e a verificação. Para um novo esclarecimento, registre data, origem, alcance, exceção e orientação substituída. Atualize o guia correspondente e a busca no mesmo trabalho.
 
+### Entregas posteriores e redação
+
+Em 20/12/2026, o proprietário reafirmou a orientação de 17/12 e a estendeu a cada análise, inclusive retroativa, de ambas as carteiras. Preservar a versão anterior e atender às providências da mesma entrega na rodada em que for localizada. Seguir o [roteiro de atualização](../radar-intelligence/CONSULTAR.md#entregas-posteriores).
+
+- Descrever o que precisa mudar, onde e como. Escrever “Na aba Pesquisa de Preços, corrigir o CNPJ do fornecedor dos projetores conforme a nota fiscal”. Um endereço de célula sozinho não orienta a direção. Usar o número da nota, item ou serviço quando disponível. Deixar a célula como apoio na evidência técnica.
+- Agrupar uma única providência comum às ações. Nomear os documentos de inventário efetivamente pendentes. Evitar abreviações internas e pedidos genéricos. A direção recebe só o que falta. Orientações à GAD e dúvidas da análise ficam separadas.
+- Arquivar texto anterior, relatório, extrato ou dado extraído, nova evidência e providência por ID e versão. Não confundir minuta com envio. A data do recebimento não muda a competência do documento.
+- Rendimento desconhecido permanece vazio. O zero exige prova, inclusive quando o banco declara ausência de movimento. Conservar sinal negativo. Oferecer a atualização de pendência e memória no mesmo fluxo, sem alterar a bonificação consolidada.
+- Teste com outra unidade e outra identidade continua pendente até conciliar os originais e as correções. Não usar uma segunda conta na mesma sessão como substituto do teste.
+
 ### Quem deve resolver o achado
 
 | Situação comprovada | Providência interna | O que chega à direção |

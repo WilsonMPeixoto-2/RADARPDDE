@@ -22,6 +22,15 @@ with entrada as (
   join radar_private.pdde_evidence_runs r using(run_id) left join public.pendencies p on p.id=b.pendency_id
   group by a.id,r.run_id,r.observed_on,r.recorded_at
   union all
+  select a.id,'mencao_documental',r.run_id,(f->>'data')::date,r.recorded_at,
+    jsonb_build_object('arquivo',f->>'caminho','blob',f->>'blob','commit',r.source_refs->0->>'commit',
+      'periodo',f->'periodo','recorte',f->>'descricao',
+      'limite','Código mencionado em texto. Conferir a seção da escola e a data antes de atribuir um fato.')
+  from alvo a join radar_private.pdde_evidence_runs r on r.source_refs->0->>'role'='rodada_documental_v1'
+  cross join lateral jsonb_array_elements(case when r.source_refs->0->>'role'='rodada_documental_v1'
+    then r.source_refs->0->'fontes' else '[]'::jsonb end) f
+  where (f->'codigos') ? a.designation and a.inicio between (f->'periodo'->>0)::date and (f->'periodo'->>1)::date
+  union all
   select a.id,'relatorio_historico',r.run_id,r.observed_on,r.recorded_at,
     jsonb_build_object('arquivo',r.source_refs->0->>'name','sha256',r.source_refs->0->>'sha256',
       'pagina',r.source_refs->0->'fichas'->a.id->'pagina','guia',r.source_refs->0->>'git',

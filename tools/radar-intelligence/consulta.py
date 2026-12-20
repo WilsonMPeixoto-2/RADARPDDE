@@ -42,7 +42,36 @@ def read_map(filename=INDEX, root=ROOT):
             dt.date.fromisoformat(entry['data'])
             if a > b:
                 raise ValueError('Período invertido')
+        if entry.get('tipo') == 'documental':
+            valid(entry['commit'], r'[a-f0-9]{40}')
+            if not entry['fontes']:
+                raise ValueError('Missão sem fonte')
+            paths = set()
+            for f in entry['fontes']:
+                path = valid(f['caminho'], r'docs/[-_./a-zA-Z0-9]+[.]md')
+                valid(f['blob'], r'[a-f0-9]{40}')
+                dt.date.fromisoformat(f['data'])
+                ini, fim = map(dt.date.fromisoformat, f['periodo'])
+                if ('..' in Path(path).parts or path in paths or not a <= ini <= fim <= b):
+                    raise ValueError('Fonte inválida ou repetida')
+                paths.add(path)
     return data
+
+
+def cronologia(indice, mes=None):
+    """Índice de fontes históricas. A competência só seleciona as parcelas correspondentes."""
+    if mes is not None:
+        valid(mes, r'[0-9]{4}-(0[1-9]|1[0-2])')
+    linhas = []
+    for r in indice['rodadas']:
+        for f in r.get('fontes', [r]):
+            a, b = f['periodo']
+            if mes is not None and not a[:7] <= mes <= b[:7]:
+                continue
+            linhas.append(dict(rodada=r['id'], tipo=r['tipo'], registrado_no_documento=f['data'],
+                               periodo=[a,b], caminho=f['caminho'], commit=r.get('commit'),
+                               blob=f.get('blob'), recorte=f.get('descricao'), programa=r.get('programa')))
+    return sorted(linhas, key=lambda r: (r['registrado_no_documento'], r['periodo'][0], r['rodada'], r['caminho']))
 
 
 def sql_file(name):
@@ -90,6 +119,8 @@ def render(kind, *, mes=None, escolas=None, todas=False, modo='resumo',
         raise ValueError('Origem e desafio são exclusivos da conferência final')
     if kind not in ('atual', 'entrega') and (comprovante is not None or revisao is not None):
         raise ValueError('Comprovante e revisão só se aplicam à situação atual')
+    if kind == 'cronologia':
+        return json.dumps(cronologia(read_map(), mes), ensure_ascii=False, indent=2)
     if kind == 'ligacoes':
         return links_sql(read_map())
     s = sql_file(kind)
@@ -168,7 +199,7 @@ from mapa m full join banco b on b.run_id=m.id order by 1;"""
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('kind', choices=(*READS, 'atual', 'ligacoes'))
+    cli.add_argument('kind', choices=(*READS, 'atual', 'ligacoes', 'cronologia'))
     cli.add_argument('--mes')
     cli.add_argument('--escola', action='append', dest='escolas')
     cli.add_argument('--todas', action='store_true')
@@ -185,6 +216,8 @@ def main():
             args['comprovante'], args['revisao'] = da_ficha(
                 json.load(sys.stdin), mes=args['mes'], escolas=args['escolas'], modo=args['modo'])
         allowed = {'kind','modo'}
+        if kind == 'cronologia':
+            allowed.add('mes')
         if kind in ('atual','historico','alteracoes','corte','fontes','recibos','entrega'):
             allowed.update(('mes','escolas','todas'))
         allowed.update({'atual':['revisao','comprovante'],'entrega':['revisao','comprovante','origem'],

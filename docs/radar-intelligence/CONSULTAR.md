@@ -2,6 +2,25 @@
 
 **Entrada para situação atual, histórico e preparação de comunicações.** Abra a versão de `main` e anote o commit. Use o Supabase do RADAR PDDE 2026 com a autorização disponível. Uma conta nova precisa de acesso às fontes institucionais. O histórico do chat é dispensável.
 
+## Entregas posteriores
+
+A cada análise, leia a [decisão de redação e atualização](../auditoria-operacional/DECISION_LOG.md#entregas-posteriores-e-redação). Consulte a última rodada, os arquivos da pasta compartilhada da unidade e os e-mails enviados e recebidos. Mantenha as datas de competência, apresentação e conferência separadas. Compare o que foi pedido com o que a escola entregou e o que ainda está aberto. Uma resposta em dezembro pode sanar parte de setembro, outubro e novembro. Conserve a versão anterior.
+
+1. Identifique os arquivos pelo acervo e ID estável, com caminho, versão ou SHA-256, autor e data de modificação. Use os alertas do Outlook e a busca na pasta atual para priorizar a leitura. Verifique arquivos novos, versões diferentes, renomeações e saídas. Revise também o nível acima da pasta habitual. Uma busca incompleta ou acesso perdido não comprova exclusão. Uma remoção não reabre uma cobrança sozinha.
+2. Use `retroativo.alteracoes(antes, agora)` em duas coletas autorizadas do mesmo escopo. Inclua cada mês indicado pelo conteúdo, ainda que o nome ou a data de recebimento sugira outro. Registre diferenças e falhas de cobertura. Use `retroativo.tarefas(prova)` para seguir as duas providências de um extrato já conferido. Os testes contêm exemplos sintéticos das entradas. Falta de prova interrompe a cobrança afetada.
+3. Confirme escola, conta, programa, mês completo, resgates, impostos, saldo e rendimento líquido. Ausência confirmada exige localizar a pendência equivalente ou registrá-la no fluxo técnico autorizado. Sem prova, mantenha o valor desconhecido. Registre zero apenas com prova de zero ou de ausência de movimento. Confira aplicações diferentes antes de escolher uma coluna.
+4. Com a autorização vigente, atualize a memória no mesmo atendimento. Use `retroativo.preparar_memoria(original, copia, sha256_original, provas)` para preparar a cópia de trabalho a partir do original mais recente. O auxiliar valida a prova, a coluna Rendimento 1 e o nome do mês. Não o use em outro modelo. Preserve fórmulas, proteção e acesso. Compare a versão imediatamente antes da gravação, publique nova versão do mesmo arquivo e releia as células. Se faltar acesso, surgir conflito ou faltar o modelo, registre o valor apurado e a etapa que falta sem declará-lo lançado.
+5. Valide a ficha de origem em `preparar_alteracao`. Vincule o envio e a reanálise ao mesmo ID. Resolva só a parte comprovada. Confira histórico, análise técnica e bonificação. Atualize a memória financeira com revisão nova e o hash da cópia relida. Uma etapa concluída não prova a outra. Ao retomar, execute apenas o que falta.
+6. Gere ficha nova e confronte contatos, comunicações reais, provisórios, despesas, notas e relatórios anteriores. Aplique `retroativo.linguagem` para detectar referências soltas e revise o sentido com uma leitura humana. Em minuta, nomeie o documento e a providência. Separe os ajustes já feitos. Não repita um mesmo pedido para várias ações. Faça a conferência final do arquivo.
+
+O processo é executado pelo agente durante a análise. Os auxiliares não mantêm sessão na SME, não consultam o Drive em segundo plano, não enviam mensagens e não gravam no banco. Sem inventário anterior completo, os resultados são parciais. Registre a cobertura sem supor que nada mudou.
+
+### Localizar as rodadas documentais
+
+Execute `python3 -B tools/radar-intelligence/consulta.py cronologia --mes 2026-08` ou omita o mês para ver o índice cronológico. Cada fonte traz seu próprio período. A missão de novembro contém um complemento fiscal de janeiro a agosto. Isso não representa uma revisão integral desses meses. As sete missões anteriores foram recuperadas com 18 fontes e referências à versão do repositório. Consulte o caminho no commit indicado. Quando uma fonte mencionar literalmente o código da unidade, a consulta `fontes` também dá essa pista. A menção não confirma atendimento, nem a ausência de menção prova ausência de ocorrências.
+
+Para saber o que constava no sistema em uma data, use `historico` com o fuso explícito e confira a abrangência dos eventos. Para conferir o desfecho hoje use `alteracoes` por ID e a ficha atual. Para valores, veja a revisão da memória e as fontes de cada mês. Não use a data de indexação, de publicação ou de vencimento como substituta da data de um pagamento.
+
 ## Comprovante de consulta entre contas
 
 O RADAR grava as ocorrências no Supabase. Cada consulta usa a situação registrada naquele instante. O GitHub reúne instruções, decisões e referências datadas. Uma gravação confirmada no banco já vale na próxima leitura, mesmo antes do próximo fechamento no GitHub. A chegada de um arquivo ao Drive ou de uma mensagem ao Outlook ainda exige registro e análise.
