@@ -24,6 +24,23 @@ A consolidação preserva o recorte de novembro e não substitui a rodada anteri
 
 Para consultar ou revisar uma rodada, valide a [data de corte, a versão da fonte e o recorte](../runbooks/OUTLOOK_DRIVE_E_MEMORIA.md#datas-e-versões). As rodadas posteriores podem tratar de uma nova data ou de uma revisão sobre o mesmo período.
 
+### 20/12/2026 · E.M. Raul Pederneiras · Extratos de outubro
+
+**Unidade 04.31.011 · Competência outubro de 2026.** Em 20/12/2026, às 00h14 (horário do Rio de Janeiro), seis pendências de extratos foram resolvidas. A conferência encontrou quatro PDFs na pasta compartilhada. As duas ações do PDDE Qualidade usam a mesma conta e os mesmos extratos.
+
+| Programa ou ação | Documento | PDF conferido | Pendência |
+| --- | --- | --- | --- |
+| PDDE Básico | Extrato de conta corrente | `10-26 extrato b.pdf` | Resolvida |
+| PDDE Básico | Extrato de investimento | `10 extrato inv básico.pdf` | Resolvida |
+| PDDE Qualidade · Educação Conectada | Extrato de conta corrente | `10 extrato outubro 2026.pdf` | Resolvida |
+| PDDE Qualidade · Educação Conectada | Extrato de investimento | `10 extrato inv qualidade.pdf` | Resolvida |
+| PDDE Qualidade · Escola das Adolescências | Extrato de conta corrente | `10 extrato outubro 2026.pdf` | Resolvida |
+| PDDE Qualidade · Escola das Adolescências | Extrato de investimento | `10 extrato inv qualidade.pdf` | Resolvida |
+
+O histórico cronológico do prontuário no RADAR e a releitura dos registros no Supabase confirmaram as seis resoluções e a referência do PDF em cada ocorrência. A atualização se limitou às pendências dos extratos. No momento da conferência, os campos de análise técnica dos extratos exibiam “Incorreto” e os três registros da declaração BB Gestão Ágil de outubro estavam abertos.
+
+A publicação deste registro no repositório público foi autorizada pelo proprietário em 20/12/2026.
+
 ### 04/12/2026 · Correção do custeio recebido em 2026 no PROEC
 
 Na conferência da planilha atualizada da SME, o proprietário autorizou preencher o custeio do PROEC em 13 demonstrativos de 2026 da 4ª CRE. Em cada arquivo, o valor foi lançado em `MemóriaQ!C38`, na linha *recebido no exercício*. O campo 09 conservou a fórmula `=MemóriaQ!C38` em `PROEC!D20`.

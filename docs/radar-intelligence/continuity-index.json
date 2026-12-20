@@ -420,8 +420,8 @@
     {
       "id": "round-registry",
       "path": "docs/auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md",
-      "sha256": "b92fb3b7fcd0a60bdc6bd295108d89c45f1f9b7f61319adda59d8b62280d724e",
-      "git_blob_sha1": "3625c77883c9496eea67e35279002ab64bf46d6f",
+      "sha256": "da9b90b818d082100db3540fa19b5cd6d103e113c7efb81ba40ab4f29bc1c187",
+      "git_blob_sha1": "73cb92e042b26bcd13c7c5f876593c4f7b4f349a",
       "search_body": true,
       "title": "Registro de rodadas da auditoria",
       "title_line": 1,
@@ -448,13 +448,13 @@
           "date": "2026-11-28",
           "kind": "orientacao_do_proprietario",
           "label": "Qualidade da memória e identidade da rodada",
-          "line": 103
+          "line": 120
         },
         {
           "date": "2026-12-04",
           "kind": "rodada_historica_registrada",
           "label": "Retomada da rodada de correção do custeio do PROEC",
-          "line": 27
+          "line": 44
         }
       ],
       "headings": [
@@ -480,38 +480,43 @@
         },
         {
           "level": 3,
-          "text": "04/12/2026 · Correção do custeio recebido em 2026 no PROEC",
+          "text": "20/12/2026 · E.M. Raul Pederneiras · Extratos de outubro",
           "line": 27
+        },
+        {
+          "level": 3,
+          "text": "04/12/2026 · Correção do custeio recebido em 2026 no PROEC",
+          "line": 44
         },
         {
           "level": 2,
           "text": "Rodadas em execução",
-          "line": 35
+          "line": 52
         },
         {
           "level": 2,
           "text": "Sequência documentada",
-          "line": 49
+          "line": 66
         },
         {
           "level": 2,
           "text": "O que registrar a cada avanço",
-          "line": 88
+          "line": 105
         },
         {
           "level": 2,
           "text": "Segunda conferência",
-          "line": 97
+          "line": 114
         },
         {
           "level": 2,
           "text": "Controle de qualidade da memória e identidade da rodada — orientação do proprietário de 28/11/2026",
-          "line": 103
+          "line": 120
         },
         {
           "level": 2,
           "text": "Verificação retrospectiva da frente Plus — 28/11/2026, após 21h57 (Brasília)",
-          "line": 115
+          "line": 132
         }
       ],
       "origin": {
