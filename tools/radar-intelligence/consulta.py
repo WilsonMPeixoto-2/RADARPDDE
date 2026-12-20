@@ -3,6 +3,7 @@ import argparse
 import datetime as dt
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -54,6 +55,32 @@ def change(text, old, new):
     if text.count(old) != 1:
         raise ValueError('Modelo SQL incompatível com o gerador')
     return text.replace(old, new)
+
+
+def da_ficha(linhas, *, mes, escolas, modo):
+    """Exige a resposta completa da etapa anterior antes de gerar o uso."""
+    if (modo not in USOS or not escolas or len(escolas) != len(set(escolas))
+            or not isinstance(linhas, list) or len(linhas) != len(escolas)):
+        raise ValueError("Informe a finalidade e a ficha do lote exato")
+    recebidas, vinculos = [], set()
+    for r in linhas:
+        if (r["mes"] != mes or r["controle"] != "ok" or r["modo"] != "ficha"
+                or r["origem"] is not None or not isinstance(r["ocorrencias"], list)
+                or not isinstance(r["contexto"], dict)):
+            raise ValueError("A ficha está bloqueada ou é de outro escopo")
+        c, ctx, itens = r["cobertura"], r["contexto"], r["ocorrencias"]
+        if (len(itens) != c["total"] or len({x["id"] for x in itens}) != c["total"]
+                or any(x["versao"] is None for x in itens)
+                or len(ctx["fichas"] or []) != c["fichas"]
+                or len(ctx["contatos_sem_vinculo"]) != c["contatos_sem_vinculo"]):
+            raise ValueError("Ficha incompleta. Reduza o lote e consulte novamente")
+        if modo == "minuta" and c["revisar"] != 0:
+            raise ValueError("Há ocorrências a revisar antes de preparar a minuta")
+        recebidas.append(r["escola"])
+        vinculos.add((valid(r["comprovante"], UUID), valid(r["revisao"], r"[a-f0-9]{64}")))
+    if sorted(recebidas) != sorted(escolas) or len(vinculos) != 1:
+        raise ValueError("Não misture escolas, fichas ou revisões de consultas diferentes")
+    return vinculos.pop()
 
 
 def render(kind, *, mes=None, escolas=None, todas=False, modo='resumo',
@@ -146,11 +173,17 @@ def main():
     cli.add_argument('--escola', action='append', dest='escolas')
     cli.add_argument('--todas', action='store_true')
     cli.add_argument('--modo', default='resumo', choices=MODES)
+    cli.add_argument('--da-ficha', action='store_true', help='Lê a ficha integral em JSON pela entrada padrão')
     for arg in ('comprovante','revisao','origem','corte','rodada','tabela','registro'):
         cli.add_argument('--'+arg)
     try:
         args = vars(cli.parse_args())
         kind = args['kind']
+        if args.pop('da_ficha'):
+            if kind != 'atual' or args['todas'] or args['comprovante'] is not None or args['revisao'] is not None:
+                raise ValueError('Use --da-ficha na consulta atual com escolas explícitas e sem UUID manual')
+            args['comprovante'], args['revisao'] = da_ficha(
+                json.load(sys.stdin), mes=args['mes'], escolas=args['escolas'], modo=args['modo'])
         allowed = {'kind','modo'}
         if kind in ('atual','historico','alteracoes','corte','fontes','recibos','entrega'):
             allowed.update(('mes','escolas','todas'))
@@ -161,7 +194,9 @@ def main():
                 args['modo'] != 'resumo' and kind not in ('atual','historico','entrega')):
             raise ValueError('Parâmetro fora do escopo da consulta')
         print(render(**args))
-    except (ValueError, OSError, KeyError) as err:
+    except (KeyError, TypeError, AttributeError, json.JSONDecodeError):
+        cli.error("Formato incompleto ou inválido. Releia o lote na fonte autorizada")
+    except (ValueError, OSError) as err:
         cli.error(str(err))
 
 

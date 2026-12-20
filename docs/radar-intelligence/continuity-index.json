@@ -4,8 +4,8 @@
   "scope": "Metodologia e governança do Radar Intelligence. O índice guarda referências, títulos e cabeçalhos. A busca local lê o texto apenas das fontes com search_body ativo. Relatórios individuais e arquivos institucionais ficam de fora.",
   "manifest": {
     "path": "docs/radar-intelligence/continuity-sources.json",
-    "sha256": "8b83a7a8714a6e0b220990517bc70d06fc9125f69738d7044b1a20fd0fd4cb04",
-    "git_blob_sha1": "687c705e576870d4e592558980cdc89dcbbe74dc"
+    "sha256": "74af7ba98fa8e738b3418d233cdfa605483c34c4d8df224aaefb17b53566f9f2",
+    "git_blob_sha1": "ca979e0b44c5f69b896f332ccf076346de1c176d"
   },
   "always_read": [
     "agent-router",
@@ -16,8 +16,8 @@
     {
       "id": "agent-router",
       "path": "AGENTS.md",
-      "sha256": "5cf541b5cce8bdcfa3e6548b0846092dab4e8b6a52adf9f013625f3dc3441ee0",
-      "git_blob_sha1": "bb074056a61514f8d413485f06ef66cbe60fe4ba",
+      "sha256": "604c7a9996cd04e07ca2879a5548600bd4b1b13f19cc6b6e07e112197b1a9456",
+      "git_blob_sha1": "70bc02ea11941215a10cb029f7b67df3fdbc40a2",
       "search_body": false,
       "title": "AGENTS.md — RADAR PDDE 2026",
       "title_line": 5,
@@ -210,8 +210,8 @@
     {
       "id": "operational-decisions",
       "path": "docs/auditoria-operacional/DECISION_LOG.md",
-      "sha256": "a600737787d2c53970c5cbc53c41cb7dda55f3b85f825b24d3b21561bad5a23d",
-      "git_blob_sha1": "59b50d59880a371c20c4072c701a4118595eb311",
+      "sha256": "f6d6fc09faec58570140abc658303b21a6d1b08223e2bca44190ac3601190148",
+      "git_blob_sha1": "68b947ec5f6cd6c22e24de2133c8e1d1ae7684a7",
       "search_body": true,
       "title": "Decisões da auditoria operacional",
       "title_line": 1,
@@ -425,8 +425,8 @@
     {
       "id": "round-registry",
       "path": "docs/auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md",
-      "sha256": "2ee1fa87180a8ac96932f2cbf3094a6f70bf9330fdbccb1089dfbc14f87e1f81",
-      "git_blob_sha1": "c2c24c9ddcf6f7b9da6509801d11cbdb5e73c6e5",
+      "sha256": "de8bf51bc6859e122db893fd03b8aa648827b06d2412e2b59efd4b7b254810ed",
+      "git_blob_sha1": "8fffefd6e737215b27c0b50c635c113ef7b72163",
       "search_body": true,
       "title": "Registro de rodadas da auditoria",
       "title_line": 1,
@@ -453,13 +453,13 @@
           "date": "2026-11-28",
           "kind": "orientacao_do_proprietario",
           "label": "Qualidade da memória e identidade da rodada",
-          "line": 139
+          "line": 140
         },
         {
           "date": "2026-12-04",
           "kind": "rodada_historica_registrada",
           "label": "Retomada da rodada de correção do custeio do PROEC",
-          "line": 63
+          "line": 64
         }
       ],
       "headings": [
@@ -476,57 +476,57 @@
         {
           "level": 2,
           "text": "Consolidação documental de 17/12/2026 · carteira Alzira",
-          "line": 22
+          "line": 23
         },
         {
           "level": 2,
           "text": "Revisão documental de 17/12/2026",
-          "line": 30
+          "line": 31
         },
         {
           "level": 2,
           "text": "Rodadas encerradas",
-          "line": 34
+          "line": 35
         },
         {
           "level": 3,
           "text": "20/12/2026 · E.M. Raul Pederneiras · Extratos de outubro",
-          "line": 44
+          "line": 45
         },
         {
           "level": 3,
           "text": "04/12/2026 · Correção do custeio recebido em 2026 no PROEC",
-          "line": 63
+          "line": 64
         },
         {
           "level": 2,
           "text": "Rodadas em execução",
-          "line": 71
+          "line": 72
         },
         {
           "level": 2,
           "text": "Sequência documentada",
-          "line": 85
+          "line": 86
         },
         {
           "level": 2,
           "text": "O que registrar a cada avanço",
-          "line": 124
+          "line": 125
         },
         {
           "level": 2,
           "text": "Segunda conferência",
-          "line": 133
+          "line": 134
         },
         {
           "level": 2,
           "text": "Controle de qualidade da memória e identidade da rodada — orientação do proprietário de 28/11/2026",
-          "line": 139
+          "line": 140
         },
         {
           "level": 2,
           "text": "Verificação retrospectiva da frente Plus — 28/11/2026, após 21h57 (Brasília)",
-          "line": 151
+          "line": 152
         }
       ],
       "origin": {
@@ -1823,8 +1823,8 @@
     {
       "id": "operational-stage",
       "path": "docs/auditoria-operacional/CURRENT_STAGE.md",
-      "sha256": "57618995f407c5dfbe60fe0e59e92a2ce30b0e107a6db19bcce5bf4a92b4b379",
-      "git_blob_sha1": "fdc020059b4c2ba30db9b97bcc320c9862af0310",
+      "sha256": "04243d51bf8793635de6fdfd263227dfb8b0b1c41b6ce785bfeabf6bca540b18",
+      "git_blob_sha1": "b5c075dcb46fb67ceabed3b1d67f848d95abeaa9",
       "search_body": true,
       "title": "Estado atual da auditoria operacional",
       "title_line": 1,
@@ -1855,32 +1855,32 @@
         {
           "level": 2,
           "text": "Consolidação de 17/12/2026 · Alzira, novembro",
-          "line": 9
+          "line": 11
         },
         {
           "level": 2,
           "text": "Revisão de 17/12/2026 · pendências de novembro",
-          "line": 15
+          "line": 17
         },
         {
           "level": 2,
           "text": "Atribuições históricas de novembro",
-          "line": 19
+          "line": 21
         },
         {
           "level": 2,
           "text": "Outras missões registradas",
-          "line": 35
+          "line": 37
         },
         {
           "level": 2,
           "text": "Referências da posição atual",
-          "line": 41
+          "line": 43
         },
         {
           "level": 2,
           "text": "Controle de continuidade — esclarecimento de 28/11/2026",
-          "line": 47
+          "line": 49
         }
       ]
     },
@@ -2078,8 +2078,8 @@
     {
       "id": "current-queries",
       "path": "docs/radar-intelligence/CONSULTAR.md",
-      "sha256": "7543be162cdc90770aba660fcfb440753f2f3ccc934dccb9fc0da1dcd636a341",
-      "git_blob_sha1": "15568edb9f1b0122b79354ed65bd2ec690cda7d6",
+      "sha256": "f29580c4f1ea6669725b4a2d87da5380b8eb01c568ff20add0175c7fb16054ee",
+      "git_blob_sha1": "7b9c9446a34a324edef8f66188b6e6fc71ae087a",
       "search_body": true,
       "title": "Consultar o RADAR Intelligence em outra sessão",
       "title_line": 1,
@@ -2092,6 +2092,8 @@
         "revisão de minutas",
         "rendimentos",
         "consulta entre contas",
+        "conferência final",
+        "validar arquivo",
         "versões",
         "Supabase"
       ],
@@ -2114,72 +2116,82 @@
         {
           "level": 3,
           "text": "Caminho rápido no Supabase",
-          "line": 13
+          "line": 15
+        },
+        {
+          "level": 2,
+          "text": "Conferência final entre contas",
+          "line": 52
+        },
+        {
+          "level": 3,
+          "text": "Conferir o arquivo final",
+          "line": 66
         },
         {
           "level": 2,
           "text": "Correção retroativa e novo envio",
-          "line": 50
-        },
-        {
-          "level": 2,
-          "text": "Como conferir a publicação antes de responder",
-          "line": 62
-        },
-        {
-          "level": 2,
-          "text": "Escolha a pergunta",
-          "line": 68
-        },
-        {
-          "level": 2,
-          "text": "Exemplo de leitura de outubro",
           "line": 98
         },
         {
           "level": 2,
+          "text": "Como conferir a publicação antes de responder",
+          "line": 110
+        },
+        {
+          "level": 2,
+          "text": "Escolha a pergunta",
+          "line": 116
+        },
+        {
+          "level": 2,
+          "text": "Exemplo de leitura de outubro",
+          "line": 146
+        },
+        {
+          "level": 2,
           "text": "Como comparar os números da tela com o banco",
-          "line": 102
+          "line": 150
         },
         {
           "level": 2,
           "text": "Onde estão os contatos sem vínculo com uma ocorrência?",
-          "line": 123
+          "line": 171
         },
         {
           "level": 2,
           "text": "Como preparar minutas sem repetir cobranças",
-          "line": 131
+          "line": 179
         },
         {
           "level": 2,
           "text": "Reutilizar evidência e saber onde parar",
-          "line": 139
+          "line": 187
         },
         {
           "level": 2,
           "text": "Recuperar a ficha do relatório e a minuta de novembro",
-          "line": 149
+          "line": 197
         },
         {
           "level": 2,
           "text": "Limites do histórico",
-          "line": 168
+          "line": 216
         },
         {
           "level": 3,
           "text": "Por que a estrutura de duas versões pode mudar",
-          "line": 174
+          "line": 222
         },
         {
           "level": 2,
           "text": "Como conferir uma posição antiga sem reabrir pastas",
-          "line": 185
+          "line": 233
         },
         {
           "level": 2,
           "text": "Fechar uma rodada e verificar o GitHub",
-          "line": 212
+          "line": 260
         }
       ]
     },

@@ -1,5 +1,6 @@
 """Check routing against published guides. Never open a school file or an account."""
 import json
+import copy
 import re
 import tempfile
 import unittest
@@ -7,6 +8,7 @@ from pathlib import Path
 
 import continuity_catalog as catalog
 import consulta
+import entrega
 import preparar_marco
 
 
@@ -15,6 +17,8 @@ ROOT = Path(__file__).resolve().parents[2]
 # Each query must reach a useful source, not just return a non-empty list.
 ROUTES = {
     "posição vigente": "current-queries",
+    "conferência final": "current-queries",
+    "validar arquivo": "current-queries",
     "comprovante de consulta": "current-queries",
     "correção retroativa": "current-queries",
     "retificação técnica": "technical-amendment",
@@ -389,6 +393,111 @@ class EntregaTests(unittest.TestCase):
                 consulta.render("entrega", **dict(self.args, **override))
         with self.assertRaises(ValueError):
             consulta.render("atual", **self.args)
+
+    def exemplo(self, modo="minuta"):
+        escopo = dict(mes=self.args["mes"], escolas=self.args["escolas"], modo=modo,
+                      destino=self.args["escolas"][0] if modo == "minuta" else None)
+        linhas = []
+        for n, escola in enumerate(escopo["escolas"]):
+            item = dict(id="vinculo-1", versao=1, triagem="candidata", status="Aberta",
+                        area="Escola", proximo="Escola", grupo="comum", pedido="Texto restrito")
+            linhas.append(dict(self.args, modo=modo, escola=escola, controle="ok",
+                               ocorrencias=[item] if n == 0 else [], contexto={"fichas": []},
+                               cobertura=dict(total=1-n, candidatas=1-n, grupos_candidatos=1-n, revisar=0)))
+        return escopo, linhas
+
+    def preparar(self, caminho, modo="minuta"):
+        caminho.write_bytes(b"relatorio simulado")
+        escopo, linhas = self.exemplo(modo)
+        pedido, sql = entrega.solicitar(caminho, escopo, linhas=linhas)
+        self.assertIn(pedido["desafio"], sql)
+        for proibido in ("Texto restrito", "vinculo-1", "relatorio simulado", str(caminho)):
+            self.assertNotIn(proibido, sql + json.dumps(pedido))
+        v = dict(self.args, modo=modo, cobertura=pedido["cobertura"], emitido_em="2031-03-12T10:00:00Z",
+                 escolas_com_pedidos=escopo["escolas"][:1] if modo == "minuta" else None)
+        resposta = [dict(controle="ok", desafio=pedido["desafio"], verificacao=v,
+                         consultado_em="2031-03-12T07:01:00-03:00")]
+        return pedido, resposta
+
+    def test_tres_finalidades_outra_sessao_e_troca_de_arquivo(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "documento"
+            for modo in consulta.USOS:
+                pedido, resposta = self.preparar(p, modo)
+                recibo = entrega.finalizar(p, pedido, resposta)
+                self.assertNotIn("Texto restrito", json.dumps(recibo))
+                outra, _ = entrega.solicitar(p, pedido["escopo"], recibo=recibo)
+                with self.assertRaises(ValueError):
+                    entrega.finalizar(p, outra, resposta)
+                resposta[0]["desafio"] = outra["desafio"]
+                self.assertEqual(recibo, entrega.finalizar(p, outra, resposta))
+                p.write_bytes(b"conteudo alterado")
+                with self.assertRaises(ValueError):
+                    entrega.finalizar(p, outra, resposta)
+                with self.assertRaises(ValueError):
+                    entrega.solicitar(p, pedido["escopo"], recibo=recibo)
+
+    def test_vincula_ficha_completa_sem_redigitar_uuid(self):
+        escopo, linhas = self.exemplo()
+        del escopo["destino"]
+        for r in linhas:
+            r.update(modo="ficha", origem=None, comprovante=self.args["origem"])
+            r["contexto"]["contatos_sem_vinculo"] = []
+            r["cobertura"].update(fichas=0, contatos_sem_vinculo=0)
+        self.assertEqual(consulta.da_ficha(linhas[::-1], **escopo),
+                         (self.args["origem"], self.args["revisao"]))
+        for campo, valor in (("total", 2), ("fichas", 2), ("contatos_sem_vinculo", 3), ("revisar", 1)):
+            caso = copy.deepcopy(linhas)
+            caso[0]["cobertura"][campo] = valor
+            with self.assertRaises(ValueError):
+                consulta.da_ficha(caso, **escopo)
+        for caso in (linhas[:1], linhas[1:]*2, [linhas[0], dict(linhas[1], modo="resumo")],
+                     [linhas[0], dict(linhas[1], comprovante=self.args["comprovante"])]):
+            with self.assertRaises(ValueError):
+                consulta.da_ficha(caso, **escopo)
+
+    def test_bloqueia_resposta_antiga_incompleta_ou_incompativel(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "documento"
+            pedido, resposta = self.preparar(p)
+            casos = [[], resposta*2, [dict(resposta[0], controle="desatualizada")],
+                     [dict(resposta[0], consultado_em="2031-03-12T07:01:00")]]
+            for troca in (dict(modo="relatorio"), dict(escolas=[]), dict(origem=self.args["comprovante"]),
+                          dict(revisao="b"*64), dict(cobertura=[]), dict(escolas_com_pedidos=[])):
+                invalida = copy.deepcopy(resposta)
+                invalida[0]["verificacao"].update(troca)
+                casos.append(invalida)
+            for caso in casos:
+                with self.subTest(caso=caso), self.assertRaises(ValueError):
+                    entrega.finalizar(p, pedido, caso)
+
+    def test_escola_sem_pedido_e_linhas_truncadas_ficam_de_fora(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "documento"
+            p.write_bytes(b"dados")
+            escopo, linhas = self.exemplo()
+            with self.assertRaises(ValueError):
+                entrega.solicitar(p, dict(escopo, destino=escopo["escolas"][1]), linhas=linhas)
+            for lote in (linhas[:1], linhas[:1]*2, [dict(linhas[0], ocorrencias=[]), linhas[1]],
+                         [linhas[0], dict(linhas[1], revisao="b"*64)]):
+                with self.assertRaises(ValueError):
+                    entrega.solicitar(p, escopo, linhas=lote)
+            for troca in (dict(area="CRE"), dict(triagem="reanalise"), dict(status="Resolvida"),
+                          dict(status="Cancelada"), dict(pedido=" "), dict(proximo="CRE")):
+                caso = copy.deepcopy(linhas)
+                caso[0]["ocorrencias"][0].update(troca)
+                with self.assertRaises(ValueError):
+                    entrega.solicitar(p, escopo, linhas=caso)
+
+    def test_arquivo_privado_exclusivo(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "controle.json"
+            entrega.gravar(p, {"controle": "ok"})
+            with self.assertRaises(FileExistsError):
+                entrega.gravar(p, {})
+            self.assertEqual(json.loads(p.read_text(encoding="utf-8")), {"controle": "ok"})
+        with self.assertRaises(ValueError):
+            entrega.gravar(ROOT / "teste-invalido.json", {})
 
 
 if __name__ == "__main__":
