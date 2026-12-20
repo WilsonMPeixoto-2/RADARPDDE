@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[2]
 # Each query must reach a useful source, not just return a non-empty list.
 ROUTES = {
     "posição vigente": "current-queries",
+    "comprovante de consulta": "current-queries",
+    "correção retroativa": "current-queries",
     "retificação técnica": "technical-amendment",
     "minutas": "current-queries",
     "SharePoint": "source-reading",
@@ -185,8 +187,13 @@ class OperationalMemoryTests(unittest.TestCase):
                     self.assertNotIn(stale, body, msg=source)
 
 class QueryTests(unittest.TestCase):
+    @staticmethod
+    def contract():
+        migration, = (ROOT / 'supabase/migrations').glob('*_pdde_consulta_comprovada.sql')
+        return migration.read_text(encoding='utf-8')
+
     def test_readers_are_separate_from_writes(self):
-        for name in consulta.READS:
+        for name in (*consulta.READS, "atual"):
             sql = consulta.sql_file(name)
             code = re.sub(r"--.*", "", sql).lower()
             self.assertIsNone(re.search(r"\b(insert|update|delete|alter|drop|truncate|grant|revoke|call|copy)\b",
@@ -194,7 +201,7 @@ class QueryTests(unittest.TestCase):
             self.assertEqual(code.count(";"), 1)
 
     def test_select_specific_month_without_defaults(self):
-        for name in ("atual", "historico", "fontes", "corte"):
+        for name in ("atual", "historico", "alteracoes", "fontes", "corte", "recibos"):
             q = consulta.render(name, mes="2031-03", escolas=["99.99.001","99.99.002"],
                                 corte="2031-05-01T00:00:00-03:00", rodada="registro-teste")
             self.assertIn("'2031-03'::text as mes", q)
@@ -219,21 +226,78 @@ class QueryTests(unittest.TestCase):
         self.assertNotIn("relatorio_por_escola_v1", consulta.sql_file("atual"))
 
     def test_minuta_requires_matching_revision_and_cannot_use_history(self):
-        for version in (None, "", "a"*63, "9"*64+"'"):
+        token = "b"*8 + ("-"+"b"*4)*3 + "-"+"b"*12
+        for action in ("minuta", "relatorio", "preparar_alteracao", "conferir"):
+            for bad in (None, "a"*64, "", token+"'", token[:-1]):
+                with self.assertRaises(ValueError):
+                    consulta.render("atual", mes="2031-03", todas=True, modo=action,
+                                    comprovante=bad, revisao="a"*64)
+            for version in ("", "a"*63, "9"*64+"'"):
+                with self.assertRaises(ValueError):
+                    consulta.render("atual", mes="2031-03", todas=True, modo=action,
+                                    comprovante=token, revisao=version)
+            q = consulta.render("atual", mes="2031-03", todas=True, modo=action,
+                                comprovante=token, revisao="a"*64)
+            self.assertIn("'"+("a"*64)+"'::text as revisao_esperada", q)
+            self.assertIn("'"+token+"'::uuid as comprovante", q)
+            self.assertIn("radar_private.pdde_consultar(", q)
+            self.assertIn("'"+action+"'::text as modo", q)
             with self.assertRaises(ValueError):
-                consulta.render("atual", mes="2031-03", todas=True, modo="minuta", revisao=version)
-        q = consulta.render("atual", mes="2031-03", todas=True, modo="minuta", revisao="a"*64)
-        self.assertIn("'"+("a"*64)+"'::text as revisao_esperada", q)
-        self.assertIn("s.revisao<>e.revisao_esperada", q)
-        self.assertIn("i.fila='candidata'", q)
+                consulta.render("historico", mes="2031-03", todas=True, modo=action,
+                                corte="2031-03-11T09:00:00-03:00")
+        for view in ("resumo", "ficha"):
+            with self.assertRaises(ValueError):
+                consulta.render("atual", mes="2031-03", todas=True, modo=view, comprovante=token)
+        contract = self.contract()
+        for guard in ("s.revisao<>e.revisao_esperada", "r.revisao<>s.revisao", "i.fila='candidata'",
+                      "r.escolas is distinct from s.escopo", "r.mes<>e.mes", "r.modalidade<>'ficha'",
+                      "r.resultado<>'ok'", "then 'revisao_pendente'", "then 'revisar_grupo'"):
+            self.assertIn(guard,contract)
+
+    def test_receipt_is_not_an_operational_write(self):
+        sql = self.contract().lower()
+        self.assertIn("security invoker", sql)
+        self.assertIn("enable row level security", sql)
+        self.assertIn("set search_path = pg_catalog", sql)
+        self.assertEqual(sql.count("from public, anon, authenticated, service_role"), 2)
+        body = re.sub(r"--.*", "", sql.split("$consulta$")[1])
+        self.assertEqual(re.findall(r"\b(?:insert into|delete from|update|merge into|truncate)\s+([\w.]+)",body),
+                         ["radar_private.pdde_consulta_recibos"])
+        self.assertNotIn("pdde_consulta_recibos", consulta.sql_file("controle"))
+        self.assertNotIn("relatorio_por_escola_v1", body)
+
+    def test_receipt_lookup_never_assumes_that_the_last_one_is_valid(self):
+        q = consulta.render("recibos",mes="2031-03",escolas=["99.99.001"])
+        self.assertIn("r.mes=e.mes", q)
+        self.assertIn("r.escolas @> e.escolas", q)
+        self.assertIn("r.escolas <@ e.escolas", q)
+        self.assertIn("resultado_na_emissao", q)
+        self.assertNotIn("limit 1", q.lower())
+        self.assertNotIn("public.pendencies", q)
         with self.assertRaises(ValueError):
-            consulta.render("historico", mes="2031-03", todas=True, modo="minuta",
-                            corte="2031-03-11T09:00:00-03:00")
+            consulta.render("recibos",mes="2031-03",todas=True,modo="minuta")
+
+    def test_historical_delta_preserves_identifiers_and_distinguishes_deletion(self):
+        delta = consulta.render("alteracoes",mes="2031-03",todas=True,corte="2031-03-11T09:00:00-03:00")
+        self.assertIn("full join public.pendencies p on a.record_id=p.id",delta)
+        for guard in ("'exclusao'", "'em_reanalise'", "'saiu_do_recorte'", "'incluida_apos_corte'",
+                      "'reaberta'", "'resolvida'", "'cancelada'", "'sem_evidencia_no_corte'",
+                      "'conferir_trilha'", "'corte_invalido'"):
+            self.assertIn(guard,delta)
+        self.assertNotIn("pedido",re.sub(r"--.*", "", delta))
+        for view in ("historico","alteracoes"):
+            with self.assertRaises(ValueError):
+                consulta.render(view,mes="2031-03",todas=True,corte="2031-03-01")
+        for query in (consulta.sql_file("fontes"),self.contract()):
+            self.assertIn("m.memory_key,m.revision desc",query)
+            self.assertNotIn("where m.period_start<",query)
 
     def test_general_contacts_invalidate_drafts_and_stay_outside_monthly_items(self):
-        current = consulta.sql_file("atual")
+        current = self.contract()
         self.assertIn("where c.pendency_id is null", current)
-        self.assertIn("select 'contato_geral',id,row_version from gerais", current)
+        self.assertIn("select 'vinculo',id,row_version,updated_at from vinculos", current)
+        self.assertIn("select 'competencia',k.id,k.row_version,k.updated_at", current)
+        self.assertIn("select 'contato_geral',id,row_version,updated_at from gerais", current)
         self.assertIn("g.school_id=o.school_id and g.updated_at>d.recorded_at", current)
         self.assertIn("'contatos_sem_vinculo'", current)
         history = consulta.sql_file("historico")

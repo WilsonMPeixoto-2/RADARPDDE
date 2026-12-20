@@ -1,6 +1,6 @@
 # Radar Intelligence — memória analítica e ambiente dos agentes
 
-**Consulta imediata** · [Situação vigente, posição histórica, versões e minutas](CONSULTAR.md) · [Índice das rodadas registradas](rodadas.json). O catálogo de aprendizados ajuda a encontrar decisões. O estado de cada ocorrência vem do RADAR.
+**Consulta imediata** · [Situação vigente, correções retroativas, comprovantes e minutas](CONSULTAR.md) · [Índice das rodadas registradas](rodadas.json). O catálogo de aprendizados ajuda a encontrar decisões. O estado de cada ocorrência vem do RADAR.
 
 **Classe:** guia da preparação entregue e registro de possibilidades preliminares. As regras continuam nos documentos canônicos, na ADR-057 e nas decisões operacionais. **Origem:** [esclarecimento do proprietário em 07/12/2026](../DECISION_LOG.md#esclarecimento-da-adr-057--radar-intelligence-e-memória-compartilhada). **Estado da entrega:** [checkpoint e provas](../audits/2026-12-07-radar-intelligence-foundation.md).
 

@@ -6,11 +6,12 @@ with entrada as (
   select s.id,s.designation,e.mes,to_date(e.mes||'-01','YYYY-MM-DD') inicio
   from entrada e join public.schools s on e.escolas is null or s.id=any(e.escolas)
   where e.mes ~ '^[0-9]{4}-(0[1-9]|1[0-2])$'
-), memoria as (
-  select distinct on (m.school_id,m.memory_key) m.*,a.mes
+), ultimas as (
+  select distinct on (m.school_id,m.memory_key) m.*,a.mes,a.inicio
   from radar_private.pdde_financial_memory m join alvo a on a.id=m.school_id
-  where m.period_start<a.inicio+interval '1 month' and m.period_end>=a.inicio
   order by m.school_id,m.memory_key,m.revision desc
+), memoria as (
+  select * from ultimas where period_start<inicio+interval '1 month' and period_end>=inicio
 ), fontes as (
   select a.id escola,'corte'::text tipo,r.run_id referencia,r.observed_on,r.recorded_at,
     jsonb_build_object('ocorrencias',count(*),'versoes_diferentes',

@@ -75,7 +75,8 @@ declare
         '20261203194118',
         '20261205013707',
         '20261208030446',
-        '20261218053000'
+        '20261218053000',
+        '20261220152351'
     ];
     v_actual text[];
     v_missing_extensions text[];
@@ -94,7 +95,7 @@ begin
 
     foreach v_memory_table in array array[
         'pdde_evidence_runs', 'pdde_quality_sources', 'pdde_quality_amounts',
-        'pdde_mail_dispatches', 'pdde_pendency_snapshots', 'pdde_financial_memory'
+        'pdde_mail_dispatches', 'pdde_pendency_snapshots', 'pdde_financial_memory', 'pdde_consulta_recibos'
     ] loop
         if to_regclass('radar_private.' || v_memory_table) is null
            or to_regclass('public.' || v_memory_table) is not null then
@@ -111,6 +112,18 @@ begin
             raise exception 'PRIVATE_EVIDENCE_SERVICE_ROLE_GRANT: %', v_memory_table;
         end if;
     end loop;
+
+    v_memory_function := 'radar_private.pdde_consultar(text,text[],text,uuid,text)';
+    if to_regprocedure(v_memory_function) is null then
+        raise exception 'PRIVATE_READ_RECEIPT_MISSING';
+    end if;
+    if has_function_privilege('anon',v_memory_function,'EXECUTE')
+       or has_function_privilege('authenticated',v_memory_function,'EXECUTE')
+       or has_function_privilege('service_role',v_memory_function,'EXECUTE')
+       or (select not prosecdef and proconfig @> array['search_path=pg_catalog']
+           from pg_proc where oid=to_regprocedure(v_memory_function)) is not true then
+        raise exception 'PRIVATE_READ_RECEIPT_CONTRACT_MISMATCH';
+    end if;
 
     foreach v_memory_function in array array[
         'public.list_pdde_financial_memory(text)',

@@ -10,6 +10,8 @@ Antes de modificar, confira a situação e a versão do registro. Busque no hist
 
 ## Grave e releia
 
+Em [correção retroativa ou novo envio](../../radar-intelligence/CONSULTAR.md#correção-retroativa-e-novo-envio), emita a ficha na competência de origem e valide o comprovante em `preparar_alteracao`. O comprovante não reserva o registro. Se a versão mudar entre a consulta e a gravação, trate o conflito com nova leitura. A confirmação da operação exige releitura independente da ficha e do histórico.
+
 Use a operação técnica autorizada que preserve vínculos, versões e histórico. Valide escola, ação, competência, identificador e `row_version`. Confira coluna e propriedade correspondente do `payload` quando o esquema usar as duas. Grave o histórico pela operação pertinente. Verifique o efeito real da chamada e releia o registro em consulta separada. Confira a projeção no site quando houver acesso autenticado.
 
 Proteja a bonificação pela comparação antes e depois. Um método já usado compara a impressão digital das linhas de `verifications` da escola, agregadas em ordem de identificador. Use um alias inequívoco para a linha completa, como `to_jsonb(assessment.*)`. Um alias que coincidiu com uma coluna de versão invalidou a conferência. Se o fluxo técnico puder alterar a bonificação, use uma operação que preserve a invariância antes de concluir a gravação.
@@ -44,7 +46,7 @@ Verifique o pedido, a competência, a escola, o programa ou ação, o perfil e o
 | Apenas análise técnica | Conferir conteúdo e vínculos. Preserve integralmente a bonificação, mesmo vazia. | Não preencha entrega para desbloquear a tela. |
 | Reanálise | Rever evidência posterior na ocorrência original. | Preservar data real e bonificação. |
 | Correção de bonificação | Confirmar o erro, o escopo específico de retificação, o perfil e a justificativa. | Não usar a auditoria técnica como autorização para retificar. |
-| Consulta gerencial ou revisão em leitura | Recuperar dados com corte, fontes e lacunas. | Sem gravação. |
+| Consulta gerencial ou revisão em leitura | Recuperar dados com corte, fontes e lacunas. | Sem alteração de dados operacionais. A consulta comprovada registra apenas metadados privados. |
 
 A [pasta compartilhada](SHAREPOINT.md#pasta-compartilhada-primeiro) da unidade inclui a pasta comum de BB Ágil. Uma cópia fora desse caminho não é prova automática de entrega.
 
