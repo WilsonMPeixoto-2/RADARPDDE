@@ -1,5 +1,9 @@
 # Auditoria operacional do RADAR PDDE
 
+**Consulta e continuidade entre contas** · [Abrir o roteiro com consultas prontas](../radar-intelligence/CONSULTAR.md). Para a posição atual de uma competência, comece pelos registros vigentes da unidade.
+
+**A ficha confere com o original mais recente?** Compare a nova versão e o mês do documento antes de cobrar. Siga o [roteiro de entregas posteriores](../radar-intelligence/CONSULTAR.md#entregas-posteriores) para atualizar a pendência e o rendimento sem repetir a análise inteira.
+
 Esta é a entrada para a conferência de prestações de contas e os lançamentos institucionais no RADAR PDDE 2.0. A equipe pode retomar trabalhos de contas e chats diferentes a partir dos mesmos arquivos na `main`.
 
 **Radar Intelligence** é o nome dado pelo proprietário à evolução desse trabalho: análises cruzadas, memória versionada, aprendizado entre agentes e consultas que aproveitam o que já foi conferido. O [mapa de fontes e preparação do ambiente](../radar-intelligence/README.md) ajuda a recuperar esse acervo e suas dependências. Para executar a missão, continuam valendo o roteiro abaixo, as decisões aplicáveis e a autorização própria da rodada.
@@ -9,6 +13,8 @@ Esta é a entrada para a conferência de prestações de contas e os lançamento
 **Cobranças e comunicação com as escolas.** Toda solicitação precisa de critério expressamente indicado por Wilson para o caso e de providência que a direção possa executar. [Separe o erro interno](DECISION_LOG.md#quem-deve-resolver-o-achado) antes de preparar o texto. Nesta etapa, o comprovante de encaminhamento dos documentos de inventário está dispensado. Consulte a [decisão vigente](DECISION_LOG.md#cobrança-documental-e-redação-para-as-escolas) e o [roteiro de revisão e redação](aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md).
 
 **Antes de repetir uma tentativa**, procure o sintoma nos [aprendizados por problema](#encontrar-uma-solução-pelo-problema) ou na [busca local dos procedimentos](../radar-intelligence/README.md#recuperar-um-aprendizado). Registre a solução verificada e seus limites na passagem da própria rodada.
+
+**Retomada de 17/12/2026.** Na revisão das cinco creches, consulte a [passagem da rodada](handoffs/2026-12-17-revisao-de-pendencias-novembro.md). Para redigir pendências e relatórios, aplique o [refinamento de linguagem e formatação](aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md#como-escrever-a-providência) a todas as unidades.
 
 ## Tarefas canônicas
 

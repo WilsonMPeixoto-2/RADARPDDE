@@ -33,11 +33,11 @@ test('mantém o renderer institucional interno e fixa ExcelJS somente para o pro
     const prettierIgnore = read('.prettierignore');
     assert.match(prettierIgnore, /^vendor\/$/m);
     assert.equal(packageJson.devDependencies.eslint, '10.17.0');
-    assert.equal(packageJson.devDependencies.knip, '6.56.0');
+    assert.equal(packageJson.devDependencies.knip, '6.56.2');
     assert.equal(packageJson.devDependencies['dependency-cruiser'], '18.9.1');
     assert.equal(packageJson.devDependencies['eslint-plugin-no-unsanitized'], '4.1.5');
     assert.equal(packageJson.devDependencies['eslint-plugin-playwright'], '2.12.3');
-    assert.equal(packageJson.devDependencies.lighthouse, '13.8.0');
+    assert.equal(packageJson.devDependencies.lighthouse, '13.9.0');
     assert.equal(packageJson.devDependencies['@lhci/cli'], undefined);
     assert.equal(packageJson.overrides['brace-expansion@^1.0.0'], '1.1.21');
     assert.equal(packageJson.overrides['brace-expansion@^2.0.0'], '2.1.7');

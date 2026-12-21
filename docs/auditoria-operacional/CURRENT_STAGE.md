@@ -1,5 +1,25 @@
 # Estado atual da auditoria operacional
 
+## Continuidade de 20/12/2026
+
+Para entrega e reutilização, siga a [conferência de finalidade e versão do arquivo](../radar-intelligence/CONSULTAR.md#conferência-final-entre-contas). A verificação de uma nova sessão com a mesma conexão não comprova acesso em outra conta.
+
+[Consulta em outra sessão](../radar-intelligence/CONSULTAR.md) · [Registro coletivo](missoes/REGISTRO_DE_RODADAS.md) · [Antes e depois da retificação das 38 unidades](handoffs/2026-12-19-retificacao-tecnica-38.md).
+
+Para retomar uma escola ou período, obtenha o [comprovante de consulta](../radar-intelligence/CONSULTAR.md#comprovante-de-consulta-entre-contas) e valide a finalidade. A [comparação por ID](../../tools/radar-intelligence/consultas/alteracoes.sql) identifica o que mudou desde o corte escolhido. Uma entrega posterior altera a posição da competência de origem assim que registrada. As entradas abaixo identificam o momento de cada análise. A confirmação de que um arquivo mudou exige a versão da fonte correspondente.
+
+## Consolidação de 17/12/2026 · Alzira, novembro
+
+[Passagem das 13 unidades](handoffs/2026-12-17-revisao-de-pendencias-novembro.md#consolidação-superveniente--17122026) · [Redação para a direção](aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md#como-escrever-a-providência). A rodada privada `2026-12-17-radar-pendencias-nov-alzira-13-02` reúne 26 fichas e 69 registros abertos (55 providências das unidades e 14 da CRE), no Básico e no Qualidade, ação Educação Conectada. A rodada anterior das cinco creches e seu recorte parcial de outubro continuam preservados.
+
+Para retomar, consultar a rodada consolidada no Supabase e cruzar IDs, versões, datas, responsáveis e novos documentos com a posição atual no RADAR. Não repetir a análise nem alterar a bonificação por mudança de redação. Os textos individualizados e o Word não são publicados neste índice.
+
+## Revisão de 17/12/2026 · pendências de novembro
+
+[Passagem da revisão das cinco creches](handoffs/2026-12-17-revisao-de-pendencias-novembro.md) · [Redação para a direção](aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md#como-escrever-a-providência). Rodada `2026-12-17-radar-pendencias-nov-revisao-01`. Dez fichas consultadas. Trinta pendências abertas de novembro e duas de outubro relacionadas aos pagamentos do mês. Para retomar, comparar a posição privada com o RADAR atual e localizar o primeiro item ainda sem conferência. Há registros posteriores ao primeiro grupo.
+
+## Atribuições históricas de novembro
+
 Escopos confirmados pelo proprietário em **28 e 29/11/2026**. Os horários abaixo são de Brasília. Cada executor retoma a própria rodada pelo checkpoint indicado. O [registro de rodadas](missoes/REGISTRO_DE_RODADAS.md) guarda a autoria, as datas e a sequência dos avanços.
 
 | Missão | Executor designado | Último avanço confirmado | Retomada |

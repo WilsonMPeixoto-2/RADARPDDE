@@ -45,3 +45,42 @@ test('mensagem pública canoniza falha técnica e preserva orientação de valid
     assert.equal(business.operation, 'setTechnicalAnalysis');
     assert.equal(business.details.sourceCode, 'FISCAL_NOTE_REQUIRED');
 });
+
+test('RAD-05: classifica data inválida (22007/22008), FK (23503), NOT NULL (23502) e timeout (57014) sem rotular data inválida como indisponibilidade', () => {
+    for (const pgCode of ['22007', '22008', '23502', '23503']) {
+        assert.equal(classifyError({ code: pgCode, status: 400 }), 'VALIDATION_FAILED');
+        assert.equal(classifyError({ code: 'SUPABASE_OPERATION_FAILED', postgresCode: pgCode, status: 400 }), 'VALIDATION_FAILED');
+    }
+    assert.equal(classifyError({ code: '57014', status: 500, message: 'canceling statement due to statement timeout' }), 'REMOTE_UNAVAILABLE');
+
+    const invalidDate = showDataOperationError(new RepositoryError(
+        'VALIDATION_FAILED',
+        'invalid input syntax for type date: "2026-02-31"',
+        { operation: 'invoice:save', details: { status: 400, postgresCode: '22007' } }
+    ));
+    assert.equal(invalidDate.code, 'VALIDATION_FAILED');
+    assert.match(invalidDate.message, /data informada é inválida/i);
+    assert.doesNotMatch(invalidDate.message, /indisponível/i);
+
+    const fkError = showDataOperationError(new RepositoryError(
+        'VALIDATION_FAILED',
+        'insert or update on table violates foreign key constraint',
+        { operation: 'invoice:save', details: { status: 409, postgresCode: '23503' } }
+    ));
+    assert.equal(fkError.code, 'VALIDATION_FAILED');
+    assert.match(fkError.message, /vínculo obrigatório/i);
+
+    const timeoutError = showDataOperationError(new RepositoryError(
+        'REMOTE_UNAVAILABLE',
+        'canceling statement due to statement timeout',
+        { operation: 'context:read', details: { status: 500, postgresCode: '57014' } }
+    ));
+    assert.equal(timeoutError.code, 'REMOTE_UNAVAILABLE');
+    assert.match(timeoutError.message, /tempo limite/i);
+});
+
+test('PGRST003 direto ou encapsulado indica indisponibilidade sem depender da mensagem', () => {
+    assert.equal(classifyError({code: 'PGRST003'}), 'REMOTE_UNAVAILABLE');
+    assert.equal(classifyError({details: {postgresCode: 'PGRST003'}}), 'REMOTE_UNAVAILABLE');
+    assert.equal(classifyError({status: 403, code: 'PGRST003'}), 'PERMISSION_DENIED');
+});

@@ -1,6 +1,23 @@
 # Revisão de pendências e e-mail à unidade escolar
 
+Antes de reutilizar uma minuta, [obter a ficha vigente, validar a minuta com o comprovante e conferir o resultado](../../radar-intelligence/CONSULTAR.md#como-preparar-minutas-sem-repetir-cobranças). Em texto misto, separar a correção já feita pela equipe do PDDE da GAD da providência ainda necessária. Verificar cada uma pelo documento e pela versão da ocorrência.
+
 Orientação do proprietário registrada em 03/12/2026, a partir da revisão de comunicados individuais do PDDE Básico e do PDDE Qualidade. Aplica-se à preparação de e-mails quando já existe um relatório ou uma lista de pendências. A conclusão de cada unidade depende dos seus documentos. A [orientação de 04/12/2026](../DECISION_LOG.md#cobrança-documental-e-redação-para-as-escolas) define o que pode ser cobrado nesta etapa e como escrever a providência.
+
+## Como escrever a providência
+
+**Revisão de 17/12/2026.** Aplique a [decisão de redação](../DECISION_LOG.md#refinamento-de-17-de-dezembro-de-2026) a todas as pendências do relatório. Cada orientação deve permitir que a direção entenda, na primeira leitura, qual documento abrir, onde agir e qual resultado se espera.
+
+| Situação | Exemplo de instrução para a escola |
+| --- | --- |
+| O tipo foi confundido com o meio de pagamento | Na aba MODELO do inventário, a unidade escolar deve trocar “CARTÃO” por “NF-e” no campo “Tipo”. O número da nota já está correto. |
+| O mesmo termo aparece no comprovante | No título do comprovante, a unidade escolar deve trocar “CARTÃO” por “Pix”. |
+| Falta identificação do bem | A unidade escolar deve preencher o campo “Nº de série” com o número da etiqueta do equipamento. |
+| Dois comprovantes de mesmo valor | Identificar qual pagamento ainda exige comprovante pelo número e pela data. Indicar qual já foi recebido, quando houver risco de reenvio. |
+
+Os exemplos ilustram a forma de escrever. Confirme cada informação no documento aplicável. No RADAR, use texto simples e frases curtas. No Word, use linhas separadas para ações distintas, uma tabela quando facilitar a localização e negrito nos dados que a direção precisa identificar. Preserve na ficha interna a evidência, as fórmulas, a conciliação e os ajustes de cadastro.
+
+**Leitura final.** Retire qualquer frase que deixe a direção tentando deduzir uma ação. Se a solução cabe à CRE, encaminhe o item para a seção interna. Se o texto mudou sem nova prova, preserve a situação e o histórico da ocorrência. [Passagem da rodada](../handoffs/2026-12-17-revisao-de-pendencias-novembro.md).
 
 ## Antes de escrever
 

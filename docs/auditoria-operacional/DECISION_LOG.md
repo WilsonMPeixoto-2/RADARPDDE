@@ -1,6 +1,6 @@
 # Decisões da auditoria operacional
 
-Para a rotina atual, leia primeiro as [diretrizes de 13/12/2026 e a matriz de decisão](#diretrizes-de-13-de-dezembro-de-2026). Este registro liga as diretrizes atuais à origem das decisões. Consulte o [Prompt Mestre](PROMPT_MESTRE.md) para aplicá-las.
+Para a rotina atual, consulte o [refinamento de redação de 17/12](#refinamento-de-17-de-dezembro-de-2026) e as [diretrizes de 13/12/2026 e a matriz de decisão](#diretrizes-de-13-de-dezembro-de-2026). Este registro liga as diretrizes atuais à origem das decisões. Consulte o [Prompt Mestre](PROMPT_MESTRE.md) para aplicá-las.
 
 | Data | Decisão | Origem |
 | --- | --- | --- |
@@ -13,6 +13,16 @@ Para a rotina atual, leia primeiro as [diretrizes de 13/12/2026 e a matriz de de
 | 04/12/2026 | Dispensar o comprovante de encaminhamento do inventário nesta etapa, verificar a exigibilidade de toda cobrança e orientar a escola com instruções concretas. | [Orientação do proprietário no projeto RADAR PDDE 2.0](#cobrança-documental-e-redação-para-as-escolas) |
 | 13/12/2026 | Delimitar pastas e modalidades. Aplicar critérios expressos, corrigir erros internos e separar providências da escola. | [Esclarecimentos de Wilson](#diretrizes-de-13-de-dezembro-de-2026) |
 
+## Refinamento de 17 de dezembro de 2026
+
+O proprietário esclareceu que a dificuldade de entender o pedido sobre um inventário se repetia em outros textos. O ajuste vale para a redação das pendências e dos relatórios, inclusive nas próximas unidades. Permanecem os critérios de exigibilidade, a separação das responsabilidades e a preservação do histórico.
+
+- Na pendência e no relatório, escrever em terceira pessoa e explicitar a ação da unidade escolar. Em cada documento, identificar o campo pelo nome, mostrar o dado a substituir e informar o correto quando comprovado. Usar a linha ou célula como apoio de localização.
+- Nos textos à direção, retirar a descrição de fórmulas, os ajustes que cabem à CRE e as referências a protocolos dispensados. Em pedidos de documentos, nomear as peças exigíveis e excluir as já recebidas.
+- No Word, distinguir as orientações por escola e programa, destacar os números fiscais, valores e datas úteis e reservar seção própria às providências internas. O formato de sete páginas é específico da [rodada de revisão](handoffs/2026-12-17-revisao-de-pendencias-novembro.md).
+
+[Exemplos de aplicação e revisão final](aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md#como-escrever-a-providência).
+
 ## Diretrizes de 13 de dezembro de 2026
 
 **13/12/2026 · Esclarecimentos de Wilson Peixoto sobre as tarefas canônicas do RADAR PDDE 2.0.** Aplicam-se às próximas missões desta rotina até nova orientação. As instruções específicas da tarefa delimitam competência, escolas, programa, modalidade, caminhos excepcionais e operações. Recupere primeiro o que já foi definido. Se faltar uma decisão ou houver dúvida, pergunte a Wilson e avance nos itens independentes.
@@ -22,6 +32,16 @@ Para a rotina atual, leia primeiro as [diretrizes de 13/12/2026 e a matriz de de
 3. **Formalização.** São aceitos assinatura pelo gov.br, assinatura à caneta e carimbos, conforme a finalidade da marca no documento. Priorize a falta confirmada de assinatura ou carimbo aplicável. Não exija formas cumulativas, não suponha que uma marca cobre atos diferentes e não classifique imagem ruim como falta. [Inspeção visual](METODOLOGIA.md#assinaturas-e-carimbos).
 4. **Quem resolve.** Classifique como erro ou pendência apenas o que Wilson já indicou expressamente como tal e se aplica ao caso. Uma regra já confirmada continua reutilizável no mesmo contexto. Uma referência normativa, anomalia automática ou analogia com outra escola sozinha não cria uma nova cobrança. Se houver dúvida, pergunte antes de classificar. Só vai à fila da direção ou ao e-mail o que ela puder sanar. Na missão que admite intervenção, corrija o erro interno comprovado assim que possível, sem uma nova rodada de aprovação para cada ajuste seguro. Preserve escopo, autoria, histórico e permissões. Uma consulta em leitura permanece em leitura.
 5. **Continuidade.** Recupere a [tarefa completa](README.md#tarefas-canônicas), confira fatos e exceções da unidade e adapte a execução ao pedido. Guarde na ficha o critério aplicado, a ação e a verificação. Para um novo esclarecimento, registre data, origem, alcance, exceção e orientação substituída. Atualize o guia correspondente e a busca no mesmo trabalho.
+
+### Entregas posteriores e redação
+
+Em 20/12/2026, o proprietário reafirmou a orientação de 17/12 e a estendeu a cada análise, inclusive retroativa, de ambas as carteiras. Preservar a versão anterior e atender às providências da mesma entrega na rodada em que for localizada. Seguir o [roteiro de atualização](../radar-intelligence/CONSULTAR.md#entregas-posteriores).
+
+- Descrever o que precisa mudar, onde e como. Escrever “Na aba Pesquisa de Preços, corrigir o CNPJ do fornecedor dos projetores conforme a nota fiscal”. Um endereço de célula sozinho não orienta a direção. Usar o número da nota, item ou serviço quando disponível. Deixar a célula como apoio na evidência técnica.
+- Agrupar uma única providência comum às ações. Nomear os documentos de inventário efetivamente pendentes. Evitar abreviações internas e pedidos genéricos. A direção recebe só o que falta. Orientações à GAD e dúvidas da análise ficam separadas.
+- Arquivar texto anterior, relatório, extrato ou dado extraído, nova evidência e providência por ID e versão. Não confundir minuta com envio. A data do recebimento não muda a competência do documento.
+- Rendimento desconhecido permanece vazio. O zero exige prova, inclusive quando o banco declara ausência de movimento. Conservar sinal negativo. Oferecer a atualização de pendência e memória no mesmo fluxo, sem alterar a bonificação consolidada.
+- Teste com outra unidade e outra identidade continua pendente até conciliar os originais e as correções. Não usar uma segunda conta na mesma sessão como substituto do teste.
 
 ### Quem deve resolver o achado
 
@@ -86,3 +106,15 @@ O proprietário pediu que o confronto com os documentos atuais do Drive instituc
 - **Redação para quem executa a providência.** Use português brasileiro direto e cordial. Em correções de planilha, indique o nome do arquivo, a aba, o nome do campo e a célula ou linha pertinente, seguidos da ação e do dado correto quando comprovado. Em pedidos de documento, identifique a peça, o que falta e onde incluí-la quando o local estiver definido. Separe instruções de arquivos distintos e organize por programa e mês quando facilitar a localização.
 
 As orientações foram incorporadas ao [Prompt Mestre](PROMPT_MESTRE.md), às etapas de inventário, pendências e redação do [protocolo integral](PROMPT_MESTRE_INTEGRAL.md), à [metodologia por escola](METODOLOGIA.md) e ao [roteiro de comunicação com a direção](aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md).
+
+## Continuidade das consultas em 20/12/2026
+
+**Origem** · Orientação de Wilson no projeto RADAR PDDE em 20/12. O pedido abrange consultas atuais e retroativas entre contas, histórico, relatórios e minutas. A conversa não tem endereço permanente confirmado.
+
+A posição vigente vem dos registros oficiais. Uma rodada anterior documenta o que se sabia na data indicada. Manter cada referência, conferir se chegou à main e registrar a revisão consultada. Reutilizar a evidência compatível. Direcionar nova leitura somente ao fato afetado por alteração ou lacuna material. Aplicar o [procedimento de consulta](../radar-intelligence/CONSULTAR.md).
+
+Em 20/12, Wilson autorizou a instalação e o teste, após validação, da função privada e do registro de consultas no Supabase. O comprovante relaciona a consulta e seu uso ao escopo e às versões do banco, sem copiar documentos nem alterar pendências. Aplica-se também à correção de competências anteriores. Agentes de outras contas devem consultar a mesma base institucional. Registrar novos envios e decisões pelo [fluxo de reanálise](runbooks/RADAR.md#o-que-posso-corrigir). Uma entrega em análise suspende a cobrança. O resultado da reanálise determina o que permanece em aberto. A decisão não amplia autorizações de gravação nas escolas ou de envio.
+
+Continuação de 20/12, após recuperação da conversa interrompida. Wilson pediu reforçar a validação entre agentes. No fluxo dos agentes, confrontar finalidade, competência, escolas, ficha, uso e revisão na [conferência final](../radar-intelligence/CONSULTAR.md#conferência-final-entre-contas). Preservar o resumo digital da versão entregue em recibo privado. Uma conferência de outro lote não libera o material. A validação entre duas contas requer execução com cada acesso e não decorre de uma simulação local.
+
+O proprietário autorizou retificar o texto de um depósito sem classificação comprovada e retirar o pedido repetido de rendimento de seis outras ocorrências, sem encerrar a conciliação. Preservar os estados, as versões e a bonificação. Para esses registros, consultar a trilha anterior e posterior por ID. Tratar os ajustes da equipe do PDDE da GAD separadamente dos pedidos à escola. A autorização não inclui envio de e-mails.

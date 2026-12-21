@@ -1,5 +1,7 @@
 # Consultas analíticas imediatas do RADAR — procedimento de execução por agentes
 
+[Executar consultas reproduzíveis](../../radar-intelligence/CONSULTAR.md) para posição vigente, corte histórico, comparação por ID, validação de comprovantes antes de minutas, documentos e conferência de versões. Os exemplos abaixo são consultas específicas. A contagem bruta de abertas com a escola inclui textos de providências internas e pode reunir vários vínculos do mesmo documento.
+
 **Direção aprovada:** [ADR-057 e complementação de 29/11/2026](../../DECISION_LOG.md#adr-057--gestão-analítica-e-inteligência-operacional-do-radar). **Natureza:** procedimento operacional de leitura/análise, não contrato de funcionalidades novas, não missão de auditoria nem autorização de escrita. Reutilizar [modelo canônico](../../reference/SYSTEM_CANONICAL_MODEL.md), [decisões operacionais](../DECISION_LOG.md), [estado da auditoria](../CURRENT_STAGE.md), [registro de rodadas](../missoes/REGISTRO_DE_RODADAS.md), [índice de relatórios](../relatorios/README.md) e [RADAR](RADAR.md).
 
 ## 1. Regra central
