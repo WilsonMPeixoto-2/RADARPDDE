@@ -1,5 +1,9 @@
 # Aceitação restrita de risco — picomatch / GHSA-FC5Q-39XC-VJPF
 
+> **Encerrada em 21/12/2026.** O [GitHub retirou o alerta](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) em 18/11/2026 por concluir que o caso não constitui uma vulnerabilidade. A atualização do registro ocorreu em 19/11. A revisão foi proposta em 17/12 no [PR #629](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/629), antes do prazo. A exceção permaneceu no código da `main` após o vencimento e foi removida nesta alteração.
+>
+> A política volta a rejeitar o alerta com `NEW_ADVISORY` nos sete caminhos, independentemente da data. As duas outras entradas, a auditoria de runtime e a conferência do bundle ExcelJS foram preservadas. A descrição a seguir registra a decisão original de novembro.
+
 **Decisão:** 18/11/2026. **Revisão obrigatória:** até 18/12/2026, 23:59:59 UTC. **Condição:** apenas sete ocorrências de um único advisory, na árvore de desenvolvimento. Não declara a vulnerabilidade corrigida.
 
 ## Evidência factual
