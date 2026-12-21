@@ -762,6 +762,64 @@
       ],
       "declared_dates": [],
       "search_body": true
+    },
+    {
+      "id": "current-queries",
+      "path": "docs/radar-intelligence/CONSULTAR.md",
+      "role": "consultas em fontes autorizadas e revalidação de minutas",
+      "topics": [
+        "posição vigente",
+        "pendências atuais",
+        "posição histórica",
+        "corte histórico",
+        "revisão de minutas",
+        "rendimentos",
+        "consulta entre contas",
+        "conferência final",
+        "validar arquivo",
+        "versões",
+        "Supabase"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "analytical-queries"
+      ],
+      "declared_dates": [],
+      "search_body": true
+    },
+    {
+      "id": "technical-amendment",
+      "path": "docs/auditoria-operacional/handoffs/2026-12-19-retificacao-tecnica-38.md",
+      "role": "cortes da retificação técnica de 38 escolas",
+      "topics": [
+        "retificação técnica",
+        "04.31.011",
+        "extratos de outubro",
+        "alteração de competência"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "analytical-queries"
+      ],
+      "declared_dates": [],
+      "search_body": true
+    },
+    {
+      "id": "amendment-guidance",
+      "path": "docs/auditoria-operacional/handoffs/2026-12-20-preservacao-historico-tecnico.md",
+      "role": "preservação do histórico técnico",
+      "topics": [
+        "histórico técnico",
+        "retificação",
+        "competência",
+        "bonificação"
+      ],
+      "authority_refs": [
+        "operational-decisions",
+        "analytical-queries"
+      ],
+      "declared_dates": [],
+      "search_body": true
     }
   ]
 }

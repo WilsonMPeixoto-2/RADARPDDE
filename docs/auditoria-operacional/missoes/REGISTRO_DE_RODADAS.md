@@ -1,5 +1,23 @@
 # Registro de rodadas da auditoria
 
+## Continuidade entre contas em 20/12/2026
+
+Para saber o que ainda depende de uma escola, [consulte o RADAR](../../radar-intelligence/CONSULTAR.md). Para verificar a cobertura, use o [índice de rodadas](../../radar-intelligence/rodadas.json). Este registro preserva cada data de corte.
+
+| Referência | O que foi recuperado | Limite |
+| --- | --- | --- |
+| [Retificação das 38 unidades](../handoffs/2026-12-19-retificacao-tecnica-38.md) | Posições anterior e posterior, plano e decisões de julho a novembro. Dos 796 registros, 15 passaram de abertos a resolvidos. | Os seis extratos de outubro da 04.31.011 já integram essas 15 resoluções. |
+| `rendimentos-jan-nov-2026-v2` | 25 escolas e 52 séries. Dos 572 meses, 84 já conferiam, 402 foram lançados e relidos e 86 ficaram sem comprovação. | Memória de 17/12. As 42 cópias relidas foram comparadas pelo SHA-256 e pelas células preenchidas. Sem nova varredura de pastas. |
+| `2026-12-17-relatorio-conferencia-novembro-v3` | Relatório interno de 17/12. A consulta por escola identifica a página correspondente. As 25 fichas foram localizadas nas 27 páginas preservadas, com verificação da transcrição de cada página. | A posição daquele dia é histórica. A comunicação posterior ficou restrita a novembro. [Recuperar a ficha e a minuta](../../radar-intelligence/CONSULTAR.md#recuperar-a-ficha-do-relatório-e-a-minuta-de-novembro). |
+| `2026-12-17-minutas-novembro-v4` | 24 minutas e 103 itens de novembro, com identificação do arquivo e do conteúdo. | A existência de uma minuta não comprova envio. Conferir as alterações posteriores. |
+| `2026-12-20-triagem-novembro-01` | 39 revisões para comunicação, com controle do ID, versão e conteúdo. Cinco anotações internas, oito textos mistos e 26 pedidos sem programa estruturado. | A revisão textual não encerra uma ocorrência nem muda sua atribuição oficial. |
+| `2026-12-20-continuidade-pdde-01` | Conferência das versões e vínculos de publicação. Os textos de sete ocorrências foram ajustados com autorização específica e permaneceram abertos. | [Integração #644](https://github.com/WilsonMPeixoto-2/RADARPDDE/commit/904d75c5a5187ada771e6d28984cae6de2502797). Foram conferidos os 24 arquivos e as 1.804 posições arquivadas às 02h52. |
+| `2026-12-20-continuidade-pdde-02` | Inclusão do relatório no índice de 13 rodadas. Ao recuperar o relatório no banco, o controle identificou uma mudança e a conferência de vínculos apontou exatamente o ID ainda ausente da publicação. | Para verificar o fechamento, compare a revisão e o commit em `controle` com o [índice](../../radar-intelligence/rodadas.json). Uma mudança posterior pode exigir nova publicação. |
+| `2026-12-20-continuidade-pdde-03` | [Consulta com comprovante e correção retroativa](../../radar-intelligence/CONSULTAR.md). [Implementação e testes #646](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/646). A comparação da 04.31.011 para outubro reproduziu a passagem de nove para três abertas, com seis resoluções desde o corte de 19/12 às 23h59min59s. | Intervenção de infraestrutura autorizada por Wilson. Não altera fichas nem envia comunicações. Confirmar o fechamento pelo ID, commit e revisão em `controle`. |
+| `2026-12-20-continuidade-pdde-04` | [Conferência de finalidade, lote e arquivo](../../radar-intelligence/CONSULTAR.md#conferência-final-entre-contas). A validação recusou sete combinações incompatíveis e preservou o resultado ao inverter a ordem do lote. | Continuação da frente de consultas por agentes. Conferir a publicação e o marco no banco. A integração entre logins distintos depende dos acessos de cada conta. Sem alteração de fichas, permissões ou envio. |
+
+A [decisão de continuidade](../DECISION_LOG.md#continuidade-das-consultas-em-20122026) foi registrada em 20/12 na conta de trabalho. A retificação dos sete textos ocorreu às 02h21 e 02h26, horário de Brasília. A releitura confirmou status e histórico preservados. O confronto das seis tabelas com os últimos eventos encontrou 7.137 registros atuais coincidentes. As saídas provisórias têm consulta própria. Os documentos originais e os resultados individuais continuam nos respectivos ambientes institucionais.
+
 Use o [estado atual](../CURRENT_STAGE.md) para retomar sua missão e este registro para saber quem produziu cada análise. Uma rodada é o trabalho atribuído pelo proprietário a um executor em um programa, competência e conjunto de escolas. Os avanços por unidade e grupo ficam no checkpoint dessa rodada.
 
 ## Consolidação documental de 17/12/2026 · carteira Alzira
@@ -24,13 +42,32 @@ A consolidação preserva o recorte de novembro e não substitui a rodada anteri
 
 Para consultar ou revisar uma rodada, valide a [data de corte, a versão da fonte e o recorte](../runbooks/OUTLOOK_DRIVE_E_MEMORIA.md#datas-e-versões). As rodadas posteriores podem tratar de uma nova data ou de uma revisão sobre o mesmo período.
 
+### 20/12/2026 · E.M. Raul Pederneiras · Extratos de outubro
+
+**Unidade 04.31.011 · Competência outubro de 2026.** Em 20/12/2026, às 00h14 (horário do Rio de Janeiro), seis pendências de extratos foram resolvidas. A conferência encontrou quatro PDFs na pasta compartilhada. As duas ações do PDDE Qualidade usam a mesma conta e os mesmos extratos.
+
+| Programa ou ação | Documento | PDF conferido | Pendência |
+| --- | --- | --- | --- |
+| PDDE Básico | Extrato de conta corrente | `10-26 extrato b.pdf` | Resolvida |
+| PDDE Básico | Extrato de investimento | `10 extrato inv básico.pdf` | Resolvida |
+| PDDE Qualidade · Educação Conectada | Extrato de conta corrente | `10 extrato outubro 2026.pdf` | Resolvida |
+| PDDE Qualidade · Educação Conectada | Extrato de investimento | `10 extrato inv qualidade.pdf` | Resolvida |
+| PDDE Qualidade · Escola das Adolescências | Extrato de conta corrente | `10 extrato outubro 2026.pdf` | Resolvida |
+| PDDE Qualidade · Escola das Adolescências | Extrato de investimento | `10 extrato inv qualidade.pdf` | Resolvida |
+
+O histórico cronológico do prontuário no RADAR e a releitura dos registros no Supabase confirmaram as seis resoluções e a referência do PDF em cada ocorrência. A atualização se limitou às pendências dos extratos. No momento da conferência, os campos de análise técnica dos extratos exibiam “Incorreto” e os três registros da declaração BB Gestão Ágil de outubro estavam abertos.
+
+**Atualização posterior** · Às 01h54 de 20/12, as três fichas técnicas passaram a indicar “Correto (Atrasado)” para os extratos. O [fechamento das 01h56](../handoffs/2026-12-19-retificacao-tecnica-38.md) preservou as seis resoluções. A descrição anterior documenta exclusivamente a posição das 00h14.
+
+A publicação deste registro no repositório público foi autorizada pelo proprietário em 20/12/2026.
+
 ### 04/12/2026 · Correção do custeio recebido em 2026 no PROEC
 
 Na conferência da planilha atualizada da SME, o proprietário autorizou preencher o custeio do PROEC em 13 demonstrativos de 2026 da 4ª CRE. Em cada arquivo, o valor foi lançado em `MemóriaQ!C38`, na linha *recebido no exercício*. O campo 09 conservou a fórmula `=MemóriaQ!C38` em `PROEC!D20`.
 
 Depois do salvamento, os 13 arquivos foram baixados novamente do SharePoint. A célula da SME, a entrada da memória e o valor calculado do demonstrativo coincidiram nas 13 unidades. Seis lançamentos de R$ 2.500,00 e sete de R$ 3.000,00 somaram R$ 36.000,00. Os outros 195 campos de ação e categoria da conferência dessas escolas conservaram os valores anteriores. A correção sucede a conferência de 03/12 e usa a referência da SME atualizada em 04/12. As cinco divergências de outras ações identificadas antes da correção ficam fora deste fechamento.
 
-A [revisão de memória e continuidade](../aprendizados/REUTILIZACAO_E_HISTORICO_PDDE_2026-12-04.md) documenta a cobertura da reconferência, a prova pós-correção e o inventário do que pode ser consultado no Supabase e no acervo. O ID de documentação é `2026-12-04-qualidade-proec-correcao`. Na inspeção de 04/12, a reconferência completa e a releitura pós-correção ainda estavam fora do catálogo de rodadas do Supabase.
+A [revisão de memória e continuidade](../aprendizados/REUTILIZACAO_E_HISTORICO_PDDE_2026-12-04.md) documenta a cobertura da reconferência, a prova pós-correção e o inventário do que pode ser consultado no Supabase e no acervo. O ID de documentação é `2026-12-04-qualidade-proec-correcao`. Na inspeção de 04/12, a reconferência completa e a releitura pós-correção ainda estavam fora do catálogo de rodadas do Supabase. Na releitura de 20/12, ambas já constavam no banco como `2026-12-04-qualidade-bloco-2-reconferencia` e `2026-12-04-qualidade-bloco-2-pos-correcao-proec`.
 
 ## Rodadas em execução
 

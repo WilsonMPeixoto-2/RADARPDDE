@@ -1,0 +1,463 @@
+{
+  "esquema": 1,
+  "marco": "2026-12-20-continuidade-pdde-05",
+  "revisao": "573fcbbcb8c55718f617c949207cad0202169f9a674ea3416a5e22b044da47a0",
+  "referencia": "docs/radar-intelligence/CONSULTAR.md",
+  "rodadas": [
+    {
+      "id": "qualidade-2026-09-plus-01",
+      "tipo": "documental",
+      "data": "2026-11-29",
+      "periodo": [
+        "2026-09-01",
+        "2026-09-30"
+      ],
+      "caminho": "docs/auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md",
+      "programa": "Qualidade",
+      "mes_principal": "2026-09",
+      "commit": "73267c6b2125d0532456a62f21ec5f6a03fde1e1",
+      "fontes": [
+        {
+          "caminho": "docs/auditoria-operacional/handoffs/REGULARIZACAO_LANCAMENTOS_SETEMBRO_2026-11-28.md",
+          "blob": "87f5847b596159fbfcccceaabcc8f040627e5666",
+          "periodo": [
+            "2026-09-01",
+            "2026-09-30"
+          ],
+          "data": "2026-11-28",
+          "descricao": "Análise documental"
+        },
+        {
+          "caminho": "docs/auditoria-operacional/relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-28_1915.md",
+          "blob": "e0a221593258b441905a701defa11dbf981a48b3",
+          "periodo": [
+            "2026-09-01",
+            "2026-09-30"
+          ],
+          "data": "2026-11-28",
+          "descricao": "Análise documental"
+        },
+        {
+          "caminho": "docs/auditoria-operacional/relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-28_2242.md",
+          "blob": "af4261a2e197ab38ceae4aa5698641e3fabcdebd",
+          "periodo": [
+            "2026-09-01",
+            "2026-09-30"
+          ],
+          "data": "2026-11-28",
+          "descricao": "Análise documental"
+        },
+        {
+          "caminho": "docs/auditoria-operacional/relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-28_2316.md",
+          "blob": "2d4dbc519b699806a438094a642cff3dd2a1c69e",
+          "periodo": [
+            "2026-09-01",
+            "2026-09-30"
+          ],
+          "data": "2026-11-28",
+          "descricao": "Análise documental"
+        },
+        {
+          "caminho": "docs/auditoria-operacional/relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-29_0022.md",
+          "blob": "74c881a0779d4f039d6be412eb2c5bdc0c00a199",
+          "periodo": [
+            "2026-09-01",
+            "2026-09-30"
+          ],
+          "data": "2026-11-29",
+          "descricao": "Análise documental"
+        },
+        {
+          "caminho": "docs/auditoria-operacional/relatorios/QUALIDADE_SETEMBRO_2026_RODADA_2026-11-29_0256.md",
+          "blob": "e5b02e19e4cee83470e48321635720398f977964",
+          "periodo": [
+            "2026-09-01",
+            "2026-09-30"
+          ],
+          "data": "2026-11-29",
+          "descricao": "Análise documental"
+        },
+        {
+          "caminho": "docs/continuity/auditoria-pdde-qualidade-2026-09.md",
+          "blob": "eee136b613cb5232eb258da4f11a8b336675e23d",
+          "periodo": [
+            "2026-09-01",
+            "2026-09-30"
+          ],
+          "data": "2026-11-29",
+          "descricao": "Análise documental"
+        }
+      ]
+    },
+    {
+      "id": "qualidade-2026-10-business-01",
+      "tipo": "documental",
+      "data": "2026-11-29",
+      "periodo": [
+        "2026-10-01",
+        "2026-10-31"
+      ],
+      "caminho": "docs/auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md",
+      "programa": "Qualidade",
+      "mes_principal": "2026-10",
+      "commit": "73267c6b2125d0532456a62f21ec5f6a03fde1e1",
+      "fontes": [
+        {
+          "caminho": "docs/continuity/auditoria-pdde-qualidade-2026-10-rodada-2026-11-28.md",
+          "blob": "60666e7efd4316369e8cdc439f266035bf854855",
+          "periodo": [
+            "2026-10-01",
+            "2026-10-31"
+          ],
+          "data": "2026-11-28",
+          "descricao": "Análise documental"
+        },
+        {
+          "caminho": "docs/continuity/auditoria-pdde-qualidade-2026-10-por-unidade.md",
+          "blob": "a8717b462b2098f5bf8b7079e8993654102208a3",
+          "periodo": [
+            "2026-10-01",
+            "2026-10-31"
+          ],
+          "data": "2026-11-29",
+          "descricao": "Análise documental"
+        }
+      ]
+    },
+    {
+      "id": "basico-2026-11-plus-01",
+      "tipo": "documental",
+      "data": "2026-11-29",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md",
+      "programa": "Básico",
+      "mes_principal": "2026-11",
+      "commit": "73267c6b2125d0532456a62f21ec5f6a03fde1e1",
+      "fontes": [
+        {
+          "caminho": "docs/auditoria-operacional/relatorios/BASICO_NOVEMBRO_2026_GRUPO_1_2026-11-29.md",
+          "blob": "7fc78bc5c8e67020ec01009b0e97311193975780",
+          "periodo": [
+            "2026-11-01",
+            "2026-11-30"
+          ],
+          "data": "2026-11-29",
+          "descricao": "Análise documental"
+        }
+      ]
+    },
+    {
+      "id": "basico-2026-11-plus-02",
+      "tipo": "documental",
+      "data": "2026-11-29",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md",
+      "programa": "Básico",
+      "mes_principal": "2026-11",
+      "commit": "73267c6b2125d0532456a62f21ec5f6a03fde1e1",
+      "fontes": [
+        {
+          "caminho": "docs/auditoria-operacional/relatorios/BASICO_NOVEMBRO_2026_GRUPO_2_2026-11-29.md",
+          "blob": "c180dfd5664d87f7016a13693f7e6b5e773c66af",
+          "periodo": [
+            "2026-11-01",
+            "2026-11-30"
+          ],
+          "data": "2026-11-29",
+          "descricao": "Análise documental"
+        }
+      ]
+    },
+    {
+      "id": "basico-2026-11-plus-03",
+      "tipo": "documental",
+      "data": "2026-11-29",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md",
+      "programa": "Básico",
+      "mes_principal": "2026-11",
+      "commit": "73267c6b2125d0532456a62f21ec5f6a03fde1e1",
+      "fontes": [
+        {
+          "caminho": "docs/auditoria-operacional/relatorios/BASICO_NOVEMBRO_2026_GRUPO_3_2026-11-29.md",
+          "blob": "8b1a673baa2f665f8f962079c6498020655c39a0",
+          "periodo": [
+            "2026-11-01",
+            "2026-11-30"
+          ],
+          "data": "2026-11-29",
+          "descricao": "Análise documental"
+        }
+      ]
+    },
+    {
+      "id": "basico-2026-11-plus-04",
+      "tipo": "documental",
+      "data": "2026-11-29",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md",
+      "programa": "Básico",
+      "mes_principal": "2026-11",
+      "commit": "73267c6b2125d0532456a62f21ec5f6a03fde1e1",
+      "fontes": [
+        {
+          "caminho": "docs/auditoria-operacional/relatorios/BASICO_NOVEMBRO_2026_GRACILIANO_RAMOS_2026-11-29.md",
+          "blob": "1846cf8aeeb11049608c568604edefa0ef5d5f20",
+          "periodo": [
+            "2026-11-01",
+            "2026-11-30"
+          ],
+          "data": "2026-11-29",
+          "descricao": "Análise documental"
+        }
+      ]
+    },
+    {
+      "id": "qualidade-2026-11-business-01",
+      "tipo": "documental",
+      "data": "2026-11-29",
+      "periodo": [
+        "2026-01-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/auditoria-operacional/missoes/REGISTRO_DE_RODADAS.md",
+      "programa": "Qualidade",
+      "mes_principal": "2026-11",
+      "commit": "73267c6b2125d0532456a62f21ec5f6a03fde1e1",
+      "fontes": [
+        {
+          "caminho": "docs/auditoria-operacional/handoffs/QUALIDADE_COMPLEMENTO_FISCAL_JANEIRO_AGOSTO_BUSINESS_2026-11-29.md",
+          "blob": "16b04e5c9eb085650706048b193958b75e56359e",
+          "periodo": [
+            "2026-01-01",
+            "2026-08-31"
+          ],
+          "data": "2026-11-29",
+          "descricao": "Complemento fiscal"
+        },
+        {
+          "caminho": "docs/auditoria-operacional/handoffs/QUALIDADE_NOVEMBRO_2026_BUSINESS_2026-11-29.md",
+          "blob": "bfbfa6d871ccb2d17ba7c0870a8f001626ac5e74",
+          "periodo": [
+            "2026-11-01",
+            "2026-11-30"
+          ],
+          "data": "2026-11-29",
+          "descricao": "Análise documental"
+        },
+        {
+          "caminho": "docs/auditoria-operacional/handoffs/QUALIDADE_NOVEMBRO_2026_GRUPO_2_BUSINESS_2026-11-29.md",
+          "blob": "b928cee07c5b355874c5009d31489f3589ee0565",
+          "periodo": [
+            "2026-11-01",
+            "2026-11-30"
+          ],
+          "data": "2026-11-29",
+          "descricao": "Análise documental"
+        },
+        {
+          "caminho": "docs/auditoria-operacional/handoffs/QUALIDADE_NOVEMBRO_2026_GRUPO_3_BUSINESS_2026-11-29.md",
+          "blob": "aabdd0431831a2e5a962b1b7662e9b194f388ba2",
+          "periodo": [
+            "2026-11-01",
+            "2026-11-30"
+          ],
+          "data": "2026-11-29",
+          "descricao": "Análise documental"
+        },
+        {
+          "caminho": "docs/auditoria-operacional/handoffs/QUALIDADE_NOVEMBRO_2026_GRUPO_4_BUSINESS_2026-11-29.md",
+          "blob": "c8262407a97f57e2b34243204b45241be5a17a1c",
+          "periodo": [
+            "2026-11-01",
+            "2026-11-30"
+          ],
+          "data": "2026-11-29",
+          "descricao": "Análise documental"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-03-outlook-pendencias-set-nov",
+      "tipo": "envios",
+      "data": "2026-12-03",
+      "periodo": [
+        "2026-09-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/auditoria-operacional/relatorios/2026/2026-12-03-outlook-drive-radar.md"
+    },
+    {
+      "id": "2026-12-03-qualidade-bloco-2",
+      "tipo": "bloco_2",
+      "data": "2026-12-03",
+      "periodo": [
+        "2026-01-01",
+        "2026-12-31"
+      ],
+      "caminho": "docs/auditoria-operacional/relatorios/2026/2026-12-03-outlook-drive-radar.md"
+    },
+    {
+      "id": "2026-12-03-radar-pendencias",
+      "tipo": "corte",
+      "data": "2026-12-03",
+      "periodo": [
+        "2026-01-01",
+        "2026-12-31"
+      ],
+      "caminho": "docs/auditoria-operacional/relatorios/2026/2026-12-03-outlook-drive-radar.md"
+    },
+    {
+      "id": "2026-12-04-qualidade-bloco-2-pos-correcao-proec",
+      "tipo": "bloco_2",
+      "data": "2026-12-04",
+      "periodo": [
+        "2026-01-01",
+        "2026-12-31"
+      ],
+      "caminho": "docs/auditoria-operacional/aprendizados/REUTILIZACAO_E_HISTORICO_PDDE_2026-12-04.md"
+    },
+    {
+      "id": "2026-12-04-qualidade-bloco-2-reconferencia",
+      "tipo": "bloco_2",
+      "data": "2026-12-04",
+      "periodo": [
+        "2026-01-01",
+        "2026-12-31"
+      ],
+      "caminho": "docs/auditoria-operacional/aprendizados/REUTILIZACAO_E_HISTORICO_PDDE_2026-12-04.md"
+    },
+    {
+      "id": "2026-12-17-minutas-novembro-v4",
+      "tipo": "minutas",
+      "data": "2026-12-17",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/radar-intelligence/CONSULTAR.md"
+    },
+    {
+      "id": "2026-12-17-radar-pendencias-nov-alzira-13-02",
+      "tipo": "corte",
+      "data": "2026-12-17",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-17-revisao-de-pendencias-novembro.md"
+    },
+    {
+      "id": "2026-12-17-radar-pendencias-nov-revisao-01",
+      "tipo": "corte",
+      "data": "2026-12-17",
+      "periodo": [
+        "2026-10-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-17-revisao-de-pendencias-novembro.md"
+    },
+    {
+      "id": "2026-12-17-relatorio-conferencia-novembro-v3",
+      "tipo": "relatorio",
+      "data": "2026-12-17",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/radar-intelligence/CONSULTAR.md"
+    },
+    {
+      "id": "2026-12-19-radar-retificacao-tecnica-38-01-antes",
+      "tipo": "corte",
+      "data": "2026-12-19",
+      "periodo": [
+        "2026-07-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-19-retificacao-tecnica-38.md"
+    },
+    {
+      "id": "2026-12-19-radar-retificacao-tecnica-38-01-plano",
+      "tipo": "plano",
+      "data": "2026-12-19",
+      "periodo": [
+        "2026-07-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-19-retificacao-tecnica-38.md"
+    },
+    {
+      "id": "2026-12-19-radar-retificacao-tecnica-38-01",
+      "tipo": "corte",
+      "data": "2026-12-20",
+      "periodo": [
+        "2026-07-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-19-retificacao-tecnica-38.md"
+    },
+    {
+      "id": "2026-12-20-triagem-novembro-01",
+      "tipo": "triagem",
+      "data": "2026-12-20",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/radar-intelligence/CONSULTAR.md"
+    },
+    {
+      "id": "2026-12-20-triagem-novembro-02",
+      "tipo": "triagem",
+      "data": "2026-12-20",
+      "periodo": [
+        "2026-09-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/radar-intelligence/CONSULTAR.md"
+    },
+    {
+      "id": "2026-12-20-minutas-novembro-v5",
+      "tipo": "minutas",
+      "data": "2026-12-20",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/radar-intelligence/CONSULTAR.md"
+    },
+    {
+      "id": "2026-12-20-fontes-externas-e-rendimentos-01",
+      "tipo": "inventario",
+      "data": "2026-12-20",
+      "periodo": [
+        "2026-01-01",
+        "2026-12-31"
+      ],
+      "caminho": "docs/radar-intelligence/CONSULTAR.md"
+    },
+    {
+      "id": "2026-12-20-triagem-novembro-03",
+      "tipo": "triagem",
+      "data": "2026-12-20",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/radar-intelligence/CONSULTAR.md"
+    }
+  ]
+}

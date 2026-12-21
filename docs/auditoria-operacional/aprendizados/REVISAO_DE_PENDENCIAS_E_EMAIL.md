@@ -1,5 +1,7 @@
 # Revisão de pendências e e-mail à unidade escolar
 
+Antes de reutilizar uma minuta, [obter a ficha vigente, validar a minuta com o comprovante e conferir o resultado](../../radar-intelligence/CONSULTAR.md#como-preparar-minutas-sem-repetir-cobranças). Em texto misto, separar a correção já feita pela equipe do PDDE da GAD da providência ainda necessária. Verificar cada uma pelo documento e pela versão da ocorrência.
+
 Orientação do proprietário registrada em 03/12/2026, a partir da revisão de comunicados individuais do PDDE Básico e do PDDE Qualidade. Aplica-se à preparação de e-mails quando já existe um relatório ou uma lista de pendências. A conclusão de cada unidade depende dos seus documentos. A [orientação de 04/12/2026](../DECISION_LOG.md#cobrança-documental-e-redação-para-as-escolas) define o que pode ser cobrado nesta etapa e como escrever a providência.
 
 ## Como escrever a providência

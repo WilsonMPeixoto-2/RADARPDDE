@@ -7,7 +7,7 @@ const { createController: createRefresh } = require('../../src/integration/opera
 const { createController: createRealtime } = require('../../src/integration/operational-realtime-invalidation.js');
 const { publicMessageFor } = require('../../src/application/error-mapper.js');
 
-async function setup(t, {school = false, duration = 0, recover = Infinity, fallback = false} = {}) {
+async function setup(t, {school = false, duration = 0, recover = Infinity, fallback = false, postgresCode = '57014'} = {}) {
     let now = 180000, seq = 0, emit, author = true, editing = false;
     t.mock.method(Date, 'now', () => now);
     const queue = new Map();
@@ -29,7 +29,7 @@ async function setup(t, {school = false, duration = 0, recover = Infinity, fallb
         if (duration) await new Promise(resolve => { root.setTimeout(resolve, duration); });
         if (calls.length >= recover || recovered) return {stale: false, applied: true};
         throw Object.assign(new Error('simulated timeout'), {
-            code: 'REMOTE_UNAVAILABLE', details: {postgresCode: '57014'}
+            code: 'REMOTE_UNAVAILABLE', details: {postgresCode}
         });
     }
     let recovered = false;
@@ -98,6 +98,43 @@ for (const [name, school, fallback] of [
         assert.equal(h.refresh.hasPendingRefresh(), false);
     });
 }
+
+for (const [name, school, fallback] of [
+    ['geral', false, false], ['escolar', true, false], ['escolar sem cobertura', true, true]
+]) {
+    test('PGRST003 persistente na leitura ' + name + ' limita consultas e avisa uma vez', async t => {
+        const h = await setup(t, {school, fallback, duration: 10000, postgresCode: 'PGRST003'});
+        h.send();
+        await h.tick(300000);
+        t.diagnostic(JSON.stringify({poolMs: h.calls.map(c => c.at), avisos: h.notices.length, fila: h.queue.size}));
+        assert.equal(h.calls.length, 2);
+        assert.ok(h.calls[1].at - h.calls[0].at >= 10000 + (school && !fallback ? 2000 : 30000));
+        assert.ok(h.calls.every(c => c.scope === (school && !fallback ? 'S1' : 'global')));
+        assert.equal(h.queue.size, 0);
+        assert.equal(h.paints.length, 0);
+        assert.equal(h.refresh.hasPendingRefresh(), true);
+        assert.equal(h.notices.length, 1);
+        assert.match(h.notices[0].message, /desatualizad/i);
+        h.recover();
+        const resume = h.refresh.flushPending('click');
+        await h.tick(11000);
+        await resume;
+        assert.equal(h.calls.length, 3);
+        assert.equal(h.paints.length, 1);
+        assert.equal(h.refresh.hasPendingRefresh(), false);
+    });
+}
+
+test('PGRST003 transitório aguarda o intervalo global e recupera a atualização sem aviso', async t => {
+    const h = await setup(t, {recover: 2, postgresCode: 'PGRST003'});
+    h.send();
+    await h.tick(90000);
+    assert.equal(h.calls.length, 2);
+    assert.ok(h.calls[1].at - h.calls[0].at >= 30000);
+    assert.equal(h.paints.length, 1);
+    assert.equal(h.notices.length, 0);
+    assert.equal(h.queue.size, 0);
+});
 
 test('um timeout transitório recupera sozinho, sem alerta de falha persistente', async t => {
     const h = await setup(t, {recover: 2});

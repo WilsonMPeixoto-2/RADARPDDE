@@ -1,5 +1,9 @@
 # Auditoria operacional do RADAR PDDE
 
+**Consulta e continuidade entre contas** · [Abrir o roteiro com consultas prontas](../radar-intelligence/CONSULTAR.md). Para a posição atual de uma competência, comece pelos registros vigentes da unidade.
+
+**A ficha confere com o original mais recente?** Compare a nova versão e o mês do documento antes de cobrar. Siga o [roteiro de entregas posteriores](../radar-intelligence/CONSULTAR.md#entregas-posteriores) para atualizar a pendência e o rendimento sem repetir a análise inteira.
+
 Esta é a entrada para a conferência de prestações de contas e os lançamentos institucionais no RADAR PDDE 2.0. A equipe pode retomar trabalhos de contas e chats diferentes a partir dos mesmos arquivos na `main`.
 
 **Radar Intelligence** é o nome dado pelo proprietário à evolução desse trabalho: análises cruzadas, memória versionada, aprendizado entre agentes e consultas que aproveitam o que já foi conferido. O [mapa de fontes e preparação do ambiente](../radar-intelligence/README.md) ajuda a recuperar esse acervo e suas dependências. Para executar a missão, continuam valendo o roteiro abaixo, as decisões aplicáveis e a autorização própria da rodada.
