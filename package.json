@@ -121,7 +121,7 @@
     "eslint-plugin-playwright": "2.12.3",
     "fast-check": "4.11.0",
     "fuse.js": "7.5.0",
-    "knip": "6.56.2",
+    "knip": "6.57.0",
     "lighthouse": "13.9.1",
     "msw": "3.0.13",
     "prettier": "3.10.3",
