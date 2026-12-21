@@ -122,7 +122,7 @@
     "fast-check": "4.11.0",
     "fuse.js": "7.5.0",
     "knip": "6.56.2",
-    "lighthouse": "13.9.0",
+    "lighthouse": "13.9.1",
     "msw": "3.0.13",
     "prettier": "3.10.3",
     "puppeteer-core": "26.3.0",
