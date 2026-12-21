@@ -16,8 +16,8 @@
     {
       "id": "agent-router",
       "path": "AGENTS.md",
-      "sha256": "604c7a9996cd04e07ca2879a5548600bd4b1b13f19cc6b6e07e112197b1a9456",
-      "git_blob_sha1": "70bc02ea11941215a10cb029f7b67df3fdbc40a2",
+      "sha256": "2f1b0f88b6dc4f5030191fefc442d99478904abf32eee3c9f89e6c2cea28887a",
+      "git_blob_sha1": "9a59be10b84a7ae8aaf70030b51cde045d9b581c",
       "search_body": false,
       "title": "AGENTS.md — RADAR PDDE 2026",
       "title_line": 5,
@@ -42,105 +42,105 @@
         {
           "level": 3,
           "text": "Retomar a memória das auditorias antes de repetir trabalho",
-          "line": 15
+          "line": 17
         },
         {
           "level": 2,
           "text": "Governança e delimitação de frentes paralelas — esclarecimento do proprietário (20/11/2026)",
-          "line": 31
+          "line": 33
         },
         {
           "level": 2,
           "text": "Continuidade da frente T0–T6",
-          "line": 43
+          "line": 45
         },
         {
           "level": 2,
           "text": "Arquivo histórico — leitura da frente anterior ao fatiamento em releases (14–20/11, superada pela rota de continuidade acima)",
-          "line": 56
+          "line": 58
         },
         {
           "level": 2,
           "text": "1. Leitura obrigatória",
-          "line": 83
+          "line": 85
         },
         {
           "level": 2,
           "text": "2. Regra de reconstrução de contexto",
-          "line": 106
+          "line": 108
         },
         {
           "level": 3,
           "text": "Regra contra análise apenas técnica",
-          "line": 126
+          "line": 128
         },
         {
           "level": 3,
           "text": "Regra de julgamento humano e qualidade implícita",
-          "line": 142
+          "line": 144
         },
         {
           "level": 2,
           "text": "3. Precedência de autoridade",
-          "line": 173
+          "line": 175
         },
         {
           "level": 2,
           "text": "4. Identidade do produto",
-          "line": 187
+          "line": 189
         },
         {
           "level": 2,
           "text": "5. Guardrails permanentes",
-          "line": 203
+          "line": 205
         },
         {
           "level": 2,
           "text": "6. Autoridade única em fluxos críticos",
-          "line": 230
+          "line": 232
         },
         {
           "level": 2,
           "text": "7. Escrita e convergência",
-          "line": 259
+          "line": 261
         },
         {
           "level": 2,
           "text": "8. Método de trabalho",
-          "line": 283
+          "line": 285
         },
         {
           "level": 3,
           "text": "Navegador MCP para agentes",
-          "line": 310
+          "line": 312
         },
         {
           "level": 2,
           "text": "9. Documentação: regra de manutenção",
-          "line": 326
+          "line": 328
         },
         {
           "level": 3,
           "text": "Papéis",
-          "line": 330
+          "line": 332
         },
         {
           "level": 3,
           "text": "Obrigação de reconciliação",
-          "line": 343
+          "line": 345
         },
         {
           "level": 2,
           "text": "10. Estado mutável",
-          "line": 359
+          "line": 361
         }
       ]
     },
     {
       "id": "operational-entry",
       "path": "docs/auditoria-operacional/README.md",
-      "sha256": "11b9d2ff352e7c17433c594a64802c6603ee03a4efbff5be582e2574f08558e4",
-      "git_blob_sha1": "26552628b0404fa5ad786c08775bd2fdd44da935",
+      "sha256": "59ef24520b4ebf15610991076be929093d392b36b6daafac08ebff008391c073",
+      "git_blob_sha1": "0244cd8dd9db35a3b933afe082b23ff980145ec7",
       "search_body": true,
       "title": "Auditoria operacional do RADAR PDDE",
       "title_line": 1,
@@ -173,45 +173,45 @@
         {
           "level": 2,
           "text": "Tarefas canônicas",
-          "line": 17
+          "line": 19
         },
         {
           "level": 2,
           "text": "Roteiro de leitura e aplicação",
-          "line": 36
+          "line": 38
         },
         {
           "level": 2,
           "text": "Encontrar uma solução pelo problema",
-          "line": 57
+          "line": 59
         },
         {
           "level": 2,
           "text": "Como registrar um aprendizado",
-          "line": 74
+          "line": 76
         },
         {
           "level": 2,
           "text": "Referências integrais e cobertura",
-          "line": 78
+          "line": 80
         },
         {
           "level": 2,
           "text": "Nova competência",
-          "line": 86
+          "line": 88
         },
         {
           "level": 3,
           "text": "Da evidência à decisão",
-          "line": 96
+          "line": 98
         }
       ]
     },
     {
       "id": "operational-decisions",
       "path": "docs/auditoria-operacional/DECISION_LOG.md",
-      "sha256": "f6d6fc09faec58570140abc658303b21a6d1b08223e2bca44190ac3601190148",
-      "git_blob_sha1": "68b947ec5f6cd6c22e24de2133c8e1d1ae7684a7",
+      "sha256": "e912bc7032420fefa532f0fa8b13d12ffa4e5b7c53dd31e34da261bb088288e0",
+      "git_blob_sha1": "8bc113aeb2609028f3b3686a0cb9a163d9eebf3f",
       "search_body": true,
       "title": "Decisões da auditoria operacional",
       "title_line": 1,
@@ -238,19 +238,19 @@
           "date": "2026-11-29",
           "kind": "esclarecimento_do_proprietario",
           "label": "Critério de despesa a identificar",
-          "line": 78
+          "line": 88
         },
         {
           "date": "2026-12-03",
           "kind": "orientacao_do_proprietario",
           "label": "Revisão de pendências antes da comunicação",
-          "line": 86
+          "line": 96
         },
         {
           "date": "2026-12-04",
           "kind": "orientacao_do_proprietario",
           "label": "Exigibilidade documental e redação",
-          "line": 92
+          "line": 102
         },
         {
           "date": "2026-12-13",
@@ -277,53 +277,58 @@
         },
         {
           "level": 3,
-          "text": "Quem deve resolver o achado",
+          "text": "Entregas posteriores e redação",
           "line": 36
+        },
+        {
+          "level": 3,
+          "text": "Quem deve resolver o achado",
+          "line": 46
         },
         {
           "level": 2,
           "text": "Complementação de 28/11/2026",
-          "line": 51
-        },
-        {
-          "level": 2,
-          "text": "Decisões supervenientes — 28/11/2026",
           "line": 61
         },
         {
           "level": 2,
+          "text": "Decisões supervenientes — 28/11/2026",
+          "line": 71
+        },
+        {
+          "level": 2,
           "text": "Escopo, autoria e revisão cruzada — 28/11/2026",
-          "line": 66
-        },
-        {
-          "level": 2,
-          "text": "Revisão crítica e continuidade independente — 28/11/2026",
-          "line": 72
-        },
-        {
-          "level": 2,
-          "text": "Despesa a identificar",
           "line": 76
         },
         {
           "level": 2,
-          "text": "Leitura do acervo na abertura e na retomada",
+          "text": "Revisão crítica e continuidade independente — 28/11/2026",
           "line": 82
         },
         {
           "level": 2,
-          "text": "Revisão de pendências antes do e-mail à escola — 03/12/2026",
+          "text": "Despesa a identificar",
           "line": 86
         },
         {
           "level": 2,
+          "text": "Leitura do acervo na abertura e na retomada",
+          "line": 92
+        },
+        {
+          "level": 2,
+          "text": "Revisão de pendências antes do e-mail à escola — 03/12/2026",
+          "line": 96
+        },
+        {
+          "level": 2,
           "text": "Cobrança documental e redação para as escolas",
-          "line": 90
+          "line": 100
         },
         {
           "level": 2,
           "text": "Continuidade das consultas em 20/12/2026",
-          "line": 100
+          "line": 110
         }
       ]
     },
@@ -2078,8 +2083,8 @@
     {
       "id": "current-queries",
       "path": "docs/radar-intelligence/CONSULTAR.md",
-      "sha256": "f29580c4f1ea6669725b4a2d87da5380b8eb01c568ff20add0175c7fb16054ee",
-      "git_blob_sha1": "7b9c9446a34a324edef8f66188b6e6fc71ae087a",
+      "sha256": "38a13e9418eede6e28f96618966fad53dd7dd1d2a6aaad77194f8726d011b864",
+      "git_blob_sha1": "9df8262f1f26905e6b5539ae282a22a0564d24b4",
       "search_body": true,
       "title": "Consultar o RADAR Intelligence em outra sessão",
       "title_line": 1,
@@ -2110,88 +2115,103 @@
         },
         {
           "level": 2,
-          "text": "Comprovante de consulta entre contas",
+          "text": "Entregas posteriores",
           "line": 5
         },
         {
           "level": 3,
+          "text": "Retomar a conferência de extratos e minutas",
+          "line": 18
+        },
+        {
+          "level": 3,
+          "text": "Localizar as rodadas documentais",
+          "line": 32
+        },
+        {
+          "level": 2,
+          "text": "Comprovante de consulta entre contas",
+          "line": 38
+        },
+        {
+          "level": 3,
           "text": "Caminho rápido no Supabase",
-          "line": 15
+          "line": 48
         },
         {
           "level": 2,
           "text": "Conferência final entre contas",
-          "line": 52
+          "line": 85
         },
         {
           "level": 3,
           "text": "Conferir o arquivo final",
-          "line": 66
+          "line": 99
         },
         {
           "level": 2,
           "text": "Correção retroativa e novo envio",
-          "line": 98
+          "line": 131
         },
         {
           "level": 2,
           "text": "Como conferir a publicação antes de responder",
-          "line": 110
+          "line": 143
         },
         {
           "level": 2,
           "text": "Escolha a pergunta",
-          "line": 116
+          "line": 149
         },
         {
           "level": 2,
           "text": "Exemplo de leitura de outubro",
-          "line": 146
-        },
-        {
-          "level": 2,
-          "text": "Como comparar os números da tela com o banco",
-          "line": 150
-        },
-        {
-          "level": 2,
-          "text": "Onde estão os contatos sem vínculo com uma ocorrência?",
-          "line": 171
-        },
-        {
-          "level": 2,
-          "text": "Como preparar minutas sem repetir cobranças",
           "line": 179
         },
         {
           "level": 2,
+          "text": "Como comparar os números da tela com o banco",
+          "line": 183
+        },
+        {
+          "level": 2,
+          "text": "Onde estão os contatos sem vínculo com uma ocorrência?",
+          "line": 204
+        },
+        {
+          "level": 2,
+          "text": "Como preparar minutas sem repetir cobranças",
+          "line": 212
+        },
+        {
+          "level": 2,
           "text": "Reutilizar evidência e saber onde parar",
-          "line": 187
+          "line": 220
         },
         {
           "level": 2,
           "text": "Recuperar a ficha do relatório e a minuta de novembro",
-          "line": 197
+          "line": 230
         },
         {
           "level": 2,
           "text": "Limites do histórico",
-          "line": 216
+          "line": 249
         },
         {
           "level": 3,
           "text": "Por que a estrutura de duas versões pode mudar",
-          "line": 222
+          "line": 255
         },
         {
           "level": 2,
           "text": "Como conferir uma posição antiga sem reabrir pastas",
-          "line": 233
+          "line": 266
         },
         {
           "level": 2,
           "text": "Fechar uma rodada e verificar o GitHub",
-          "line": 260
+          "line": 293
         }
       ]
     },

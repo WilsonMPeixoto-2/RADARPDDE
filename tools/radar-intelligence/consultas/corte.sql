@@ -8,6 +8,7 @@ select e.rodada,r.observed_on,r.recorded_at,e.mes,b.school_code escola,b.pendenc
   b.program_id acao,b.document_key documento,b.status situacao_no_corte,b.source_version versao_no_corte,
   p.competence_origin mes_atual,p.status situacao_atual,p.row_version versao_atual,
   case when r.run_id is null then 'rodada_nao_localizada'
+       when r.source_refs->0->>'role'='rodada_documental_v1' then 'somente_documental_consultar_cronologia'
        when b.pendency_id is null then 'sem_ocorrencias_visiveis_no_recorte'
        when p.id is null then 'verificar_exclusao_ou_acesso'
        when (b.source_version,b.source_updated_at) is distinct from (p.row_version,p.updated_at) then 'versao_diferente'

@@ -22,6 +22,15 @@ with entrada as (
   join radar_private.pdde_evidence_runs r using(run_id) left join public.pendencies p on p.id=b.pendency_id
   group by a.id,r.run_id,r.observed_on,r.recorded_at
   union all
+  select a.id,'mencao_documental',r.run_id,(f->>'data')::date,r.recorded_at,
+    jsonb_build_object('arquivo',f->>'caminho','blob',f->>'blob','commit',r.source_refs->0->>'commit',
+      'periodo',f->'periodo','recorte',f->>'descricao',
+      'limite','Código mencionado em texto. Conferir a seção da escola e a data antes de atribuir um fato.')
+  from alvo a join radar_private.pdde_evidence_runs r on r.source_refs->0->>'role'='rodada_documental_v1'
+  cross join lateral jsonb_array_elements(case when r.source_refs->0->>'role'='rodada_documental_v1'
+    then r.source_refs->0->'fontes' else '[]'::jsonb end) f
+  where (f->'codigos') ? a.designation and a.inicio between (f->'periodo'->>0)::date and (f->'periodo'->>1)::date
+  union all
   select a.id,'relatorio_historico',r.run_id,r.observed_on,r.recorded_at,
     jsonb_build_object('arquivo',r.source_refs->0->>'name','sha256',r.source_refs->0->>'sha256',
       'pagina',r.source_refs->0->'fichas'->a.id->'pagina','guia',r.source_refs->0->>'git',
@@ -30,6 +39,25 @@ with entrada as (
     on r.source_refs->0->>'role'='relatorio_por_escola_v1'
     and (r.source_refs->0->'fichas') ? a.id
     and r.scope_start<a.inicio+interval '1 month' and r.scope_end>=a.inicio
+  union all
+  -- O mês filtra as provas e as lacunas. Um arquivo da busca ainda não tem competência comprovada.
+  select a.id,'inventario_parcial',r.run_id,r.observed_on,r.recorded_at,
+    jsonb_build_object('escopo',ref->>'escopo','completa',false,'limite',ref->>'limite',
+      'filtro',ref->>'filtro','itens_sem_atribuicao_de_mes',coalesce(i.itens,'[]'::jsonb),
+      'lacunas_no_corte',coalesce(l.lacunas,'[]'::jsonb),'lancamentos',coalesce(b.lancamentos,'[]'::jsonb),'revisoes',coalesce(v.revisoes,'[]'::jsonb))
+  from alvo a join radar_private.pdde_evidence_runs r
+    on r.source_refs->0->>'role'='inventario_parcial_v1'
+    and r.scope_start<a.inicio+interval '1 month' and r.scope_end>=a.inicio
+  cross join lateral (select r.source_refs->0 as ref) origem
+  cross join lateral (select jsonb_agg(j order by j->>'caminho') itens
+    from jsonb_array_elements(case when ref->>'role'='inventario_parcial_v1' then ref->'itens' else '[]'::jsonb end) j where j->>'escola'=a.id) i
+  cross join lateral (select jsonb_agg(j) lacunas
+    from jsonb_array_elements(case when ref->>'role'='inventario_parcial_v1' then ref->'lacunas' else '[]'::jsonb end) j where j->>'escola'=a.id and j->>'mes'=a.mes) l
+  cross join lateral (select jsonb_agg(j) lancamentos
+    from jsonb_array_elements(case when ref->>'role'='inventario_parcial_v1' then ref->'lancamentos' else '[]'::jsonb end) j where j->>'escola'=a.id and j->>'mes'=a.mes) b
+  cross join lateral (select jsonb_agg(j) revisoes
+    from jsonb_array_elements(case when ref->>'role'='inventario_parcial_v1' then ref->'revisoes' else '[]'::jsonb end) j where j->>'escola'=a.id and j->>'mes'=a.mes) v
+  where coalesce(i.itens,l.lacunas,b.lancamentos,v.revisoes) is not null
   union all
   select a.id,'comunicacao',r.run_id,r.observed_on,r.recorded_at,
     jsonb_build_object('periodo',jsonb_build_array(r.scope_start,r.scope_end),'arquivo',m.draft_file,'sha256',m.draft_sha256,
