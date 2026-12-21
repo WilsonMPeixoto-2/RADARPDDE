@@ -1,7 +1,7 @@
 {
   "esquema": 1,
-  "marco": "2026-12-20-continuidade-pdde-04",
-  "revisao": "3cb9922621274f146fe60bf00e2a9298ce7a4bfa9398395267961a9c70b699ed",
+  "marco": "2026-12-20-continuidade-pdde-05",
+  "revisao": "573fcbbcb8c55718f617c949207cad0202169f9a674ea3416a5e22b044da47a0",
   "referencia": "docs/radar-intelligence/CONSULTAR.md",
   "rodadas": [
     {
@@ -411,6 +411,46 @@
     },
     {
       "id": "2026-12-20-triagem-novembro-01",
+      "tipo": "triagem",
+      "data": "2026-12-20",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/radar-intelligence/CONSULTAR.md"
+    },
+    {
+      "id": "2026-12-20-triagem-novembro-02",
+      "tipo": "triagem",
+      "data": "2026-12-20",
+      "periodo": [
+        "2026-09-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/radar-intelligence/CONSULTAR.md"
+    },
+    {
+      "id": "2026-12-20-minutas-novembro-v5",
+      "tipo": "minutas",
+      "data": "2026-12-20",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/radar-intelligence/CONSULTAR.md"
+    },
+    {
+      "id": "2026-12-20-fontes-externas-e-rendimentos-01",
+      "tipo": "inventario",
+      "data": "2026-12-20",
+      "periodo": [
+        "2026-01-01",
+        "2026-12-31"
+      ],
+      "caminho": "docs/radar-intelligence/CONSULTAR.md"
+    },
+    {
+      "id": "2026-12-20-triagem-novembro-03",
       "tipo": "triagem",
       "data": "2026-12-20",
       "periodo": [

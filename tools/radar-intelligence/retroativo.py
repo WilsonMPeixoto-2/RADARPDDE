@@ -283,3 +283,41 @@ def preparar_memoria(origem, destino, versao, provas):
                 _conferir_fontes(origem, versao, provas)
                 os.link(copia, destino)
     return mudancas
+
+
+def processar_extratos(origem, destino, versao, provas):
+    """Lote de uma memória. Uma entrega válida aciona a preparação sem outro pedido."""
+    exigir(isinstance(provas, list) and provas, "Lote de extratos vazio")
+    fila, validas, meses = [], [], set()
+    for p in provas:
+        exigir(p.get("tipo") == "investimento", "Separe os extratos de investimento")
+        acoes = tarefas(p)
+        exigir(p["mes"] not in meses, "Concilie as aplicações do mês antes de lançar")
+        meses.add(p["mes"])
+        if "lancar_ou_conferir_memoria" in acoes:
+            validas.append(p)
+        fila.append(dict(escola=p["escola"], programa=p["programa"], mes=p["mes"],
+                         acoes=acoes, memoria="sem_lancamento", baixa_automatica=False))
+    exigir(len({(p["escola"], p["programa"], p["mes"][:4]) for p in provas}) == 1,
+           "Separe por escola, programa e ano")
+    edicoes = preparar_memoria(origem, destino, versao, validas) if validas else {}
+    for p, item in zip(provas, fila):
+        if "lancar_ou_conferir_memoria" in item["acoes"]:
+            item["memoria"] = ("publicar_e_reler" if p["celula"] in edicoes
+                               else "ja_confere_na_copia")
+    return dict(fila=fila, copia_sha256=sha(destino) if edicoes else None,
+                celulas_alteradas=sorted(edicoes))
+
+
+if __name__ == "__main__":
+    import argparse
+    import json
+    import sys
+
+    parser = argparse.ArgumentParser(description="Preparar memória e fila de reanálise de extratos conferidos.")
+    parser.add_argument("origem", type=Path)
+    parser.add_argument("destino", type=Path)
+    parser.add_argument("--sha256", required=True)
+    args = parser.parse_args()
+    resultado = processar_extratos(args.origem, args.destino, args.sha256, json.load(sys.stdin))
+    print(json.dumps(resultado, ensure_ascii=False, indent=2))

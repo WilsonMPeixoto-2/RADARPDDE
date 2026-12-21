@@ -40,6 +40,25 @@ with entrada as (
     and (r.source_refs->0->'fichas') ? a.id
     and r.scope_start<a.inicio+interval '1 month' and r.scope_end>=a.inicio
   union all
+  -- O mês filtra as provas e as lacunas. Um arquivo da busca ainda não tem competência comprovada.
+  select a.id,'inventario_parcial',r.run_id,r.observed_on,r.recorded_at,
+    jsonb_build_object('escopo',ref->>'escopo','completa',false,'limite',ref->>'limite',
+      'filtro',ref->>'filtro','itens_sem_atribuicao_de_mes',coalesce(i.itens,'[]'::jsonb),
+      'lacunas_no_corte',coalesce(l.lacunas,'[]'::jsonb),'lancamentos',coalesce(b.lancamentos,'[]'::jsonb),'revisoes',coalesce(v.revisoes,'[]'::jsonb))
+  from alvo a join radar_private.pdde_evidence_runs r
+    on r.source_refs->0->>'role'='inventario_parcial_v1'
+    and r.scope_start<a.inicio+interval '1 month' and r.scope_end>=a.inicio
+  cross join lateral (select r.source_refs->0 as ref) origem
+  cross join lateral (select jsonb_agg(j order by j->>'caminho') itens
+    from jsonb_array_elements(case when ref->>'role'='inventario_parcial_v1' then ref->'itens' else '[]'::jsonb end) j where j->>'escola'=a.id) i
+  cross join lateral (select jsonb_agg(j) lacunas
+    from jsonb_array_elements(case when ref->>'role'='inventario_parcial_v1' then ref->'lacunas' else '[]'::jsonb end) j where j->>'escola'=a.id and j->>'mes'=a.mes) l
+  cross join lateral (select jsonb_agg(j) lancamentos
+    from jsonb_array_elements(case when ref->>'role'='inventario_parcial_v1' then ref->'lancamentos' else '[]'::jsonb end) j where j->>'escola'=a.id and j->>'mes'=a.mes) b
+  cross join lateral (select jsonb_agg(j) revisoes
+    from jsonb_array_elements(case when ref->>'role'='inventario_parcial_v1' then ref->'revisoes' else '[]'::jsonb end) j where j->>'escola'=a.id and j->>'mes'=a.mes) v
+  where coalesce(i.itens,l.lacunas,b.lancamentos,v.revisoes) is not null
+  union all
   select a.id,'comunicacao',r.run_id,r.observed_on,r.recorded_at,
     jsonb_build_object('periodo',jsonb_build_array(r.scope_start,r.scope_end),'arquivo',m.draft_file,'sha256',m.draft_sha256,
       'situacao',m.status,'envio_comprovado_em',m.sent_at,'assunto_minuta',m.draft_subject)

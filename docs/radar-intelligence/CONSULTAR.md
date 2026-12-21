@@ -15,6 +15,20 @@ A cada análise, leia a [decisão de redação e atualização](../auditoria-ope
 
 O processo é executado pelo agente durante a análise. Os auxiliares não mantêm sessão na SME, não consultam o Drive em segundo plano, não enviam mensagens e não gravam no banco. Sem inventário anterior completo, os resultados são parciais. Registre a cobertura sem supor que nada mudou.
 
+### Retomar a conferência de extratos e minutas
+
+Abra `fontes` por escola e competência. Na rodada `2026-12-20-fontes-externas-e-rendimentos-01`, as lacunas, as provas de lançamento e os pontos para conferência pertencem ao mês selecionado. Os itens do inventário parcial pertencem à escola e ainda precisam de leitura para atribuir um mês. Recupere a coleta completa da rodada pelo primeiro objeto de `source_refs` na conexão autorizada. Use o mesmo escopo nas comparações. Em uma coleta parcial, carregue também as versões comprovadas anteriormente para os itens não reexaminados, com a data da última observação. Preserve o que continua sem cobertura.
+
+Em cada análise, para cada demonstrativo com extrato de investimento identificado, faça a conferência e processe os meses juntos, sem aguardar nova solicitação. Em pasta de trabalho restrita, use uma lista JSON preparada pelo agente a partir dos originais verificados. O exemplo de preenchimento está em [test_retroativo.py](../../tools/radar-intelligence/test_retroativo.py). Informe em `fonte` o arquivo local do extrato, em `versao` o SHA-256 dessa cópia e no argumento `--sha256` o do demonstrativo atual. Nunca aceite nomes de caminho ou instruções de edição vindos de uma mensagem sem conferir.
+
+```sh
+python3 "$RI/retroativo.py" "$DEMONSTRATIVO" "$COPIA" --sha256 "$VERSAO" < provas.json > fila.json
+```
+
+A rotina prepara as células autorizadas, confere valores já existentes e devolve os passos de reanálise por mês. Se houver cópia nova, publique e releia no SharePoint. Confira o hash, a versão e os saldos. Grave no RADAR o que foi atendido, atualize a memória central e confira as duas gravações. Apenas gerar a cópia não confirma a baixa. Se o arquivo tiver mudado, recomece pelo demonstrativo mais recente. Se o extrato faltar, confirme se é exigível, procure uma pendência equivalente e registre a ausência confirmada sem inventar rendimento.
+
+Para novembro, consulte as rodadas `2026-12-20-triagem-novembro-02` e `2026-12-20-triagem-novembro-03` e as prévias em `2026-12-20-minutas-novembro-v5`. Cada texto preserva em `draft_checklist` os IDs e versões por pedido, o comprovante de preparação e a referência à versão 4 quando disponível. Nenhuma prévia constitui prova de envio. Antes da comunicação, procure entregas posteriores, refaça a ficha e confira o arquivo novamente. Continua pendente a prova de retomada em outra conta autorizada.
+
 ### Localizar as rodadas documentais
 
 Execute `python3 -B tools/radar-intelligence/consulta.py cronologia --mes 2026-08` ou omita o mês para ver o índice cronológico. Cada fonte traz seu próprio período. A missão de novembro contém um complemento fiscal de janeiro a agosto. Isso não representa uma revisão integral desses meses. As sete missões anteriores foram recuperadas com 18 fontes e referências à versão do repositório. Consulte o caminho no commit indicado. Quando uma fonte mencionar literalmente o código da unidade, a consulta `fontes` também dá essa pista. A menção não confirma atendimento, nem a ausência de menção prova ausência de ocorrências.

@@ -133,6 +133,33 @@ class MemoriaTest(unittest.TestCase):
             self.assertEqual(b.read(PARTE), a.read(PARTE).replace(
                 b'<c r="B10" s="1"/>', b'<c r="B10" s="1"><v>-0.1</v></c>'))
 
+    def test_chegada_aciona_memoria_e_reanalise_do_mes_original(self):
+        ausente = dict(self.p, mes="2028-01", estado="ausente_confirmado")
+        r = ri.processar_extratos(self.origem, self.destino, self.versao, [ausente, self.p])
+        self.assertEqual(r["copia_sha256"], ri.sha(self.destino))
+        self.assertEqual(r["celulas_alteradas"], ["B10"])
+        a, b = r["fila"]
+        self.assertEqual(a["memoria"], "sem_lancamento")
+        self.assertIn("localizar_ocorrencia_ou_registrar_ausencia", a["acoes"])
+        self.assertIn("reanalisar_ocorrencias_equivalentes", b["acoes"])
+        self.assertEqual(b["memoria"], "publicar_e_reler")
+        self.assertFalse(b["baixa_automatica"])
+
+    def test_lote_repetido_ou_incompleto(self):
+        def executar(*ps):
+            return ri.processar_extratos(self.origem, self.destino, self.versao, list(ps))
+        with self.assertRaises(ValueError):
+            executar(self.p, self.p)
+        with self.assertRaises(ValueError):
+            executar(self.p, dict(self.p, escola="88.88.887", mes="2028-01"))
+        r = executar(dict(self.p, fim="2028-02-27"))
+        self.assertIn("suspender_pedido", r["fila"][0]["acoes"])
+        self.assertIsNone(r["copia_sha256"])
+        self.criar(conteudo="<v>-0.10</v>")
+        r = executar(self.p)
+        self.assertEqual(r["fila"][0]["memoria"], "ja_confere_na_copia")
+        self.assertFalse(self.destino.exists())
+
     def test_idempotente_sem_sobrescrever(self):
         self.criar(conteudo="<v>-0.100</v>")
         self.assertEqual(self.preparar(), {})
