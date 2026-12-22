@@ -2,6 +2,8 @@
 
 **Versão de 22/12/2026, horário de Brasília. Nenhuma mensagem foi enviada.**
 
+**Novembro:** esta é a revisão parcial v6. Use a [revisão integral v7](2026-12-22-minutas-novembro-v7.md) para consultar as minutas vigentes de novembro. Setembro e outubro continuam abaixo, como minutas em revisão.
+
 Escopo: três minutas de novembro conferidas; revisões internas parciais do PDDE Básico de setembro e outubro. As duas últimas não estão liberadas. Competências, decisões e versões ficam separadas. Os vínculos com as ocorrências e as verificações estão no Supabase autorizado.
 
 Para usar qualquer minuta, recupere a ficha atual e confira entregas posteriores no acervo e no Outlook institucional. A validação é datada e não equivale a autorização de envio.
