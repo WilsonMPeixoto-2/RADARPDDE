@@ -14,3 +14,7 @@ A conferência revisou os demonstrativos e as evidências bancárias sem lançar
 ## Estado desta passagem
 
 A nova rodada foi gravada e relida no catálogo privado, inclusive pela consulta `fontes`. A conferência dos lançamentos e o corte das pendências estão preservados. Na revisão complementar `2026-12-22-basico-retificacao-extrato-02`, a entrega de um extrato mensal de conta corrente de outubro foi comprovada na origem e o mesmo registro foi resolvido pelo fluxo autenticado do RADAR. A releitura no banco e a trilha de auditoria confirmaram a baixa, com os campos de bonificação preservados. A versão anterior permanece disponível. A consulta de minuta da competência devolveu `revisao_pendente`; a nova comunicação não foi liberada. A providência editorial está no catálogo privado. As demais reanálises ainda não foram certificadas. Nenhuma mensagem escolar foi enviada. Nenhum documento primário, valor individual, recibo privado ou identificador de ocorrência foi publicado no repositório.
+
+## Revisão das minutas, após a conciliação
+
+A [revisão de 22/12](2026-12-22-minutas-revisadas.md) registra os textos por competência. As minutas de novembro recortadas nesta revisão foram conferidas contra a ficha vigente. A minuta parcial do Básico de outubro retira a cobrança do extrato de conta corrente entregue, mas continua em revisão. A de setembro não repete o pedido de rendimento já lançado, sem dar baixa na pendência de comprovação dos créditos. O histórico não foi substituído e não houve envio às escolas.
