@@ -2083,8 +2083,8 @@
     {
       "id": "current-queries",
       "path": "docs/radar-intelligence/CONSULTAR.md",
-      "sha256": "38a13e9418eede6e28f96618966fad53dd7dd1d2a6aaad77194f8726d011b864",
-      "git_blob_sha1": "9df8262f1f26905e6b5539ae282a22a0564d24b4",
+      "sha256": "584d0871458dc45ad9699506e7e012b61dd65850b61ec886166790acdb9114f7",
+      "git_blob_sha1": "eca0d3f10054141c5b8986dd1fc444635a76e568",
       "search_body": true,
       "title": "Consultar o RADAR Intelligence em outra sessão",
       "title_line": 1,
@@ -2130,88 +2130,93 @@
         },
         {
           "level": 2,
-          "text": "Comprovante de consulta entre contas",
+          "text": "Alinhamento obrigatório antes de usar os dados em outra tarefa",
           "line": 38
+        },
+        {
+          "level": 2,
+          "text": "Comprovante de consulta entre contas",
+          "line": 48
         },
         {
           "level": 3,
           "text": "Caminho rápido no Supabase",
-          "line": 48
+          "line": 58
         },
         {
           "level": 2,
           "text": "Conferência final entre contas",
-          "line": 85
+          "line": 95
         },
         {
           "level": 3,
           "text": "Conferir o arquivo final",
-          "line": 99
+          "line": 109
         },
         {
           "level": 2,
           "text": "Correção retroativa e novo envio",
-          "line": 131
+          "line": 141
         },
         {
           "level": 2,
           "text": "Como conferir a publicação antes de responder",
-          "line": 143
+          "line": 153
         },
         {
           "level": 2,
           "text": "Escolha a pergunta",
-          "line": 149
+          "line": 159
         },
         {
           "level": 2,
           "text": "Exemplo de leitura de outubro",
-          "line": 179
+          "line": 189
         },
         {
           "level": 2,
           "text": "Como comparar os números da tela com o banco",
-          "line": 183
+          "line": 193
         },
         {
           "level": 2,
           "text": "Onde estão os contatos sem vínculo com uma ocorrência?",
-          "line": 204
+          "line": 214
         },
         {
           "level": 2,
           "text": "Como preparar minutas sem repetir cobranças",
-          "line": 212
+          "line": 222
         },
         {
           "level": 2,
           "text": "Reutilizar evidência e saber onde parar",
-          "line": 220
-        },
-        {
-          "level": 2,
-          "text": "Recuperar a ficha do relatório e a minuta de novembro",
           "line": 230
         },
         {
           "level": 2,
+          "text": "Recuperar a ficha do relatório e a minuta de novembro",
+          "line": 240
+        },
+        {
+          "level": 2,
           "text": "Limites do histórico",
-          "line": 249
+          "line": 259
         },
         {
           "level": 3,
           "text": "Por que a estrutura de duas versões pode mudar",
-          "line": 255
+          "line": 265
         },
         {
           "level": 2,
           "text": "Como conferir uma posição antiga sem reabrir pastas",
-          "line": 266
+          "line": 276
         },
         {
           "level": 2,
           "text": "Fechar uma rodada e verificar o GitHub",
-          "line": 293
+          "line": 303
         }
       ]
     },
