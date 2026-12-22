@@ -6,7 +6,7 @@ O lote-base originalmente reúne 133 providências. A minuta complementar da Jos
 
 ## Situação da conferência em 22/12, às 11h27 (Brasília)
 
-Rodadas `2026-12-22-minutas-novembro-alinhamento-02` e `2026-12-22-minutas-novembro-alinhamento-03`. Foram comparadas as 38 minutas e as fichas vigentes, com nova leitura após as retificações da Joseph Bloch, do Alfredo Gomes e da Jorge de Gouveia. A rodada não representa uma nova varredura integral de todas as pastas e mensagens institucionais. Antes de usar os textos para cobrança, conferir entregas posteriores e obter autorização de envio. Na rodada `2026-12-22-minutas-novembro-revisao-documental-04`, sete minutas foram retidas após comparar a v7 com os comprovantes e a revisão documental das 25 escolas. Na reconferência `2026-12-22-triagem-cruzada-nf12624101-06`, a retenção da Cruzada São Sebastião foi retirada após consultar a justificativa e o extrato; seis retenções permaneciam naquele corte. A rodada `2026-12-22-triagem-raul-graciliano-07` retirou os pedidos repetidos de comprovante no Raul Pederneiras e no Graciliano Ramos. Na rodada `2026-12-22-triagem-roraima-nf91110001-08`, a Roraima teve confirmados o número correto da nota e os itens vencedores a discriminar. Na rodada `2026-12-22-triagem-herbert-novembro-09`, o Herbert Moses teve os débitos duplicados retirados da cobrança do projetor e a divergência da NF 987 explicitada conforme a ficha. Duas retenções documentais conhecidas permanecem. As demais não receberam liberação automática: esta conferência não cobre integralmente novas entregas de todas as escolas. Não houve envio. A regra de conferência entre sessões foi integrada à versão principal no PR #659; esta revisão de minutas permanece no PR #658.
+Rodadas `2026-12-22-minutas-novembro-alinhamento-02` e `2026-12-22-minutas-novembro-alinhamento-03`. Foram comparadas as 38 minutas e as fichas vigentes, com nova leitura após as retificações da Joseph Bloch, do Alfredo Gomes e da Jorge de Gouveia. A rodada não representa uma nova varredura integral de todas as pastas e mensagens institucionais. Antes de usar os textos para cobrança, conferir entregas posteriores e obter autorização de envio. Na rodada `2026-12-22-minutas-novembro-revisao-documental-04`, sete minutas foram retidas após comparar a v7 com os comprovantes e a revisão documental das 25 escolas. Na reconferência `2026-12-22-triagem-cruzada-nf12624101-06`, a retenção da Cruzada São Sebastião foi retirada após consultar a justificativa e o extrato; seis retenções permaneciam naquele corte. A rodada `2026-12-22-triagem-raul-graciliano-07` retirou os pedidos repetidos de comprovante no Raul Pederneiras e no Graciliano Ramos. Na rodada `2026-12-22-triagem-roraima-nf91110001-08`, a Roraima teve confirmados o número correto da nota e os itens vencedores a discriminar. Na rodada `2026-12-22-triagem-herbert-novembro-09`, o Herbert Moses teve os pedidos repetidos de comprovantes retirados da cobrança do projetor e a divergência da NF 987 explicitada conforme a ficha. Na rodada `2026-12-22-triagem-cardeal-novembro-10`, o Cardeal Câmara teve a pesquisa da NF 718 e a versão assinada do demonstrativo conciliadas na minuta. A retenção documental conhecida que permanece é a do Odilon Braga. As demais não receberam liberação automática: esta conferência não cobre integralmente novas entregas de todas as escolas. Não houve envio. A regra de conferência entre sessões foi integrada à versão principal no PR #659; esta revisão de minutas permanece no PR #658.
 
 ### Redação para as escolas, 22/12/2026
 
@@ -493,7 +493,7 @@ Equipe do PDDE da GAD
 <a id="u-0431017"></a>
 ## Escola Municipal Cardeal Câmara
 
-> **Retida para reconferência documental.** Na NF 718, além de confirmar a ação, falta identificar os itens vencedores na consolidação e esclarecer a proposta de 01/12 em relação à compra de novembro. Nas NFs 12750768 e 12750856, conferir a versão assinada, que ainda traz documentos trocados no corte da revisão.
+> **Reconferência de 22/12:** a pasta Sistemática ainda contém o mesmo PDF assinado com as notas trocadas. Foram incluídas a conferência da versão assinada e as correções da pesquisa da NF-e 718; o valor e a ação ainda não foram alterados no sistema.
 
 **Assunto:** PDDE | Pendências de novembro de 2026 | Escola Municipal Cardeal Câmara
 
@@ -505,7 +505,7 @@ Para a prestação de contas de novembro de 2026, solicitam-se as providências 
 
 ☐ **NF-e 718 · Insumos de jardinagem de R$ 1.250,00**
 
-Confirmar qual ação pagou a compra. A anotação na nota e a pesquisa de preços indicam PROEC, e o demonstrativo assinado indica Escola das Adolescências. Corrigir o registro divergente. Se for Escola das Adolescências, descrever os insumos e indicar “NF-e” no tipo de documento da aba dessa ação no Demonstrativo Qualidade.
+Confirmar, com o registro que vincula a compra à ação, se a NF-e 718 (R$ 1.250,00) foi paga pelo PROEC ou pela Escola das Adolescências; a nota e a pesquisa indicam PROEC, mas o demonstrativo assinado indica Escola das Adolescências. Com a ação confirmada, corrigir o registro divergente. Na consolidação da pesquisa, identificar os itens vencedores no campo 14, as unidades e as quantidades. A proposta vencedora anexada é de 01/12, após a nota emitida em 05/11/2026. Disponibilizar a proposta anterior à compra ou esclarecer a sequência com os documentos e apresentar a consolidação corrigida e assinada, mantendo o total de R$ 1.250,00.
 
 **PDDE Qualidade · Educação Conectada**
 
@@ -519,11 +519,11 @@ Na aba “Educação Conectada” do Demonstrativo Qualidade, informar 126743 no
 
 ☐ **NF-e 12750856 · Cinco kits de teclado e mouse**
 
-Na aba “Educação Conectada” do Demonstrativo Qualidade, marcar “NF-e” como tipo de documento dos kits e corrigir o valor de R$ 580,64 para R$ 580,00, conforme a nota e o Pix de 23/11.
+Na aba “Educação Conectada” do Demonstrativo Qualidade, registrar os cinco kits de teclado e mouse como NF-e 12750856, no valor de R$ 580,00, conforme a nota e o Pix de 23/11. Disponibilizar o PDF assinado com os dados corretos, pois a versão assinada disponível ainda traz os números das duas notas trocados e R$ 580,64 para os kits.
 
 ☐ **NF-e 12750768 · Compra de nobreaks e webcams**
 
-Na aba “Educação Conectada” do Demonstrativo Qualidade, indicar “NF-e” no campo “Tipo de documento” da compra de R$ 4.126,00.
+Na versão assinada do Demonstrativo Qualidade, aba “Educação Conectada”, identificar como NF-e 12750768 a compra de cinco nobreaks e quatro webcams. Manter R$ 4.126,00 e o pagamento de 23/11/2026. Não é necessário reenviar a nota fiscal, o Pix ou a relação de bens já recebidos.
 
 **Ajustes já realizados pela equipe do PDDE da GAD**
 
