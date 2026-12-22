@@ -6,7 +6,7 @@ O lote-base originalmente reúne 133 providências. A minuta complementar da Jos
 
 ## Situação da conferência em 22/12, às 11h27 (Brasília)
 
-Rodadas `2026-12-22-minutas-novembro-alinhamento-02` e `2026-12-22-minutas-novembro-alinhamento-03`. Foram comparadas as 38 minutas e as fichas vigentes, com nova leitura após as retificações da Joseph Bloch, do Alfredo Gomes e da Jorge de Gouveia. A rodada não representa uma nova varredura integral de todas as pastas e mensagens institucionais. Antes de usar os textos para cobrança, conferir entregas posteriores e obter autorização de envio. Na rodada `2026-12-22-minutas-novembro-revisao-documental-04`, sete minutas foram retidas após comparar a v7 com os comprovantes e a revisão documental das 25 escolas. Na reconferência `2026-12-22-triagem-cruzada-nf12624101-06`, a retenção da Cruzada São Sebastião foi retirada após consultar a justificativa e o extrato; seis retenções permaneciam naquele corte. A rodada `2026-12-22-triagem-raul-graciliano-07` retirou os pedidos repetidos de comprovante no Raul Pederneiras e no Graciliano Ramos. Quatro retenções documentais conhecidas permanecem. As demais não receberam liberação automática: esta conferência não cobre integralmente novas entregas de todas as escolas. Não houve envio. A regra de conferência entre sessões foi integrada à versão principal no PR #659; esta revisão de minutas permanece no PR #658.
+Rodadas `2026-12-22-minutas-novembro-alinhamento-02` e `2026-12-22-minutas-novembro-alinhamento-03`. Foram comparadas as 38 minutas e as fichas vigentes, com nova leitura após as retificações da Joseph Bloch, do Alfredo Gomes e da Jorge de Gouveia. A rodada não representa uma nova varredura integral de todas as pastas e mensagens institucionais. Antes de usar os textos para cobrança, conferir entregas posteriores e obter autorização de envio. Na rodada `2026-12-22-minutas-novembro-revisao-documental-04`, sete minutas foram retidas após comparar a v7 com os comprovantes e a revisão documental das 25 escolas. Na reconferência `2026-12-22-triagem-cruzada-nf12624101-06`, a retenção da Cruzada São Sebastião foi retirada após consultar a justificativa e o extrato; seis retenções permaneciam naquele corte. A rodada `2026-12-22-triagem-raul-graciliano-07` retirou os pedidos repetidos de comprovante no Raul Pederneiras e no Graciliano Ramos. Na rodada `2026-12-22-triagem-roraima-nf91110001-08`, a Roraima teve confirmados o número correto da nota e os itens vencedores a discriminar. Três retenções documentais conhecidas permanecem. As demais não receberam liberação automática: esta conferência não cobre integralmente novas entregas de todas as escolas. Não houve envio. A regra de conferência entre sessões foi integrada à versão principal no PR #659; esta revisão de minutas permanece no PR #658.
 
 ### Redação para as escolas, 22/12/2026
 
@@ -281,7 +281,7 @@ Equipe do PDDE da GAD
 <a id="u-0431009"></a>
 ## Escola Municipal Roraima
 
-> **Retida para reconferência documental.** A consolidação da NF 91110001 precisa identificar os itens vencedores. O número da nota também diverge no demonstrativo e no inventário. A redação atual não cobre toda a correção documental.
+> **Reconferência de 22/12:** o DANFE (p. 6) confirma a NF 91110001; a consolidação (p. 26) confirma o valor e deixa em branco o campo dos itens vencedores. A minuta agora indica os dois pontos a corrigir.
 
 **Assunto:** PDDE | Pendências de novembro de 2026 | Escola Municipal Roraima
 
@@ -309,7 +309,7 @@ Incluir na pasta “Investimento” o extrato do fundo BB RF Curto Prazo Automá
 
 ☐ **Roteador e duas webcams · Pesquisa de preços**
 
-Na pesquisa de preços, preencher o CNPJ do fornecedor A e conferir os de B e C, que estão iguais. Incluir na pasta “Conectada” a consolidação corrigida e assinada.
+Na consolidação da pesquisa de preços do roteador e das duas webcams, preencher o CNPJ do proponente A e corrigir os CNPJs repetidos de B e C conforme as propostas originais. No campo 14, indicar os dois itens vencedores da proposta A (um roteador e duas webcams); manter R$ 1.396,12 como total vencedor. Incluir a consolidação corrigida e assinada na pasta “Conectada”. No Demonstrativo Qualidade, aba “Educação Conectada”, corrigir o número da nota para 91110001, conforme o DANFE, sem alterar o valor do pagamento.
 
 ☐ **Omega · Boleto 1573844**
 
@@ -317,7 +317,7 @@ Apresentar a confirmação de quitação e esclarecer a diferença de R$ 15,00 e
 
 ☐ **Roteador e duas webcams · Inventário**
 
-Corrigir as datas dos três formulários de inventário. Consta 01/05/2026, antes da compra de 09/11. Incluir em “E- Inventário” a solicitação corrigida, a relação de bens e o termo de doação, todos assinados.
+Corrigir para 91110001 o número da NF nos formulários de inventário do roteador e das duas webcams. Substituir a data de 01/05/2026, anterior à compra de 09/11, pelas datas reais das assinaturas. Incluir em “E- Inventário” a solicitação de inventário, a relação de bens e o termo de doação corrigidos e assinados.
 
 **Ajustes já realizados pela equipe do PDDE da GAD**
 
