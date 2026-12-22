@@ -45,7 +45,7 @@ As minutas organizam 133 providências para as escolas. O mesmo documento foi ag
 - [EDI Cônego Fernandes Pinheiro](#u-0431805) · 1 providência
 - Escola Municipal Joseph Bloch · **em reconferência; não usar este índice como confirmação de que não há correção**
 
-> **Reconferência de 22/12:** a ficha registra zero pedidos, mas a Consolidação assinada da NF-e 10 contém uma lacuna no campo 14: lista o switch, e não os dois nobreaks que constam do mesmo documento. O total de R$ 1.348,27 está correto. A minuta dessa escola fica retida até conciliar a evidência com o RADAR. A análise não autoriza repetir a cobrança de nota fiscal, comprovante de pagamento ou inventário.
+> **Reconferência de 22/12:** a ficha registra zero pedidos, mas a Consolidação assinada da NF-e 10 contém uma lacuna no campo 14: lista o switch, e não os dois nobreaks que constam do mesmo documento. O total de R$ 1.348,27 está correto. O Drive institucional e o Outlook foram reconferidos: não foi localizada uma versão corrigida e assinada. Há uma [minuta complementar](#minuta-joseph-bloch) para revisão; ela não compõe as 37 minutas validadas pelo RADAR e não deve ser enviada antes de conciliar a ficha. A análise não autoriza repetir a cobrança de nota fiscal, comprovante de pagamento ou inventário.
 
 <a id="u-0431001"></a>
 ## Escola Municipal Ary Barroso
@@ -1329,4 +1329,24 @@ Na página 6 do arquivo da nota 1458, escrever “Itens 1 a 4” em “Itens de 
 
 Atenciosamente,
 
+Equipe do PDDE da GAD
+
+<a id="minuta-joseph-bloch"></a>
+## Minuta complementar: Escola Municipal Joseph Bloch
+
+**Revisão documental concluída. Aguardando alinhamento da ficha no RADAR; sem envio.**
+
+**Assunto:** PDDE Qualidade | Novembro/2026 | Consolidação da NF-e 10
+
+Prezada equipe gestora,
+
+**PDDE Qualidade · Educação Conectada**
+
+☐ **NF-e 10 · Consolidação da pesquisa de preços**
+
+Incluir os dois nobreaks no campo 14 (“Itens de menor valor”), junto com o switch que já consta na consolidação. Na planilha de pesquisa de preços, o campo está na aba “Consolidação 2”, célula C34. Manter o total de R$ 1.348,27 e incluir o PDF atualizado e assinado na pasta “Conectada”.
+
+A nota fiscal, o comprovante de pagamento e o inventário já foram conferidos e não precisam ser reenviados.
+
+Atenciosamente,
 Equipe do PDDE da GAD
