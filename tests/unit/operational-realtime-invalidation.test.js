@@ -547,3 +547,54 @@ test('encerrar o controller cancela a rajada ainda pendente', async t => {
     await new Promise(resolve => setImmediate(resolve));
     assert.equal(harness.refreshes.length, 0);
 });
+
+function contactClock(harness) {
+    let next = 0;
+    const timers = new Map();
+    harness.root.setTimeout = (fn, delay) => {
+        timers.set(++next, { fn, delay });
+        return next;
+    };
+    harness.root.clearTimeout = id => timers.delete(id);
+    return {
+        entries: () => [...timers],
+        async fire() {
+            const [[id, timer]] = [...timers];
+            timers.delete(id);
+            timer.fn();
+            await new Promise(resolve => setImmediate(resolve));
+        }
+    };
+}
+
+test('agrupa contatos sem rearmar o prazo a cada escola e sem perder o lote seguinte', async () => {
+    const h = createHarness({ debounceMs: 2000 });
+    const clock = contactClock(h);
+    await h.controller.start();
+    h.emitStatus('SUBSCRIBED');
+    h.emitBroadcast({ entity: 'pendency_contacts', schoolId: 's1' });
+    const [[first, task]] = clock.entries();
+    assert.equal(task.delay, 15000);
+    for (const schoolId of ['s2','s3','s4']) h.emitBroadcast({ entity: 'pendency_contacts', schoolId });
+    assert.deepEqual(clock.entries().map(([id]) => id), [first]);
+    await clock.fire();
+    assert.equal(h.refreshes.length, 1);
+    h.emitBroadcast({ entity: 'pendency_contacts', schoolId: 's5' });
+    await clock.fire();
+    assert.equal(h.refreshes.length, 2);
+});
+
+test('uma alteração operacional normal antecipa o lote de contatos; novo contato não a atrasa', async () => {
+    const h = createHarness({ debounceMs: 2000 });
+    const clock = contactClock(h);
+    await h.controller.start();
+    h.emitStatus('SUBSCRIBED');
+    h.emitBroadcast({ entity: 'pendency_contacts', schoolId: 's1' });
+    h.emitBroadcast({ entity: 'verifications', schoolId: 's1' });
+    const [[prioritized, task]] = clock.entries();
+    assert.equal(task.delay, 2000);
+    h.emitBroadcast({ entity: 'pendency_contacts', schoolId: 's2' });
+    assert.deepEqual(clock.entries().map(([id]) => id), [prioritized]);
+    await clock.fire();
+    assert.equal(h.refreshes.length, 1);
+});
