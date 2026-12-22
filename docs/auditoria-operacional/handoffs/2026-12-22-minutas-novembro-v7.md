@@ -1,6 +1,6 @@
 # RADAR PDDE | Minutas de novembro de 2026 • revisão integral v7
 
-**Conferência: 22/12/2026 (Brasília).** 38 unidades verificadas no RADAR: 37 minutas para revisão e uma unidade sem cobrança. Nenhuma mensagem foi enviada. A v7 sucede a v5 e a revisão parcial v6 no escopo de novembro; não substitui as minutas em revisão de setembro e outubro.
+**Conferência: 22/12/2026 (Brasília).** 38 unidades verificadas no RADAR: 37 minutas para revisão e uma unidade sem pedido na ficha, mas em reconferência documental. Nenhuma mensagem foi enviada. A v7 sucede a v5 e a revisão parcial v6 no escopo de novembro; não substitui as minutas em revisão de setembro e outubro.
 
 As minutas organizam 133 providências para as escolas. O mesmo documento foi agrupado quando atende a mais de uma ocorrência. Comprovantes de consulta, histórico das versões e vínculos por ocorrência constam do catálogo do Supabase. Esta revisão cruza as fichas atuais com as minutas e com as evidências já registradas; não representa nova varredura integral das caixas de e-mail ou pastas escolares. Antes de enviar, conferir a ficha e as entregas posteriores, além de obter autorização.
 
@@ -43,7 +43,9 @@ As minutas organizam 133 providências para as escolas. O mesmo documento foi ag
 - [EDI Professor Emmanuel Pereira Filho](#u-0431803) · 3 providências
 - [EDI Alfredo Valladão](#u-0431804) · 6 providências
 - [EDI Cônego Fernandes Pinheiro](#u-0431805) · 1 providência
-- Escola Municipal Joseph Bloch · sem cobrança de novembro
+- Escola Municipal Joseph Bloch · **em reconferência; não usar este índice como confirmação de que não há correção**
+
+> **Reconferência de 22/12:** a ficha registra zero pedidos, mas a Consolidação assinada da NF-e 10 contém uma lacuna no campo 14: lista o switch, e não os dois nobreaks que constam do mesmo documento. O total de R$ 1.348,27 está correto. A minuta dessa escola fica retida até conciliar a evidência com o RADAR. A análise não autoriza repetir a cobrança de nota fiscal, comprovante de pagamento ou inventário.
 
 <a id="u-0431001"></a>
 ## Escola Municipal Ary Barroso
