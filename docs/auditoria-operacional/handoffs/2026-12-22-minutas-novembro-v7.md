@@ -2,18 +2,18 @@
 
 **Conferência: 22/12/2026 (Brasília).** 38 unidades verificadas no RADAR: 37 minutas no lote-base e uma complementar da Escola Municipal Joseph Bloch, agora conciliada com a ficha. Nenhuma mensagem foi enviada. A v7 sucede a v5 e a revisão parcial v6 no escopo de novembro; não substitui as minutas em revisão de setembro e outubro.
 
-O lote-base originalmente reúne 133 providências. A minuta complementar da Joseph Bloch acrescenta uma providência registrada no RADAR. No Alfredo Gomes, a inclusão de uma segunda providência é proposta em revisão, não um pedido que conste na ficha. O mesmo documento foi agrupado quando atende a mais de uma ocorrência. Comprovantes de consulta, histórico das versões e vínculos por ocorrência constam do catálogo do Supabase. Esta revisão cruza as fichas atuais com as minutas e com as evidências já registradas; não representa nova varredura integral das caixas de e-mail ou pastas escolares. Antes de enviar, conferir a ficha e as entregas posteriores, além de obter autorização.
+O lote-base originalmente reúne 133 providências. A minuta complementar da Joseph Bloch acrescenta uma providência registrada no RADAR. A pesquisa de preços do Alfredo Gomes soma uma segunda providência, já registrada. A redação da Jorge de Gouveia foi atualizada no mesmo registro, sem aumentar a contagem. O mesmo documento foi agrupado quando atende a mais de uma ocorrência. Comprovantes de consulta, histórico das versões e vínculos por ocorrência constam do catálogo do Supabase. Esta revisão cruza as fichas atuais com as minutas e com as evidências já registradas; não representa nova varredura integral das caixas de e-mail ou pastas escolares. Antes de enviar, conferir a ficha e as entregas posteriores, além de obter autorização.
 
-## Situação da conferência em 22/12, às 11h20 (Brasília)
+## Situação da conferência em 22/12, às 11h27 (Brasília)
 
-Rodada `2026-12-22-minutas-novembro-alinhamento-02`. As 37 minutas-base foram comparadas por ocorrência e versão com as fichas atuais de novembro; a ficha da Joseph Bloch foi relida após incluir, separadamente, a correção da NF-e 10. A conferência por ficha não substitui a reconferência dos documentos mais recentes nem a autorização de envio. Não houve envio. Os textos abaixo assinalados como em revisão não devem ser usados para cobrança. A regra de conferência entre sessões foi integrada à versão principal no PR #659; esta revisão de minutas permanece no PR #658.
+Rodadas `2026-12-22-minutas-novembro-alinhamento-02` e `2026-12-22-minutas-novembro-alinhamento-03`. Foram comparadas as 38 minutas e as fichas vigentes, com nova leitura após as retificações da Joseph Bloch, do Alfredo Gomes e da Jorge de Gouveia. A rodada não representa uma nova varredura integral de todas as pastas e mensagens institucionais. Antes de usar os textos para cobrança, conferir entregas posteriores e obter autorização de envio. Não houve envio. A regra de conferência entre sessões foi integrada à versão principal no PR #659; esta revisão de minutas permanece no PR #658.
 
 ## Índice
 
 - [Escola Municipal Ary Barroso](#u-0431001) · 1 providência
 - [Escola Municipal David Perez](#u-0431002) · 5 providências
 - [Escola Municipal Miguel Gustavo](#u-0431003) · 1 providência
-- [Escola Municipal Alfredo Gomes](#u-0431004) · 1 providência registrada e 1 proposta · **em revisão**
+- [Escola Municipal Alfredo Gomes](#u-0431004) · 2 providências registradas
 - [Escola Municipal São João Batista](#u-0431006) · 1 providência
 - [Escola Municipal Embaixador Barros Hurtado](#u-0431007) · 1 providência
 - [Escola Municipal Odilon Braga](#u-0431008) · 7 providências
@@ -141,7 +141,7 @@ Equipe do PDDE da GAD
 <a id="u-0431004"></a>
 ## Escola Municipal Alfredo Gomes
 
-> **Reconferência de 22/12, NF 402:** o inventário permanece como pedido registrado. Na consolidação anexada à nota (p. 7), faltam a unidade, a quantidade e os itens vencedores do campo 14; o total de R$ 2.492,00 está correto. A minuta abaixo inclui o inventário e a proposta de correção da pesquisa. Continua em revisão: a segunda providência ainda não consta na ficha e falta reconferir o Outlook desta escola.
+> **Reconferência de 22/12, NF 402:** o inventário permanece como pedido registrado. Na consolidação anexada à nota (p. 7), faltam a unidade, a quantidade e os itens vencedores do campo 14; o total de R$ 2.492,00 está correto. A minuta inclui o inventário e a correção da pesquisa, ambos registrados separadamente no RADAR. A busca no Outlook institucional encontrou o alerta do mesmo arquivo já conferido, sem localizar pesquisa substituta ou entrega específica do inventário da NF 402.
 
 **Assunto:** PDDE | Pendências de novembro de 2026 | Escola Municipal Alfredo Gomes
 
@@ -555,7 +555,7 @@ Equipe do PDDE da GAD
 <a id="u-0431019"></a>
 ## Escola Municipal Jorge de Gouveia
 
-> **Em revisão:** a redação do item da Glink foi corrigida conforme o campo “Multa/Juros” do comprovante; falta alinhar o registro do RADAR que descreve os R$ 3,62 apenas como juros.
+> **Conferência do item da Glink:** a redação foi ajustada conforme o campo “Multa/Juros” do comprovante, no mesmo registro do RADAR, sem alterar os valores nem criar nova cobrança.
 
 **Assunto:** PDDE | Pendências de novembro de 2026 | Escola Municipal Jorge de Gouveia
 
