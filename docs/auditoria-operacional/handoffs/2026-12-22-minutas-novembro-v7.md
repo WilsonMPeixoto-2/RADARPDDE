@@ -6,7 +6,7 @@ O lote-base originalmente reúne 133 providências. A minuta complementar da Jos
 
 ## Situação da conferência em 22/12, às 11h27 (Brasília)
 
-Rodadas `2026-12-22-minutas-novembro-alinhamento-02` e `2026-12-22-minutas-novembro-alinhamento-03`. Foram comparadas as 38 minutas e as fichas vigentes, com nova leitura após as retificações da Joseph Bloch, do Alfredo Gomes e da Jorge de Gouveia. A rodada não representa uma nova varredura integral de todas as pastas e mensagens institucionais. Antes de usar os textos para cobrança, conferir entregas posteriores e obter autorização de envio. Na rodada `2026-12-22-minutas-novembro-revisao-documental-04`, sete minutas foram retidas após comparar a v7 com os comprovantes e a revisão documental das 25 escolas. Na reconferência `2026-12-22-triagem-cruzada-nf12624101-06`, a retenção da Cruzada São Sebastião foi retirada após consultar a justificativa e o extrato; seis retenções permaneciam naquele corte. A rodada `2026-12-22-triagem-raul-graciliano-07` retirou os pedidos repetidos de comprovante no Raul Pederneiras e no Graciliano Ramos. Na rodada `2026-12-22-triagem-roraima-nf91110001-08`, a Roraima teve confirmados o número correto da nota e os itens vencedores a discriminar. Três retenções documentais conhecidas permanecem. As demais não receberam liberação automática: esta conferência não cobre integralmente novas entregas de todas as escolas. Não houve envio. A regra de conferência entre sessões foi integrada à versão principal no PR #659; esta revisão de minutas permanece no PR #658.
+Rodadas `2026-12-22-minutas-novembro-alinhamento-02` e `2026-12-22-minutas-novembro-alinhamento-03`. Foram comparadas as 38 minutas e as fichas vigentes, com nova leitura após as retificações da Joseph Bloch, do Alfredo Gomes e da Jorge de Gouveia. A rodada não representa uma nova varredura integral de todas as pastas e mensagens institucionais. Antes de usar os textos para cobrança, conferir entregas posteriores e obter autorização de envio. Na rodada `2026-12-22-minutas-novembro-revisao-documental-04`, sete minutas foram retidas após comparar a v7 com os comprovantes e a revisão documental das 25 escolas. Na reconferência `2026-12-22-triagem-cruzada-nf12624101-06`, a retenção da Cruzada São Sebastião foi retirada após consultar a justificativa e o extrato; seis retenções permaneciam naquele corte. A rodada `2026-12-22-triagem-raul-graciliano-07` retirou os pedidos repetidos de comprovante no Raul Pederneiras e no Graciliano Ramos. Na rodada `2026-12-22-triagem-roraima-nf91110001-08`, a Roraima teve confirmados o número correto da nota e os itens vencedores a discriminar. Na rodada `2026-12-22-triagem-herbert-novembro-09`, o Herbert Moses teve os débitos duplicados retirados da cobrança do projetor e a divergência da NF 987 explicitada conforme a ficha. Duas retenções documentais conhecidas permanecem. As demais não receberam liberação automática: esta conferência não cobre integralmente novas entregas de todas as escolas. Não houve envio. A regra de conferência entre sessões foi integrada à versão principal no PR #659; esta revisão de minutas permanece no PR #658.
 
 ### Redação para as escolas, 22/12/2026
 
@@ -771,7 +771,7 @@ Equipe do PDDE da GAD
 <a id="u-0431026"></a>
 ## Escola Municipal Herbert Moses
 
-> **Retida para reconferência documental.** Os dois débitos do projetor já constam do extrato; não fazer nova cobrança do que foi comprovado. Na NF 987, cruzar o CNPJ da nota com a divergência entre demonstrativo e pesquisa antes de fechar a redação.
+> **Reconferência de 22/12:** o extrato do Qualidade confirma os débitos do projetor. A divergência de CNPJ da NF 987, que já constava na ficha, passou para a minuta sem assumir o número correto.
 
 **Assunto:** PDDE | Pendências de novembro de 2026 | Escola Municipal Herbert Moses
 
@@ -791,6 +791,8 @@ No Demonstrativo Básico, aba Básico, trocar “material de expediente” por �
 
 ☐ **NF 987 · Multifuncional Epson**
 
+No Demonstrativo Básico, aba “Básico”, linha 66, o CNPJ da Infotech termina em 06; na aba “NF INFOTECH 987” da pesquisa de preços, célula A14, termina em 05. Conferir o CNPJ na NF 987 e corrigir o registro que divergir.
+
 Conferir o CNPJ da Infotech na nota e corrigir o registro divergente. O número termina em 06 na aba Básico do demonstrativo e em 05 na aba “NF INFOTECH 987” da pesquisa de preços.
 Incluir em C- Comprovantes de Despesas a nota com atesto, a consulta de autenticidade, o comprovante do Pix, os orçamentos originais e a consolidação assinada da pesquisa de preços.
 
@@ -803,8 +805,8 @@ Incluir em C- Comprovantes de Despesas a nota com atesto, a consulta de autentic
 
 ☐ **Projetor BenQ MX560C · Infotech**
 
-Incluir em Conectada a nota fiscal com atesto, os comprovantes dos dois Pix de 09/11, as propostas dos demais fornecedores e a consolidação assinada da pesquisa de preços.
-No Demonstrativo Qualidade, aba Educação Conectada, registrar uma compra de R$ 4.036,00, paga em dois Pix de R$ 3.000,00 e R$ 1.036,00.
+Incluir em “Conectada” a nota fiscal com atesto, as propostas dos demais fornecedores e a consolidação assinada da pesquisa de preços. Os dois débitos já foram conferidos no extrato; não é necessário reenviar os comprovantes.
+No Demonstrativo Qualidade, aba Educação Conectada, registrar uma única compra de R$ 4.036,00, com os débitos de R$ 3.000,00 e R$ 1.036,00 registrados no extrato em 09/11.
 
 ☐ **Inventário do projetor**
 
