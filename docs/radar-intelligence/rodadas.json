@@ -539,6 +539,18 @@
       ],
       "caminho": "docs/radar-intelligence/CONSULTAR.md",
       "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md"
+    },
+    {
+      "id": "2026-12-22-minuta-joseph-bloch-novembro-01",
+      "tipo": "minutas",
+      "data": "2026-12-22",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/radar-intelligence/CONSULTAR.md",
+      "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
+      "programa": "Qualidade"
     }
   ]
 }
