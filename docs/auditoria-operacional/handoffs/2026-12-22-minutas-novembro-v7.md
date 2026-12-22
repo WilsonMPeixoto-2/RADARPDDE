@@ -6,7 +6,7 @@ O lote-base originalmente reúne 133 providências. A minuta complementar da Jos
 
 ## Situação da conferência em 22/12, às 11h27 (Brasília)
 
-Rodadas `2026-12-22-minutas-novembro-alinhamento-02` e `2026-12-22-minutas-novembro-alinhamento-03`. Foram comparadas as 38 minutas e as fichas vigentes, com nova leitura após as retificações da Joseph Bloch, do Alfredo Gomes e da Jorge de Gouveia. A rodada não representa uma nova varredura integral de todas as pastas e mensagens institucionais. Antes de usar os textos para cobrança, conferir entregas posteriores e obter autorização de envio. Na rodada `2026-12-22-minutas-novembro-revisao-documental-04`, sete minutas foram retidas após comparar a v7 com os comprovantes e a revisão documental das 25 escolas. As demais não receberam liberação automática: esta conferência não cobre integralmente novas entregas de todas as escolas. Não houve envio. A regra de conferência entre sessões foi integrada à versão principal no PR #659; esta revisão de minutas permanece no PR #658.
+Rodadas `2026-12-22-minutas-novembro-alinhamento-02` e `2026-12-22-minutas-novembro-alinhamento-03`. Foram comparadas as 38 minutas e as fichas vigentes, com nova leitura após as retificações da Joseph Bloch, do Alfredo Gomes e da Jorge de Gouveia. A rodada não representa uma nova varredura integral de todas as pastas e mensagens institucionais. Antes de usar os textos para cobrança, conferir entregas posteriores e obter autorização de envio. Na rodada `2026-12-22-minutas-novembro-revisao-documental-04`, sete minutas foram retidas após comparar a v7 com os comprovantes e a revisão documental das 25 escolas. Na reconferência `2026-12-22-triagem-cruzada-nf12624101-06`, a retenção da Cruzada São Sebastião foi retirada após consultar a justificativa e o extrato; seis retenções permanecem neste corte. As demais não receberam liberação automática: esta conferência não cobre integralmente novas entregas de todas as escolas. Não houve envio. A regra de conferência entre sessões foi integrada à versão principal no PR #659; esta revisão de minutas permanece no PR #658.
 
 ### Redação para as escolas, 22/12/2026
 
@@ -448,7 +448,7 @@ Equipe do PDDE da GAD
 <a id="u-0431016"></a>
 ## Escola Municipal Cruzada São Sebastião
 
-> **Retida para reconferência documental.** Na NF 12624101, o Pix supera em R$ 10,00 a nota e o demonstrativo. Conciliar essa diferença antes de usar a minuta, sem afirmar pagamento indevido.
+> **Reconferência de 22/12:** o extrato de dezembro (p. 1) e o comprovante com a justificativa (pp. 1–2) confirmam a reposição de R$ 10,00 em 14/12. A pesquisa de preços continua na minuta; o comprovante da reposição não deve ser cobrado novamente.
 
 **Assunto:** PDDE | Pendências de novembro de 2026 | Escola Municipal Cruzada São Sebastião
 
@@ -460,7 +460,7 @@ Para a prestação de contas de novembro de 2026, solicitam-se as providências 
 
 ☐ **NF 12624101 · Envelopes, barbante e canetas**
 
-Incluir em “C- Comprovantes de Despesas” os três orçamentos originais e a consolidação assinada da pesquisa de preços.
+Incluir em “C- Comprovantes de Despesas” os três orçamentos originais e a consolidação assinada da pesquisa de preços. A diferença de R$ 10,00 entre a NF e o Pix já foi reposta em 14/12/2026, conforme o extrato e a justificativa. Não é necessário reenviar o comprovante da reposição.
 
 ☐ **NF 12624132 · Fitas e refis de cola**
 
