@@ -63,7 +63,7 @@ function createHarness() {
 }
 
 test('property: sair de N/A para Sim/Não preserva Assessoria canônica quando não há NF de serviço', async () => {
-    await fc.assert(fc.asyncProperty(
+    await fc.assert(fc.property(
         fc.constantFrom('Sim', 'Não'),
         async nextValue => {
             const harness = createHarness();
@@ -87,7 +87,7 @@ test('property: sair de N/A para Sim/Não preserva Assessoria canônica quando n
 });
 
 test('property: repetir valor semanticamente igual é no-op sem persistência nem log', async () => {
-    await fc.assert(fc.asyncProperty(
+    await fc.assert(fc.property(
         fc.constantFrom('Sim', 'Não', 'Não se aplica'),
         async value => {
             const harness = createHarness();
@@ -110,7 +110,7 @@ test('property: repetir valor semanticamente igual é no-op sem persistência ne
 });
 
 test('property: Incorreto nunca é persistido isoladamente pelo VerificationService', async () => {
-    await fc.assert(fc.asyncProperty(
+    await fc.assert(fc.property(
         fc.constantFrom('extCC', 'extINV', 'declBBAgil', 'encampInventario'),
         async documentKey => {
             const harness = createHarness();
@@ -128,11 +128,11 @@ test('property: Incorreto nunca é persistido isoladamente pelo VerificationServ
     ), { seed: SEED, numRuns: 30 });
 });
 
-test('property: alterar a Assessoria da NF A não altera o estado individual da NF B', () => {
+test('property: alterar a Assessoria da NF A não altera o estado individual da NF B', async () => {
     const analysisArbitrary = fc.constantFrom(
         'Não analisado', 'Correto', 'Correto (Atrasado)', 'Incorreto'
     );
-    fc.assert(fc.property(
+    await fc.assert(fc.property(
         analysisArbitrary,
         analysisArbitrary,
         fc.boolean(),

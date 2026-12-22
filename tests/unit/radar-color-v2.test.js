@@ -98,8 +98,8 @@ test('temperature moves between the V2 endpoints and returns exactly to the cent
   }
 });
 
-test('temperature preserves roles, alpha and surface order throughout the range', () => {
-  fc.assert(fc.property(
+test('temperature preserves roles, alpha and surface order throughout the range', async () => {
+  await fc.assert(fc.property(
     fc.integer({ min: -100, max: 100 }),
     fc.constantFrom(...engine.PRESETS.map(preset => preset.id)),
     (temperature, accent) => {
