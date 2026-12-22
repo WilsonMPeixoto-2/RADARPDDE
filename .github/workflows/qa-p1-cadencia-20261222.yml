@@ -1,0 +1,218 @@
+name: P1 cadência e sessões no Supabase descartável
+on:
+  push:
+    branches: ['qa/p1-contatos-realtime-20261222']
+    paths: ['.github/workflows/qa-p1-cadencia-20261222.yml']
+permissions:
+  contents: read
+jobs:
+  contacts:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    env:
+      SUPABASE_TELEMETRY_DISABLED: '1'
+      RADAR_E2E_SUPABASE_LOCAL: '1'
+      RADAR_E2E_SUSTAINED_OPERATIONAL: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Configurar Node.js 26
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26.15.0
+          cache: npm
+      - name: Reservar portas do Supabase fora das portas efêmeras do Linux
+        shell: bash
+        run: |
+          set -euo pipefail
+          # No Ubuntu 26, conexões efêmeras podem ocupar 54322 antes do Docker.
+          # Preserva reservas existentes e atua somente neste runner descartável.
+          current="$(sysctl -n net.ipv4.ip_local_reserved_ports)"
+          reservation='54320-54323'
+          if [[ -n "$current" ]]; then
+            reservation="${current},${reservation}"
+          fi
+          sudo sysctl -w "net.ipv4.ip_local_reserved_ports=${reservation}"
+          sysctl -n net.ipv4.ip_local_reserved_ports
+      - name: Instalar ferramentas fixadas
+        run: npm ci
+      - name: Preparar o PostgreSQL descartável com uma CPU
+        run: |
+          npx playwright install --with-deps chromium
+          bash scripts/start-disposable-supabase-ci.sh
+          npm run supabase:reset
+          git show d11f9a9a6b4aba3d0f71fc6b99c9539f557671b6:qa/peak/seed.sql | docker exec -i supabase_db_radar-pdde psql -X -U postgres -d postgres -v ON_ERROR_STOP=1 -v radar_local_qa=1
+          docker exec -i supabase_db_radar-pdde psql -X -U postgres -d postgres -v ON_ERROR_STOP=1 < supabase/fixtures/operational-session-contexts.sql
+          docker exec -i supabase_db_radar-pdde psql -X -U postgres -d postgres -v ON_ERROR_STOP=1 <<'SQL'
+          INSERT INTO public.pendencies (id, school_id, competence_origin, program_id, document_key, status, responsible_area, next_actor, reason, notes, opened_at, payload)
+          VALUES ('P1-QA-PENDENCY', 'OPS-SESSION-1', '2026-11', 'BASIC', 'extCC', 'Aberta', 'Unidade Escolar', 'Controlador', 'Teste sintético', '', now(), '{"synthetic":true}');
+          SQL
+          docker restart supabase_rest_radar-pdde
+          docker update --cpus=1.0 supabase_db_radar-pdde
+      - name: Preparar Controladores reais sem credenciais Production
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(PATH="${RADAR_BASELINE_BIN:+$RADAR_BASELINE_BIN:}$PATH" npx --no-install supabase status -o env | grep -E '^(API_URL|ANON_KEY|SERVICE_ROLE_KEY)=')"
+          test "$API_URL" = http://127.0.0.1:54321
+          echo "::add-mask::${ANON_KEY}"
+          printf 'PEAK_HOST=%s\nPEAK_ANON=%s\n' "$API_URL" "$ANON_KEY" >> "$GITHUB_ENV"
+          FIXTURE_PASSWORD="$(node --input-type=module -e "import { randomBytes } from 'node:crypto'; process.stdout.write(randomBytes(32).toString('base64url') + 'A1!')")"
+          echo "::add-mask::${FIXTURE_PASSWORD}"
+          echo "::add-mask::${SERVICE_ROLE_KEY}"
+          export RADAR_ALLOW_LOCAL_AUTH_BOOTSTRAP=true
+          export RADAR_SUPABASE_URL="$API_URL"
+          export RADAR_SUPABASE_ADMIN_KEY="$SERVICE_ROLE_KEY"
+          export RADAR_AUTH_FIXTURE_PASSWORD="$FIXTURE_PASSWORD"
+          node "$GITHUB_WORKSPACE/scripts/bootstrap-local-auth-fixtures.mjs"
+          node "$GITHUB_WORKSPACE/scripts/bootstrap-operational-session-fixtures.mjs"
+          unset RADAR_SUPABASE_ADMIN_KEY
+          RADAR_DATA_MODE=supabase-preview RADAR_ENVIRONMENT=test \
+          RADAR_SUPABASE_REPOSITORY_ENABLED=true RADAR_SUPABASE_PUBLISHABLE_KEY="$ANON_KEY" \
+          node "$GITHUB_WORKSPACE/scripts/generate-runtime-config.mjs" --output "$GITHUB_WORKSPACE/config.runtime.js"
+          printf 'RADAR_AUTH_FIXTURE_PASSWORD=%s\n' "$FIXTURE_PASSWORD" >> "$GITHUB_ENV"
+      - name: Isolar o efeito da cadência e do número de sessões
+        run: |
+          set -euo pipefail
+          mkdir -p tests/e2e
+          cat > tests/e2e/peak-local.spec.js <<'JS'
+          'use strict';
+          const fs = require('node:fs');
+          const { test, expect } = require('@playwright/test');
+          const phase = process.env.P1_PHASE;
+          const sessionCount = Number(phase.at(0));
+          const gapMs = phase.endsWith('compacta') ? 3000 : 10000;
+          const url = 'http://127.0.0.1:54321';
+          const ids = Array.from({length:12}, (_,i) => 'P1-QA-' + phase + '-' + (i+1));
+          const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+          
+          test('cadência e número de sessões com uma única fonte de gravação', async ({browser}) => {
+            test.setTimeout(265000);
+            expect(['1-compacta','3-espacada','1-espacada','3-compacta']).toContain(phase);
+            expect(process.env.PEAK_HOST).toBe(url);
+            const sessions = [];
+            const calls = [];
+            const attempts = [];
+            let started = false;
+            try {
+              for(let i=0;i<sessionCount;i++){
+                const ctx = await browser.newContext();
+                sessions.push(ctx);
+                await ctx.route('**/*', route => {
+                  const target = new URL(route.request().url());
+                  return ['127.0.0.1','localhost','[::1]'].includes(target.hostname)
+                    ? route.continue() : route.abort();
+                });
+                const page = await ctx.newPage();
+                await page.goto('/');
+                const runtime = await page.evaluate(() => window.RADAR_PDDE_RUNTIME_INPUT);
+                expect(runtime.environment).toBe('test');
+                expect(runtime.dataMode).toBe('supabase-preview');
+                expect(runtime.supabase.url).toBe(url);
+                await page.locator('#radar-auth-email').fill('operational-1@radar.local');
+                await page.locator('#radar-auth-password').fill(process.env.RADAR_AUTH_FIXTURE_PASSWORD);
+                await page.locator('#radar-auth-form button[type=submit]').click();
+                await page.waitForFunction(() => window.RadarDataContext?.ready === true
+                  && window.RadarAuthContext?.authorization?.role === 'controller'
+                  && window.RadarOperationalRealtimeInvalidationController?.getStatus?.() === 'SUBSCRIBED');
+                await page.locator('#global-competence-select').selectOption('2026-11');
+                await page.waitForFunction(() => window.RadarOperationalContextRefreshController
+                  && typeof window.RadarApplicationServices?.pendencies?.registerContact === 'function');
+                page.on('response', r => {
+                  if(!started || r.request().method()!=='POST') return;
+                  const target = new URL(r.url());
+                  if(target.origin!==url) return;
+                  const ep = target.pathname.split('/').at(-1);
+                  if(['read_operational_context','read_school_operational_context','save_pendency_contact_with_log'].includes(ep))
+                    calls.push({session:i,ep,status:r.status(),ms: Math.max(0,Math.round(r.request().timing().responseEnd))});
+                });
+              }
+              const pages = sessions.map(c=>c.pages()[0]);
+              const audit = await Promise.all(pages.map(page => page.evaluate(() =>
+                window.RadarOperationalRealtimeInvalidationController.getMetrics().broadcastsReceived)));
+              started = true;
+              const start = performance.now();
+              // Mesmo navegador escritor e a mesma escola em todos os cenários.
+              const outcomes = await Promise.allSettled(ids.map(async (id,i) => {
+                await pause(i*gapMs);
+                const t = performance.now();
+                try {
+                  await pages[0].evaluate(async id => {
+                    await window.RadarApplicationServices.pendencies.registerContact({
+                      id, pendencyId:'P1-QA-PENDENCY', schoolId:'OPS-SESSION-1',
+                      channel:'E-mail', description:'Contato sintético QA', operationId:id
+                    });
+                  }, id);
+                  attempts.push({ok:true,ms:Math.round(performance.now()-t)});
+                } catch(e) {
+                  attempts.push({ok:false,ms:Math.round(performance.now()-t)});
+                  throw e;
+                }
+              }));
+              expect(outcomes.filter(x=>x.status==='fulfilled')).toHaveLength(ids.length);
+              const settled = performance.now();
+              const convergence = await Promise.all(pages.map(async page=>{
+                await expect.poll(() => page.evaluate(async ids => {
+                  const ds = window.RadarApplicationServices.data;
+                  const snapshot = await ds.statePort.exportCanonicalEntities(['pendencyContacts'], {
+                    version:'1',importId:'p1-qa-observe',exportedAt:new Date().toISOString()
+                  });
+                  const seen = new Set(snapshot.entities.pendencyContacts.map(x=>String(x.id)));
+                  return ids.filter(id=>seen.has(id)).length;
+                }, ids).catch(()=>-1), {timeout:90000,intervals:[500,1000]}).toBe(ids.length);
+                return Math.round(performance.now()-settled);
+              }));
+              const broadcast = await Promise.all(pages.map(page=>page.evaluate(()=>
+                window.RadarOperationalRealtimeInvalidationController.getMetrics().broadcastsReceived)));
+              expect(broadcast.at(-1)-audit.at(-1)).toBeGreaterThan(0);
+              expect(calls.filter(x=>x.ep==='save_pendency_contact_with_log')).toHaveLength(ids.length);
+              expect(calls.filter(x=>x.ep==='save_pendency_contact_with_log'&&x.status===200)).toHaveLength(ids.length);
+              const general = calls.filter(x=>x.ep==='read_operational_context');
+              const summary={phase,acknowledged:ids.length,converged:convergence.length,convergenceAfterWritesMs:convergence,
+                elapsedMs:Math.round(performance.now()-start), general:general.length,
+                general5xx:general.filter(x=>x.status>=500).length, calls, attempts,
+                broadcasts:broadcast.map((n,i)=>n-audit[i])};
+              fs.mkdirSync('peak-metrics',{recursive:true});
+              fs.writeFileSync('peak-metrics/contacts-'+phase+'.json',JSON.stringify(summary,null,2));
+              console.log('P1_QA_RESULT '+JSON.stringify({
+                phase,sessionCount,gapMs,general:summary.general,general5xx:summary.general5xx,
+                acknowledged:ids.length,converged:convergence.length,convergenceAfterWritesMs:convergence,
+                broadcasts:summary.broadcasts,writeP95Ms:[...attempts.map(a=>a.ms)].sort((a,b)=>a-b).at(Math.ceil(attempts.length*.95)-1)
+              }));
+            } finally {
+              await Promise.all(sessions.map(c=>c.close()));
+            }
+          });
+          JS
+          run() { P1_PHASE="$1" npx playwright test tests/e2e/peak-local.spec.js --project=desktop-chromium --workers=1 --retries=0 --reporter=line --trace=off; }
+          run 1-compacta
+          run 3-espacada
+          run 1-espacada
+          run 3-compacta
+      - name: Confirmar no banco sem usar o HTTP 200 como prova
+        run: |
+          docker exec -i supabase_db_radar-pdde psql -X -U postgres -d postgres -v ON_ERROR_STOP=1 <<'SQL'
+          DO $qa$
+          DECLARE mode text;
+          BEGIN
+            FOR mode IN SELECT unnest(ARRAY['1-compacta','3-espacada','1-espacada','3-compacta']) LOOP
+              IF (SELECT count(*) FROM public.pendency_contacts WHERE school_id='OPS-SESSION-1' AND id LIKE 'P1-QA-' || mode || '-%') <> 12 THEN
+                RAISE EXCEPTION 'não persistiram 12 contatos únicos em %', mode;
+              END IF;
+            END LOOP;
+          END $qa$;
+          SELECT count(*) AS contatos_sinteticos_persistidos FROM public.pendency_contacts WHERE school_id='OPS-SESSION-1' AND id LIKE 'P1-QA-%';
+          SQL
+      - name: Preservar apenas métricas sintéticas
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: p1-cadencia-${{ github.run_attempt }}
+          path: peak-metrics/contacts-*.json
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Remover pilha local
+        if: always()
+        run: npx --no-install supabase stop --no-backup
