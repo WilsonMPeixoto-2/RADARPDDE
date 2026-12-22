@@ -8,6 +8,13 @@ O lote-base originalmente reúne 133 providências. A minuta complementar da Jos
 
 Rodadas `2026-12-22-minutas-novembro-alinhamento-02` e `2026-12-22-minutas-novembro-alinhamento-03`. Foram comparadas as 38 minutas e as fichas vigentes, com nova leitura após as retificações da Joseph Bloch, do Alfredo Gomes e da Jorge de Gouveia. A rodada não representa uma nova varredura integral de todas as pastas e mensagens institucionais. Antes de usar os textos para cobrança, conferir entregas posteriores e obter autorização de envio. Na rodada `2026-12-22-minutas-novembro-revisao-documental-04`, sete minutas foram retidas após comparar a v7 com os comprovantes e a revisão documental das 25 escolas. As demais não receberam liberação automática: esta conferência não cobre integralmente novas entregas de todas as escolas. Não houve envio. A regra de conferência entre sessões foi integrada à versão principal no PR #659; esta revisão de minutas permanece no PR #658.
 
+### Redação para as escolas, 22/12/2026
+
+Rodada `2026-12-22-minutas-novembro-redacao-05`. Foram removidas apenas frases que repetiam quantos programas ou ações são atendidos pelo mesmo documento. Permanecem as orientações para apresentar uma única via quando expressamente solicitada. Não houve mudança de documentos pedidos, período, pasta, pendências, bonificação ou condição de envio.
+
+- **Extratos:** Miguel Gustavo, Roraima, Jorge de Gouveia e Graciliano Ramos.
+- **Declaração do BB Gestão Ágil:** David Perez, Armando Fajardo, Montese, Acauã e Ari Pimentel.
+
 ## Índice
 
 - [Escola Municipal Ary Barroso](#u-0431001) · 1 providência
@@ -88,7 +95,7 @@ Para a prestação de contas de novembro de 2026, solicitam-se as providências 
 
 ☐ **Declaração do BB Gestão Ágil**
 
-Preencher e datar a declaração de novembro de 2026. Incluir na pasta “#BB ÁGIL - DECLARAÇÕES” uma única via assinada pelo presidente do CEC. Ela vale para os dois programas.
+Preencher e datar a declaração de novembro de 2026. Incluir na pasta “#BB ÁGIL - DECLARAÇÕES” uma única via assinada pelo presidente do CEC.
 
 **PDDE Básico**
 
@@ -127,7 +134,7 @@ Para a prestação de contas de novembro de 2026, solicitam-se as providências 
 
 ☐ **Extrato de conta corrente**
 
-A consulta de 07/12 mostra apenas dezembro. Incluir na pasta “Conta Corrente” o extrato completo de 1º a 30 de novembro de 2026, mesmo sem movimentação. Um único extrato atende às três ações.
+A consulta de 07/12 mostra apenas dezembro. Incluir na pasta “Conta Corrente” o extrato completo de 1º a 30 de novembro de 2026, mesmo sem movimentação.
 
 **Ajustes já realizados pela equipe do PDDE da GAD**
 
@@ -296,7 +303,7 @@ Incluir em “Conta Corrente”, na pasta “Extratos PDDE BÁSICO”, o extrato
 
 ☐ **Extrato de investimento**
 
-Incluir na pasta “Investimento” o extrato do fundo BB RF Curto Prazo Automático de 1º a 30/11/2026. Um único arquivo atende às três ações.
+Incluir na pasta “Investimento” o extrato do fundo BB RF Curto Prazo Automático de 1º a 30/11/2026.
 
 **PDDE Qualidade · Educação Conectada**
 
@@ -333,7 +340,7 @@ Para a prestação de contas de novembro de 2026, solicitam-se as providências 
 
 ☐ **Declaração do BB Gestão Ágil**
 
-Incluir na pasta “#BB ÁGIL - DECLARAÇÕES” uma única via da declaração de novembro de 2026 assinada pelo presidente do CEC. Ela vale para os dois programas.
+Incluir na pasta “#BB ÁGIL - DECLARAÇÕES” uma única via da declaração de novembro de 2026 assinada pelo presidente do CEC.
 
 **Ajustes já realizados pela equipe do PDDE da GAD**
 
@@ -401,7 +408,7 @@ Para a prestação de contas de novembro de 2026, solicitam-se as providências 
 
 ☐ **Declaração do BB Gestão Ágil**
 
-Incluir na pasta “#BB ÁGIL - DECLARAÇÕES” uma única via da declaração de novembro de 2026 assinada pelo presidente do CEC. Ela vale para os dois programas.
+Incluir na pasta “#BB ÁGIL - DECLARAÇÕES” uma única via da declaração de novembro de 2026 assinada pelo presidente do CEC.
 
 **Ajustes já realizados pela equipe do PDDE da GAD**
 
@@ -599,7 +606,7 @@ Incluir os três orçamentos originais do lápis na pasta C- Comprovantes de Des
 
 ☐ **Extratos da conta corrente e do investimento**
 
-Incluir os dois extratos completos nas pastas Conta Corrente e Investimento do PDDE Qualidade, de 1º a 30/11/2026, mesmo sem movimentação. Um arquivo de cada tipo atende às quatro ações.
+Incluir os dois extratos completos nas pastas Conta Corrente e Investimento do PDDE Qualidade, de 1º a 30/11/2026, mesmo sem movimentação.
 
 **PDDE Qualidade · Educação Conectada**
 
@@ -905,7 +912,7 @@ No Demonstrativo Básico, aba Básico, registrar a despesa e conferir os saldos 
 
 ☐ **Extratos da conta corrente e do investimento**
 
-Incluir os dois extratos completos nas pastas Conta Corrente e Investimento do PDDE Qualidade, de 1º a 30/11/2026, mesmo sem movimentação. Um arquivo de cada tipo atende às três ações.
+Incluir os dois extratos completos nas pastas Conta Corrente e Investimento do PDDE Qualidade, de 1º a 30/11/2026, mesmo sem movimentação.
 
 **PDDE Qualidade · Educação Conectada**
 
@@ -1157,7 +1164,7 @@ Para a prestação de contas de novembro de 2026, solicitam-se as providências 
 
 ☐ **BB Gestão Ágil de novembro**
 
-Incluir na pasta “#BB ÁGIL - DECLARAÇÕES” o termo do BB Gestão Ágil de novembro de 2026, assinado. Um só termo atende aos dois programas.
+Incluir na pasta “#BB ÁGIL - DECLARAÇÕES” o termo do BB Gestão Ágil de novembro de 2026, assinado.
 
 **PDDE Qualidade · Educação Conectada**
 
@@ -1195,7 +1202,7 @@ Para a prestação de contas de novembro de 2026, solicitam-se as providências 
 
 ☐ **BB Gestão Ágil de novembro**
 
-Incluir na pasta “#BB ÁGIL - DECLARAÇÕES” o termo do BB Gestão Ágil de novembro de 2026, assinado. Um só termo atende aos dois programas.
+Incluir na pasta “#BB ÁGIL - DECLARAÇÕES” o termo do BB Gestão Ágil de novembro de 2026, assinado.
 
 **PDDE Básico**
 
