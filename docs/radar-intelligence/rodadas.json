@@ -470,6 +470,18 @@
       "caminho": "docs/radar-intelligence/CONSULTAR.md",
       "programa": "Básico",
       "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-basico-rendimentos-conciliacao.md"
+    },
+    {
+      "id": "2026-12-22-basico-retificacao-extrato-02",
+      "tipo": "inventario",
+      "data": "2026-12-22",
+      "periodo": [
+        "2026-10-01",
+        "2026-10-31"
+      ],
+      "caminho": "docs/radar-intelligence/CONSULTAR.md",
+      "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-basico-rendimentos-conciliacao.md",
+      "programa": "Básico"
     }
   ]
 }
