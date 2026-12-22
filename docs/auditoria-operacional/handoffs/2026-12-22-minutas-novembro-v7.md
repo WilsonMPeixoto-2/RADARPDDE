@@ -6,7 +6,7 @@ O lote-base originalmente reúne 133 providências. A minuta complementar da Jos
 
 ## Situação da conferência em 22/12, às 11h27 (Brasília)
 
-Rodadas `2026-12-22-minutas-novembro-alinhamento-02` e `2026-12-22-minutas-novembro-alinhamento-03`. Foram comparadas as 38 minutas e as fichas vigentes, com nova leitura após as retificações da Joseph Bloch, do Alfredo Gomes e da Jorge de Gouveia. A rodada não representa uma nova varredura integral de todas as pastas e mensagens institucionais. Antes de usar os textos para cobrança, conferir entregas posteriores e obter autorização de envio. Na rodada `2026-12-22-minutas-novembro-revisao-documental-04`, sete minutas foram retidas após comparar a v7 com os comprovantes e a revisão documental das 25 escolas. Na reconferência `2026-12-22-triagem-cruzada-nf12624101-06`, a retenção da Cruzada São Sebastião foi retirada após consultar a justificativa e o extrato; seis retenções permanecem neste corte. As demais não receberam liberação automática: esta conferência não cobre integralmente novas entregas de todas as escolas. Não houve envio. A regra de conferência entre sessões foi integrada à versão principal no PR #659; esta revisão de minutas permanece no PR #658.
+Rodadas `2026-12-22-minutas-novembro-alinhamento-02` e `2026-12-22-minutas-novembro-alinhamento-03`. Foram comparadas as 38 minutas e as fichas vigentes, com nova leitura após as retificações da Joseph Bloch, do Alfredo Gomes e da Jorge de Gouveia. A rodada não representa uma nova varredura integral de todas as pastas e mensagens institucionais. Antes de usar os textos para cobrança, conferir entregas posteriores e obter autorização de envio. Na rodada `2026-12-22-minutas-novembro-revisao-documental-04`, sete minutas foram retidas após comparar a v7 com os comprovantes e a revisão documental das 25 escolas. Na reconferência `2026-12-22-triagem-cruzada-nf12624101-06`, a retenção da Cruzada São Sebastião foi retirada após consultar a justificativa e o extrato; seis retenções permaneciam naquele corte. A rodada `2026-12-22-triagem-raul-graciliano-07` retirou os pedidos repetidos de comprovante no Raul Pederneiras e no Graciliano Ramos. Quatro retenções documentais conhecidas permanecem. As demais não receberam liberação automática: esta conferência não cobre integralmente novas entregas de todas as escolas. Não houve envio. A regra de conferência entre sessões foi integrada à versão principal no PR #659; esta revisão de minutas permanece no PR #658.
 
 ### Redação para as escolas, 22/12/2026
 
@@ -354,7 +354,7 @@ Equipe do PDDE da GAD
 <a id="u-0431011"></a>
 ## Escola Municipal Raul Pederneiras
 
-> **Retida para reconferência documental.** Os dois pagamentos de R$ 3.695,00 são compras distintas. Os extratos já confirmam esses débitos e o Pix de R$ 107,05. Separar os lançamentos e pedir apenas a documentação ainda não comprovada; conferir o inventário da compra de 03/11 conforme o bem identificado.
+> **Reconferência de 22/12:** Os extratos confirmam separadamente os boletos de R$ 3.695,00 de 03/11 e 10/11 e o Pix de R$ 107,05 de 10/11. Retirados os três pedidos repetidos de comprovante bancário; mantida a documentação fiscal, de pesquisa e de inventário que ainda consta na ficha.
 
 **Assunto:** PDDE | Pendências de novembro de 2026 | Escola Municipal Raul Pederneiras
 
@@ -366,15 +366,15 @@ Para a prestação de contas de novembro de 2026, solicitam-se as providências 
 
 ☐ **Referência 18821 · Papelaria da Jyro Sol**
 
-Incluir em “C- Comprovantes de Despesas” a nota fiscal com atesto, a consulta de autenticidade, o comprovante do boleto de R$ 3.695,00 pago em 10/11, os três orçamentos e a consolidação assinada da pesquisa de preços.
+Incluir em “C- Comprovantes de Despesas” a nota fiscal com atesto, a consulta de autenticidade, os três orçamentos e a consolidação assinada da pesquisa de preços.
 
 ☐ **Referência 183 · Boleto de 03/11 (duas TVs indicadas na pesquisa)**
 
-A pesquisa indica duas TVs de 43 polegadas. Incluir em “C- Comprovantes de Despesas” a nota fiscal com atesto, a consulta de autenticidade, o comprovante do boleto de R$ 3.695,00 pago em 03/11, os três orçamentos e a consolidação assinada da pesquisa de preços.
+A pesquisa indica duas TVs de 43 polegadas. Incluir em “C- Comprovantes de Despesas” a nota fiscal com atesto, a consulta de autenticidade, os três orçamentos e a consolidação assinada da pesquisa de preços.
 
 ☐ **Referência 18888 · Papelaria da Jyro Sol**
 
-Incluir em “C- Comprovantes de Despesas” a nota fiscal com atesto, a consulta de autenticidade, o comprovante do Pix de R$ 107,05 de 10/11, os três orçamentos e a consolidação assinada da pesquisa de preços. Na aba “Básico” do demonstrativo, trocar a forma de pagamento dessa compra de “Boleto” para “Pix”.
+Incluir em “C- Comprovantes de Despesas” a nota fiscal com atesto, a consulta de autenticidade, os três orçamentos e a consolidação assinada da pesquisa de preços. Na aba “Básico” do demonstrativo, trocar a forma de pagamento dessa compra de “Boleto” para “Pix”.
 
 ☐ **Inventário da compra de 03/11 · Referência 183**
 
@@ -893,7 +893,7 @@ Equipe do PDDE da GAD
 <a id="u-0431502"></a>
 ## Ciep Graciliano Ramos
 
-> **Retida para reconferência documental.** O extrato já comprova o Pix de R$ 1.481,91 de 09/11. Não reiterar a cobrança do comprovante já localizado. Manter identificação da despesa, documentação fiscal e conciliação do saldo.
+> **Reconferência de 22/12:** O extrato confirma o Pix de R$ 1.481,91 de 09/11. Retirado somente o pedido de comprovante deste Pix; permanecem a identificação da despesa, a documentação fiscal, a conciliação do saldo e o comprovante distinto do PROEC.
 
 **Assunto:** PDDE | Pendências de novembro de 2026 | Ciep Graciliano Ramos
 
@@ -905,7 +905,7 @@ Para a prestação de contas de novembro de 2026, solicitam-se as providências 
 
 ☐ **Pix de R$ 1.481,91 à Papelaria e Bazar RMA**
 
-Informar o que foi comprado em 09/11. Incluir em C- Comprovantes de Despesas a nota com atesto, a consulta de autenticidade, o comprovante do Pix, os orçamentos originais e a consolidação assinada da pesquisa de preços.
+Informar o que foi comprado em 09/11. Incluir em C- Comprovantes de Despesas a nota com atesto, a consulta de autenticidade, os orçamentos originais e a consolidação assinada da pesquisa de preços.
 No Demonstrativo Básico, aba Básico, registrar a despesa e conferir os saldos de custeio e capital em 30/11. Na primeira conferência, o Demonstrativo indicava R$ 4.307,32, mas os extratos de conta corrente e de investimento indicavam R$ 0,00 em 30/11. A inclusão desse Pix não basta para conciliar a diferença.
 
 **PDDE Qualidade**
