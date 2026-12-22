@@ -6,7 +6,7 @@ O lote-base originalmente reúne 133 providências. A minuta complementar da Jos
 
 ## Situação da conferência em 22/12, às 11h27 (Brasília)
 
-Rodadas `2026-12-22-minutas-novembro-alinhamento-02` e `2026-12-22-minutas-novembro-alinhamento-03`. Foram comparadas as 38 minutas e as fichas vigentes, com nova leitura após as retificações da Joseph Bloch, do Alfredo Gomes e da Jorge de Gouveia. A rodada não representa uma nova varredura integral de todas as pastas e mensagens institucionais. Antes de usar os textos para cobrança, conferir entregas posteriores e obter autorização de envio. Não houve envio. A regra de conferência entre sessões foi integrada à versão principal no PR #659; esta revisão de minutas permanece no PR #658.
+Rodadas `2026-12-22-minutas-novembro-alinhamento-02` e `2026-12-22-minutas-novembro-alinhamento-03`. Foram comparadas as 38 minutas e as fichas vigentes, com nova leitura após as retificações da Joseph Bloch, do Alfredo Gomes e da Jorge de Gouveia. A rodada não representa uma nova varredura integral de todas as pastas e mensagens institucionais. Antes de usar os textos para cobrança, conferir entregas posteriores e obter autorização de envio. Na rodada `2026-12-22-minutas-novembro-revisao-documental-04`, sete minutas foram retidas após comparar a v7 com os comprovantes e a revisão documental das 25 escolas. As demais não receberam liberação automática: esta conferência não cobre integralmente novas entregas de todas as escolas. Não houve envio. A regra de conferência entre sessões foi integrada à versão principal no PR #659; esta revisão de minutas permanece no PR #658.
 
 ## Índice
 
@@ -221,6 +221,8 @@ Equipe do PDDE da GAD
 <a id="u-0431008"></a>
 ## Escola Municipal Odilon Braga
 
+> **Retida para reconferência documental.** Na NF 31, conferir a consolidação assinada sem pedir novamente os CNPJs de B e C já preenchidos. Na NF 34, a planilha lista três propostas; não repetir o pedido de justificar fornecedor único. Conferir também quais vias de inventário já foram assinadas para as NFs 31 e 2944.
+
 **Assunto:** PDDE | Pendências de novembro de 2026 | Escola Municipal Odilon Braga
 
 Prezada equipe gestora,
@@ -271,6 +273,8 @@ Equipe do PDDE da GAD
 
 <a id="u-0431009"></a>
 ## Escola Municipal Roraima
+
+> **Retida para reconferência documental.** A consolidação da NF 91110001 precisa identificar os itens vencedores. O número da nota também diverge no demonstrativo e no inventário. A redação atual não cobre toda a correção documental.
 
 **Assunto:** PDDE | Pendências de novembro de 2026 | Escola Municipal Roraima
 
@@ -342,6 +346,8 @@ Equipe do PDDE da GAD
 
 <a id="u-0431011"></a>
 ## Escola Municipal Raul Pederneiras
+
+> **Retida para reconferência documental.** Os dois pagamentos de R$ 3.695,00 são compras distintas. Os extratos já confirmam esses débitos e o Pix de R$ 107,05. Separar os lançamentos e pedir apenas a documentação ainda não comprovada; conferir o inventário da compra de 03/11 conforme o bem identificado.
 
 **Assunto:** PDDE | Pendências de novembro de 2026 | Escola Municipal Raul Pederneiras
 
@@ -435,6 +441,8 @@ Equipe do PDDE da GAD
 <a id="u-0431016"></a>
 ## Escola Municipal Cruzada São Sebastião
 
+> **Retida para reconferência documental.** Na NF 12624101, o Pix supera em R$ 10,00 a nota e o demonstrativo. Conciliar essa diferença antes de usar a minuta, sem afirmar pagamento indevido.
+
 **Assunto:** PDDE | Pendências de novembro de 2026 | Escola Municipal Cruzada São Sebastião
 
 Prezada equipe gestora,
@@ -477,6 +485,8 @@ Equipe do PDDE da GAD
 
 <a id="u-0431017"></a>
 ## Escola Municipal Cardeal Câmara
+
+> **Retida para reconferência documental.** Na NF 718, além de confirmar a ação, falta identificar os itens vencedores na consolidação e esclarecer a proposta de 01/12 em relação à compra de novembro. Nas NFs 12750768 e 12750856, conferir a versão assinada, que ainda traz documentos trocados no corte da revisão.
 
 **Assunto:** PDDE | Pendências de novembro de 2026 | Escola Municipal Cardeal Câmara
 
@@ -754,6 +764,8 @@ Equipe do PDDE da GAD
 <a id="u-0431026"></a>
 ## Escola Municipal Herbert Moses
 
+> **Retida para reconferência documental.** Os dois débitos do projetor já constam do extrato; não fazer nova cobrança do que foi comprovado. Na NF 987, cruzar o CNPJ da nota com a divergência entre demonstrativo e pesquisa antes de fechar a redação.
+
 **Assunto:** PDDE | Pendências de novembro de 2026 | Escola Municipal Herbert Moses
 
 Prezada equipe gestora,
@@ -873,6 +885,8 @@ Equipe do PDDE da GAD
 
 <a id="u-0431502"></a>
 ## Ciep Graciliano Ramos
+
+> **Retida para reconferência documental.** O extrato já comprova o Pix de R$ 1.481,91 de 09/11. Não reiterar a cobrança do comprovante já localizado. Manter identificação da despesa, documentação fiscal e conciliação do saldo.
 
 **Assunto:** PDDE | Pendências de novembro de 2026 | Ciep Graciliano Ramos
 
