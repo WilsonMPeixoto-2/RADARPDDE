@@ -467,8 +467,9 @@
         "2026-01-01",
         "2026-12-31"
       ],
-      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-basico-rendimentos-conciliacao.md",
-      "programa": "Básico"
+      "caminho": "docs/radar-intelligence/CONSULTAR.md",
+      "programa": "Básico",
+      "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-basico-rendimentos-conciliacao.md"
     }
   ]
 }
