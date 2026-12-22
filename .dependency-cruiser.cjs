@@ -1,5 +1,12 @@
 'use strict';
 
+const teamEntry = '^supabase/functions/team-account-management/index\\.ts$';
+const sdkVersion = require('./package.json').devDependencies['@supabase/supabase-js'];
+const unresolved = {
+    couldNotResolve: true,
+    dependencyTypesNot: ['npm', 'npm-dev', 'npm-optional', 'npm-peer']
+};
+
 module.exports = {
     forbidden: [
         {
@@ -27,8 +34,21 @@ module.exports = {
             name: 'no-unresolved-local-dependencies',
             severity: 'error',
             comment: 'Imports/requires locais devem resolver para arquivos existentes.',
-            from: { path: '^(src|scripts|supabase/functions)/' },
-            to: { couldNotResolve: true, dependencyTypesNot: ['npm', 'npm-dev', 'npm-optional', 'npm-peer'] }
+            from: { path: '^(src|scripts|supabase/functions)/', pathNot: teamEntry },
+            to: unresolved
+        },
+        {
+            name: 'no-unresolved-team-account-dependencies',
+            severity: 'error',
+            comment: 'O Deno resolve os dois imports de registro. Os arquivos locais continuam obrigatórios.',
+            from: { path: teamEntry },
+            to: {
+                ...unresolved,
+                pathNot: [
+                    '^jsr:@supabase/functions-js/edge-runtime\\.d\\.ts$',
+                    '^npm:@supabase/supabase-js@' + sdkVersion.replaceAll('.', '\\.') + '$'
+                ]
+            }
         }
     ],
     options: {
