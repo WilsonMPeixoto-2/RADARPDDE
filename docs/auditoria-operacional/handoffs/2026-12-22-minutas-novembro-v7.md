@@ -137,6 +137,8 @@ Equipe do PDDE da GAD
 <a id="u-0431004"></a>
 ## Escola Municipal Alfredo Gomes
 
+> **Reconferência de 22/12, NF 402:** o inventário permanece como pedido registrado. Na consolidação anexada à nota (p. 7), faltam a unidade, a quantidade e os itens vencedores do campo 14; o total de R$ 2.492,00 está correto. A minuta abaixo reproduz o pedido já registrado, mas fica em revisão para incorporar a correção da pesquisa, sem repetir nota, atesto ou pagamento. A busca não incluiu o Outlook desta escola.
+
 **Assunto:** PDDE | Pendências de novembro de 2026 | Escola Municipal Alfredo Gomes
 
 Prezada equipe gestora,
