@@ -458,6 +458,17 @@
         "2026-11-30"
       ],
       "caminho": "docs/radar-intelligence/CONSULTAR.md"
+    },
+    {
+      "id": "2026-12-22-basico-rendimentos-conciliacao-01",
+      "tipo": "inventario",
+      "data": "2026-12-22",
+      "periodo": [
+        "2026-01-01",
+        "2026-12-31"
+      ],
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-basico-rendimentos-conciliacao.md",
+      "programa": "Básico"
     }
   ]
 }
