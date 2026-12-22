@@ -6,7 +6,7 @@ O lote-base originalmente reúne 133 providências. A minuta complementar da Jos
 
 ## Situação da conferência em 22/12, às 11h27 (Brasília)
 
-Rodadas `2026-12-22-minutas-novembro-alinhamento-02` e `2026-12-22-minutas-novembro-alinhamento-03`. Foram comparadas as 38 minutas e as fichas vigentes, com nova leitura após as retificações da Joseph Bloch, do Alfredo Gomes e da Jorge de Gouveia. A rodada não representa uma nova varredura integral de todas as pastas e mensagens institucionais. Antes de usar os textos para cobrança, conferir entregas posteriores e obter autorização de envio. Na rodada `2026-12-22-minutas-novembro-revisao-documental-04`, sete minutas foram retidas após comparar a v7 com os comprovantes e a revisão documental das 25 escolas. Na reconferência `2026-12-22-triagem-cruzada-nf12624101-06`, a retenção da Cruzada São Sebastião foi retirada após consultar a justificativa e o extrato; seis retenções permaneciam naquele corte. A rodada `2026-12-22-triagem-raul-graciliano-07` retirou os pedidos repetidos de comprovante no Raul Pederneiras e no Graciliano Ramos. Na rodada `2026-12-22-triagem-roraima-nf91110001-08`, a Roraima teve confirmados o número correto da nota e os itens vencedores a discriminar. Na rodada `2026-12-22-triagem-herbert-novembro-09`, o Herbert Moses teve os pedidos repetidos de comprovantes retirados da cobrança do projetor e a divergência da NF 987 explicitada conforme a ficha. Na rodada `2026-12-22-triagem-cardeal-novembro-10`, o Cardeal Câmara teve a pesquisa da NF 718 e a versão assinada do demonstrativo conciliadas na minuta. A retenção documental conhecida que permanece é a do Odilon Braga. As demais não receberam liberação automática: esta conferência não cobre integralmente novas entregas de todas as escolas. Não houve envio. A regra de conferência entre sessões foi integrada à versão principal no PR #659; esta revisão de minutas permanece no PR #658.
+Rodadas `2026-12-22-minutas-novembro-alinhamento-02` e `2026-12-22-minutas-novembro-alinhamento-03`. Foram comparadas as 38 minutas e as fichas vigentes, com nova leitura após as retificações da Joseph Bloch, do Alfredo Gomes e da Jorge de Gouveia. A rodada não representa uma nova varredura integral de todas as pastas e mensagens institucionais. Antes de usar os textos para cobrança, conferir entregas posteriores e obter autorização de envio. Na rodada `2026-12-22-minutas-novembro-revisao-documental-04`, sete minutas foram retidas após comparar a v7 com os comprovantes e a revisão documental das 25 escolas. Na reconferência `2026-12-22-triagem-cruzada-nf12624101-06`, a retenção da Cruzada São Sebastião foi retirada após consultar a justificativa e o extrato; seis retenções permaneciam naquele corte. A rodada `2026-12-22-triagem-raul-graciliano-07` retirou os pedidos repetidos de comprovante no Raul Pederneiras e no Graciliano Ramos. Na rodada `2026-12-22-triagem-roraima-nf91110001-08`, a Roraima teve confirmados o número correto da nota e os itens vencedores a discriminar. Na rodada `2026-12-22-triagem-herbert-novembro-09`, o Herbert Moses teve os pedidos repetidos de comprovantes retirados da cobrança do projetor e a divergência da NF 987 explicitada conforme a ficha. Na rodada `2026-12-22-triagem-cardeal-novembro-10`, o Cardeal Câmara teve a pesquisa da NF 718 e a versão assinada do demonstrativo conciliadas na minuta. Na rodada `2026-12-22-triagem-odilon-novembro-11`, o Odilon Braga teve ajustados os pedidos das NFs 31 e 34: a planilha já continha os CNPJs de B e C e as três propostas listadas. As sete retenções pontuais foram tratadas; isso não comprova uma nova varredura integral de entregas posteriores nas 38 escolas. As demais não receberam liberação automática: esta conferência não cobre integralmente novas entregas de todas as escolas. Não houve envio. A regra de conferência entre sessões foi integrada à versão principal no PR #659; esta revisão de minutas permanece no PR #658.
 
 ### Redação para as escolas, 22/12/2026
 
@@ -228,7 +228,7 @@ Equipe do PDDE da GAD
 <a id="u-0431008"></a>
 ## Escola Municipal Odilon Braga
 
-> **Retida para reconferência documental.** Na NF 31, conferir a consolidação assinada sem pedir novamente os CNPJs de B e C já preenchidos. Na NF 34, a planilha lista três propostas; não repetir o pedido de justificar fornecedor único. Conferir também quais vias de inventário já foram assinadas para as NFs 31 e 2944.
+> **Reconferência de 22/12:** a planilha vigente já traz os CNPJs das propostas B e C da NF 31 e lista três propostas na NF 34. A minuta pede as vias corretas e assinadas, sem cobrar novamente a justificativa de proposta única.
 
 **Assunto:** PDDE | Pendências de novembro de 2026 | Escola Municipal Odilon Braga
 
@@ -254,11 +254,11 @@ Incluir na pasta “Conectada” a versão assinada da aba “Consolidação 1�
 
 ☐ **NF 31 · Carrinho e caixa de som**
 
-Na aba “Consolidação 2” da pesquisa de preços, preencher o CNPJ dos fornecedores das propostas B e C. Incluir a versão assinada na pasta “Adolescências”.
+Disponibilizar na pasta “Adolescências” a aba “Consolidação 2” da pesquisa de preços, datada e assinada. Os CNPJs das propostas B e C já estão preenchidos. Corrigir ou esclarecer a data de quitação no recibo da NF 31: consta 29/10/2026, mas o Pix apresentado é de 03/11/2026.
 
 ☐ **NF 34 · Papelaria e jardinagem**
 
-Incluir na pasta “Adolescências” a pesquisa de preços completa e assinada ou justificar por que foi obtida apenas uma proposta. A justificativa recebida explica o parcelamento.
+Disponibilizar na pasta “Adolescências” as propostas originais listadas na aba “Consolidação 1” e a consolidação assinada. Conferir e completar o CNPJ da proposta C na célula G14 dessa aba. A planilha já registra três propostas; não é necessário justificar proposta única nem reenviar a justificativa de parcelamento.
 
 ☐ **NF 2944 · Mesa escolar**
 
