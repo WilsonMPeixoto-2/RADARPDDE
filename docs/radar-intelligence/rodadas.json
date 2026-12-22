@@ -482,6 +482,41 @@
       "caminho": "docs/radar-intelligence/CONSULTAR.md",
       "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-basico-rendimentos-conciliacao.md",
       "programa": "Básico"
+    },
+    {
+      "id": "2026-12-22-minuta-setembro-basico-revisao-01",
+      "tipo": "minutas",
+      "data": "2026-12-22",
+      "periodo": [
+        "2026-09-01",
+        "2026-09-30"
+      ],
+      "caminho": "docs/radar-intelligence/CONSULTAR.md",
+      "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-revisadas.md",
+      "programa": "Básico"
+    },
+    {
+      "id": "2026-12-22-minuta-outubro-basico-revisao-01",
+      "tipo": "minutas",
+      "data": "2026-12-22",
+      "periodo": [
+        "2026-10-01",
+        "2026-10-31"
+      ],
+      "caminho": "docs/radar-intelligence/CONSULTAR.md",
+      "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-revisadas.md",
+      "programa": "Básico"
+    },
+    {
+      "id": "2026-12-22-minutas-novembro-v6",
+      "tipo": "minutas",
+      "data": "2026-12-22",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/radar-intelligence/CONSULTAR.md",
+      "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-revisadas.md"
     }
   ]
 }
