@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-22",
+  "record_type": "Consolidação dos resultados dos artefatos de QA; não é exportação bruta.",
+  "environment": {
+    "browser": "Chrome",
+    "database": "Supabase descartável",
+    "cpu": 1,
+    "institutional_data": false
+  },
+  "release": {
+    "pull_request": 661,
+    "tested_head": "7981196ae6f677999f03efbe78b1d2251e80b1d8",
+    "production_commit": "df67b9de0fde61169216a4ccafd3fb2d7213b300",
+    "approved_pull_request_workflows": 13
+  },
+  "comparison": {
+    "run_id": 51198981154,
+    "job_id": 158136887055,
+    "artifact_id": 17606484889,
+    "sessions": 3,
+    "writers": 2,
+    "observer_sessions": 1,
+    "contact_reload_batch_window_ms": 15000,
+    "results": [
+      {
+        "version": "base",
+        "successful_synthetic_writes": 25,
+        "persisted_contacts": 25,
+        "general_read_post": 39,
+        "http_5xx": 0,
+        "end_to_all_sessions_converged_ms": 3536
+      },
+      {
+        "version": "candidate",
+        "successful_synthetic_writes": 25,
+        "persisted_contacts": 25,
+        "general_read_post": 13,
+        "http_5xx": 0,
+        "end_to_all_sessions_converged_ms": 15620
+      }
+    ]
+  },
+  "cadence": {
+    "run_id": 51200634615,
+    "job_id": 158142527471,
+    "artifact_id": 17607068582,
+    "version": "base sem a correção",
+    "writers": 1,
+    "results": [
+      {
+        "sessions": 1,
+        "write_interval_s": 3,
+        "general_read_post": 11,
+        "confirmation_p95_ms": 63,
+        "end_to_all_sessions_converged_ms": 5,
+        "successful_synthetic_writes": 12,
+        "persisted_contacts": 12,
+        "http_5xx": 0
+      },
+      {
+        "sessions": 1,
+        "write_interval_s": 10,
+        "general_read_post": 11,
+        "confirmation_p95_ms": 56,
+        "end_to_all_sessions_converged_ms": 8,
+        "successful_synthetic_writes": 12,
+        "persisted_contacts": 12,
+        "http_5xx": 0
+      },
+      {
+        "sessions": 3,
+        "write_interval_s": 3,
+        "general_read_post": 35,
+        "confirmation_p95_ms": 332,
+        "end_to_all_sessions_converged_ms": 3550,
+        "successful_synthetic_writes": 12,
+        "persisted_contacts": 12,
+        "http_5xx": 0
+      },
+      {
+        "sessions": 3,
+        "write_interval_s": 10,
+        "general_read_post": 36,
+        "confirmation_p95_ms": 55,
+        "end_to_all_sessions_converged_ms": 3537,
+        "successful_synthetic_writes": 12,
+        "persisted_contacts": 12,
+        "http_5xx": 0
+      }
+    ]
+  }
+}
