@@ -72,12 +72,17 @@ test('Broadcast da escola aberta usa refresh escolar e não releitura global', a
     }]);
 });
 
-test('contato da escola aberta continua no refresh global conservador', async () => {
+test('contato da escola aberta continua no refresh global conservador', async t => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
     const harness = createHarness();
     await harness.controller.start();
 
     harness.emit({ entity: 'pendency_contacts', operation: 'UPDATE', schoolId: 'school-a' });
-    await new Promise(resolve => setTimeout(resolve, 10));
+    t.mock.timers.tick(14999);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(harness.globalRefreshes.length, 0);
+    t.mock.timers.tick(1);
+    await new Promise(resolve => setImmediate(resolve));
 
     assert.equal(harness.schoolRefreshes.length, 0);
     assert.deepEqual(harness.globalRefreshes, [{
@@ -110,3 +115,4 @@ test('outra escola é adiada sem refresh da tela atual', async () => {
     assert.equal(harness.globalRefreshes.length, 0);
     assert.deepEqual(harness.controller.getMetrics().dirtySchoolIds, ['school-b']);
 });
+

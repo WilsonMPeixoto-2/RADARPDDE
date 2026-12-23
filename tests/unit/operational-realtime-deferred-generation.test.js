@@ -144,28 +144,41 @@ test('geração nova não é apagada pelo término da reconciliação anterior',
     assert.deepEqual(harness.controller.getMetrics().dirtySchoolIds, []);
 });
 
-test('refresh global autoritativo cobre e limpa escolas diferidas anteriores', async () => {
+test('refresh global autoritativo cobre e limpa escolas diferidas anteriores', async t => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
     const harness = createHarness();
     await harness.controller.start();
     harness.emit({ entity: 'assets', operation: 'UPDATE', schoolId: 'school-b' });
-    await wait();
+    assert.deepEqual(harness.controller.getMetrics().dirtySchoolIds, ['school-b']);
     harness.emit({ entity: 'pendency_contacts', operation: 'UPDATE', schoolId: 'school-a' });
-    await wait();
+    t.mock.timers.tick(14999);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(harness.globalCalls.length, 0);
+    assert.deepEqual(harness.controller.getMetrics().dirtySchoolIds, ['school-b']);
+    t.mock.timers.tick(1);
+    await new Promise(resolve => setImmediate(resolve));
 
     assert.equal(harness.globalCalls.length, 1);
     assert.deepEqual(harness.controller.getMetrics().dirtySchoolIds, []);
 });
 
-test('refresh global pulado não finge ter reconciliado escola diferida', async () => {
+test('refresh global pulado não finge ter reconciliado escola diferida', async t => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
     const harness = createHarness({
         globalBehavior: () => ({ skipped: true, reason: 'editing', pending: true })
     });
     await harness.controller.start();
     harness.emit({ entity: 'assets', operation: 'UPDATE', schoolId: 'school-b' });
-    await wait();
+    assert.deepEqual(harness.controller.getMetrics().dirtySchoolIds, ['school-b']);
     harness.emit({ entity: 'pendency_contacts', operation: 'UPDATE', schoolId: 'school-a' });
-    await wait();
+    t.mock.timers.tick(14999);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(harness.globalCalls.length, 0);
+    assert.deepEqual(harness.controller.getMetrics().dirtySchoolIds, ['school-b']);
+    t.mock.timers.tick(1);
+    await new Promise(resolve => setImmediate(resolve));
 
     assert.equal(harness.globalCalls.length, 1);
     assert.deepEqual(harness.controller.getMetrics().dirtySchoolIds, ['school-b']);
 });
+

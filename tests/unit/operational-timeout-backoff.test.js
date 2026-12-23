@@ -7,6 +7,8 @@ const { createController: createRefresh } = require('../../src/integration/opera
 const { createController: createRealtime } = require('../../src/integration/operational-realtime-invalidation.js');
 const { publicMessageFor } = require('../../src/application/error-mapper.js');
 
+const CONTACT_BATCH_MS = 15000;
+
 async function setup(t, {school = false, duration = 0, recover = Infinity, fallback = false, postgresCode = '57014'} = {}) {
     let now = 180000, seq = 0, emit, author = true, editing = false;
     t.mock.method(Date, 'now', () => now);
@@ -181,7 +183,7 @@ test('invalidações de escolas distintas durante espera preservam cobertura glo
 test('saída da sessão cancela a tentativa adiada', async t => {
     const h = await setup(t);
     h.send();
-    await h.tick(5000);
+    await h.tick(CONTACT_BATCH_MS + 3000);
     h.signOut();
     await h.tick(60000);
     assert.equal(h.calls.length, 1);
@@ -193,7 +195,7 @@ test('saída da sessão cancela a tentativa adiada', async t => {
 test('preserva a edição e retoma a leitura quando o formulário é fechado', async t => {
     const h = await setup(t, {recover: 2});
     h.send();
-    await h.tick(5000);
+    await h.tick(CONTACT_BATCH_MS + 3000);
     h.edit(true);
     await h.tick(60000);
     assert.equal(h.calls.length, 1);
@@ -244,7 +246,7 @@ test('o aviso persistente usa o componente do RADAR e é removido ao recuperar o
     const source = fs.readFileSync(path.resolve(__dirname, '../../src/integration/shared-interactions.js'), 'utf8');
     vm.runInNewContext(source, {window: h.root});
     h.send();
-    await h.tick(70000);
+    await h.tick(CONTACT_BATCH_MS + 68000);
     const region = doc.getElementById('radar-refresh-status');
     assert.ok(region);
     assert.equal(doc.body.children[0], region);
@@ -271,11 +273,12 @@ test('nenhum aviso antigo deve substituir outra mensagem depois da recuperação
     const first = {removed: false, remove() {this.removed = true;}};
     h.root.RadarSharedInteractions.notify = () => first;
     h.send();
-    await h.tick(68000);
+    await h.tick(CONTACT_BATCH_MS + 66000);
     let repeats = 0;
     h.root.RadarSharedInteractions.notify = () => {repeats += 1;};
     for (let i = 0; i < 30; i += 1) h.send();
-    await h.tick(40000);
+    // A interação só pode recuperar após o novo lote e a espera do timeout subsequente.
+    await h.tick(CONTACT_BATCH_MS + 30000);
     assert.equal(first.removed, false);
     assert.equal(repeats, 0);
     assert.equal(h.calls.length, 3);
@@ -288,10 +291,10 @@ test('nenhum aviso antigo deve substituir outra mensagem depois da recuperação
 test('uma consulta de outro mês não herda a espera do mês anterior', async t => {
     const h = await setup(t, {recover: 2});
     h.send();
-    await h.tick(5000);
+    await h.tick(CONTACT_BATCH_MS + 3000);
     h.root.RadarCompetenceContext.getState = () => ({activeKey: '2026-10'});
     h.send();
-    await h.tick(4000);
+    await h.tick(CONTACT_BATCH_MS + 2000);
     assert.equal(h.paints.length, 1);
     await h.tick(60000);
     assert.equal(h.calls.length, 2);
@@ -302,7 +305,7 @@ test('uma consulta de outro mês não herda a espera do mês anterior', async t 
 test('uma resposta tardia após a saída não rearma a fila de atualização', async t => {
     const h = await setup(t, {duration: 8000});
     h.send();
-    await h.tick(8000);
+    await h.tick(CONTACT_BATCH_MS + 6000);
     h.signOut();
     await h.tick(90000);
     assert.equal(h.calls.length, 1);
@@ -314,7 +317,7 @@ test('uma resposta tardia após a saída não rearma a fila de atualização', a
 test('o erro do segundo pedido já em curso não restaura a pendência após sair', async t => {
     const h = await setup(t, {duration: 8000});
     h.send();
-    await h.tick(43000);
+    await h.tick(CONTACT_BATCH_MS + 41000);
     assert.equal(h.calls.length, 2);
     h.signOut();
     await h.tick(90000);
@@ -322,3 +325,4 @@ test('o erro do segundo pedido já em curso não restaura a pendência após sai
     assert.equal(h.refresh.hasPendingRefresh(), false);
     assert.equal(h.queue.size, 0);
 });
+

@@ -22,6 +22,8 @@
     const TOPIC = 'radar:operational';
     const EVENT = 'operational-change';
     const DEFAULT_DEBOUNCE_MS = 2000;
+    // Janela fixa apenas para o lote de contatos; não atrasa uma releitura geral já agendada.
+    const CONTACT_BATCH_WINDOW_MS = 15000;
     // A rajada pode prolongar a janela trailing, mas não adiar a releitura
     // indefinidamente. O limite é de agendamento, não de latência da RPC.
     // Limite experimental de 30 s com debounce de 2 s, alinhado ao intervalo
@@ -171,6 +173,12 @@
         function scheduleRefresh(reason = 'realtime', options = {}) {
             if (destroyed) return false;
             let schoolId = text(options.schoolId);
+            const contactBatch = options.contactBatch === true && !schoolId;
+            const hasScheduledRefresh = timer != null;
+            if (contactBatch && hasScheduledRefresh && !scheduledSchoolId) {
+                metrics.coalescedBroadcasts += 1;
+                return true;
+            }
             // Um debounce agrupa todas as invalidações ainda não executadas.
             // Global domina escola; duas escolas exigem a cobertura global.
             if (timer != null && scheduledSchoolId !== schoolId) schoolId = '';
@@ -179,7 +187,9 @@
                 ? root.performance.now() : Date.now();
             const burstStartedAt = scheduledSince ?? now;
             const elapsed = Math.max(0, now - burstStartedAt);
-            const delay = Math.min(debounceMs, Math.max(0, debounceMs * MAX_DEBOUNCE_WINDOWS - elapsed));
+            const delay = contactBatch && !hasScheduledRefresh
+                ? CONTACT_BATCH_WINDOW_MS
+                : Math.min(debounceMs, Math.max(0, debounceMs * MAX_DEBOUNCE_WINDOWS - elapsed));
             clearScheduledRefresh();
             scheduledSince = burstStartedAt;
             scheduledSchoolId = schoolId;
@@ -244,7 +254,7 @@
                 scheduleRefresh('realtime-school', { schoolId: payload.schoolId });
                 return;
             }
-            scheduleRefresh('realtime');
+            scheduleRefresh('realtime', { contactBatch: entity === 'pendency_contacts' });
         }
 
         function handleNavigationCommitted(event) {
