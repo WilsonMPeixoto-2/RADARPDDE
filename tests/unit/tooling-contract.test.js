@@ -33,7 +33,7 @@ test('mantém o renderer institucional interno e fixa ExcelJS somente para o pro
     const prettierIgnore = read('.prettierignore');
     assert.match(prettierIgnore, /^vendor\/$/m);
     assert.equal(packageJson.devDependencies.eslint, '10.17.0');
-    assert.equal(packageJson.devDependencies.knip, '6.57.0');
+    assert.equal(packageJson.devDependencies.knip, '6.58.0');
     assert.equal(packageJson.devDependencies['dependency-cruiser'], '18.9.1');
     assert.equal(packageJson.devDependencies['eslint-plugin-no-unsanitized'], '4.1.5');
     assert.equal(packageJson.devDependencies['eslint-plugin-playwright'], '2.12.3');
@@ -269,7 +269,7 @@ test('tooling A/B fixa ambiente, qualidade CSS, revisão de dependências e regr
     const visualConfig = read('playwright.visual.config.js');
 
     assert.equal(packageJson.devDependencies['@supabase/supabase-js'], '2.121.0');
-    assert.equal(packageJson.devDependencies.stylelint, '18.2.0');
+    assert.equal(packageJson.devDependencies.stylelint, '18.3.0');
     assert.equal(packageJson.devDependencies['stylelint-config-recommended'], '19.1.0');
     assert.equal(packageJson.scripts['lint:css'], 'stylelint "styles.css" "src/styles/**/*.css"');
     assert.match(packageJson.scripts['test:readiness'], /lint:css/);
