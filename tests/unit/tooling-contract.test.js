@@ -33,15 +33,28 @@ test('mantém o renderer institucional interno e fixa ExcelJS somente para o pro
     const prettierIgnore = read('.prettierignore');
     assert.match(prettierIgnore, /^vendor\/$/m);
     assert.equal(packageJson.devDependencies.eslint, '10.17.0');
-    assert.equal(packageJson.devDependencies.knip, '6.57.0');
+    assert.equal(packageJson.devDependencies.knip, '6.58.0');
     assert.equal(packageJson.devDependencies['dependency-cruiser'], '18.9.1');
     assert.equal(packageJson.devDependencies['eslint-plugin-no-unsanitized'], '4.1.5');
     assert.equal(packageJson.devDependencies['eslint-plugin-playwright'], '2.12.3');
     assert.equal(packageJson.devDependencies.lighthouse, '13.9.1');
     assert.equal(packageJson.devDependencies['@lhci/cli'], undefined);
-    assert.equal(packageJson.overrides['brace-expansion@^1.0.0'], '1.1.21');
-    assert.equal(packageJson.overrides['brace-expansion@^2.0.0'], '2.1.7');
-    assert.equal(packageJson.overrides['brace-expansion@^5.0.0'], '5.0.12');
+    assert.equal(packageJson.overrides['brace-expansion@^1.0.0'], undefined);
+    assert.equal(packageJson.overrides['brace-expansion@^2.0.0'], '2.1.8');
+    assert.equal(packageJson.overrides['brace-expansion@^5.0.0'], undefined);
+    assert.equal(packageJson.overrides['minimatch@^11.0.0'], '11.0.23');
+    assert.doesNotMatch(lockfile, /"brace-expansion": "\^1\./);
+    const lockPackages = readJson('package-lock.json').packages;
+    const braceExpansion = Object.entries(lockPackages)
+        .filter(([key]) => key.endsWith('/node_modules/brace-expansion') || key === 'node_modules/brace-expansion');
+    assert.ok(braceExpansion.length > 0, 'brace-expansion deve permanecer inventariado no lockfile');
+    assert.ok(braceExpansion.every(([, pkg]) => !/^1\./.test(pkg.version)),
+        'brace-expansion 1.x não deve reaparecer no lockfile');
+    assert.equal(lockPackages['node_modules/brace-expansion']?.version, '5.1.6',
+        'minimatch 11.0.23 deve resolver brace-expansion 5.1.6 sem override redundante');
+    assert.equal(lockPackages['node_modules/readdir-glob/node_modules/brace-expansion']?.version, '2.1.8',
+        'readdir-glob deve manter brace-expansion 2.1.8 corrigido contra GHSA-6jwq-xf8q-xcwh');
+    assert.equal(lockPackages['node_modules/minimatch']?.version, '11.0.23');
     assert.equal(packageJson.overrides['fast-uri'], '3.1.9');
     assert.equal(packageJson.overrides.qs, undefined);
     assert.equal(packageJson.overrides['cross-spawn@^7.0.0'], '7.1.2');
@@ -107,6 +120,9 @@ test('configura Knip para analisar o projeto híbrido sem falsos positivos de ru
         assert.ok(knip.ignoreDependencies.includes('jsr'));
         assert.ok(knip.ignoreDependencies.includes('npm'));
         assert.equal(knip.entry.includes('eslint.config.js'), false);
+        assert.equal(knip.entry.includes('app.js'), false);
+        assert.equal(knip.entry.includes('config.js'), false);
+        assert.equal(knip.entry.includes('config.runtime.js'), false);
         assert.match(configSource, /RADAR_DEPLOYMENT_URL \|\|=/);
         assert.match(dependencyWorkflow, /Inventariar dependências e imports com Knip/);
         assert.doesNotMatch(dependencyWorkflow, /id: knip-audit\s+continue-on-error: true/);
@@ -174,6 +190,7 @@ test('Fase C3 usa um único servidor Node canônico e remove http-server da árv
     assert.equal(fs.existsSync(path.join(ROOT, 'scripts/serve-radar.mjs')), true);
     assert.equal(fs.existsSync(path.join(ROOT, 'tests/support/spa-server.mjs')), false);
     assert.doesNotMatch(lockfile, /"node_modules\/http-server"/);
+    assert.doesNotMatch(read('.github/dependabot.yml'), /http-server/);
 
     for (const configPath of [
         'playwright.config.js',
@@ -269,7 +286,7 @@ test('tooling A/B fixa ambiente, qualidade CSS, revisão de dependências e regr
     const visualConfig = read('playwright.visual.config.js');
 
     assert.equal(packageJson.devDependencies['@supabase/supabase-js'], '2.121.0');
-    assert.equal(packageJson.devDependencies.stylelint, '18.2.0');
+    assert.equal(packageJson.devDependencies.stylelint, '18.3.0');
     assert.equal(packageJson.devDependencies['stylelint-config-recommended'], '19.1.0');
     assert.equal(packageJson.scripts['lint:css'], 'stylelint "styles.css" "src/styles/**/*.css"');
     assert.match(packageJson.scripts['test:readiness'], /lint:css/);

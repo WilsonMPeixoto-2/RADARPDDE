@@ -30,14 +30,14 @@ test('ExcelJS conserva o contrato CJS do Archiver e resolve Glob corrigido nos c
     const manifest = require('../../package.json');
     const lock = require('../../package-lock.json');
     assert.equal(manifest.overrides.exceljs.unzipper, '0.12.5');
-    assert.equal(manifest.overrides.exceljs['archiver-utils'].glob, '14.0.6');
+    assert.equal(manifest.overrides.exceljs['archiver-utils'].glob, '14.0.9');
     assert.equal(manifest.overrides.glob, undefined);
     assert.equal(excelRequire('archiver/package.json').version, '5.3.2');
     assert.equal(excelRequire('unzipper/package.json').version, '0.12.5');
     for (const [consumer, version] of [[archiverRequire, '2.1.0'], [zipRequire, '3.0.4']]) {
         const utilsRequire = createRequire(consumer.resolve('archiver-utils'));
         assert.equal(consumer('archiver-utils/package.json').version, version);
-        assert.equal(utilsRequire('glob/package.json').version, '14.0.6');
+        assert.equal(utilsRequire('glob/package.json').version, '14.0.9');
     }
     assert.ok(!Object.entries(lock.packages).some(([name, pkg]) =>
         /(?:^|\/)node_modules\/rimraf$/.test(name) && /^2\./.test(pkg.version)));

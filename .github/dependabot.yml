@@ -30,7 +30,6 @@ updates:
           - "acorn-walk"
           - "ajv"
           - "esbuild"
-          - "http-server"
           - "prettier"
           - "typescript"
     ignore:
