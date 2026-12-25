@@ -11,9 +11,9 @@ const { spawnSync } = require('node:child_process');
 const ROOT = path.resolve(__dirname, '../..');
 const rootRequire = createRequire(path.join(ROOT, 'package.json'));
 const consumers = [
-    { name: 'ESLint/minimatch 11', load: createRequire(rootRequire.resolve('eslint')) },
-    { name: 'glob/minimatch 3', load: createRequire(rootRequire.resolve('glob')) },
-    { name: 'readdir-glob/minimatch 5', load: createRequire(rootRequire.resolve('readdir-glob')) }
+    { name: 'ESLint/minimatch 11', major: '11', load: createRequire(rootRequire.resolve('eslint')) },
+    { name: 'glob/minimatch 11', major: '11', load: createRequire(rootRequire.resolve('glob')) },
+    { name: 'readdir-glob/minimatch 5', major: '5', load: createRequire(rootRequire.resolve('readdir-glob')) }
 ];
 
 // Run potentially unsafe parsing in a bounded child, through the consumer's actual
@@ -58,6 +58,11 @@ for (const consumer of consumers) {
 
     test(consumer.name + ': limita reescritas patológicas mantendo a entrada residual literal', () => {
         expandInChild(consumer, '{a}' + '}'.repeat(8000) + ',z}', 'rewrite');
+    });
+
+    test(consumer.name + ': limita orçamento de varredura/passos contra DoS de CPU (GHSA-6jwq-xf8q-xcwh)', () => {
+        assert.equal(consumer.load('minimatch/package.json').version.split('.')[0], consumer.major);
+        expandInChild(consumer, '{'.repeat(200) + '{a,b,c}'.repeat(12) + '}'.repeat(200), 'rewrite');
     });
 
     test(consumer.name + ': preserva padrões legítimos, sequências, escapes e opções', () => {

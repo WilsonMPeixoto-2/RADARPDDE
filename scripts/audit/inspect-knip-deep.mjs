@@ -5,16 +5,16 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const knip = path.join(root, 'node_modules', '.bin', process.platform === 'win32' ? 'knip.cmd' : 'knip');
+const knipCli = path.join(root, 'node_modules', 'knip', 'bin', 'knip.js');
 const args = [
+  knipCli,
   '--config', 'knip.config.cjs',
   '--include', 'files,exports,types',
   '--reporter', 'json',
   '--no-progress', '--no-exit-code', '--no-config-hints'
 ];
-const result = spawnSync(knip, args, {
+const result = spawnSync(process.execPath, args, {
   cwd: root, encoding: 'utf8', timeout: 180_000,
-  shell: process.platform === 'win32',
   maxBuffer: 12 * 1024 * 1024
 });
 

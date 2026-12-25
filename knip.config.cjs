@@ -6,10 +6,10 @@
 process.env.RADAR_DEPLOYMENT_URL ||= 'http://127.0.0.1:4175';
 
 module.exports = Object.freeze({
+    // app.js, config.js e config.runtime.js já são descobertos pelo plugin de
+    // scripts do package.json (`npm run check` / `lint:security`), evitando
+    // Configuration hints redundantes no Knip.
     entry: Object.freeze([
-        'app.js',
-        'config.js',
-        'config.runtime.js',
         'lighthouserc.cjs',
         'playwright*.config.js',
         'scripts/**/*.{js,mjs}',

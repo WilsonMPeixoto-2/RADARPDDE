@@ -588,3 +588,44 @@ test('bloqueia escalada, consumidor adicional, advisory novo e reaparecimento ap
     assertGlobBlocked(extra);
     assert.ok(extra.violations.some(v => v.code === 'NEW_ADVISORY' && v.advisory === 'GHSA-AAAA-BBBB-CCCC'));
 });
+
+test('resolveRuntimeAuditCommand evita shell e funciona em Windows e POSIX sem EINVAL', async () => {
+    const policy = await import(POLICY_URL);
+    const npmCli = 'C:\\tools\\npm\\bin\\npm-cli.js';
+    const viaNpmExec = policy.resolveRuntimeAuditCommand({
+        platform: 'win32',
+        execPath: 'C:\\node\\node.exe',
+        env: { npm_execpath: npmCli },
+        existsSync: target => target === npmCli
+    });
+    assert.equal(viaNpmExec.command, 'C:\\node\\node.exe');
+    assert.deepEqual(viaNpmExec.args, [npmCli, 'audit', '--omit=dev', '--audit-level=high']);
+
+    const bundledCli = path.win32.join(path.win32.dirname('C:\\node\\node.exe'), 'node_modules', 'npm', 'bin', 'npm-cli.js');
+    const viaBundled = policy.resolveRuntimeAuditCommand({
+        platform: 'win32',
+        execPath: 'C:\\node\\node.exe',
+        env: {},
+        existsSync: target => target === bundledCli
+    });
+    assert.equal(viaBundled.command, 'C:\\node\\node.exe');
+    assert.deepEqual(viaBundled.args, [bundledCli, 'audit', '--omit=dev', '--audit-level=high']);
+
+    const viaCmd = policy.resolveRuntimeAuditCommand({
+        platform: 'win32',
+        execPath: 'C:\\node\\node.exe',
+        env: { ComSpec: 'C:\\Windows\\System32\\cmd.exe' },
+        existsSync: () => false
+    });
+    assert.equal(viaCmd.command, 'C:\\Windows\\System32\\cmd.exe');
+    assert.deepEqual(viaCmd.args, ['/d', '/s', '/c', 'npm.cmd audit --omit=dev --audit-level=high']);
+
+    const posix = policy.resolveRuntimeAuditCommand({
+        platform: 'linux',
+        execPath: '/usr/bin/node',
+        env: {},
+        existsSync: () => false
+    });
+    assert.equal(posix.command, 'npm');
+    assert.deepEqual(posix.args, ['audit', '--omit=dev', '--audit-level=high']);
+});

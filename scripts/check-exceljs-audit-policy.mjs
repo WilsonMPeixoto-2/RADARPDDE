@@ -268,9 +268,43 @@ function evaluateAuditReport(report, lockfile = null, now = new Date()) {
   });
 }
 
+const RUNTIME_AUDIT_ARGS = Object.freeze(['audit', '--omit=dev', '--audit-level=high']);
+
+function resolveRuntimeAuditCommand({
+  platform = process.platform,
+  execPath = process.execPath,
+  env = process.env,
+  existsSync = fs.existsSync
+} = {}) {
+  const npmExecPath = String(env?.npm_execpath || '').trim();
+  if (npmExecPath && /\.[cm]?js$/i.test(npmExecPath) && existsSync(npmExecPath)) {
+    return Object.freeze({
+      command: execPath,
+      args: Object.freeze([npmExecPath, ...RUNTIME_AUDIT_ARGS])
+    });
+  }
+  if (platform === 'win32') {
+    const bundledNpmCli = path.win32.join(path.win32.dirname(execPath), 'node_modules', 'npm', 'bin', 'npm-cli.js');
+    if (existsSync(bundledNpmCli)) {
+      return Object.freeze({
+        command: execPath,
+        args: Object.freeze([bundledNpmCli, ...RUNTIME_AUDIT_ARGS])
+      });
+    }
+    return Object.freeze({
+      command: String(env?.ComSpec || 'cmd.exe'),
+      args: Object.freeze(['/d', '/s', '/c', `npm.cmd ${RUNTIME_AUDIT_ARGS.join(' ')}`])
+    });
+  }
+  return Object.freeze({
+    command: 'npm',
+    args: RUNTIME_AUDIT_ARGS
+  });
+}
+
 function verifyRuntimeDependencyAudit(root = ROOT) {
-  const npmCommand = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-  const result = spawnSync(npmCommand, ['audit', '--omit=dev', '--audit-level=high'], {
+  const invocation = resolveRuntimeAuditCommand();
+  const result = spawnSync(invocation.command, [...invocation.args], {
     cwd: root,
     encoding: 'utf8',
     env: process.env
@@ -366,6 +400,7 @@ export {
   evaluateAuditReport,
   lockfileReachesPackage,
   reachesApprovedDirectPackage,
+  resolveRuntimeAuditCommand,
   validAuditEntry,
   verifyBundleIdentity,
   verifyRuntimeDependencyAudit,

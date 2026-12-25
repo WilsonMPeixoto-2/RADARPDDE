@@ -9,19 +9,17 @@
     "node": "26.x"
   },
   "overrides": {
-    "brace-expansion@^1.0.0": "1.1.21",
-    "brace-expansion@^2.0.0": "2.1.7",
-    "brace-expansion@^5.0.0": "5.0.12",
+    "brace-expansion@^2.0.0": "2.1.8",
     "fast-uri": "3.1.9",
     "exceljs": {
       "uuid": "11.1.1",
       "unzipper": "0.12.5",
       "archiver-utils": {
-        "glob": "14.0.6"
+        "glob": "14.0.9"
       }
     },
     "cross-spawn@^7.0.0": "7.1.2",
-    "minimatch@^11.0.0": "11.0.10"
+    "minimatch@^11.0.0": "11.0.23"
   },
   "allowScripts": {
     "esbuild@0.28.2": true
@@ -121,12 +119,12 @@
     "eslint-plugin-playwright": "2.12.3",
     "fast-check": "5.0.1",
     "fuse.js": "7.5.0",
-    "knip": "6.57.0",
+    "knip": "6.58.0",
     "lighthouse": "13.9.1",
     "msw": "3.0.13",
     "prettier": "3.10.3",
     "puppeteer-core": "26.3.0",
-    "stylelint": "18.2.0",
+    "stylelint": "18.3.0",
     "stylelint-config-recommended": "19.1.0",
     "supabase": "3.8.0",
     "typescript": "7.1.2"
