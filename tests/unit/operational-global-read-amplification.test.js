@@ -14,6 +14,7 @@ const {
     EVENT,
     DEFAULT_DEBOUNCE_MS,
     DEFAULT_JITTER_MS,
+    CONTACT_BATCH_WINDOW_MS,
     MAX_SCOPED_SCHOOLS,
     createController: createRealtimeController,
     install: installRealtime
@@ -1377,4 +1378,87 @@ test('se escrita direta concluir antes de applyRemoteState obsoleto retornar, co
     assert.equal(harness.service.schoolOperationalCoverageFor('S2', '2026-11'), null);
     const nextRead = await harness.service.loadSchoolOperationalContext('S2', '2026-11');
     assert.deepEqual(nextRead.fallback, { kind: 'global', reason: 'MISSING_BASELINE_COVERAGE' });
+});
+
+test('lote de contatos (15 s) com jitter distribui sessões sem reiniciar o relógio em novos contatos', async t => {
+    assert.equal(CONTACT_BATCH_WINDOW_MS, 15000);
+    const early = createSyncHarness(t, {
+        debounceMs: DEFAULT_DEBOUNCE_MS,
+        jitterMs: DEFAULT_JITTER_MS,
+        random: () => 0
+    });
+    const late = createSyncHarness(t, {
+        debounceMs: DEFAULT_DEBOUNCE_MS,
+        jitterMs: DEFAULT_JITTER_MS,
+        random: () => 0.9999
+    });
+    await early.realtime.start();
+    await late.realtime.start();
+
+    early.emit({ entity: 'pendency_contacts', operation: 'INSERT', schoolId: 'S1' });
+    late.emit({ entity: 'pendency_contacts', operation: 'INSERT', schoolId: 'S1' });
+
+    const [earlyId, earlyTimer] = [...early.timers.entries()][0];
+    const [lateId, lateTimer] = [...late.timers.entries()][0];
+    assert.equal(earlyTimer.delay, CONTACT_BATCH_WINDOW_MS);
+    assert.equal(lateTimer.delay, CONTACT_BATCH_WINDOW_MS + DEFAULT_JITTER_MS);
+
+    await early.advance(5000);
+    await late.advance(5000);
+    for (const id of ['S2', 'S3', 'S4']) {
+        early.emit({ entity: 'pendency_contacts', operation: 'INSERT', schoolId: id });
+        late.emit({ entity: 'pendency_contacts', operation: 'INSERT', schoolId: id });
+    }
+    assert.deepEqual([...early.timers.keys()], [earlyId], 'novos contatos não rearmam a janela fixa');
+    assert.deepEqual([...late.timers.keys()], [lateId], 'novos contatos preservam o timer com jitter');
+
+    await early.advance(10000);
+    await late.advance(10000);
+    assert.deepEqual(early.calls.map(item => item.kind), ['global']);
+    assert.equal(late.calls.length, 0, 'sessão com jitter alto ainda aguarda dentro de [15 s, 16 s]');
+
+    await late.advance(1000);
+    assert.deepEqual(late.calls.map(item => item.kind), ['global']);
+});
+
+test('evento escolar no Dashboard antecipa lote de contatos mantendo escopo global e novo contato não o atrasa', async t => {
+    const h = createSyncHarness(t, { route: { view: 'dashboard', param: null } });
+    await h.realtime.start();
+
+    h.emit({ entity: 'pendency_contacts', operation: 'INSERT', schoolId: 'S1' });
+    assert.equal([...h.timers.values()][0].delay, CONTACT_BATCH_WINDOW_MS);
+
+    await h.advance(5000);
+    h.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S2' });
+    const [prioritizedId, prioritizedTimer] = [...h.timers.entries()][0];
+    assert.equal(prioritizedTimer.delay, DEFAULT_DEBOUNCE_MS);
+
+    h.emit({ entity: 'pendency_contacts', operation: 'INSERT', schoolId: 'S3' });
+    assert.deepEqual([...h.timers.keys()], [prioritizedId], 'contato posterior não atrasa leitura global já antecipada');
+
+    await h.advance(DEFAULT_DEBOUNCE_MS);
+    assert.deepEqual(h.calls.map(item => item.kind), ['global']);
+    assert.equal(h.paints.length, 1);
+});
+
+test('contato durante rajada multiescola (2 a 5 escolas) promove para leitura global no debounce comum sem atrasar para 15 s', async t => {
+    const h = createSyncHarness(t, { route: { view: 'dashboard', param: null } });
+    await h.realtime.start();
+
+    h.emit({ entity: 'verifications', operation: 'UPDATE', schoolId: 'S1' });
+    h.emit({ entity: 'registered_invoices', operation: 'INSERT', schoolId: 'S2' });
+    h.emit({ entity: 'pendencies', operation: 'UPDATE', schoolId: 'S3' });
+    assert.equal([...h.timers.values()][0].delay, DEFAULT_DEBOUNCE_MS);
+
+    await h.advance(500);
+    h.emit({ entity: 'pendency_contacts', operation: 'INSERT', schoolId: 'S4' });
+    const [promotedId, promotedTimer] = [...h.timers.entries()][0];
+    assert.equal(promotedTimer.delay, DEFAULT_DEBOUNCE_MS, 'eventos operacionais em lote multiescola não aguardam janela de 15 s');
+
+    h.emit({ entity: 'pendency_contacts', operation: 'INSERT', schoolId: 'S5' });
+    assert.deepEqual([...h.timers.keys()], [promotedId], 'segundo contato coalescido sem rearmar o prazo comum');
+
+    await h.advance(DEFAULT_DEBOUNCE_MS);
+    assert.deepEqual(h.calls.map(item => item.kind), ['global']);
+    assert.equal(h.paints.length, 1);
 });
