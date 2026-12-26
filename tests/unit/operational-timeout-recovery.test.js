@@ -49,7 +49,7 @@ function fixture() {
                 return Promise.resolve({data: {verification: structuredClone(record),
                     administrative_log: structuredClone(args.p_administrative_log)}});
             }
-            assert.equal(name, 'read_operational_context');
+            assert.equal(name, 'read_operational_context_json');
             const month = args.p_competence_id;
             reads.push(month);
             const request = Promise.resolve(broken

@@ -22,6 +22,7 @@
     const TOPIC = 'radar:operational';
     const EVENT = 'operational-change';
     const DEFAULT_DEBOUNCE_MS = 2000;
+    const DEFAULT_JITTER_MS = 1000;
     // Janela fixa apenas para o lote de contatos; não atrasa uma releitura geral já agendada.
     const CONTACT_BATCH_WINDOW_MS = 15000;
     // A rajada pode prolongar a janela trailing, mas não adiar a releitura
@@ -29,6 +30,7 @@
     // Limite experimental de 30 s com debounce de 2 s, alinhado ao intervalo
     // ordinário do controlador de refresh. Não é SLA de convergência.
     const MAX_DEBOUNCE_WINDOWS = 15;
+    const MAX_SCOPED_SCHOOLS = 5;
     const SCHOOL_AGGREGATE_VIEWS = new Set(['dashboard', 'escolas', 'competencias']);
     const SCHOOL_SCOPED_ENTITIES = new Set([
         'verifications',
@@ -83,10 +85,17 @@
         const debounceMs = Number.isFinite(options.debounceMs)
             ? Math.max(0, options.debounceMs)
             : DEFAULT_DEBOUNCE_MS;
+        const jitterMs = Number.isFinite(options.jitterMs)
+            ? Math.max(0, options.jitterMs)
+            : 0;
+        const randomFn = typeof options.random === 'function'
+            ? options.random
+            : Math.random;
         let channel = null;
         let timer = null;
         let scheduledSince = null;
-        let scheduledSchoolId = '';
+        let scheduledGlobal = false;
+        let scheduledSchoolIds = new Set();
         let everSubscribed = false;
         let destroyed = false;
         let startPromise = null;
@@ -128,11 +137,18 @@
             return dirtyGeneration;
         }
 
-        function captureDirtySnapshot(schoolId = '') {
-            const normalized = text(schoolId);
-            if (!normalized) return new Map(dirtySchools);
-            const generation = dirtySchools.get(normalized);
-            return generation == null ? new Map() : new Map([[normalized, generation]]);
+        function captureDirtySnapshot(scopeSchoolIds = null) {
+            if (!Array.isArray(scopeSchoolIds) || scopeSchoolIds.length === 0) {
+                return new Map(dirtySchools);
+            }
+            const snapshot = new Map();
+            for (const rawId of scopeSchoolIds) {
+                const normalized = text(rawId);
+                if (!normalized) continue;
+                const generation = dirtySchools.get(normalized);
+                if (generation != null) snapshot.set(normalized, generation);
+            }
+            return snapshot;
         }
 
         function beginReconciliation(snapshot) {
@@ -157,6 +173,18 @@
             }
         }
 
+        function acknowledgeDirtySubset(snapshot, schoolIds) {
+            if (!Array.isArray(schoolIds) || schoolIds.length === 0) return;
+            const partial = new Map();
+            for (const rawId of schoolIds) {
+                const normalized = text(rawId);
+                if (!normalized) continue;
+                const generation = snapshot.get(normalized);
+                if (generation != null) partial.set(normalized, generation);
+            }
+            acknowledgeDirty(partial);
+        }
+
         function resultIsAuthoritative(result) {
             return result?.ok !== false
                 && result?.stale !== true
@@ -168,33 +196,72 @@
             if (timer != null) root.clearTimeout?.(timer);
             timer = null;
             scheduledSince = null;
+            scheduledGlobal = false;
+            scheduledSchoolIds = new Set();
         }
 
         function scheduleRefresh(reason = 'realtime', options = {}) {
             if (destroyed) return false;
-            let schoolId = text(options.schoolId);
-            const contactBatch = options.contactBatch === true && !schoolId;
+            const incomingIds = [];
+            const seen = new Set();
+            const addSchoolId = value => {
+                const normalized = text(value);
+                if (!normalized || seen.has(normalized)) return;
+                seen.add(normalized);
+                incomingIds.push(normalized);
+            };
+            addSchoolId(options.schoolId);
+            if (Array.isArray(options.schoolIds)) options.schoolIds.forEach(addSchoolId);
+            const incomingGlobal = incomingIds.length === 0
+                || incomingIds.length > MAX_SCOPED_SCHOOLS;
+            const contactBatch = options.contactBatch === true && incomingIds.length === 0;
             const hasScheduledRefresh = timer != null;
-            if (contactBatch && hasScheduledRefresh && !scheduledSchoolId) {
+            if (contactBatch && hasScheduledRefresh && scheduledGlobal) {
                 metrics.coalescedBroadcasts += 1;
                 return true;
             }
+
             // Um debounce agrupa todas as invalidações ainda não executadas.
-            // Global domina escola; duas escolas exigem a cobertura global.
-            if (timer != null && scheduledSchoolId !== schoolId) schoolId = '';
-            if (timer != null && /^realtime(?:-school)?$/.test(reason)) metrics.coalescedBroadcasts += 1;
+            // Global domina escola; até MAX_SCOPED_SCHOOLS escolas preservam escopo delimitado.
+            let nextGlobal = incomingGlobal;
+            let nextSchoolIds = incomingGlobal ? new Set() : new Set(incomingIds);
+            if (hasScheduledRefresh) {
+                if (scheduledGlobal || incomingGlobal) {
+                    nextGlobal = true;
+                    nextSchoolIds = new Set();
+                } else {
+                    nextSchoolIds = new Set(scheduledSchoolIds);
+                    incomingIds.forEach(id => nextSchoolIds.add(id));
+                    if (nextSchoolIds.size > MAX_SCOPED_SCHOOLS) {
+                        nextGlobal = true;
+                        nextSchoolIds = new Set();
+                    }
+                }
+            }
+            if (hasScheduledRefresh && /^realtime(?:-schools?)?$/.test(reason)) metrics.coalescedBroadcasts += 1;
             const now = typeof root.performance?.now === 'function'
                 ? root.performance.now() : Date.now();
             const burstStartedAt = scheduledSince ?? now;
             const elapsed = Math.max(0, now - burstStartedAt);
-            const delay = contactBatch && !hasScheduledRefresh
-                ? CONTACT_BATCH_WINDOW_MS
-                : Math.min(debounceMs, Math.max(0, debounceMs * MAX_DEBOUNCE_WINDOWS - elapsed));
+            const sample = Math.max(0, Math.min(0.999999, Number(randomFn()) || 0));
+            let delay;
+            if (contactBatch && !hasScheduledRefresh) {
+                const jitter = jitterMs > 0 ? Math.floor(sample * (jitterMs + 1)) : 0;
+                delay = CONTACT_BATCH_WINDOW_MS + jitter;
+            } else {
+                const remainingBudget = Math.max(0, debounceMs * MAX_DEBOUNCE_WINDOWS - elapsed);
+                const baseDelay = Math.min(debounceMs, remainingBudget);
+                const jitterCeiling = Math.min(jitterMs, Math.max(0, remainingBudget - baseDelay));
+                const jitter = jitterCeiling > 0 ? Math.floor(sample * (jitterCeiling + 1)) : 0;
+                delay = baseDelay + jitter;
+            }
             clearScheduledRefresh();
             scheduledSince = burstStartedAt;
-            scheduledSchoolId = schoolId;
+            scheduledGlobal = nextGlobal;
+            scheduledSchoolIds = nextSchoolIds;
+            const attemptSchoolIds = nextGlobal ? [] : [...nextSchoolIds];
             metrics.refreshesScheduled += 1;
-            if (schoolId) metrics.schoolRefreshesScheduled += 1;
+            if (attemptSchoolIds.length > 0) metrics.schoolRefreshesScheduled += 1;
             if (/-retry$/.test(reason)) metrics.retriesScheduled += 1;
             if (reason === 'realtime-reconnect') metrics.reconnectRefreshes += 1;
             const schedule = typeof root.setTimeout === 'function'
@@ -203,12 +270,35 @@
             timer = schedule(() => {
                 timer = null;
                 scheduledSince = null;
+                scheduledGlobal = false;
+                scheduledSchoolIds = new Set();
                 metrics.refreshAttempts += 1;
-                const dirtyAtAttempt = captureDirtySnapshot(schoolId);
+                const useSingleSchool = attemptSchoolIds.length === 1
+                    && typeof refreshController.refreshSchool === 'function';
+                const useMultiSchool = attemptSchoolIds.length > 1
+                    && typeof refreshController.refreshSchools === 'function';
+                const effectiveSchoolIds = useSingleSchool
+                    ? [attemptSchoolIds[0]]
+                    : (useMultiSchool ? attemptSchoolIds : []);
+                const dirtyAtAttempt = captureDirtySnapshot(effectiveSchoolIds);
                 beginReconciliation(dirtyAtAttempt);
-                const runRefresh = schoolId && typeof refreshController.refreshSchool === 'function'
-                    ? () => refreshController.refreshSchool(schoolId, reason, { force: true })
-                    : () => refreshController.refresh(reason, { force: true });
+                let runRefresh;
+                if (useSingleSchool) {
+                    runRefresh = () => refreshController.refreshSchool(attemptSchoolIds[0], reason, { force: true });
+                } else if (useMultiSchool) {
+                    runRefresh = () => refreshController.refreshSchools(attemptSchoolIds, reason, { force: true });
+                } else {
+                    runRefresh = () => refreshController.refresh(reason, { force: true });
+                }
+                const scheduleRetry = (retrySchoolIds = effectiveSchoolIds) => {
+                    if (retrySchoolIds.length === 1 && typeof refreshController.refreshSchool === 'function') {
+                        scheduleRefresh('realtime-school-retry', { schoolId: retrySchoolIds[0] });
+                    } else if (retrySchoolIds.length > 1 && typeof refreshController.refreshSchools === 'function') {
+                        scheduleRefresh('realtime-schools-retry', { schoolIds: retrySchoolIds });
+                    } else {
+                        scheduleRefresh('realtime-retry', {});
+                    }
+                };
                 void Promise.resolve()
                     .then(runRefresh)
                     .then(result => {
@@ -216,23 +306,31 @@
                         const needsRetry = result?.ok === false || result?.stale === true;
                         if (needsRetry) metrics.refreshFailed += 1;
                         else metrics.refreshSucceeded += 1;
-                        if (resultIsAuthoritative(result)) acknowledgeDirty(dirtyAtAttempt);
+                        if (resultIsAuthoritative(result)) {
+                            acknowledgeDirty(dirtyAtAttempt);
+                        } else if (
+                            useMultiSchool
+                            && result?.contextChanged !== true
+                            && Array.isArray(result?.appliedSchoolIds)
+                            && result.appliedSchoolIds.length > 0
+                            && Array.isArray(result?.remainingSchoolIds)
+                            && result.remainingSchoolIds.length > 0
+                        ) {
+                            acknowledgeDirtySubset(dirtyAtAttempt, result.appliedSchoolIds);
+                        }
                         if (!needsRetry || result?.recoveryManaged === true || /-retry$/.test(reason)) return;
-                        scheduleRefresh(
-                            schoolId ? 'realtime-school-retry' : 'realtime-retry',
-                            schoolId ? { schoolId } : {}
-                        );
+                        const retrySchoolIds = useMultiSchool
+                            && Array.isArray(result?.remainingSchoolIds)
+                            && result.remainingSchoolIds.length > 0
+                            ? result.remainingSchoolIds
+                            : effectiveSchoolIds;
+                        scheduleRetry(retrySchoolIds);
                     })
                     .catch(error => {
                         metrics.lastRefreshAt = new Date().toISOString();
                         metrics.refreshFailed += 1;
                         root.console?.warn?.('Falha ao reler contexto após invalidação Realtime.', error);
-                        if (!/-retry$/.test(reason)) {
-                            scheduleRefresh(
-                                schoolId ? 'realtime-school-retry' : 'realtime-retry',
-                                schoolId ? { schoolId } : {}
-                            );
-                        }
+                        if (!/-retry$/.test(reason)) scheduleRetry();
                     })
                     .finally(() => endReconciliation(dirtyAtAttempt));
             }, delay);
@@ -275,9 +373,18 @@
             )).map(([schoolId]) => schoolId);
             if (!uncoveredSchoolIds.length) return;
             metrics.deferredSchoolReconciliations += 1;
-            const schoolId = SCHOOL_AGGREGATE_VIEWS.has(text(route.view))
-                && uncoveredSchoolIds.length === 1 ? uncoveredSchoolIds[0] : '';
-            scheduleRefresh('realtime-deferred-navigation', schoolId ? { schoolId } : {});
+            if (SCHOOL_AGGREGATE_VIEWS.has(text(route.view))) {
+                if (uncoveredSchoolIds.length === 1) {
+                    scheduleRefresh('realtime-deferred-navigation', { schoolId: uncoveredSchoolIds[0] });
+                    return;
+                }
+                if (uncoveredSchoolIds.length <= MAX_SCOPED_SCHOOLS
+                    && typeof refreshController.refreshSchools === 'function') {
+                    scheduleRefresh('realtime-deferred-navigation', { schoolIds: uncoveredSchoolIds });
+                    return;
+                }
+            }
+            scheduleRefresh('realtime-deferred-navigation', {});
         }
 
         function handleStatus(status, error) {
@@ -380,7 +487,11 @@
         const refreshController = root.RadarOperationalContextRefreshController;
         if (!client || !refreshController) return false;
 
-        const controller = createController(root, { client, refreshController });
+        const controller = createController(root, {
+            client,
+            refreshController,
+            jitterMs: DEFAULT_JITTER_MS
+        });
         root.RadarOperationalRealtimeInvalidationController = controller;
         root.__radarOperationalRealtimeInvalidationInstalled = true;
 
@@ -408,6 +519,9 @@
         TOPIC,
         EVENT,
         DEFAULT_DEBOUNCE_MS,
+        DEFAULT_JITTER_MS,
+        CONTACT_BATCH_WINDOW_MS,
+        MAX_SCOPED_SCHOOLS,
         authenticated,
         decideInvalidationAction,
         createController,

@@ -19,15 +19,17 @@ test('monitor permite leituras RPC e impede escrita antes de alcançar o servido
     const results = await page.evaluate(async () => {
       const paths = [
         '/rest/v1/rpc/read_operational_context',
+        '/rest/v1/rpc/read_operational_context_json',
         '/rest/v1/rpc/read_school_operational_context',
         '/rest/v1/rpc/save_school_with_programs'
       ];
       return Promise.all(paths.map(url => fetch(url, { method: 'POST', body: '{}' })
         .then(response => response.ok, () => false)));
     });
-    expect(results).toEqual([true, true, false]);
+    expect(results).toEqual([true, true, true, false]);
     expect(received.sort()).toEqual([
       'POST /rest/v1/rpc/read_operational_context',
+      'POST /rest/v1/rpc/read_operational_context_json',
       'POST /rest/v1/rpc/read_school_operational_context'
     ]);
     expect(mutations).toEqual(['POST /rest/v1/rpc']);

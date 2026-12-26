@@ -14,6 +14,7 @@ const WRITE_PROFILES = Object.freeze([
 const ALLOWED_READ_RPC_PATHS = Object.freeze(new Set([
   '/rest/v1/rpc/current_app_role',
   '/rest/v1/rpc/read_operational_context',
+  '/rest/v1/rpc/read_operational_context_json',
   '/rest/v1/rpc/read_school_operational_context'
 ]));
 
