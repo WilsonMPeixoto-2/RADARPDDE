@@ -62,6 +62,8 @@ jobs:
           python3 -B tools/radar-intelligence/continuity_catalog.py --check
           python3 -B tools/radar-intelligence/test_continuity_catalog.py
           python3 -B tools/radar-intelligence/test_operational_memory.py
+          python3 -B tools/radar-intelligence/test_retroativo.py
+          python3 -B -m unittest discover -s tools/radar-intelligence -p test_cronologia.py
 
       - name: Validar com o npm fixado para desenvolvimento
         shell: bash
