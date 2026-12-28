@@ -47,12 +47,12 @@ jobs:
           sha256sum /tmp/ajv-second.js | tee /tmp/second.sha256
           cmp --silent /tmp/ajv-first.js /tmp/ajv-second.js
           cmp --silent /tmp/ajv-versioned.js /tmp/ajv-second.js
-          node -e "const fs=require('fs'); const source=fs.readFileSync('/tmp/ajv-second.js','utf8'); if(!source.includes('Ajv 8.20.0') || !source.includes('RadarAjv')) process.exit(1);"
+          node -e "const fs=require('fs'); const source=fs.readFileSync('/tmp/ajv-second.js','utf8'); if(!source.includes('Ajv 8.21.0') || !source.includes('RadarAjv')) process.exit(1);"
           {
             echo '### Bundle Ajv'
             echo '- O bundle versionado coincide com duas gerações consecutivas após `npm ci`.'
-            echo '- Versão: Ajv 8.20.0.'
-            echo '- Empacotador: esbuild 0.28.1.'
+            echo '- Versão: Ajv 8.21.0.'
+            echo '- Empacotador: esbuild 0.28.2.'
             echo '- SHA-256:'
             echo '```'
             cat /tmp/second.sha256
