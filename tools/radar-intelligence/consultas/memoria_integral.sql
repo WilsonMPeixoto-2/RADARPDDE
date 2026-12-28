@@ -1,0 +1,110 @@
+-- RADAR Intelligence: memória operacional por escola e competência, somente leitura.
+-- Para estado atual, corte = NULL. Para estado histórico, informe timestamp com fuso.
+-- As tabelas de análise são canônicas. Não consulta o SharePoint, não cria recibos,
+-- não executa lançamentos e não torna uma fonte documental dispensável para novos fatos.
+with entrada as (
+  select '2026-11'::text mes,
+    array['04.00.000']::text[] escolas,
+    null::timestamptz corte
+), alvo as (
+  select s.id escola,e.mes,e.corte,coalesce(e.corte,statement_timestamp()) instante
+  from entrada e join public.schools s on s.id=any(e.escolas)
+  where e.mes ~ '^[0-9]{4}-(0[1-9]|1[0-2])$'
+    and (e.corte is null or e.corte<=statement_timestamp())
+), atual as (
+  select 'verifications' tabela,v.id,v.school_id escola,v.competence_id mes,to_jsonb(v) registro
+  from public.verifications v join alvo a on (a.escola,a.mes)=(v.school_id,v.competence_id) where a.corte is null
+  union all
+  select 'registered_invoices',i.id,i.school_id,i.competence_id,to_jsonb(i)
+  from public.registered_invoices i join alvo a on (a.escola,a.mes)=(i.school_id,i.competence_id) where a.corte is null
+  union all
+  select 'pendencies',p.id,p.school_id,p.competence_origin,to_jsonb(p)
+  from public.pendencies p join alvo a on (a.escola,a.mes)=(p.school_id,p.competence_origin) where a.corte is null
+  union all
+  select 'assets',b.id,b.school_id,b.competence_id,to_jsonb(b)
+  from public.assets b join alvo a on (a.escola,a.mes)=(b.school_id,b.competence_id) where a.corte is null
+  union all
+  select 'quality_provisional_movements',q.id::text,q.school_id,q.competence_id,to_jsonb(q)
+  from public.quality_provisional_movements q join alvo a on (a.escola,a.mes)=(q.school_id,q.competence_id) where a.corte is null
+), eventos as materialized (
+  select distinct on (a.table_name,a.record_id) a.table_name tabela,a.record_id id,a.action,a.new_record registro,a.occurred_at
+  from public.audit_events a cross join entrada e
+  where e.corte is not null and e.corte<=statement_timestamp() and a.occurred_at<=e.corte
+   and a.table_name in ('verifications','registered_invoices','pendencies','assets','quality_provisional_movements','pendency_attempts','pendency_contacts')
+  order by a.table_name,a.record_id,a.occurred_at desc,a.id desc
+), historico as (
+  select v.tabela,v.id,a.escola,a.mes,v.registro
+  from eventos v join alvo a on v.registro->>'school_id'=a.escola
+  and (case when v.tabela='pendencies' then v.registro->>'competence_origin' else v.registro->>'competence_id' end)=a.mes
+  where v.action<>'DELETE' and v.tabela in ('verifications','registered_invoices','pendencies','assets','quality_provisional_movements')
+), base as (
+  select * from atual union all select * from historico
+), vinculados as (
+  select 'pendency_attempts' tabela,t.id,b.escola,b.mes,to_jsonb(t) registro
+  from public.pendency_attempts t join base b on b.tabela='pendencies' and b.id=t.pendency_id cross join entrada e where e.corte is null
+  union all
+  select 'pendency_contacts',t.id,b.escola,b.mes,to_jsonb(t)
+  from public.pendency_contacts t join base b on b.tabela='pendencies' and b.id=t.pendency_id cross join entrada e where e.corte is null
+  union all
+  select v.tabela,v.id,b.escola,b.mes,v.registro
+  from eventos v join base b on b.tabela='pendencies' and b.id=v.registro->>'pendency_id'
+  where v.action<>'DELETE' and v.tabela in ('pendency_attempts','pendency_contacts')
+), todos as (
+  select * from base union all select * from vinculados
+), revisoes as (
+  select distinct on (m.school_id,m.memory_key) m.*,a.mes
+  from radar_private.pdde_financial_memory m join alvo a on a.escola=m.school_id
+  where m.recorded_at<=a.instante
+  order by m.school_id,m.memory_key,m.revision desc
+), financeiro as (
+  select r.school_id escola,r.memory_key,r.revision,r.observed_on,r.recorded_at,r.revision_note,p.key programa,p.value->'meses'->r.mes dados
+  from revisoes r cross join lateral jsonb_each(case when jsonb_typeof(r.snapshot->'programas')='object' then r.snapshot->'programas' else '{}'::jsonb end) p
+  where r.period_start<to_date(r.mes||'-01','YYYY-MM-DD')+interval '1 month'
+    and r.period_end>=to_date(r.mes||'-01','YYYY-MM-DD') and (p.value->'meses') ? r.mes
+), mensagens as (
+  select a.escola,d.run_id,r.recorded_at,d.sent_at,d.sent_subject,
+    case when a.corte is null then d.status end situacao_atual,
+    case when a.corte is null then d.draft_checklist end checklist_atual
+  from alvo a join radar_private.pdde_mail_dispatches d on d.school_code=a.escola
+  join radar_private.pdde_evidence_runs r using(run_id)
+  where r.recorded_at<=a.instante and r.scope_start<to_date(a.mes||'-01','YYYY-MM-DD')+interval '1 month'
+    and r.scope_end>=to_date(a.mes||'-01','YYYY-MM-DD')
+    and (a.corte is null or d.sent_at<=a.corte)
+), gerais as (
+  select a.escola,to_jsonb(c)-array['created_by','updated_by'] registro
+  from alvo a join public.pendency_contacts c on c.school_id=a.escola
+  where a.corte is null and c.pendency_id is null
+  union all
+  select a.escola,v.registro-array['created_by','updated_by','actor_user_id']
+  from alvo a join eventos v on v.registro->>'school_id'=a.escola
+  where v.tabela='pendency_contacts' and v.action<>'DELETE' and v.registro->>'pendency_id' is null
+), valores_anuais as (
+  select distinct on (a.escola,q.action,q.field_no,q.category)
+    a.escola,r.run_id,r.scope_start,r.scope_end,r.recorded_at,q.action,q.field_no,q.category,
+    q.reference_cents,q.demonstrative_cents,q.delta_cents,q.status,q.notes
+  from alvo a join radar_private.pdde_quality_amounts q on q.school_code=a.escola
+  join radar_private.pdde_evidence_runs r using(run_id)
+  where r.recorded_at<=a.instante and r.scope_start<to_date(a.mes||'-01','YYYY-MM-DD')+interval '1 month'
+    and r.scope_end>=to_date(a.mes||'-01','YYYY-MM-DD')
+  order by a.escola,q.action,q.field_no,q.category,r.recorded_at desc,r.run_id desc
+), agrupado as (
+  select escola,tabela,count(*) quantidade,
+    jsonb_agg(registro-array['created_by','updated_by','actor_user_id','drive_url'] order by id) registros
+  from todos group by escola,tabela
+)
+select a.escola,a.mes,a.instante,
+  case when a.corte is null then 'estado_atual' else 'reconstrucao_por_eventos' end modalidade,
+  coalesce((select jsonb_object_agg(g.tabela,jsonb_build_object('quantidade',g.quantidade,'dados',g.registros)) from agrupado g where g.escola=a.escola),'{}'::jsonb) operacional,
+  coalesce((select jsonb_agg(to_jsonb(f)-'escola' order by f.memory_key,f.programa) from financeiro f where f.escola=a.escola),'[]'::jsonb) memoria_financeira,
+  coalesce((select jsonb_agg(to_jsonb(m)-'escola' order by m.recorded_at,m.run_id) from mensagens m where m.escola=a.escola),'[]'::jsonb) comunicacoes,
+  coalesce((select jsonb_agg(g.registro order by g.registro->>'contact_date',g.registro->>'id') from gerais g where g.escola=a.escola),'[]'::jsonb) contatos_gerais_sem_competencia,
+  coalesce((select jsonb_agg(to_jsonb(v)-'escola' order by v.action,v.field_no,v.category) from valores_anuais v where v.escola=a.escola),'[]'::jsonb) valores_demonstrativos_por_periodo,
+  jsonb_build_object('provisorios',case when a.corte is null then 'registro_atual'
+    else 'historico_parcial: eventos antigos podem estar ausentes; nao inferir zero' end,
+    'financeiro','revisoes registradas ate o corte; nao prova cobertura de todos os movimentos',
+    'comunicacoes',case when a.corte is null then 'metadados e checklist presentes; nao e corpo integral'
+    else 'somente envios datados com rodada conhecida antes do corte; historico integral de mensagens nao comprovado' end,
+    'contatos','contatos gerais nao sao atribuiveis automaticamente a competencia',
+    'valores_demonstrativos','periodo da fonte; totais anuais nao sao movimento mensal nem saldo bancario',
+    'originais','nao consultados; estado registrado nao prova inexistencia de novas entregas') limites
+from alvo a order by a.escola;
