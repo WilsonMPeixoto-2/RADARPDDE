@@ -124,6 +124,61 @@ class MemoriaTest(unittest.TestCase):
             self.preparar(*provas)
         self.assertFalse(self.destino.exists())
 
+    def variante(self, alterar, sem_tabela=False):
+        with ZipFile(self.origem) as z:
+            partes = {k: z.read(k) for k in z.namelist()}
+        if sem_tabela:
+            partes.pop("xl/sharedStrings.xml")
+        partes[PARTE] = alterar(partes[PARTE].decode()).encode()
+        with ZipFile(self.origem, "w") as z:
+            for nome, dados in partes.items():
+                z.writestr(nome, dados)
+        self.versao = ri.sha(self.origem)
+        return partes[PARTE]
+
+    def test_escritas_equivalentes_preservam_os_demais_bytes(self):
+        for alvo, esperado in [
+            ("<c s='1' r='B10' />", "<c s='1' r='B10' ><v>-0.1</v></c>"),
+            ('<c s="1" r="B10"> </c>', '<c s="1" r="B10"> <v>-0.1</v></c>'),
+            ('<c r="B10" s="1"><v/></c>', '<c r="B10" s="1"><v>-0.1</v></c>'),
+            ('<c r="B10" s="1"><v></v></c>', '<c r="B10" s="1"><v>-0.1</v></c>'),
+            (f'<x:c xmlns:x="{URI}" s="1" r="B10"/>',
+             f'<x:c xmlns:x="{URI}" s="1" r="B10"><x:v>-0.1</x:v></x:c>'),
+        ]:
+            with self.subTest(alvo=alvo):
+                self.criar()
+                original = '<c r="B10" s="1"/>'
+                xml = self.variante(lambda s: s.replace(original, f'<!--{original}-->{alvo}'))
+                self.assertEqual(self.preparar(), {"B10": Decimal("-0.1")})
+                with ZipFile(self.destino) as z:
+                    self.assertEqual(z.read(PARTE), xml.replace(alvo.encode(), esperado.encode()))
+                self.assertEqual(ri.sha(self.origem), self.versao)
+                self.destino.unlink()
+
+    def test_rotulos_na_propria_celula_cabecalho_deslocado_e_linha_em_branco(self):
+        def alterar(xml):
+            for i, valor in enumerate(["Mês", "Rendimento 1", "janeiro", "fevereiro"]):
+                texto = f"<t>{valor}</t>" if i != 1 else "<r><t> RENDIMENTO </t></r><r><t>1</t></r>"
+                xml = xml.replace(f't="s"><v>{i}</v>', f't="inlineStr"><is>{texto}</is>')
+            return (xml.replace('r="A', 'r="D').replace('r="B', 'r="E')
+                    .replace('r="10"', 'r="11"').replace('10"', '11"').replace('SUM(B10)', 'SUM(E11)'))
+        self.variante(alterar, sem_tabela=True)
+        self.rejeitar()
+        self.p["celula"] = "E11"
+        self.assertEqual(self.preparar(), {"E11": Decimal("-0.1")})
+        with ZipFile(self.destino) as z:
+            self.assertIn(b'<c r="E11" s="1"><v>-0.1</v></c>', z.read(PARTE))
+
+    def test_mes_repetido_cabecalho_duplicado_e_valor_ambiguo(self):
+        for linha in ['<row r="11"><c r="A11" t="s"><v>3</v></c></row>',
+                      '<row r="12"><c r="D12" t="s"><v>0</v></c><c r="E12" t="s"><v>1</v></c></row>']:
+            self.criar()
+            self.variante(lambda xml: xml.replace("</sheetData>", linha+"</sheetData>"))
+            self.rejeitar()
+        for conteudo in ["<v>-0.1</v><v>99</v>", "<v/><v/>", "<is><t>10</t></is>", "123"]:
+            self.criar(conteudo=conteudo)
+            self.rejeitar()
+
     def test_aba_oculta_formula_protecao_e_demais_partes_preservadas(self):
         self.assertEqual(self.preparar(), {"B10": Decimal("-0.10")})
         self.assertEqual(ri.sha(self.origem), self.versao)

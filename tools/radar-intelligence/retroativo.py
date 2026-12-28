@@ -10,6 +10,7 @@ import zipfile
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from xml.etree import ElementTree as ET
+from xml.parsers import expat
 
 MESES = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split()
 ABAS = {"Básico": "MemóriaB", "Qualidade": "MemóriaQ"}
@@ -175,6 +176,107 @@ def _celulas(xml):
     return raiz, cel
 
 
+def _texto_excel(no):
+    # Um rótulo pode estar dividido em trechos com estilos diferentes.
+    return "".join(t.text or "" for filho in no
+                   for t in ([filho] if filho.tag == NS+"t" else
+                             filho.findall(NS+"t") if filho.tag == NS+"r" else []))
+
+
+def _destinos(cel, strings):
+    """Encontra o par de títulos e a série de meses da mesma tabela."""
+    rotulos = {}
+    for chave, c in cel.items():
+        if c.find(NS+"f") is not None:
+            continue
+        if c.get("t") == "s":
+            pos = c.findtext(NS+"v", "")
+            exigir(pos.isdecimal() and int(pos) < len(strings), "Rótulo inválido")
+            texto = strings[int(pos)]
+        elif c.get("t") == "inlineStr" and c.find(NS+"is") is not None:
+            texto = _texto_excel(c.find(NS+"is"))
+        else:
+            continue
+        rotulos[chave] = " ".join(texto.casefold().split())
+
+    def anterior(coluna):
+        # B -> A, AA -> Z, AB -> AA.
+        base = coluna.rstrip("A")
+        sufixo = "Z" * (len(coluna) - len(base))
+        return base[:-1]+chr(ord(base[-1])-1)+sufixo if base else sufixo[1:]
+
+    pares = []
+    for chave, rotulo in rotulos.items():
+        if rotulo == "rendimento 1":
+            col, linha = re.fullmatch(r"([A-Z]+)([0-9]+)", chave).groups()
+            if rotulos.get(anterior(col)+linha) == "mês":
+                pares.append((anterior(col), col, int(linha)))
+    exigir(len(pares) == 1, "Identifique uma única coluna Rendimento 1 ao lado de Mês")
+    origem, destino, cabecalho = pares[0]
+    linhas = sorted(int(k[len(origem):]) for k in cel
+                    if k.startswith(origem) and k[len(origem):].isdigit())
+    meses = {}
+    for i in linhas:
+        if i <= cabecalho:
+            continue
+        k = origem+str(i)
+        nome = rotulos.get(k)
+        if nome in MESES:
+            exigir(nome not in meses and nome == MESES[len(meses)], "Mês repetido ou fora de ordem")
+            meses[nome] = destino+str(i)
+        elif len(cel[k]) and nome != "":
+            # Não atravesse um subtítulo, outra tabela ou uma fórmula.
+            exigir(not any(rotulos.get(origem+str(j)) in MESES for j in linhas if j > i),
+                   "Tabela de meses ambígua")
+            break
+    return meses
+
+
+def _preencher_vazias(xml, cel, mudancas):
+    """Usa posições do XML original para preservar os bytes fora de cada valor."""
+    if not mudancas:
+        return xml
+    parser = expat.ParserCreate(namespace_separator="}")
+    caminho = tuple(NS[1:]+n for n in ("worksheet", "sheetData", "row", "c"))
+    pilha, trechos = [], {}
+    ref = None
+
+    def abrir(tag, atributos):
+        nonlocal ref
+        pilha.append((tag, parser.CurrentByteIndex))
+        if len(pilha) == 4 and tuple(t for t, _ in pilha) == caminho:
+            ref = atributos.get("r")
+
+    def fechar(tag):
+        nonlocal ref
+        _, inicio = pilha.pop()
+        if ref in mudancas and len(pilha) == (4 if len(cel[ref]) else 3):
+            fim = parser.CurrentByteIndex
+            trecho = xml[inicio:fim]
+            nome = re.match(rb"<([^\s/>]+)", trecho)
+            exigir(nome and ref not in trechos, "Célula não localizada de forma inequívoca")
+            nome = nome[1]
+            valor = str(mudancas[ref]).encode()
+            if len(pilha) == 3:
+                v = nome[:-1]+b"v"
+                valor = b"<"+v+b">"+valor+b"</"+v+b">"
+            # O fim de <c/> vem após a barra. Em <c></c> aponta para o início de </c>.
+            pos = fim
+            if trecho.endswith(b"/>"):
+                pos -= 2
+                valor = b">"+valor+b"</"+nome+b">"
+            trechos[ref] = (pos, fim, valor)
+        if len(pilha) == 3:
+            ref = None
+
+    parser.StartElementHandler, parser.EndElementHandler = abrir, fechar
+    parser.Parse(xml, True)
+    exigir(trechos.keys() == mudancas.keys(), "Não foi possível localizar todas as células")
+    for pos, fim, valor in sorted(trechos.values(), reverse=True):
+        xml = xml[:pos]+valor+xml[fim:]
+    return xml
+
+
 def _editar(xml, strings, estilos, provas):
     raiz, cel = _celulas(xml)
     protecao = raiz.findall(NS+"sheetProtection")
@@ -185,25 +287,15 @@ def _editar(xml, strings, estilos, provas):
         for k in pr.attrib
     )
 
-    def rotulo(chave):
-        c = cel.get(chave)
-        if c is None or c.get("t") != "s" or c.find(NS+"f") is not None:
-            return ""
-        pos = c.findtext(NS+"v", "")
-        exigir(pos.isdecimal() and int(pos) < len(strings), "Rótulo inválido")
-        return " ".join(strings[int(pos)].casefold().split())
-
-    cabecalhos = [int(k[1:]) for k in cel if k.startswith("B") and k[1:].isdigit()
-                  and rotulo(k) == "rendimento 1" and rotulo("A"+k[1:]) == "mês"]
-    exigir(len(cabecalhos) == 1, "Identifique uma única coluna Rendimento 1 ao lado de Mês")
+    destinos = _destinos(cel, strings)
     vistos, mudancas = set(), {}
     for p in provas:
         c = p.get("celula")
         mes = int(p["mes"][-2:])
-        exigir(_texto(c) and re.fullmatch("B[1-9][0-9]*", c) and c not in vistos and c in cel,
+        exigir(_texto(c) and c not in vistos and c in cel,
                "Destino repetido, ausente ou fora de Rendimento 1")
         vistos.add(c)
-        exigir(int(c[1:]) == cabecalhos[0] + mes and rotulo("A"+c[1:]) == MESES[mes-1],
+        exigir(c == destinos.get(MESES[mes-1]),
                "Linha de outro mês")
         v = cel[c]
         estilo = v.get("s", "0")
@@ -213,8 +305,11 @@ def _editar(xml, strings, estilos, provas):
         livre = pr is not None and pr.get("locked") in ("0", "false")
         exigir(v.find(NS+"f") is None and v.get("t", "n") == "n",
                "Célula de fórmula ou texto")
+        exigir(not (v.text or "").strip() and (not len(v) or
+               (len(v) == 1 and v[0].tag == NS+"v" and not len(v[0]) and
+                not (v[0].tail or "").strip())), "Conteúdo de célula ambíguo")
         valor = Decimal(p["centavos"])/100
-        if v.findtext(NS+"v") is not None:
+        if v.findtext(NS+"v"):
             try:
                 existente = Decimal(v.findtext(NS+"v"))
                 exigir(existente.is_finite() and existente == valor, "Valor anterior divergente")
@@ -223,10 +318,8 @@ def _editar(xml, strings, estilos, provas):
             continue
         exigir(livre or (p.get("edicao_sem_senha_autorizada") is True and sem_senha),
                "Célula bloqueada sem autorização aplicável")
-        padrao = rb'(<c r="' + c.encode() + rb'"[^<>]*?)/>'
-        xml, n = re.subn(padrao, lambda m: m[1]+b"><v>"+str(valor).encode()+b"</v></c>", xml)
-        exigir(n == 1, "Célula não localizada de forma inequívoca")
         mudancas[c] = valor
+    xml = _preencher_vazias(xml, cel, mudancas)
     _, releitura = _celulas(xml)
     exigir(all(releitura[k].findtext(NS+"v") == str(v) for k, v in mudancas.items()),
            "Não foi possível confirmar as células gravadas")
@@ -264,8 +357,10 @@ def preparar_memoria(origem, destino, versao, provas):
         nome = rel.get("Target")
         nome = nome.lstrip("/") if nome.startswith("/") else "xl/"+nome
         exigir(re.fullmatch(r"xl/worksheets/sheet[0-9]+\.xml", nome), "Parte inesperada")
-        strings = ["".join(t.text or "" for t in x.iter(NS+"t"))
-                   for x in ET.fromstring(z.read("xl/sharedStrings.xml"))]
+        strings = []
+        if "xl/sharedStrings.xml" in z.namelist():
+            tabela = ET.fromstring(z.read("xl/sharedStrings.xml"))
+            strings = [_texto_excel(x) for x in tabela.findall(NS+"si")]
         estilos = ET.fromstring(z.read("xl/styles.xml")).find(NS+"cellXfs")
         xml, mudancas = _editar(z.read(nome), strings, estilos, provas)
         if mudancas:
