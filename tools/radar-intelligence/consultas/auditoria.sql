@@ -3,7 +3,7 @@
 with ultimos as materialized (
   select distinct on (table_name,record_id) table_name,record_id,id,action
   from public.audit_events
-  where table_name in ('pendencies','verifications','registered_invoices','assets','pendency_contacts','pendency_attempts')
+  where table_name in ('pendencies','verifications','registered_invoices','assets','pendency_contacts','pendency_attempts','quality_provisional_movements')
   order by table_name,record_id,occurred_at desc,id desc
 ), eventos as (
   select u.table_name,u.record_id,a.new_record
@@ -15,6 +15,7 @@ with ultimos as materialized (
   union all select 'assets',p.id,to_jsonb(p) from public.assets p
   union all select 'pendency_contacts',p.id,to_jsonb(p) from public.pendency_contacts p
   union all select 'pendency_attempts',p.id,to_jsonb(p) from public.pendency_attempts p
+  union all select 'quality_provisional_movements',p.id::text,to_jsonb(p) from public.quality_provisional_movements p
 )
 select coalesce(l.tabela,e.table_name) tabela,count(l.id) atuais,count(e.record_id) auditados,
   count(*) filter(where l.id is null or e.record_id is null) ausentes,
