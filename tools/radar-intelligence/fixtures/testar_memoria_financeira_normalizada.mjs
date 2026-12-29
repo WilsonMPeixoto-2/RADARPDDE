@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const require = createRequire(path.join(process.cwd(), 'package.json'));
@@ -25,6 +26,7 @@ const period = async (cut, interval = PERIOD) => (await q(
 const invoice = async (id, cut) => (await q(
   'select radar_private.pdde_financial_invoice_links($1,$2,$3::timestamptz) as data',
   [A, id, cut]))[0].data;
+const rendered = async (cut, note) => (await q(execFileSync('python3',['-B',path.join(root,'tools/radar-intelligence/retomar.py'),'financeiro','--escola',A,'--mes','2039-04','--corte',cut.replace(' ','T').replace(/\+00$/,'+00:00'),...(note?['--nota',note]:[])],{encoding:'utf8'})))[0];
 const movement = (key,rev,kind,cents,locator,count=0,day='2039-04-02',state='observado',source='statement-v1') =>
   "insert into radar_private.pdde_financial_movement_revisions(school_id,account_key,movement_key,revision,state,effective_on,competence_id,program_id,kind,amount_cents,source_key,source_locator,observed_on,allocation_count,revision_note) values " +
   "('" + A + "','" + ACC + "','" + key + "'," + rev + ",'" + state + "','" + day + "','2039-04',null," + (kind === null ? 'null' : "'" + kind + "'") + "," + (cents === null ? 'null' : cents) + ",'" + source + "','" + locator + "','2039-05-01'," + count + ",'fixture')";
@@ -61,6 +63,9 @@ try {
       (3,'registered_invoices','nf-3','INSERT','{"id":"nf-3","school_id":"${A}","row_version":1,"amount":30.00}'),
       (4,'registered_invoices','nf-outro','INSERT','{"id":"nf-outro","school_id":"${B}","row_version":1,"amount":10.00}');`);
   eq(await period(before),null,'conta não conhecida no corte');
+  eq((await rendered(before)).contas,[],'CLI não revela conta cadastrada após o corte');
+  eq((await rendered(before)).estado,'sem_conta_identificada','CLI distingue ausência histórica');
+  eq((await rendered(before,'nf-1')).vinculos.observed_links,0,'CLI nota sem vínculo anterior');
   await db.exec(statement(1,'parcial',null,null,null,'report-v1'));
   const partialCut=await moment();
   const partial=await period(partialCut);
@@ -110,6 +115,12 @@ try {
   eq(may.observed_movements,1,'movimento não foi duplicado');
   eq(may.reconciliation,'sem_extrato_periodo_exato','sem extrapolar saldo');
   eq(await period(known),data,'revisão mantém corte histórico');
+  eq((await rendered(known)).contas[0].memoria,data,'CLI reproduz posição anterior após retificação');
+  eq((await rendered(moved)).contas[0].memoria.observed_movements,9,'CLI aplica novo corte à mesma competência');
+  eq((await rendered(known,'nf-1')).vinculos,reverse,'CLI reproduz vínculos financeiros históricos');
+  eq((await rendered('2999-12-01T12:00:00Z')).estado,'corte_futuro','CLI recusa corte futuro');
+  eq((await rendered('2999-12-01T12:00:00Z')).contas,[],'CLI corte futuro sem contas');
+  eq((await rendered('2999-12-01T12:00:00Z','nf-1')).vinculos,null,'CLI corte futuro sem vínculos');
   await db.exec(movement('unknown',3,'tarifa',-75,'line-corrigida-2',0,'2039-04-02','observado','statement-v2'));
   const reconciled=await period(await moment());
   eq(reconciled.reconciled_totals_by_kind_cents.tarifa,-75,'categoria classificada');
