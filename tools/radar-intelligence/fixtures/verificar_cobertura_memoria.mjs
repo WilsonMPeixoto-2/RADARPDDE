@@ -34,7 +34,7 @@ const fixtures=[
  make('vinculos-apenas',['2026-09-01','2026-09-30'],[row('outro',{})])
 ];
 try{
-  await db.exec("create role anon;create role authenticated;create role service_role;create table public.schools(id text primary key,designation text);"+migrations);
+  await db.exec("create role anon;create role authenticated;create role service_role;create table public.schools(id text primary key,designation text);create table public.programs(id text primary key,name text);insert into public.programs values('BASIC','PDDE Básico');"+migrations);
   for(const s of schoolIds) await db.query('insert into public.schools values($1,$1)',[s]);
   for(const f of fixtures) await db.query("insert into radar_private.pdde_evidence_runs(run_id,kind,observed_on,scope_start,scope_end,title,fingerprint_sha256,source_refs) values($1,'radar_pendencias','2026-12-29',$2,$3,$1,repeat('a',64),$4::jsonb)",[f.id,...f.period,JSON.stringify(f.refs)]);
   // Read only fixture: directly seed the minimum required evidence fields.

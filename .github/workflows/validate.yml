@@ -79,7 +79,8 @@ jobs:
           (cd "$fixture" && npm init -y >/dev/null && npm install --ignore-scripts --no-audit --no-fund "$archive" &&
             node "$GITHUB_WORKSPACE/tools/radar-intelligence/fixtures/verificar_memoria_financeira_legado.mjs" &&
             node "$GITHUB_WORKSPACE/tools/radar-intelligence/fixtures/testar_memoria_financeira_normalizada.mjs" &&
-            node "$GITHUB_WORKSPACE/tools/radar-intelligence/fixtures/verificar_retomada_lote.mjs")
+            node "$GITHUB_WORKSPACE/tools/radar-intelligence/fixtures/verificar_retomada_lote.mjs" &&
+            node "$GITHUB_WORKSPACE/tools/radar-intelligence/fixtures/verificar_cobertura_memoria.mjs")
 
       - name: Validar com o npm fixado para desenvolvimento
         shell: bash
