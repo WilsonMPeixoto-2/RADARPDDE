@@ -1,6 +1,6 @@
 import unittest
 import datetime as dt
-from retomar import prepare,validate_checkpoint,prepare_record
+from retomar import prepare,validate_checkpoint,prepare_record,coverage
 
 class RetomadaTest(unittest.TestCase):
     def checkpoint(self):
@@ -12,6 +12,22 @@ class RetomadaTest(unittest.TestCase):
         self.assertTrue(p['regras'][0]['texto_vigente'])
         self.assertIn('sha256',p['regras'][1])
         self.assertEqual(len(p['consultas']),4)
+    def test_cobertura_agregada(self):
+        sql=coverage('2026-01','2026-12')
+        self.assertIn('null::text[] as escolas',sql)
+        self.assertIn('referencias_mes_confirmado',sql)
+        self.assertIn('referencias_periodo_sem_mes_item',sql)
+        self.assertNotIn('jsonb_agg',sql)
+        self.assertNotIn('insert into',sql.lower())
+        for inicio,fim,escolas in [('2026-12','2026-01',None),('2026-01','2027-01',None),
+                                   ('0000-01','0000-12',None),('2026-01','2026-12',[]),
+                                   ('2026-01','2026-12',['04.99.987','04.99.987']),
+                                   ('2026-01','2026-12',["x'; drop table x"])]:
+            with self.assertRaises(ValueError):coverage(inicio,fim,escolas)
+        scoped=coverage('2026-10','2026-11',['04.99.987','04.99.988'])
+        self.assertIn("'2026-10'::text as inicio",scoped)
+        self.assertIn("array['04.99.987','04.99.988']::text[] as escolas",scoped)
+
     def test_recorte_operacional(self):
         p=prepare('2026-11','04.99.987','analise_tecnica','BASIC')
         self.assertEqual(p['escopo']['programa'],'BASIC')
