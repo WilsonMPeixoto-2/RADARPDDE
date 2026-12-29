@@ -136,12 +136,12 @@ test('contexto operacional usa uma única RPC set-based e não expande dependên
 
     assert.deepEqual(fake.calls[0], [
         'rpc',
-        'read_operational_context',
+        'read_operational_context_json',
         { p_competence_id: '2026-09', p_history_statuses: [] }
     ]);
     assert.deepEqual(fake.calls[1], [
         'rpcAbortSignal',
-        'read_operational_context',
+        'read_operational_context_json',
         controller.signal
     ]);
     assert.equal(fake.calls.filter(call => call[0] === 'rpc').length, 1);
@@ -161,7 +161,7 @@ test('histórico solicitado é encaminhado à mesma RPC sem abrir segunda rota d
     assert.ok(result.entities.registeredInvoices.some(row => row.id === 'i-mar-resolved'));
     assert.deepEqual(fake.calls, [[
         'rpc',
-        'read_operational_context',
+        'read_operational_context_json',
         { p_competence_id: '2026-09', p_history_statuses: ['Resolvida'] }
     ]]);
 });
@@ -216,4 +216,202 @@ test('histórico explícito da escola continua em consulta dedicada e paginada',
         repository.querySchoolContacts(''),
         error => error.code === 'INVALID_OPERATIONAL_CONTEXT'
     );
+});
+
+for (const missingCode of ['PGRST202', '42883']) {
+    test(`faz fallback único por sessão para read_operational_context quando ${missingCode} indica RPC _json ausente`, async () => {
+        const calls = [];
+        const client = {
+            from() { throw new Error('Nenhuma leitura de tabela esperada.'); },
+            rpc(name, args) {
+                calls.push([name, structuredClone(args)]);
+                if (name === 'read_operational_context_json') {
+                    return Promise.resolve({
+                        data: null,
+                        error: {
+                            code: missingCode,
+                            status: 404,
+                            message: 'Could not find the function public.read_operational_context_json in the schema cache'
+                        }
+                    });
+                }
+                return Promise.resolve({
+                    data: { competenceId: args.p_competence_id, entities: contextEntities() },
+                    error: null
+                });
+            }
+        };
+        const repository = new OperationalSupabaseRepository({ client });
+
+        const first = await repository.queryOperationalContext({ competenceId: '2026-09' });
+        const second = await repository.queryOperationalContext({ competenceId: '2026-10' });
+
+        assert.equal(first.competenceId, '2026-09');
+        assert.equal(second.competenceId, '2026-10');
+        assert.deepEqual(calls.map(entry => entry[0]), [
+            'read_operational_context_json',
+            'read_operational_context',
+            'read_operational_context'
+        ]);
+    });
+}
+
+test('duas leituras concorrentes durante PGRST202 inicial fazem fallback sem erro e fixam RPC legada na sessão', async () => {
+    const calls = [];
+    const client = {
+        from() { throw new Error('Nenhuma leitura de tabela esperada.'); },
+        rpc(name, args) {
+            calls.push(name);
+            if (name === 'read_operational_context_json') {
+                return new Promise(resolve => setImmediate(() => resolve({
+                    data: null,
+                    error: { code: 'PGRST202', status: 404, message: 'Function not found' }
+                })));
+            }
+            return Promise.resolve({
+                data: { competenceId: args.p_competence_id, entities: contextEntities() },
+                error: null
+            });
+        }
+    };
+    const repository = new OperationalSupabaseRepository({ client });
+
+    const [a, b] = await Promise.all([
+        repository.queryOperationalContext({ competenceId: '2026-09' }),
+        repository.queryOperationalContext({ competenceId: '2026-10' })
+    ]);
+    const c = await repository.queryOperationalContext({ competenceId: '2026-11' });
+
+    assert.equal(a.competenceId, '2026-09');
+    assert.equal(b.competenceId, '2026-10');
+    assert.equal(c.competenceId, '2026-11');
+    assert.deepEqual(calls, [
+        'read_operational_context_json',
+        'read_operational_context_json',
+        'read_operational_context',
+        'read_operational_context',
+        'read_operational_context'
+    ]);
+});
+
+for (const nonFallbackError of [
+    { code: '57014', status: 500, message: 'canceling statement due to statement timeout' },
+    { code: 'PGRST003', status: 503, message: 'Timed out acquiring connection from connection pool.' },
+    { code: '42501', status: 403, message: 'permission denied' }
+]) {
+    test(`não faz fallback nem degrada sessão diante de erro ${nonFallbackError.code}`, async () => {
+        const calls = [];
+        let failOnce = true;
+        const client = {
+            from() { throw new Error('Nenhuma leitura de tabela esperada.'); },
+            rpc(name, args) {
+                calls.push(name);
+                if (failOnce) {
+                    failOnce = false;
+                    return Promise.resolve({ data: null, error: nonFallbackError });
+                }
+                return Promise.resolve({
+                    data: { competenceId: args.p_competence_id, entities: contextEntities() },
+                    error: null
+                });
+            }
+        };
+        const repository = new OperationalSupabaseRepository({ client });
+
+        await assert.rejects(repository.queryOperationalContext({ competenceId: '2026-09' }));
+        const recovered = await repository.queryOperationalContext({ competenceId: '2026-09' });
+
+        assert.equal(recovered.competenceId, '2026-09');
+        assert.deepEqual(calls, [
+            'read_operational_context_json',
+            'read_operational_context_json'
+        ]);
+    });
+}
+
+test('nova instância do repositório compartilhando o mesmo cliente reutiliza o fallback sem segunda sonda 404', async () => {
+    const calls = [];
+    const sharedClient = {
+        from() { throw new Error('Nenhuma leitura de tabela esperada.'); },
+        rpc(name, args) {
+            calls.push(name);
+            if (name === 'read_operational_context_json') {
+                return Promise.resolve({
+                    data: null,
+                    error: { code: 'PGRST202', status: 404, message: 'Function not found' }
+                });
+            }
+            return Promise.resolve({
+                data: { competenceId: args.p_competence_id, entities: contextEntities() },
+                error: null
+            });
+        }
+    };
+    const firstRepo = new OperationalSupabaseRepository({ client: sharedClient });
+    await firstRepo.queryOperationalContext({ competenceId: '2026-09' });
+
+    const secondRepo = new OperationalSupabaseRepository({ client: sharedClient });
+    const second = await secondRepo.queryOperationalContext({ competenceId: '2026-10' });
+
+    assert.equal(second.competenceId, '2026-10');
+    assert.deepEqual(calls, [
+        'read_operational_context_json',
+        'read_operational_context',
+        'read_operational_context'
+    ]);
+});
+
+test('faz fallback quando mensagem explícita confirma ausência de read_operational_context_json sem código PostgREST', async () => {
+    const calls = [];
+    const client = {
+        from() { throw new Error('Nenhuma leitura de tabela esperada.'); },
+        rpc(name, args) {
+            calls.push(name);
+            if (name === 'read_operational_context_json') {
+                return Promise.resolve({
+                    data: null,
+                    error: {
+                        status: 404,
+                        message: 'Could not find the function public.read_operational_context_json(p_competence_id, p_history_statuses) in the schema cache'
+                    }
+                });
+            }
+            return Promise.resolve({
+                data: { competenceId: args.p_competence_id, entities: contextEntities() },
+                error: null
+            });
+        }
+    };
+    const repository = new OperationalSupabaseRepository({ client });
+    const loaded = await repository.queryOperationalContext({ competenceId: '2026-09' });
+    assert.equal(loaded.competenceId, '2026-09');
+    assert.deepEqual(calls, ['read_operational_context_json', 'read_operational_context']);
+});
+
+test('respeita AbortSignal abortado durante PGRST202 sem disparar segunda chamada legada', async () => {
+    const calls = [];
+    const controller = new AbortController();
+    const client = {
+        from() { throw new Error('Nenhuma leitura de tabela esperada.'); },
+        rpc(name) {
+            calls.push(name);
+            return {
+                abortSignal() { return this; },
+                then(resolve) {
+                    controller.abort();
+                    return Promise.resolve({
+                        data: null,
+                        error: { code: 'PGRST202', status: 404, message: 'Function not found' }
+                    }).then(resolve);
+                }
+            };
+        }
+    };
+    const repository = new OperationalSupabaseRepository({ client });
+
+    await assert.rejects(
+        repository.queryOperationalContext({ competenceId: '2026-09', signal: controller.signal }),
+        error => error?.name === 'AbortError'
+    );
+    assert.deepEqual(calls, ['read_operational_context_json']);
 });

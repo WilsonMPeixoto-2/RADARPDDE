@@ -5,7 +5,11 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const READ_PATHS = new Set(['/rest/v1/rpc/read_operational_context', '/rest/v1/rpc/read_school_operational_context']);
+const READ_PATHS = new Set([
+    '/rest/v1/rpc/read_operational_context',
+    '/rest/v1/rpc/read_operational_context_json',
+    '/rest/v1/rpc/read_school_operational_context'
+]);
 const WRITE_PATHS = new Set([
     '/rest/v1/rpc/save_verification_with_log',
     '/rest/v1/rpc/save_invoice_with_effects',

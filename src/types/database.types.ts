@@ -1309,6 +1309,10 @@ export type Database = {
         Args: { p_competence_id: string; p_history_statuses?: string[] }
         Returns: Json
       }
+      read_operational_context_json: {
+        Args: { p_competence_id: string; p_history_statuses?: string[] }
+        Returns: Json
+      }
       read_pdde_financial_memory: {
         Args: { p_memory_key: string; p_revision?: number; p_school_id: string }
         Returns: Json

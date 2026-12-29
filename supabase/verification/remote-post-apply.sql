@@ -76,7 +76,9 @@ declare
         '20261205013707',
         '20261208030446',
         '20261218053000',
-        '20261220152351'
+        '20261220152351',
+        '20261220163000',
+        '20261229002000'
     ];
     v_actual text[];
     v_missing_extensions text[];
@@ -95,7 +97,8 @@ begin
 
     foreach v_memory_table in array array[
         'pdde_evidence_runs', 'pdde_quality_sources', 'pdde_quality_amounts',
-        'pdde_mail_dispatches', 'pdde_pendency_snapshots', 'pdde_financial_memory', 'pdde_consulta_recibos'
+        'pdde_mail_dispatches', 'pdde_pendency_snapshots', 'pdde_financial_memory', 'pdde_consulta_recibos',
+        'pdde_provisional_memory_baseline'
     ] loop
         if to_regclass('radar_private.' || v_memory_table) is null
            or to_regclass('public.' || v_memory_table) is not null then
@@ -112,6 +115,15 @@ begin
             raise exception 'PRIVATE_EVIDENCE_SERVICE_ROLE_GRANT: %', v_memory_table;
         end if;
     end loop;
+
+    if to_regclass('radar_private.pdde_provisional_memory_history') is null
+       or has_table_privilege('authenticated','radar_private.pdde_provisional_memory_history','SELECT')
+       or has_table_privilege('anon','radar_private.pdde_provisional_memory_history','SELECT')
+       or has_table_privilege('service_role','radar_private.pdde_provisional_memory_history','SELECT')
+       or not exists (select 1 from pg_trigger where tgrelid='public.quality_provisional_movements'::regclass
+          and tgname='quality_provisional_movements_capture_audit' and tgenabled='O') then
+        raise exception 'PROVISIONAL_MEMORY_CONTRACT_MISMATCH';
+    end if;
 
     v_memory_function := 'radar_private.pdde_consultar(text,text[],text,uuid,text)';
     if to_regprocedure(v_memory_function) is null then
@@ -221,6 +233,25 @@ begin
         raise exception 'OPERATIONAL_CONTEXT_READ_PRIVILEGES_INVALID';
     end if;
 
+    if to_regprocedure('public.read_operational_context_json(text,text[])') is null then
+        raise exception 'OPERATIONAL_CONTEXT_JSON_READ_MISSING';
+    end if;
+    if has_function_privilege('anon', 'public.read_operational_context_json(text,text[])', 'EXECUTE')
+       or not has_function_privilege('authenticated', 'public.read_operational_context_json(text,text[])', 'EXECUTE')
+       or not has_function_privilege('service_role', 'public.read_operational_context_json(text,text[])', 'EXECUTE')
+       or exists (select 1 from pg_proc p, lateral aclexplode(p.proacl) a
+           where p.oid = 'public.read_operational_context_json(text,text[])'::regprocedure
+               and a.grantee = 0 and a.privilege_type = 'EXECUTE') then
+        raise exception 'OPERATIONAL_CONTEXT_JSON_READ_PRIVILEGES_INVALID';
+    end if;
+    if exists (select 1 from pg_proc p
+        where p.oid = 'public.read_operational_context_json(text,text[])'::regprocedure
+          and (p.prosecdef or p.provolatile <> 's'
+            or pg_catalog.format_type(p.prorettype, null) <> 'json'
+            or not (p.proconfig @> array['search_path=pg_catalog, public', 'work_mem=8MB']::text[]))) then
+        raise exception 'OPERATIONAL_CONTEXT_JSON_READ_CONFIGURATION_INVALID';
+    end if;
+
     if to_regprocedure('public.read_school_operational_context(text,text,text[])') is null then
         raise exception 'SCHOOL_OPERATIONAL_CONTEXT_READ_MISSING';
     end if;
@@ -298,7 +329,8 @@ begin
        or (select prosecdef from pg_proc where oid = 'public.save_unidentified_expense_with_pendency(jsonb,jsonb,integer,jsonb,jsonb)'::regprocedure)
        or (select prosecdef from pg_proc where oid = 'public.production_integrity_check()'::regprocedure)
        or (select prosecdef from pg_proc where oid = 'public.enforce_school_controller_assignment_authorization()'::regprocedure)
-       or (select prosecdef from pg_proc where oid = 'public.read_operational_context(text,text[])'::regprocedure) then
+       or (select prosecdef from pg_proc where oid = 'public.read_operational_context(text,text[])'::regprocedure)
+       or (select prosecdef from pg_proc where oid = 'public.read_operational_context_json(text,text[])'::regprocedure) then
         raise exception 'PUBLIC_SECURITY_DEFINER_STILL_EXPOSED';
     end if;
 

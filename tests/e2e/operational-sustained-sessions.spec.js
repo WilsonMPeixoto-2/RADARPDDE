@@ -205,7 +205,7 @@ test('seis sessões reais medem escrita, observação, edição e falha durante 
         pages[i].on('requestfinished', request => observerReads.finish(request));
         pages[i].on('requestfailed', request => observerReads.finish(request));
       }
-      await pages[i].route(/\/rest\/v1\/rpc\/read_(?:school_)?operational_context$/, async route => {
+      await pages[i].route(/\/rest\/v1\/rpc\/read_(?:school_)?operational_context(?:_json)?$/, async route => {
         const request = route.request();
         if (i === 3) observerReads.start(request);
         if (i === 3 && faults.failObserverRead) {
@@ -361,6 +361,7 @@ test('seis sessões reais medem escrita, observação, edição e falha durante 
     // sem ampliar escopo: ambas são RPCs canônicas do mesmo contexto.
     expect([
       '/rest/v1/rpc/read_operational_context',
+      '/rest/v1/rpc/read_operational_context_json',
       '/rest/v1/rpc/read_school_operational_context'
     ]).toContain(reconnectProof.recovery.rpc);
     expect(reconnectProof.recovery.startedAt).toBeGreaterThanOrEqual(reconnectProof.connectedAt);

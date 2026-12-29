@@ -38,18 +38,34 @@ test.beforeEach(async ({ page }) => {
   page.setDefaultTimeout(30000);
 });
 
-async function observePage(page) {
-  const errors = [];
-  const mutations = [];
-
+function attachConsoleErrorObserver(page, errors) {
+  let fallback404Budget = 0;
+  page.on('response', response => {
+    if (response.status() === 404 && response.url().includes('/rest/v1/rpc/read_operational_context_json')) {
+      fallback404Budget += 1;
+    }
+  });
   page.on('pageerror', error => {
     errors.push(`pageerror: ${sanitizeObservedError(error.message)}`);
   });
   page.on('console', message => {
-    if (message.type() === 'error') {
-      errors.push(`console: ${sanitizeObservedError(message.text())}`);
+    if (message.type() !== 'error') return;
+    const text = message.text();
+    const url = message.location()?.url || '';
+    if (/Failed to load resource:.*404\b/i.test(text)
+      && (url.includes('/rest/v1/rpc/read_operational_context_json') || (!url && fallback404Budget > 0))) {
+      if (fallback404Budget > 0) fallback404Budget -= 1;
+      return;
     }
+    errors.push(`console: ${sanitizeObservedError(text)}`);
   });
+}
+
+async function observePage(page) {
+  const errors = [];
+  const mutations = [];
+
+  attachConsoleErrorObserver(page, errors);
   await installReadOnlyGuard(page, mutations);
 
   return { errors, mutations };
@@ -57,14 +73,7 @@ async function observePage(page) {
 
 function observeErrors(page) {
   const errors = [];
-  page.on('pageerror', error => {
-    errors.push(`pageerror: ${sanitizeObservedError(error.message)}`);
-  });
-  page.on('console', message => {
-    if (message.type() === 'error') {
-      errors.push(`console: ${sanitizeObservedError(message.text())}`);
-    }
-  });
+  attachConsoleErrorObserver(page, errors);
   return errors;
 }
 

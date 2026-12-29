@@ -31,6 +31,9 @@
     const DEFAULT_ADMINISTRATIVE_LOG_PAGE_SIZE = 100;
     const MAX_ADMINISTRATIVE_LOG_PAGE_SIZE = 200;
     const OPERATIONAL_COMPETENCE_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/;
+    const OPERATIONAL_CONTEXT_JSON_RPC = 'read_operational_context_json';
+    const OPERATIONAL_CONTEXT_LEGACY_RPC = 'read_operational_context';
+    const clientOperationalContextRpc = new WeakMap();
 
     function isSupabaseExplicitlyEnabled(runtimeConfig = {}) {
         return runtimeConfig.dataMode !== 'local'
@@ -146,7 +149,44 @@
         throw error;
     }
 
+    function isMissingOperationalRpcError(error) {
+        const code = String(
+            error?.postgresCode
+            || error?.details?.postgresCode
+            || error?.cause?.code
+            || ''
+        ).trim().toUpperCase();
+        if (code === 'PGRST202' || code === '42883') return true;
+        const message = String(
+            error?.details?.remoteMessage
+            || error?.cause?.message
+            || error?.message
+            || ''
+        ).toLowerCase();
+        return message.includes(OPERATIONAL_CONTEXT_JSON_RPC)
+            && (message.includes('could not find the function') || message.includes('does not exist'));
+    }
+
     class OperationalSupabaseRepository extends supabaseApi.SupabaseRepository {
+        constructor(options = {}) {
+            super(options);
+            this.operationalContextRpcName = clientOperationalContextRpc.get(this.client)
+                || OPERATIONAL_CONTEXT_JSON_RPC;
+        }
+
+        resolveOperationalContextRpcName() {
+            return clientOperationalContextRpc.get(this.client)
+                || this.operationalContextRpcName
+                || OPERATIONAL_CONTEXT_JSON_RPC;
+        }
+
+        markLegacyOperationalContextRpc() {
+            this.operationalContextRpcName = OPERATIONAL_CONTEXT_LEGACY_RPC;
+            if (this.client && (typeof this.client === 'object' || typeof this.client === 'function')) {
+                clientOperationalContextRpc.set(this.client, OPERATIONAL_CONTEXT_LEGACY_RPC);
+            }
+        }
+
         capabilities() {
             return Object.freeze({ ...super.capabilities(), schoolOperationalContext: true });
         }
@@ -270,15 +310,34 @@
                 throw operationalContextError('Estado histórico de Pendência inválido.');
             }
 
-            const result = await this.executeRpc(
-                'read_operational_context',
-                {
-                    p_competence_id: competenceId,
-                    p_history_statuses: historyStatuses
-                },
-                'queryOperationalContext',
-                options.signal ? { signal: options.signal } : {}
-            );
+            const rpcArgs = {
+                p_competence_id: competenceId,
+                p_history_statuses: historyStatuses
+            };
+            const rpcOptions = options.signal ? { signal: options.signal } : {};
+            const rpcName = this.resolveOperationalContextRpcName();
+            let result;
+            try {
+                result = await this.executeRpc(
+                    rpcName,
+                    rpcArgs,
+                    'queryOperationalContext',
+                    rpcOptions
+                );
+            } catch (error) {
+                if (rpcName !== OPERATIONAL_CONTEXT_JSON_RPC
+                    || !isMissingOperationalRpcError(error)) {
+                    throw error;
+                }
+                this.markLegacyOperationalContextRpc();
+                throwIfAborted(options.signal);
+                result = await this.executeRpc(
+                    OPERATIONAL_CONTEXT_LEGACY_RPC,
+                    rpcArgs,
+                    'queryOperationalContext',
+                    rpcOptions
+                );
+            }
             throwIfAborted(options.signal);
 
             if (!result || typeof result !== 'object' || Array.isArray(result)

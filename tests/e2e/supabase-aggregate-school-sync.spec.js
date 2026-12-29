@@ -61,6 +61,8 @@ async function invoiceInDatabase(page, description) {
   }, description);
 }
 
+const isGlobalReadRpc = rpc => rpc === 'read_operational_context' || rpc === 'read_operational_context_json';
+
 async function observe(page) {
   const network = [];
   const attempts = [];
@@ -69,7 +71,7 @@ async function observe(page) {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('request', request => {
-    const match = request.url().match(/\/rpc\/(read_operational_context|read_school_operational_context)(?:\?|$)/);
+    const match = request.url().match(/\/rpc\/(read_operational_context(?:_json)?|read_school_operational_context)(?:\?|$)/);
     if (!match || request.method() !== 'POST') return;
     const record = { rpc: match[1], schoolId: request.postDataJSON()?.p_school_id || null };
     attempts.push(record);
@@ -80,7 +82,7 @@ async function observe(page) {
     if (record) record.error = request.failure()?.errorText || 'requestfailed';
   });
   page.on('response', response => {
-    const match = response.url().match(/\/rpc\/(read_operational_context|read_school_operational_context)(?:\?|$)/);
+    const match = response.url().match(/\/rpc\/(read_operational_context(?:_json)?|read_school_operational_context)(?:\?|$)/);
     if (!match) return;
     const record = { rpc: match[1], status: response.status(), bytes: 0,
       schoolId: response.request().postDataJSON()?.p_school_id || null };
@@ -298,10 +300,10 @@ test('Dashboard e Carteira convergem por escola em criação, edição, exclusã
     // RED de produto: main relê todas as escolas para cada uma destas oito ações.
     for (const report of [reports.dashboard, reports.wallet]) {
       expect(report.errors).toEqual([]);
-      expect(report.attempts.filter(item => item.rpc === 'read_operational_context')).toHaveLength(0);
+      expect(report.attempts.filter(item => isGlobalReadRpc(item.rpc))).toHaveLength(0);
       expect(report.attempts.filter(item => item.rpc === 'read_school_operational_context')).toHaveLength(8);
       expect(report.attempts.filter(item => item.error)).toEqual([]);
-      expect(report.network.filter(item => item.rpc === 'read_operational_context')).toHaveLength(0);
+      expect(report.network.filter(item => isGlobalReadRpc(item.rpc))).toHaveLength(0);
       expect(report.network.filter(item => item.rpc === 'read_school_operational_context')).toHaveLength(8);
     }
 
@@ -354,7 +356,7 @@ test('escola dirty converge na Carteira e invalidação em voo preserva escopo e
     await expect.poll(() => observer.evaluate(() =>
       verificacoes['ESC-OTHER']?.['2026-05_BASIC']?.bonificacao?.extCC)).toBe(changed);
     const afterNavigation = await watcher.report();
-    expect(afterNavigation.network.filter(item => item.rpc === 'read_operational_context')).toHaveLength(0);
+    expect(afterNavigation.network.filter(item => isGlobalReadRpc(item.rpc))).toHaveLength(0);
     expect(afterNavigation.network.filter(item => item.rpc === 'read_school_operational_context')).toHaveLength(1);
     expect(afterNavigation.realtime.dirtySchoolIds).toEqual([]);
 
@@ -404,7 +406,7 @@ test('escola dirty converge na Carteira e invalidação em voo preserva escopo e
     await expect.poll(() => observer.evaluate(() =>
       verificacoes['ESC-OTHER']?.['2026-05_BASIC']?.rowVersion)).toBe(persisted.row_version);
     const afterInflight = await watcher.report();
-    expect(afterInflight.network.filter(item => item.rpc === 'read_operational_context')).toHaveLength(0);
+    expect(afterInflight.network.filter(item => isGlobalReadRpc(item.rpc))).toHaveLength(0);
     expect(afterInflight.network.filter(item => item.rpc === 'read_school_operational_context')).toHaveLength(3);
     await observer.unroute('**/rest/v1/rpc/read_school_operational_context');
 
@@ -415,7 +417,7 @@ test('escola dirty converge na Carteira e invalidação em voo preserva escopo e
     await observer.evaluate(() => window.RadarSessionContext.service.client.realtime.connect());
     await subscribed(observer);
     await expect.poll(async () => (await watcher.report()).network.filter(item =>
-      item.rpc === 'read_operational_context').length, { timeout: 15000 }).toBe(1);
+      isGlobalReadRpc(item.rpc)).length, { timeout: 15000 }).toBe(1);
     await observer.waitForFunction(() => !window.RadarOperationalContextRefreshController.hasPendingRefresh());
     await expect(observer.locator('#carteira-competencia-select')).toHaveValue('2026-05');
     const final = await watcher.report();
