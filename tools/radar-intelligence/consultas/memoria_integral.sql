@@ -2,7 +2,7 @@
 -- Para estado atual, corte = NULL. Para estado histórico, informe timestamp com fuso.
 -- As tabelas de análise são canônicas. Não consulta o SharePoint, não cria recibos,
 -- não executa lançamentos e não torna uma fonte documental dispensável para novos fatos.
-with entrada as (
+with recursive entrada as (
   select '2026-11'::text as mes,
     array['04.00.000']::text[] as escolas,
     null::timestamptz as corte
@@ -297,15 +297,78 @@ with entrada as (
   select a.escola,v.registro-array['created_by','updated_by','actor_user_id']
   from alvo a join eventos v on v.registro->>'school_id'=a.escola
   where v.tabela='pendency_contacts' and v.action<>'DELETE' and v.registro->>'pendency_id' is null
-), valores_anuais as (
-  select distinct on (a.escola,q.action,q.field_no,q.category)
-    a.escola,r.run_id,r.scope_start,r.scope_end,r.recorded_at,q.action,q.field_no,q.category,
-    q.reference_cents,q.demonstrative_cents,q.delta_cents,q.status,q.notes
+), valores_anuais_base as (
+  -- As linhas são observações anuais, não movimentos de cada mês. Preservar revisões.
+  select a.escola,r.run_id,r.scope_start,r.scope_end,r.recorded_at,q.action,q.field_no,q.category,
+    q.reference_cents,q.demonstrative_cents,q.delta_cents,q.status,q.notes,
+    q.reference_cell,q.demonstrative_cell,q.demonstrative_formula,q.demonstrative_tab_state,
+    max(r.recorded_at) over(partition by a.escola,q.action,q.field_no,q.category) ultima_gravacao
   from alvo a join radar_private.pdde_quality_amounts q on q.school_code=a.escola
   join radar_private.pdde_evidence_runs r using(run_id)
   where r.recorded_at<=a.instante and r.scope_start<to_date(a.mes||'-01','YYYY-MM-DD')+interval '1 month'
     and r.scope_end>=to_date(a.mes||'-01','YYYY-MM-DD')
-  order by a.escola,q.action,q.field_no,q.category,r.recorded_at desc,r.run_id desc
+), rodadas_demonstrativos as (
+  select distinct run_id,recorded_at,scope_start,scope_end from valores_anuais_base
+), comparacoes_anuais as (
+  -- Quando gravadas no mesmo instante, a ordem só vem do vínculo explícito,
+  -- nunca da ordenação alfabética do identificador. Não comparar janelas distintas.
+  select distinct r.run_id posterior,p.run_id anterior
+  from rodadas_demonstrativos r join radar_private.pdde_evidence_runs e using(run_id)
+  cross join lateral jsonb_array_elements(e.source_refs) ref
+  join rodadas_demonstrativos p on p.run_id=ref->>'run_id'
+    and (p.recorded_at,p.scope_start,p.scope_end)=(r.recorded_at,r.scope_start,r.scope_end)
+  where ref->>'role'='comparacao_com' and r.run_id<>p.run_id
+), precedencias_anuais(posterior,anterior) as (
+  select posterior,anterior from comparacoes_anuais
+  union
+  select p.posterior,c.anterior from precedencias_anuais p join comparacoes_anuais c on c.posterior=p.anterior
+), precedencias_validas_anuais as (
+  select p.* from precedencias_anuais p
+  where not exists(select 1 from precedencias_anuais i where i.posterior=p.anterior and i.anterior=p.posterior)
+), supersedidos_anuais as (
+  -- Comparar somente campos que coexistem em rodadas ligadas; evita busca par a par.
+  select distinct v.escola,v.run_id,v.action,v.field_no,v.category
+  from precedencias_validas_anuais p join valores_anuais_base v on v.run_id=p.anterior
+  join valores_anuais_base w on w.run_id=p.posterior
+    and (w.escola,w.action,w.field_no,w.category,w.recorded_at)=
+        (v.escola,v.action,v.field_no,v.category,v.recorded_at)
+  where v.recorded_at=v.ultima_gravacao
+), candidatos_anuais as (
+  select v.*,v.recorded_at=v.ultima_gravacao and s.run_id is null candidato
+  from valores_anuais_base v left join supersedidos_anuais s using(escola,run_id,action,field_no,category)
+), classificados_anuais as (
+  select v.*,count(*) filter(where candidato) over(partition by escola,action,field_no,category) candidatos
+  from candidatos_anuais v
+), valores_anuais_observados as (
+  select escola,run_id,scope_start,scope_end,recorded_at,action,field_no,category,
+    reference_cents,demonstrative_cents,delta_cents,status,notes,
+    reference_cell,demonstrative_cell,demonstrative_formula,demonstrative_tab_state,
+    case when not candidato then false when candidatos=1 then true else null end vigente_no_corte
+  from classificados_anuais
+), valores_anuais as (
+  -- Somente a observação vigente provada; empates sem ordem ficam no histórico.
+  select escola,run_id,scope_start,scope_end,recorded_at,action,field_no,category,
+    reference_cents,demonstrative_cents,delta_cents,status,notes
+  from valores_anuais_observados where vigente_no_corte
+), campos_por_rodada as (
+  select escola,run_id,scope_start,scope_end,recorded_at,
+    jsonb_agg(to_jsonb(v)-array['escola','run_id','scope_start','scope_end','recorded_at']
+      order by action,field_no,category) campos
+  from valores_anuais_observados v group by escola,run_id,scope_start,scope_end,recorded_at
+), historico_demonstrativos as (
+  -- A FK (run_id,school_code) identifica a fonte do demonstrativo daquela leitura.
+  -- reference_cell vem da referência registrada, não prova que sua planilha é a mesma.
+  select c.*,coalesce((select jsonb_agg(p.anterior order by p.anterior)
+    from precedencias_validas_anuais p where p.posterior=c.run_id),'[]'::jsonb) antecessores_mesma_gravacao,
+    case when s.run_id is not null then jsonb_build_object(
+    'document_name',s.document_name,'document_uri',s.document_uri,
+    'document_version_at',s.document_version_at,'document_sha256',s.document_sha256) end fonte,
+    case when s.run_id is null then 'sem_fonte'
+      when s.document_sha256 is null then 'fonte_sem_hash'
+      when s.document_version_at is null then 'hash_sem_data_da_versao'
+      else 'hash_e_data_da_versao' end estado_fonte
+  from campos_por_rodada c left join radar_private.pdde_quality_sources s
+    on (s.run_id,s.school_code)=(c.run_id,c.escola)
 ), agrupado as (
   select escola,tabela,count(*) quantidade,
     jsonb_agg(registro-array['created_by','updated_by','actor_user_id','drive_url'] order by id) registros
@@ -321,6 +384,7 @@ select a.escola,a.mes,a.instante,
   coalesce((select jsonb_agg(to_jsonb(m)-'escola' order by m.recorded_at,m.run_id) from mensagens m where m.escola=a.escola),'[]'::jsonb) comunicacoes,
   coalesce((select jsonb_agg(g.registro order by g.registro->>'contact_date',g.registro->>'id') from gerais g where g.escola=a.escola),'[]'::jsonb) contatos_gerais_sem_competencia,
   coalesce((select jsonb_agg(to_jsonb(v)-'escola' order by v.action,v.field_no,v.category) from valores_anuais v where v.escola=a.escola),'[]'::jsonb) valores_demonstrativos_por_periodo,
+  coalesce((select jsonb_agg(to_jsonb(h)-'escola' order by h.recorded_at,jsonb_array_length(h.antecessores_mesma_gravacao),h.run_id) from historico_demonstrativos h where h.escola=a.escola),'[]'::jsonb) historico_demonstrativos_por_periodo,
   jsonb_build_object('provisorios',case when a.corte is null then 'registro_atual'
     else 'historico a partir da observacao inicial ou evento real, ausencia anterior nao prova zero' end,
     'provisorios_marco', (select min(observed_at) from radar_private.pdde_provisional_memory_baseline),
@@ -329,6 +393,6 @@ select a.escola,a.mes,a.instante,
     'comunicacoes',case when a.corte is null then 'metadados, hash de minuta, checklist e evidencia de envio datado quando existentes. Nao e corpo integral'
     else 'somente envios datados com rodada conhecida antes do corte, historico integral de mensagens nao comprovado' end,
     'contatos','contatos gerais nao sao atribuiveis automaticamente a competencia',
-    'valores_demonstrativos','periodo da fonte, totais anuais nao sao movimento mensal nem saldo bancario',
+    'valores_demonstrativos','periodo da fonte, totais anuais nao sao movimento mensal nem saldo bancario. Historico por rodada, vigente_no_corte nulo indica empate sem ordem comprovada. Nao somar revisoes nem TOTAL com suas parcelas. URI da fonte e hash nao certificam a versao atual. reference_cell nao prova arquivo da referencia',
     'originais','nao consultados, estado registrado nao prova inexistencia de novas entregas') limites
 from alvo a order by a.escola;
