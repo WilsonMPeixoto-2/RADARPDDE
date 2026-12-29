@@ -102,21 +102,23 @@ lotes_relevantes as materialized (
  select distinct f.evidence_run_id run_id
  from radar_private.pdde_financial_sources f join radar_private.pdde_evidence_runs r
  on r.run_id=f.evidence_run_id
- where f.school_id='{escola}' and exists (
+ where f.school_id='{escola}' and to_jsonb(f)->>'batch_id' is null and exists (
   select 1 from jsonb_array_elements(r.source_refs) x(ref)
   where x.ref->>'role'='normalizacao_financeira_v1'
  )
 ), fontes_lote as materialized (
  select f.school_id,f.source_key,f.evidence_run_id run_id,f.recorded_at
  from radar_private.pdde_financial_sources f join lotes_relevantes l on l.run_id=f.evidence_run_id
+ where to_jsonb(f)->>'batch_id' is null
 ), carimbos_lote as (
  select r.run_id,r.recorded_at from radar_private.pdde_evidence_runs r join lotes_relevantes l using(run_id)
  union all select run_id,recorded_at from fontes_lote
- union all select f.run_id,a.recorded_at from fontes_lote f join radar_private.pdde_financial_accounts a using(school_id,source_key)
- union all select f.run_id,s.recorded_at from fontes_lote f join radar_private.pdde_financial_statement_revisions s using(school_id,source_key)
- union all select f.run_id,m.recorded_at from fontes_lote f join radar_private.pdde_financial_movement_revisions m using(school_id,source_key)
+ union all select f.run_id,a.recorded_at from fontes_lote f join radar_private.pdde_financial_accounts a using(school_id,source_key) where to_jsonb(a)->>'batch_id' is null
+ union all select f.run_id,s.recorded_at from fontes_lote f join radar_private.pdde_financial_statement_revisions s using(school_id,source_key) where to_jsonb(s)->>'batch_id' is null
+ union all select f.run_id,m.recorded_at from fontes_lote f join radar_private.pdde_financial_movement_revisions m using(school_id,source_key) where to_jsonb(m)->>'batch_id' is null
  union all select f.run_id,m.recorded_at from fontes_lote f join radar_private.pdde_financial_invoice_allocations a using(school_id,source_key)
- join radar_private.pdde_financial_movement_revisions m on (m.school_id,m.account_key,m.movement_key,m.revision)=(a.school_id,a.account_key,a.movement_key,a.movement_revision)
+ join radar_private.pdde_financial_movement_revisions m on (m.school_id,m.account_key,m.movement_key,m.revision)= (a.school_id,a.account_key,a.movement_key,a.movement_revision)
+ where to_jsonb(m)->>'batch_id' is null
 ), janelas_lote as (
  select run_id,min(recorded_at) primeiro,max(recorded_at) ultimo from carimbos_lote group by run_id
 ), cortes_indeterminados as (
@@ -172,13 +174,17 @@ from entrada e;"""
     return f"""{entrada}, contas as (
  select account_key,account_kind from radar_private.pdde_financial_accounts cross join entrada e
  where school_id='{escola}' and recorded_at<=e.corte and {ok}
+), resultados as materialized (
+ select c.*,radar_private.pdde_financial_period('{escola}',c.account_key,'{start}'::date,'{end}'::date,e.corte) memoria
+ from contas c cross join entrada e
+), visiveis as (
+ select * from resultados where memoria is not null
 )
 select '{escola}' escola,'{mes}' competencia,e.corte,
  case when e.corte>statement_timestamp() then 'corte_futuro'
-      {uncertain}when exists(select 1 from contas) then 'contas_identificadas' else 'sem_conta_identificada' end estado,
- {accounts_guard}coalesce((select jsonb_agg(jsonb_build_object('tipo',account_kind,'memoria',
- radar_private.pdde_financial_period('{escola}',account_key,'{start}'::date,'{end}'::date,e.corte))
- order by account_key) from contas),'[]'::jsonb){accounts_end} contas,
+      {uncertain}when exists(select 1 from visiveis) then 'contas_identificadas' else 'sem_conta_identificada' end estado,
+ {accounts_guard}coalesce((select jsonb_agg(jsonb_build_object('tipo',account_kind,'memoria',memoria)
+ order by account_key) from visiveis),'[]'::jsonb){accounts_end} contas,
  'Ausência de conta ou extrato não prova valor zero. Janela indeterminada não é ausência de dados. Não some notas e movimentos.' limite
 from entrada e;
 """

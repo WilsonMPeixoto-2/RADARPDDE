@@ -1,0 +1,43 @@
+name: Publicação financeira V2 — concorrência descartável
+on:
+  pull_request:
+    paths:
+      - 'docs/radar-intelligence/development/publicacao-financeira-v2/**'
+      - 'tools/radar-intelligence/fixtures/testar_publicacao_financeira_postgres.py'
+      - '.github/workflows/intelligence-financial-publication-candidate.yml'
+permissions:
+  contents: read
+jobs:
+  pg-concurrency:
+    name: PostgreSQL 17 — lote, concorrência e corte histórico
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: financial_candidate
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d financial_candidate"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: financial_candidate
+      RADAR_PUBLICATION_DISPOSABLE: 'yes'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Instalar cliente PostgreSQL
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+      - name: Verificar duas sessões escritoras e uma leitora
+        run: python3 -B tools/radar-intelligence/fixtures/testar_publicacao_financeira_postgres.py
