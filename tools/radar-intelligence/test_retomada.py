@@ -12,6 +12,26 @@ class RetomadaTest(unittest.TestCase):
         self.assertTrue(p['regras'][0]['texto_vigente'])
         self.assertIn('sha256',p['regras'][1])
         self.assertEqual(len(p['consultas']),4)
+    def test_recorte_operacional(self):
+        p=prepare('2026-11','04.99.987','analise_tecnica','BASIC')
+        self.assertEqual(p['escopo']['programa'],'BASIC')
+        sql=p['consultas']['1_memoria_anteriores']
+        self.assertIn("'analise_tecnica'::text as tarefa",sql)
+        self.assertIn("'BASIC'::text as programa",sql)
+        self.assertIn('pontos_de_retomada',sql)
+        self.assertIn('concorrencia_a_conciliar',sql)
+        self.assertIn('rodadas_identificadas',sql)
+        self.assertIsNone(prepare('2026-11','04.99.987','bonificacao')['escopo']['programa'])
+        with self.assertRaises(ValueError):prepare('2026-11','04.99.987','bonificacao',"x'; drop table x")
+    def test_antecessor_mesmo_recorte(self):
+        v=self.checkpoint();v['anterior']='teste-anterior'
+        p=prepare_record(v,'docs/auditoria-operacional/handoffs/teste.md','b'*40,'c'*40)
+        sql=p['sql']
+        for k in ('escola','competencia','tarefa','programa'):
+            self.assertIn("j.ref->>'"+k+"'=p.ref->>'"+k+"'",sql)
+        self.assertIn("e.run_id='teste-anterior'",sql)
+        self.assertIn("ref->>'anterior'='teste-anterior'",sql)
+        self.assertIn('antecessor_ausente_incompativel_ou_superado',sql)
     def test_passagem(self):
         v=self.checkpoint();self.assertEqual(validate_checkpoint(v)['status'],'estrutura_validada')
         self.assertEqual(validate_checkpoint(v)['fingerprint_sha256'],validate_checkpoint(dict(v))['fingerprint_sha256'])

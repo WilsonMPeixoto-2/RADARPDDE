@@ -18,3 +18,31 @@ O pacote de reconstrução contém somente dados derivados, não os PDFs ou plan
 **Persistência prevista**: oito registros candidatos no catálogo privado, um derivado do relatório de novembro e sete ligados às respectivas rodadas documentais antigas, com `role=memoria_reconstruida_v1` e `fichas` por escola. A nova entrada `retomada.sql` lê esses campos por identidade, sem reconstruir o documento inteiro. O índice público conserva a referência da reconstrução, não os dados individuais. Registrar o instante real da reconstrução e conservar no conteúdo o corte histórico, período, versão e proveniência. A aplicação exige referência na main e autorização; manter IDs da origem e nunca sobregravar rodadas existentes. O pacote é candidato, nenhuma carga institucional realizada.
 
 **Lacunas remanescentes**: conferir a associação de cada trecho a documento/ocorrência e à regra que efetivamente vigorava; recuperar as análises que não têm seção individualizada ou código no documento, histórico completo de movimentações bancárias, corpo e respostas efetivas das comunicações, fontes novas/alteradas. Para outros recortes, aplicar o mapa de rodadas e expandir progressivamente, sem refazer o que foi recuperado. Seis testes sintéticos confirmaram a segmentação preservando a origem, rejeição de blob divergente, identidade inequívoca e exclusão de nomes ambíguos. O resultado real foi validado em agregados e por 25 consultas individuais com as mesmas contagens.
+
+## Segunda etapa: acesso efetivo à memória já gravada (28/12, 22h25 BRT)
+
+A consulta original recuperava apenas itens de algumas chaves JSON. Havia dados históricos já guardados no próprio catálogo que o agente não recebia: `dados` das posições de fichas, despesas, bens e textos operacionais, `posicoes` de rendimentos, provas e achados de conferência, versões de minutas e decisões editoriais. A consulta agora utiliza identificação explícita da escola e da competência, inclui campos `school_id`, `competence_id` e `competence_origin` e vincula textos sem código somente por ID de pendência e retrato daquela mesma rodada. A origem outubro/pagamento novembro continua explicitamente marcada. Quando não há mês no próprio item, declara esse limite. Não duplica registros históricos: recupera as versões que já existem.
+
+A comparação real no Supabase, **somente leitura**, para novembro nas 38 unidades já analisadas (25 carteira Wilson, 13 carteira Alzira) recuperou:
+
+| Conteúdo histórico selecionado | Antes | Candidata |
+| --- | ---: | ---: |
+| Registros de memória por unidade, incluindo versões distintas | 448 | 1.610 |
+| Bens | 0 | 57 |
+| Despesas | 0 | 186 |
+| Posições de fichas técnicas e de bonificação | 0 | 254 |
+| Textos operacionais | 0 | 615 |
+| Inventário parcial / posições de fontes e rendimentos | 189 | 214 |
+| Triagem de comunicações | 234 | 234 |
+| Fichas do relatório | 25 | 25 |
+| Revisões de minutas, achados, provas, despesas de origem outubro pagas em novembro | 0 | 25 |
+
+São **1.162 referências adicionais a registros já existentes**, não 1.162 documentos, despesas ou novos lançamentos. Não somar versões anteriores e posteriores como fatos financeiros independentes. Resultados por unidade preservam a proveniência; nenhuma nota, análise, bonificação ou pendência institucional foi alterada.
+
+A retomada operacional também foi separada do histórico amplo. A chave de cadeia é escola + competência + modalidade + programa; uma versão importada por último não toma o lugar de uma passagem operacional. O registro rejeita predecessor de outro recorte e novo ramo sobre passagem superada; a consulta sinaliza cabeças concorrentes/inconsistentes. Repetição idêntica permanece idempotente. Se o programa não for indicado, as cadeias são exibidas separadamente. Evidência ampla nunca se transforma em instrução vigente por ordenação de data.
+
+**Verificação reproduzível:** 114 testes Python aprovados. A fixture [retomada_recortes.py](../../tools/radar-intelligence/fixtures/retomada_recortes.py) gera um conjunto sintético sem credenciais, para PostgreSQL descartável. Com `@electric-sql/pglite` instalado numa pasta temporária fora do repositório, execute `python3 -B CAMINHO/retomada_recortes.py > steps.json`, depois `node CAMINHO/executar_retomada_recortes.mjs steps.json` naquela pasta. Foram aprovados 13 cenários no PostgreSQL WASM, incluindo passagem técnica e bonificação no mesmo mês, relatório reconstruído registrado por último, predecessor de outra escola/programa/modalidade, raiz duplicada, sucessor já superado, idempotência e concorrência de cabeças. O cenário de seleção histórica também exclui escola e competência diferentes.
+
+O extrator também passou a identificar subtítulos/itens nominais de outra escola, não apenas códigos numéricos, em seções mistas. Releitura dos 18 blobs registrados no lote anterior com o cadastro institucional de 163 unidades: os 148 trechos permaneceram com a mesma classificação (dois explicitamente marcados para revisão). Nenhum dado privado individual foi publicado no GitHub.
+
+**Estado:** candidato, sem alteração institucional. A integração e a persistência do lote privado continuam dependentes de validação e autorização. Ainda há papéis históricos sem identificação explícita ou sem ligação inequívoca a uma unidade/competência. Esses pontos não devem ser completados por inferência.

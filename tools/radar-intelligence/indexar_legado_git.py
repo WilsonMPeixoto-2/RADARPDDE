@@ -35,6 +35,19 @@ def index_docs(docs,roster):
             if codes:return None,None
             candidates=names.get(name_key(s),set())
             return (next(iter(candidates)),'nome_exato_unico_cadastro_atual') if len(candidates)==1 else (None,None)
+        def other_identities(begin,end,code):
+            # Numeric IDs alone do not catch explicit nominal subheadings.
+            # Only examine structural labels, never infer a school from prose.
+            found=set(CODE.findall('\n'.join(lines[begin:end]))) - {code}
+            for l in lines[begin:end]:
+                labels=[]
+                if (m:=HEAD.match(l)): labels.append(m.group(2))
+                if (m:=BOLD.match(l)): labels.append(m.group(1))
+                if l.startswith('|'):labels.extend(c.strip() for c in l.strip('|').split('|')[:2])
+                for label in labels:
+                    other,_=school_of(label)
+                    if other and other!=code: found.add(other)
+            return found
         def add(code,begin,end,kind,identity,context=None):
             key=(code,begin,end,kind)
             if key in seen:return
@@ -50,7 +63,7 @@ def index_docs(docs,roster):
             code,identity=school_of(heading)
             if code:
                 body='\n'.join(lines[i:end])
-                other=set(CODE.findall(body))&schools-{code}
+                other=other_identities(i,end,code)
                 add(code,i,end,'secao_mista_revisar' if other else 'secao_individual',identity,heading)
             if LEARNING.search(heading):
                 # Conserva orientação histórica, nunca a torna regra vigente automaticamente.
@@ -68,7 +81,7 @@ def index_docs(docs,roster):
                 if len({c[0] for c in candidates})==1:
                     code,identity=candidates[0]
                     # Linha com códigos de terceiros é referência mista.
-                    other=set(CODE.findall(line))&schools-{code}
+                    other=other_identities(i,i+1,code)
                     kind='linha_tabela_mista_revisar' if other else 'linha_tabela_individual'
                     add(code,i,i+1,kind,identity,last_header)
             else:
@@ -76,7 +89,7 @@ def index_docs(docs,roster):
                 if (m:=BOLD.match(line)):
                     code,identity=school_of(m.group(1))
                     if code:
-                        other=set(CODE.findall(line))&schools-{code}
+                        other=other_identities(i,i+1,code)
                         add(code,i,i+1,'paragrafo_misto_revisar' if other else 'paragrafo_individual',identity)
         # Atribuição exclusiva declarada no relatório Graciliano Ramos.
         # Não transfere códigos das duas creches explicitamente excluídas.

@@ -19,6 +19,12 @@ class Reconstrucao(unittest.TestCase):
         out=index_docs([self.fixture(t)],[{'id':'04.99.987','denomination':'Escola Municipal Escola Exemplo'}])
         self.assertEqual(len(out['trechos_individualizados']),2)
         self.assertEqual({v['identidade'] for v in out['trechos_individualizados']},{'nome_exato_unico_cadastro_atual','codigo_explicito'})
+    def test_subsecao_nominal_mista(self):
+        t='# Escola Alfa\nTexto de Alfa\n## Escola Beta\nTexto de Beta'
+        roster=[{'id':'04.99.987','denomination':'Escola Alfa'},{'id':'04.99.988','denomination':'Escola Beta'}]
+        out=index_docs([self.fixture(t)],roster)['trechos_individualizados']
+        self.assertEqual(out[0]['tipo'],'secao_mista_revisar')
+        self.assertEqual(out[1]['tipo'],'secao_individual')
     def test_blob_nao_correspondente(self):
         d=self.fixture('# História');d['blob']='0'*40
         with self.assertRaises(ValueError):index_docs([d],[])

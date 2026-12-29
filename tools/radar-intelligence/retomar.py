@@ -23,10 +23,11 @@ TASKS = {
     'comparacao':[BASE+'runbooks/CONSULTAS_ANALITICAS.md',BASE+'runbooks/OUTLOOK_DRIVE_E_MEMORIA.md'],
 }
 
-def prepare(mes,escola,tarefa):
+def prepare(mes,escola,tarefa,programa=None):
     valid(mes,r'[0-9]{4}-(0[1-9]|1[0-2])')
     valid(escola,r'[0-9]{2}[.][0-9]{2}[.][0-9]{3}')
     if tarefa not in TASKS: raise ValueError('Indique a modalidade')
+    if programa is not None: valid(programa,r'[A-Za-z0-9_.-]{1,80}')
     snapshot,_=build_snapshot(ROOT,DEFAULT_MANIFEST)
     require_current(ROOT/DEFAULT_INDEX,snapshot)
     # Leitura obrigatória é materializada no pacote: não confiar em resumo de chat.
@@ -41,12 +42,14 @@ def prepare(mes,escola,tarefa):
         sources.append(item)
     sql=(SQL/'retomada.sql').read_text(encoding='utf-8')
     sql=sql.replace("'2026-11'::text as mes","'"+mes+"'::text as mes",1).replace("array['04.00.000']","array['"+escola+"']",1)
-    result={'esquema':'radar-retomada-v1','escopo':{'escola':escola,'competencia':mes,'tarefa':tarefa},
+    sql=sql.replace('null::text as tarefa', "'"+tarefa+"'::text as tarefa",1)
+    if programa is not None: sql=sql.replace('null::text as programa', "'"+programa+"'::text as programa",1)
+    result={'esquema':'radar-retomada-v1','escopo':{'escola':escola,'competencia':mes,'tarefa':tarefa,'programa':programa},
       'regras':sources,
       'consultas':{'1_memoria_anteriores':sql,'2_fontes':render('fontes',mes=mes,escolas=[escola]),
         '3_posicao_atual_resumo':render('atual',mes=mes,escolas=[escola],modo='resumo'),
         '4_ficha_com_comprovante_privado':render('atual',mes=mes,escolas=[escola],modo='ficha')},
-      'orientacao':'Consultar as etapas 1–3 antes de abrir o acervo. A ficha em 4 emite comprovante privado; necessária para ação, relatório comprovado e minuta. Quando disponível na main, a consulta memoria_integral recupera conteúdo completo. Não repetir leitura por troca de agente. Verificar apenas novas versões, lacunas materiais ou regra/dependência alterada. Ausência de evidência não significa falta da escola.',
+      'orientacao':'Consultar as etapas 1–3 antes de abrir o acervo. Use pontos_de_retomada para a modalidade e programa, não o último relatório histórico. Sem programa explícito, examine os programas separadamente; cabeças concorrentes exigem conciliação. A ficha em 4 emite comprovante privado; necessária para ação, relatório comprovado e minuta. Quando disponível na main, a consulta memoria_integral recupera conteúdo completo. Não repetir leitura por troca de agente. Verificar apenas novas versões, lacunas materiais ou regra/dependência alterada. Ausência de evidência não significa falta da escola.',
       'fechamento':'Registrar a passagem validada com cada conclusão ligada a fonte/regra e cada intervenção relida; não considerar encerrada antes da persistência e confirmação no destino.'}
     return result
 
@@ -60,7 +63,8 @@ def validate_checkpoint(v):
     need(v.get('role')=='memoria_analise_v1','Tipo de passagem inválido')
     valid(v.get('escola'),r'[0-9]{2}[.][0-9]{2}[.][0-9]{3}')
     valid(v.get('competencia'),r'[0-9]{4}-(0[1-9]|1[0-2])')
-    need(v.get('tarefa') in TASKS and nonblank(v.get('programa')) and nonblank(v.get('executor')),'Identifique tarefa, programa e executor')
+    need(v.get('tarefa') in TASKS and nonblank(v.get('executor')),'Identifique tarefa e executor')
+    valid(v.get('programa'),r'[A-Za-z0-9_.-]{1,80}')
     valid(v.get('rodada'),r'[a-z0-9-]{1,120}')
     if v.get('anterior') is not None:
         valid(v.get('anterior'),r'[a-z0-9-]{1,120}')
@@ -125,9 +129,24 @@ def prepare_record(v, path, commit, blob):
     encoded=base64.b64encode(json.dumps([ref],ensure_ascii=False,allow_nan=False).encode()).decode()
     ident=v['rodada']
     prev=v.get('anterior')
-    predecessor='true' if prev is None else f"exists(select 1 from radar_private.pdde_evidence_runs where run_id='{prev}')"
+    # Só passagens operacionais do mesmo recorte podem ser predecessoras.
+    # Os relatórios antigos reconstruídos são evidência, não checkpoints ativos.
+    scope_sql="""select r.run_id, j.ref
+ from radar_private.pdde_evidence_runs r cross join lateral jsonb_array_elements(r.source_refs) j(ref)
+ cross join proposta p
+ where j.ref->>'role'='memoria_analise_v1'
+ and j.ref->>'escola'=p.ref->>'escola'
+ and j.ref->>'competencia'=p.ref->>'competencia'
+ and j.ref->>'tarefa'=p.ref->>'tarefa'
+ and j.ref->>'programa'=p.ref->>'programa'"""
+    predecessor=(f"not exists(select 1 from escopo where run_id<>'{ident}')" if prev is None else
+       f"""exists(select 1 from escopo e cross join proposta p where e.run_id='{prev}'
+         and (e.ref->>'analisado_em')::timestamptz <= (p.ref->>'analisado_em')::timestamptz)
+       and not exists(select 1 from escopo where ref->>'anterior'='{prev}' and run_id<>'{ident}')""")
     sql=f"""-- Gravação privada a executar APENAS com autorização e prova da referência na main.
-with novo as (
+with proposta as (select (convert_from(decode('{encoded}','base64'),'UTF8')::jsonb)->0 ref),
+escopo as ({scope_sql}),
+novo as (
  insert into radar_private.pdde_evidence_runs(run_id,kind,observed_on,scope_start,scope_end,title,fingerprint_sha256,source_refs)
  select '{ident}','radar_pendencias','{day}'::date,'{start}'::date,'{end}'::date,
          'Passagem estruturada de análise RADAR Intelligence','{fingerprint}',
@@ -137,7 +156,7 @@ with novo as (
 )
 select case when exists(select 1 from novo) then 'gravado'
  when exists(select 1 from radar_private.pdde_evidence_runs where run_id='{ident}' and fingerprint_sha256='{fingerprint}') then 'ja_registrado_identico'
- when not ({predecessor}) then 'antecessor_ausente'
+ when not ({predecessor}) then 'antecessor_ausente_incompativel_ou_superado'
  else 'conflito_ou_releitura_necessaria' end resultado;"""
     return {'sql':sql,'entrada_indice':{'id':ident,'tipo':'retomada_analise','data':day,'periodo':[start,end],
          'caminho':path,'mes_principal':month,'commit':commit,'blob':blob},
@@ -147,13 +166,13 @@ select case when exists(select 1 from novo) then 'gravado'
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     subs=cli.add_subparsers(dest='cmd',required=True)
-    p=subs.add_parser('preparar');p.add_argument('--mes',required=True);p.add_argument('--escola',required=True);p.add_argument('--tarefa',choices=TASKS,required=True)
+    p=subs.add_parser('preparar');p.add_argument('--mes',required=True);p.add_argument('--escola',required=True);p.add_argument('--tarefa',choices=TASKS,required=True);p.add_argument('--programa')
     v=subs.add_parser('validar-passagem');v.add_argument('json',type=Path)
     r=subs.add_parser('preparar-registro');r.add_argument('json',type=Path)
     for arg in ('caminho','commit','blob'):r.add_argument('--'+arg,required=True)
     a=cli.parse_args()
     try:
-        if a.cmd=='preparar': result=prepare(a.mes,a.escola,a.tarefa)
+        if a.cmd=='preparar': result=prepare(a.mes,a.escola,a.tarefa,a.programa)
         else:
             data=json.loads(a.json.read_text(encoding='utf-8'))
             result=validate_checkpoint(data) if a.cmd=='validar-passagem' else prepare_record(data,a.caminho,a.commit,a.blob)
