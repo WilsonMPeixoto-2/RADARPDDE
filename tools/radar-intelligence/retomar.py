@@ -74,24 +74,35 @@ def memory_queue(escola, mes, programa=None, antes_evento=None):
             "' and competencia='"+mes+"'"+scope+
             (" and event_id<"+str(antes_evento) if antes_evento is not None else "")+" order by event_id desc limit 200;")
 
-def financial_memory(escola, mes, nota=None):
-    """Consulta normalizada por conta/mês, sem somar notas e extratos."""
+def financial_memory(escola, mes, nota=None, corte=None):
+    """Consulta normalizada por conta/mês e corte de conhecimento, sem somar notas e extratos."""
     valid(escola,r'[0-9]{2}[.][0-9]{2}[.][0-9]{3}')
     valid(mes,r'[0-9]{4}-(0[1-9]|1[0-2])')
     start=dt.date.fromisoformat(mes+'-01')
     end=start.replace(day=calendar.monthrange(start.year,start.month)[1])
+    instant='statement_timestamp()'
+    if corte is not None:
+        valid(corte,r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{5,8}([.][0-9]{1,6})?([+-][0-9]{2}:[0-9]{2}|Z)')
+        instant="'"+dt.datetime.fromisoformat(corte.replace('Z','+00:00')).isoformat()+"'::timestamptz"
+    entrada=f"with entrada as (select {instant} as corte)"
     if nota is not None:
         valid(nota,r'[A-Za-z0-9_:./-]{1,240}')
-        return "select radar_private.pdde_financial_invoice_links('"+escola+"','"+nota+"',statement_timestamp()) as vinculos;"
-    return f"""with contas as (
- select account_key,account_kind from radar_private.pdde_financial_accounts where school_id='{escola}'
+        return f"""{entrada}
+select e.corte,case when e.corte>statement_timestamp() then 'corte_futuro' else 'consulta_por_nota' end estado,
+ case when e.corte<=statement_timestamp() then radar_private.pdde_financial_invoice_links('{escola}','{nota}',e.corte) end as vinculos
+from entrada e;"""
+    return f"""{entrada}, contas as (
+ select account_key,account_kind from radar_private.pdde_financial_accounts cross join entrada e
+ where school_id='{escola}' and recorded_at<=e.corte and e.corte<=statement_timestamp()
 )
-select '{escola}' escola,'{mes}' competencia,
- case when exists(select 1 from contas) then 'contas_identificadas' else 'sem_conta_identificada' end estado,
+select '{escola}' escola,'{mes}' competencia,e.corte,
+ case when e.corte>statement_timestamp() then 'corte_futuro'
+      when exists(select 1 from contas) then 'contas_identificadas' else 'sem_conta_identificada' end estado,
  coalesce((select jsonb_agg(jsonb_build_object('tipo',account_kind,'memoria',
- radar_private.pdde_financial_period('{escola}',account_key,'{start}'::date,'{end}'::date,statement_timestamp()))
+ radar_private.pdde_financial_period('{escola}',account_key,'{start}'::date,'{end}'::date,e.corte))
  order by account_key) from contas),'[]'::jsonb) contas,
- 'Ausência de conta ou extrato não prova valor zero. Não some notas e movimentos.' limite;
+ 'Ausência de conta ou extrato não prova valor zero. Não some notas e movimentos.' limite
+from entrada e;
 """
 
 def coverage(inicio,fim,escolas=None):
@@ -291,7 +302,7 @@ def main():
     subs=cli.add_subparsers(dest='cmd',required=True)
     p=subs.add_parser('preparar');p.add_argument('--mes',required=True);p.add_argument('--escola',required=True);p.add_argument('--tarefa',choices=TASKS,required=True);p.add_argument('--programa')
     f=subs.add_parser('fila');f.add_argument('--mes',required=True);f.add_argument('--escola',required=True);f.add_argument('--programa');f.add_argument('--antes-evento',type=int)
-    m=subs.add_parser('financeiro');m.add_argument('--mes',required=True);m.add_argument('--escola',required=True);m.add_argument('--nota')
+    m=subs.add_parser('financeiro');m.add_argument('--mes',required=True);m.add_argument('--escola',required=True);m.add_argument('--nota');m.add_argument('--corte')
     c=subs.add_parser('confirmar-registro');c.add_argument('proposta',type=Path);c.add_argument('releitura',type=Path)
 
     c=subs.add_parser('cobertura');c.add_argument('--inicio',required=True);c.add_argument('--fim',required=True);c.add_argument('--escola',action='append')
@@ -304,7 +315,7 @@ def main():
         elif a.cmd=='fila':
             print(memory_queue(a.escola,a.mes,a.programa,a.antes_evento));return
         elif a.cmd=='financeiro':
-            print(financial_memory(a.escola,a.mes,a.nota));return
+            print(financial_memory(a.escola,a.mes,a.nota,a.corte));return
         elif a.cmd=='confirmar-registro':
             result=confirm_record(json.loads(a.proposta.read_text(encoding='utf-8')),json.loads(a.releitura.read_text(encoding='utf-8')))
 
