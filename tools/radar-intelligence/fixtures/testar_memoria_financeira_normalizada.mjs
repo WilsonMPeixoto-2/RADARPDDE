@@ -43,8 +43,8 @@ try {
     insert into public.competences values ('2039-04');
     insert into public.programs values ('BASIC');`);
   await db.exec(fs.readFileSync(path.join(root,'supabase/migrations/20261203193122_pdde_operational_evidence.sql'),'utf8'));
-  await db.exec(fs.readFileSync(path.join(root,'supabase/migrations/20261229041000_pdde_normalized_financial_memory.sql'),'utf8'));
-  await db.exec(fs.readFileSync(path.join(root,'supabase/migrations/20261229042000_pdde_analysis_memory_closure.sql'),'utf8'));
+  await db.exec(fs.readFileSync(path.join(root,'supabase/migrations/20261229050002_pdde_normalized_financial_memory.sql'),'utf8'));
+  await db.exec(fs.readFileSync(path.join(root,'supabase/migrations/20261229050031_pdde_analysis_memory_closure.sql'),'utf8'));
   eq((await q('select count(*)::int n from radar_private.pdde_financial_movement_revisions'))[0].n,0,'sem backfill');
   const before = await moment();
   await db.exec(`insert into radar_private.pdde_evidence_runs values('fixture-run','radar_pendencias','2039-05-01','2039-04-01','2039-04-30','Teste sintético','${'a'.repeat(64)}','[]',clock_timestamp());

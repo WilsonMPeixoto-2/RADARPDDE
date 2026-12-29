@@ -36,7 +36,7 @@ try{
  // Historical event and passage predate installation; no synthetic backlog.
  const pre=await evt('pendencies','p0','INSERT',null,obj('p0'));
  const old=ref('legacy','QUALITY');delete old.contrato;await insert(old);
- await db.exec(read('supabase/migrations/20261229042000_pdde_analysis_memory_closure.sql'));
+ await db.exec(read('supabase/migrations/20261229050031_pdde_analysis_memory_closure.sql'));
  equal((await queue()).rows.length,0,'install does not create synthetic historical debt');
  // Human operation continues independently from passage (no business table trigger).
  const initial=await evt('pendencies','p1','INSERT',null,obj('p1'));

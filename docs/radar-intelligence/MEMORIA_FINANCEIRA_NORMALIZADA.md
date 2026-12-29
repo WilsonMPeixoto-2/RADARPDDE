@@ -2,7 +2,7 @@
 
 ## Objetivo e limite
 
-Guardar fatos financeiros versionados e consultáveis entre agentes sem replicar documentos originais ou reanalisar o que já foi conferido. A migração candidata é exclusivamente aditiva: não modifica despesas, bonificação, análises técnicas, saldos ou a memória mensal já existente. Nenhum movimento é criado por inferência. Uma base vazia NÃO significa saldo, despesa, rendimento ou repasse zero.
+Guardar fatos financeiros versionados e consultáveis entre agentes sem replicar documentos originais ou reanalisar o que já foi conferido. A migração aplicada em 29/12/2026 (`20261229050002`) é exclusivamente aditiva: não modifica despesas, bonificação, análises técnicas, saldos ou a memória mensal já existente. Nenhum movimento é criado por inferência. Uma base vazia NÃO significa saldo, despesa, rendimento ou repasse zero.
 
 O registro mensal legado `pdde_financial_memory` continua válido para seus propósitos; sua granularidade não equivale a um extrato. Não o somar ao novo livro de movimentos. O cadastro de despesas e o histórico `audit_events` continuam sendo a autoridade operacional sobre as notas.
 
@@ -46,5 +46,5 @@ A entrega de fundação não afirma que os dados institucionais já estejam reco
 ## Evidência de teste e integração
 
 - Teste executado em PostgreSQL descartável via PGlite (schema mínimo de escolas/programas/competências/auditoria, migração real de evidência e nova migração): **51 asserções aprovadas** em dados sintéticos. Executar com `node tools/radar-intelligence/fixtures/testar_memoria_financeira_normalizada.mjs` em ambiente que disponibilize `@electric-sql/pglite`.
-- Teste pgTAP com 28 verificações preparado em `supabase/tests/database/pdde-normalized-financial-memory.test.sql`; precisa ser executado com a cadeia completa e descartável de migrações do Supabase antes do deploy.
+- Teste pgTAP com 28 verificações preparado em `supabase/tests/database/pdde-normalized-financial-memory.test.sql`; integra o gate descartável da cadeia de migrações. O gate remoto e as 14 verificações do PR #673 foram aprovados antes da aplicação institucional; nenhuma carga financeira foi feita.
 - Nenhuma gravação institucional, deploy, mudança de permissões existente ou acesso a produção foi realizada nesta frente.
