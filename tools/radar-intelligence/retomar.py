@@ -63,12 +63,13 @@ def prepare(mes,escola,tarefa,programa=None,corte=None):
         '4_memoria_integral_leitura':render('memoria_integral',mes=mes,escolas=[escola]),
         '5_fila_memoria_leitura':memory_queue(escola,mes,programa),
         '6_memoria_financeira_normalizada':financial_memory(escola,mes),
-        '7_ficha_com_comprovante_privado':render('atual',mes=mes,escolas=[escola],modo='ficha')},
+        '7_ficha_com_comprovante_privado':render('atual',mes=mes,escolas=[escola],modo='ficha'),
+        '8_fundamentacao_recente_leitura':render('fundamentacao_recente',mes=mes,escolas=[escola])},
       'contrato_fechamento':2,
       'criterios_com_proveniencia':{'catalogo':'docs/radar-intelligence/criterios-sources.json',
         'consulta':'python3 -B tools/radar-intelligence/criterios.py buscar "PERGUNTA"',
         'orientacao':'Use criterio_id e criterio_versao quando houver correspondência comprovada; para outro critério, vincule documento e seção com hash exato. Não reatribuia regras vigentes a conclusões históricas.'},
-      'orientacao':'Consultar as etapas 1, 2, 4 e 5 antes de abrir o acervo; a etapa 3 é leitura resumida conforme contrato de pdde_consultar. Use pontos_de_retomada para a modalidade e programa, não o último relatório histórico. Sem programa explícito, examine os programas separadamente; cabeças concorrentes exigem conciliação. A consulta financeira 6 separa contas, movimentos e saldos comprovados; ausência de conta ou extrato não significa zero. A ficha em 7 emite comprovante privado; necessária para ação, relatório comprovado e minuta. A memória integral em 4 recupera os dados registrados. A fila em 5 marca eventos posteriores ao marco sem passagem comprovada (não prova atuação de IA nem erro); investigue somente os relevantes. Se total_na_pagina_ou_restante exceder 200, prossiga com fila --antes-evento ULTIMO_ID. Não repetir leitura por troca de agente. Verificar apenas novas versões, lacunas materiais ou regra/dependência alterada. Ausência de evidência não significa falta da escola.',
+      'orientacao':'Consultar as etapas 1, 2, 4 e 5 antes de abrir o acervo; a etapa 3 é leitura resumida conforme contrato de pdde_consultar. Use pontos_de_retomada para a modalidade e programa, não o último relatório histórico. Sem programa explícito, examine os programas separadamente; cabeças concorrentes exigem conciliação. A consulta financeira 6 separa contas, movimentos e saldos comprovados; ausência de conta ou extrato não significa zero. A ficha em 7 emite comprovante privado; necessária para ação, relatório comprovado e minuta. A memória integral em 4 recupera os dados registrados. A fila em 5 marca eventos posteriores ao marco sem passagem comprovada (não prova atuação de IA nem erro); investigue somente os relevantes. Se total_na_pagina_ou_restante exceder 200, prossiga com fila --antes-evento ULTIMO_ID. A etapa 8 localiza textos e referências de alterações recentes já indexadas e evidencia as lacunas; não certifica a motivação ou a regra aplicada. Leia antes de reabrir originais. Não repetir leitura por troca de agente. Verificar apenas novas versões, lacunas materiais ou regra/dependência alterada. Ausência de evidência não significa falta da escola.',
       'fechamento':'Registrar nova passagem com contrato=2, conclusão ligada a fonte/regra versionada e cada intervenção confirmada ao evento de auditoria exato (tabela, registro, ação, versões antes/depois, releitura). Não considerar encerrada antes da persistência e confirmação no destino; nunca confundir memória de consulta com nova análise.'}
     return result
 
@@ -125,12 +126,13 @@ lotes_relevantes as materialized (
 
 
 def historical_bundle(escola,mes,corte,retomada_sql):
-    # Uma única instrução SELECT: as três leituras observam a mesma fotografia
+    # Uma única instrução SELECT: as quatro leituras observam a mesma fotografia
     # MVCC. A janela dentro do lote não é um estado confirmado.
     integral=render('memoria_integral',mes=mes,escolas=[escola],corte=corte)
     financeiro=financial_memory(escola,mes,corte=corte)
     queries={'retomada':retomada_sql,'memoria_integral':integral,
-             'memoria_financeira_normalizada':financeiro}
+             'memoria_financeira_normalizada':financeiro,
+             'fundamentacao_recente':render('fundamentacao_recente',mes=mes,escolas=[escola],corte=corte)}
     escola_existe=f"exists(select 1 from public.schools where id='{escola}')"
     payload=",".join(
         f"case when e.corte<=statement_timestamp() and {escola_existe} and not exists(select 1 from cortes_indeterminados) "

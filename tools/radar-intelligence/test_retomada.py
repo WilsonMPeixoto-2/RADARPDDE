@@ -16,10 +16,11 @@ class RetomadaTest(unittest.TestCase):
         self.assertTrue(p['regras'][0]['texto_vigente'])
         self.assertIn('criterios_com_proveniencia',p)
         self.assertIn('sha256',p['regras'][1])
-        self.assertEqual(len(p['consultas']),7)
+        self.assertEqual(len(p['consultas']),8)
         self.assertIn('memoria_financeira',p['consultas']['4_memoria_integral_leitura'])
         self.assertIn('pdde_analysis_memory_queue',p['consultas']['5_fila_memoria_leitura'])
         self.assertIn('pdde_financial_period',p['consultas']['6_memoria_financeira_normalizada'])
+        self.assertIn('memoria_eventos_recentes_v1',p['consultas']['8_fundamentacao_recente_leitura'])
     def test_pacote_historico_explicito(self):
         cut='2026-12-05T01:37:57.083022Z'
         p=prepare('2026-11','04.99.987','consulta','BASIC',corte=cut)
@@ -29,6 +30,7 @@ class RetomadaTest(unittest.TestCase):
         self.assertIn('corte_em_lote_indeterminado',sql)
         self.assertIn('memoria_integral',sql)
         self.assertIn('memoria_financeira_normalizada',sql)
+        self.assertIn('fundamentacao_recente',sql)
         self.assertIn('r.recorded_at<=e.corte',sql)
         self.assertNotIn('pdde_consultar(',sql)
         self.assertNotIn('pdde_analysis_memory_queue',sql)
