@@ -16,11 +16,11 @@
     {
       "id": "agent-router",
       "path": "AGENTS.md",
-      "sha256": "2f1b0f88b6dc4f5030191fefc442d99478904abf32eee3c9f89e6c2cea28887a",
-      "git_blob_sha1": "9a59be10b84a7ae8aaf70030b51cde045d9b581c",
+      "sha256": "22d5685f1d7ce0dfd1811a3bdd2d2a4e583121af4d13d159586ac1355b4c6b8c",
+      "git_blob_sha1": "ec81d215e5f3ac44485d5f58641faeed78cb0806",
       "search_body": false,
       "title": "AGENTS.md — RADAR PDDE 2026",
-      "title_line": 5,
+      "title_line": 7,
       "role": "roteador de agentes e precedência",
       "topics": [
         "governança",
@@ -37,102 +37,102 @@
         {
           "level": 1,
           "text": "AGENTS.md — RADAR PDDE 2026",
-          "line": 5
+          "line": 7
         },
         {
           "level": 3,
           "text": "Retomar a memória das auditorias antes de repetir trabalho",
-          "line": 17
+          "line": 19
         },
         {
           "level": 2,
           "text": "Governança e delimitação de frentes paralelas — esclarecimento do proprietário (20/11/2026)",
-          "line": 33
+          "line": 35
         },
         {
           "level": 2,
           "text": "Continuidade da frente T0–T6",
-          "line": 45
+          "line": 47
         },
         {
           "level": 2,
           "text": "Arquivo histórico — leitura da frente anterior ao fatiamento em releases (14–20/11, superada pela rota de continuidade acima)",
-          "line": 58
+          "line": 60
         },
         {
           "level": 2,
           "text": "1. Leitura obrigatória",
-          "line": 85
+          "line": 87
         },
         {
           "level": 2,
           "text": "2. Regra de reconstrução de contexto",
-          "line": 108
+          "line": 110
         },
         {
           "level": 3,
           "text": "Regra contra análise apenas técnica",
-          "line": 128
+          "line": 130
         },
         {
           "level": 3,
           "text": "Regra de julgamento humano e qualidade implícita",
-          "line": 144
+          "line": 146
         },
         {
           "level": 2,
           "text": "3. Precedência de autoridade",
-          "line": 175
+          "line": 177
         },
         {
           "level": 2,
           "text": "4. Identidade do produto",
-          "line": 189
+          "line": 191
         },
         {
           "level": 2,
           "text": "5. Guardrails permanentes",
-          "line": 205
+          "line": 207
         },
         {
           "level": 2,
           "text": "6. Autoridade única em fluxos críticos",
-          "line": 232
+          "line": 234
         },
         {
           "level": 2,
           "text": "7. Escrita e convergência",
-          "line": 261
+          "line": 263
         },
         {
           "level": 2,
           "text": "8. Método de trabalho",
-          "line": 285
+          "line": 287
         },
         {
           "level": 3,
           "text": "Navegador MCP para agentes",
-          "line": 312
+          "line": 314
         },
         {
           "level": 2,
           "text": "9. Documentação: regra de manutenção",
-          "line": 328
+          "line": 330
         },
         {
           "level": 3,
           "text": "Papéis",
-          "line": 332
+          "line": 334
         },
         {
           "level": 3,
           "text": "Obrigação de reconciliação",
-          "line": 345
+          "line": 347
         },
         {
           "level": 2,
           "text": "10. Estado mutável",
-          "line": 361
+          "line": 363
         }
       ]
     },

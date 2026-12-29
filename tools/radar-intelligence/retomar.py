@@ -1,0 +1,162 @@
+"""Entrada única dos agentes: fontes vigentes, recorte e passagem estruturada.
+Não abre rede, não acessa credenciais e não grava no RADAR ou no Supabase.
+"""
+import argparse
+import base64
+import calendar
+import hashlib
+import json
+import datetime as dt
+from zoneinfo import ZoneInfo
+from pathlib import Path
+from consulta import ROOT, SQL, render, valid
+from continuity_catalog import build_snapshot, require_current, DEFAULT_MANIFEST, DEFAULT_INDEX
+
+BASE = 'docs/auditoria-operacional/'
+COMMON = [BASE+'DECISION_LOG.md',BASE+'PROMPT_MESTRE.md']
+TASKS = {
+    'consulta':[BASE+'runbooks/CONSULTAS_ANALITICAS.md'],
+    'analise_tecnica':[BASE+'METODOLOGIA.md',BASE+'PROMPT_MESTRE_INTEGRAL.md',BASE+'runbooks/SHAREPOINT.md',BASE+'runbooks/RADAR.md'],
+    'bonificacao':[BASE+'METODOLOGIA.md',BASE+'PROMPT_MESTRE_INTEGRAL.md',BASE+'runbooks/RADAR.md'],
+    'reanálise':[BASE+'METODOLOGIA.md',BASE+'runbooks/SHAREPOINT.md',BASE+'aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md',BASE+'runbooks/RADAR.md'],
+    'comunicacao':[BASE+'aprendizados/REVISAO_DE_PENDENCIAS_E_EMAIL.md',BASE+'runbooks/OUTLOOK_DRIVE_E_MEMORIA.md'],
+    'comparacao':[BASE+'runbooks/CONSULTAS_ANALITICAS.md',BASE+'runbooks/OUTLOOK_DRIVE_E_MEMORIA.md'],
+}
+
+def prepare(mes,escola,tarefa):
+    valid(mes,r'[0-9]{4}-(0[1-9]|1[0-2])')
+    valid(escola,r'[0-9]{2}[.][0-9]{2}[.][0-9]{3}')
+    if tarefa not in TASKS: raise ValueError('Indique a modalidade')
+    snapshot,_=build_snapshot(ROOT,DEFAULT_MANIFEST)
+    require_current(ROOT/DEFAULT_INDEX,snapshot)
+    # Leitura obrigatória é materializada no pacote: não confiar em resumo de chat.
+    sources=[]
+    for path in COMMON+TASKS[tarefa]:
+        b=(ROOT/path).read_bytes()
+        item={'caminho':path,'sha256':hashlib.sha256(b).hexdigest()}
+        if path in COMMON:
+            item['texto_vigente']=b.decode('utf-8')
+        else:
+            item['ler_secoes_aplicaveis_na_fonte']=True
+        sources.append(item)
+    sql=(SQL/'retomada.sql').read_text(encoding='utf-8')
+    sql=sql.replace("'2026-11'::text as mes","'"+mes+"'::text as mes",1).replace("array['04.00.000']","array['"+escola+"']",1)
+    result={'esquema':'radar-retomada-v1','escopo':{'escola':escola,'competencia':mes,'tarefa':tarefa},
+      'regras':sources,
+      'consultas':{'1_memoria_anteriores':sql,'2_fontes':render('fontes',mes=mes,escolas=[escola]),
+        '3_posicao_atual_resumo':render('atual',mes=mes,escolas=[escola],modo='resumo'),
+        '4_ficha_com_comprovante_privado':render('atual',mes=mes,escolas=[escola],modo='ficha')},
+      'orientacao':'Consultar as etapas 1–3 antes de abrir o acervo. A ficha em 4 emite comprovante privado; necessária para ação, relatório comprovado e minuta. Quando disponível na main, a consulta memoria_integral recupera conteúdo completo. Não repetir leitura por troca de agente. Verificar apenas novas versões, lacunas materiais ou regra/dependência alterada. Ausência de evidência não significa falta da escola.',
+      'fechamento':'Registrar a passagem validada com cada conclusão ligada a fonte/regra e cada intervenção relida; não considerar encerrada antes da persistência e confirmação no destino.'}
+    return result
+
+def need(condition,message):
+    if not condition: raise ValueError(message)
+def nonblank(x):return isinstance(x,str) and bool(x.strip())
+
+def validate_checkpoint(v):
+    """Contrato mínimo para novas análises, sem fabricar memória de rodadas antigas."""
+    need(isinstance(v,dict),'Passagem deve ser objeto')
+    need(v.get('role')=='memoria_analise_v1','Tipo de passagem inválido')
+    valid(v.get('escola'),r'[0-9]{2}[.][0-9]{2}[.][0-9]{3}')
+    valid(v.get('competencia'),r'[0-9]{4}-(0[1-9]|1[0-2])')
+    need(v.get('tarefa') in TASKS and nonblank(v.get('programa')) and nonblank(v.get('executor')),'Identifique tarefa, programa e executor')
+    valid(v.get('rodada'),r'[a-z0-9-]{1,120}')
+    if v.get('anterior') is not None:
+        valid(v.get('anterior'),r'[a-z0-9-]{1,120}')
+        need(v['anterior']!=v['rodada'],'Revisão não pode apontar para si')
+    datadas=[]
+    for key in ('observado_em','analisado_em'):
+        try: hour=dt.datetime.fromisoformat(v[key].replace('Z','+00:00'))
+        except (KeyError,ValueError,AttributeError): raise ValueError('Data inválida: '+key) from None
+        need(hour.tzinfo is not None and hour<=dt.datetime.now(dt.timezone.utc),'Informe hora com fuso, sem data futura')
+        datadas.append(hour)
+    need(datadas[0]<=datadas[1],'A análise não pode anteceder a observação')
+    for key in ('fontes','conclusoes','operacoes','aprendizados','lacunas'):
+        need(isinstance(v.get(key),list), 'Lista obrigatória: '+key)
+    need(nonblank(v.get('proximo_ato')) and v.get('estado') in ('parcial','concluida','aguardando_evidencia'),'Informe estado e próximo ato')
+    refs={}
+    for f in v['fontes']:
+        need(isinstance(f,dict) and nonblank(f.get('id')) and f['id'] not in refs,'Fonte sem identidade ou duplicada')
+        need(f.get('estado') in ('reutilizada','nova','alterada','nao_conferida','inacessivel','nao_aplicavel'),'Classifique leitura de fonte')
+        if f['estado'] in ('reutilizada','nova','alterada'):
+            need(nonblank(f.get('versao')) and nonblank(f.get('localizacao')),'Fonte examinada exige versão e localização')
+            need(nonblank(f.get('observacao')),'Preserve o dado/observação extraído')
+        refs[f['id']]=f
+    ids=set()
+    for c in v['conclusoes']:
+        need(isinstance(c,dict) and nonblank(c.get('id')) and c['id'] not in ids,'Conclusão sem identidade ou duplicada')
+        ids.add(c['id'])
+        need(nonblank(c.get('analise')) and nonblank(c.get('decisao')),'Preserve o raciocínio e a decisão')
+        need(isinstance(c.get('fontes'),list) and all(x in refs for x in c['fontes']),'Vínculo de evidência ausente')
+        need(c.get('estado') in ('comprovada','parcial','sem_prova','nao_aplicavel'),'Classifique a conclusão')
+        if c['estado']=='comprovada':
+            need(bool(c['fontes']) and all(refs[x]['estado'] in ('reutilizada','nova','alterada') for x in c['fontes']),'Conclusão comprovada exige evidência examinada')
+            need(nonblank(c.get('regra')),'Conclusão comprovada exige regra aplicável')
+            valid(c.get('regra_sha256'),r'[a-f0-9]{64}')
+    need(v['estado']!='concluida' or v['conclusoes'],'Não conclua uma análise sem conclusão registrada')
+    for o in v['operacoes']:
+        need(isinstance(o,dict) and o.get('conclusao') in ids and nonblank(o.get('registro')),'Operação sem vínculo')
+        need(o.get('estado') in ('nao_executada','confirmada','impedida'),'Classifique a operação')
+        if o['estado']=='confirmada':
+            need(nonblank(o.get('releitura')) and o.get('depois') is not None,'Gravação precisa de releitura e versão posterior')
+        if v['estado']=='concluida': need(o['estado']!='impedida','Não conclua com operação impedida')
+    need(v['estado']!='concluida' or all(c['estado'] in ('comprovada','nao_aplicavel') for c in v['conclusoes']),'Não conclua com análise parcial ou sem prova')
+    for l in v['lacunas']:
+        need(isinstance(l,dict) and nonblank(l.get('descricao')) and type(l.get('material')) is bool,'Classifique se a lacuna é material')
+    need(v['estado']!='concluida' or not any(l['material'] for l in v['lacunas']),'Não conclua com lacuna material')
+    if not v['aprendizados']: need(nonblank(v.get('sem_novo_aprendizado')),'Explique ausência de aprendizado novo')
+    for a in v['aprendizados']:
+        need(all(nonblank(a.get(k)) for k in ('problema','tentativa','solucao','prova','limite')),'Aprendizado precisa ser reutilizável e comprovado')
+    return {'status':'estrutura_validada','fingerprint_sha256':hashlib.sha256(json.dumps(v,sort_keys=True,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode()).hexdigest(),
+        'source_ref':v,'limite':'Estrutura e vínculos validados, não o mérito. Persistir na rodada privada autorizada, indexar na main e reler antes de declarar conclusão.'}
+
+def prepare_record(v, path, commit, blob):
+    """Prepara registro imutável e entrada do índice, não executa gravação."""
+    validate_checkpoint(v)
+    valid(path,r'docs/[-_./a-zA-Z0-9]+[.]md')
+    need('..' not in Path(path).parts, 'Caminho inválido')
+    valid(commit,r'[a-f0-9]{40}');valid(blob,r'[a-f0-9]{40}')
+    ref=dict(v,git=path,commit=commit,blob=blob)
+    fingerprint=hashlib.sha256(json.dumps(ref,sort_keys=True,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+    month=v['competencia'];year,mon=map(int,month.split('-'))
+    start=month+'-01';end=month+'-'+str(calendar.monthrange(year,mon)[1])
+    day=dt.datetime.fromisoformat(v["observado_em"].replace("Z","+00:00")).astimezone(ZoneInfo('America/Sao_Paulo')).date().isoformat()
+    encoded=base64.b64encode(json.dumps([ref],ensure_ascii=False,allow_nan=False).encode()).decode()
+    ident=v['rodada']
+    prev=v.get('anterior')
+    predecessor='true' if prev is None else f"exists(select 1 from radar_private.pdde_evidence_runs where run_id='{prev}')"
+    sql=f"""-- Gravação privada a executar APENAS com autorização e prova da referência na main.
+with novo as (
+ insert into radar_private.pdde_evidence_runs(run_id,kind,observed_on,scope_start,scope_end,title,fingerprint_sha256,source_refs)
+ select '{ident}','radar_pendencias','{day}'::date,'{start}'::date,'{end}'::date,
+         'Passagem estruturada de análise RADAR Intelligence','{fingerprint}',
+         convert_from(decode('{encoded}','base64'),'UTF8')::jsonb
+ where {predecessor}
+ on conflict(run_id) do nothing returning run_id
+)
+select case when exists(select 1 from novo) then 'gravado'
+ when exists(select 1 from radar_private.pdde_evidence_runs where run_id='{ident}' and fingerprint_sha256='{fingerprint}') then 'ja_registrado_identico'
+ when not ({predecessor}) then 'antecessor_ausente'
+ else 'conflito_ou_releitura_necessaria' end resultado;"""
+    return {'sql':sql,'entrada_indice':{'id':ident,'tipo':'retomada_analise','data':day,'periodo':[start,end],
+         'caminho':path,'mes_principal':month,'commit':commit,'blob':blob},
+         'fingerprint_sha256':fingerprint,
+         'orientacao':'Confirme o caminho e o blob em main antes de executar. Registre a entrada no índice e releia a linha no Supabase. Não publique source_ref ou o SQL com conteúdo privado no GitHub. Conflito requer releitura; nunca sobrescrever uma rodada.'}
+
+def main():
+    cli=argparse.ArgumentParser(description=__doc__)
+    subs=cli.add_subparsers(dest='cmd',required=True)
+    p=subs.add_parser('preparar');p.add_argument('--mes',required=True);p.add_argument('--escola',required=True);p.add_argument('--tarefa',choices=TASKS,required=True)
+    v=subs.add_parser('validar-passagem');v.add_argument('json',type=Path)
+    r=subs.add_parser('preparar-registro');r.add_argument('json',type=Path)
+    for arg in ('caminho','commit','blob'):r.add_argument('--'+arg,required=True)
+    a=cli.parse_args()
+    try:
+        if a.cmd=='preparar': result=prepare(a.mes,a.escola,a.tarefa)
+        else:
+            data=json.loads(a.json.read_text(encoding='utf-8'))
+            result=validate_checkpoint(data) if a.cmd=='validar-passagem' else prepare_record(data,a.caminho,a.commit,a.blob)
+        print(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False))
+    except (ValueError,OSError,KeyError,TypeError) as e: cli.error(str(e))
+if __name__=='__main__': main()
