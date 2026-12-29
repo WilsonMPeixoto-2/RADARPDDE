@@ -49,10 +49,32 @@ const fixtures=[
 ];
 try{
   await db.exec("create role anon;create role authenticated;create role service_role;create table public.schools(id text primary key,designation text);create table public.programs(id text primary key,name text);insert into public.programs values('BASIC','PDDE Básico');"+migrations);
+  await db.exec(`create table radar_private.pdde_financial_sources(school_id text,source_key text,evidence_run_id text,recorded_at timestamptz,batch_id text);
+ create table radar_private.pdde_financial_statement_revisions(school_id text,source_key text,period_start date,period_end date,recorded_at timestamptz,batch_id text);
+ create table radar_private.pdde_financial_movement_revisions(school_id text,source_key text,effective_on date,competence_id text,recorded_at timestamptz,batch_id text);`);
   for(const s of schoolIds) await db.query('insert into public.schools values($1,$1)',[s]);
   for(const f of fixtures) await db.query("insert into radar_private.pdde_evidence_runs(run_id,kind,observed_on,scope_start,scope_end,title,fingerprint_sha256,source_refs) values($1,'radar_pendencias','2026-12-29',$2,$3,$1,repeat('a',64),$4::jsonb)",[f.id,...f.period,JSON.stringify(f.refs)]);
   // Read only fixture: directly seed the minimum required evidence fields.
   await db.query("insert into radar_private.pdde_pendency_snapshots(run_id,pendency_id,school_code,competence_origin,program_id,document_key,status,reason,source_version,source_updated_at) values('dados-outubro-novembro','p1',$1,'2026-11','BASIC','doc1','Aberta','teste',1,now()),('dados-outubro-novembro','p2',$2,'2026-10','BASIC','doc2','Aberta','teste',1,now()),('vinculos-apenas','p3',$3,'2026-09','BASIC','doc3','Aberta','teste',1,now())",[A,B,C]);
+  // New financial references: exact source/run, school, separate bank
+  // date and institutional competence; multiple versions are not sums.
+  await db.exec(`
+   insert into radar_private.pdde_evidence_runs(run_id,kind,observed_on,scope_start,scope_end,title,fingerprint_sha256,source_refs,recorded_at)
+   values ('fin-lote','radar_pendencias','2026-12-01','2026-10-01','2026-11-30','fixture',repeat('f',64),'[]','2026-12-01T00:00:00Z');
+   insert into radar_private.pdde_financial_sources values
+    ('${A}','source-a','fin-lote','2026-12-01T00:00:00Z',null),
+    ('${B}','source-b','fin-lote','2026-12-01T00:00:00Z',null),
+    ('${C}','source-c','fin-lote','2026-12-01T00:00:00Z','future-batch');
+   insert into radar_private.pdde_financial_statement_revisions values
+    ('${A}','source-a','2026-10-01','2026-10-31','2026-12-01T00:10:00Z',null),
+    ('${B}','source-b','2026-11-01','2026-11-30','2026-12-01T00:10:00Z',null),
+    ('${C}','source-c','2026-11-01','2026-11-30','2026-12-01T00:10:00Z','future-batch');
+   insert into radar_private.pdde_financial_movement_revisions values
+    ('${A}','source-a','2026-11-05','2026-10','2026-12-01T00:10:00Z',null),
+    ('${A}','source-a','2026-11-05','2026-10','2026-12-01T02:10:00Z',null),
+    ('${B}','source-b','2026-11-07',null,'2026-12-01T00:10:00Z',null),
+    ('${C}','source-c','2026-11-10','2026-11','2026-12-01T00:10:00Z','future-batch');
+  `);
   const query=cov.replace("'2026-01'::text as inicio","'2026-09'::text as inicio");
   const rows=(await db.query(query)).rows;
   assert.equal(rows.length,4);
@@ -78,6 +100,29 @@ try{
     const cur=rows.find(r=>r.mes===mes);
     for(const [k,v] of Object.entries(expected))assert.equal(Number(cur[k]),v,mes+' '+k);
   }
+  const getLinked=async(school,mes,cut=null)=>{
+    let q=orig.replace("'2026-11'::text as mes","'"+mes+"'::text as mes").replace("array['04.00.000']","array['"+school+"']");
+    if(cut)q=q.replace('null::timestamptz as corte',"'"+cut+"'::timestamptz as corte");
+    const r=(await db.query(q)).rows[0].rodadas_identificadas.find(r=>r.run_id==='fin-lote');
+    return r?Object.fromEntries(r.vinculos.map(x=>[x.tipo,Number(x.quantidade)])):{};
+  };
+  assert.deepEqual(await getLinked(A,'2026-10'),{posicao_financeira_periodo_fonte:1,movimento_financeiro_competencia_declarada:2});
+  assert.deepEqual(await getLinked(A,'2026-11'),{movimento_financeiro_data_bancaria:2});
+  assert.deepEqual(await getLinked(B,'2026-11'),{posicao_financeira_periodo_fonte:1,movimento_financeiro_data_bancaria:1});
+  assert.deepEqual(await getLinked(B,'2026-10'),{});
+  assert.deepEqual(await getLinked(C,'2026-11'),{});
+  assert.deepEqual(await getLinked(A,'2026-10','2026-12-01T01:00:00Z'),{posicao_financeira_periodo_fonte:1,movimento_financeiro_competencia_declarada:1});
+  assert.deepEqual(await getLinked(A,'2026-11','2026-12-01T00:00:00Z'),{});
+  const oct=rows.find(r=>r.mes==='2026-10'),nov=rows.find(r=>r.mes==='2026-11');
+  assert.equal(Number(oct.escolas_com_memoria_financeira),1);
+  assert.equal(Number(oct.versoes_posicao_financeira),1);
+  assert.equal(Number(oct.versoes_movimento_data_bancaria),0);
+  assert.equal(Number(oct.versoes_movimento_competencia),2);
+  assert.equal(Number(nov.escolas_com_memoria_financeira),2);
+  assert.equal(Number(nov.versoes_posicao_financeira),1);
+  assert.equal(Number(nov.versoes_movimento_data_bancaria),3);
+  assert.equal(Number(nov.versoes_movimento_competencia),0);
+  console.log('Vínculos financeiros: 15 verificações independentes, dois eixos distintos, corte, escola e lote não publicado.');
   // Independent expected behaviour, not derived from the coverage SQL.
   const expectedMonths={
     'competencia-exata':'2026-10','mes-exato':'2026-11','competence-id':'2026-10',

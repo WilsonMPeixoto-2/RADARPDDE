@@ -18,8 +18,41 @@ with entrada as (
  -- Apenas metadados por escola. Não multiplicar o JSON bruto da rodada.
  select a.*,r.run_id,r.kind,r.observed_on,r.recorded_at,r.scope_start,r.scope_end
  from alvo a cross join rodadas_selecionadas r
+), financeiros as (
+ -- Vínculo pelo ID estável da fonte e da escola, jamais pela coincidência de valor.
+ -- Essas contagens são revisões/referências e não valores nem movimentos únicos.
+ -- A data bancária e a competência institucional são eixos não aditivos.
+ select r.escola,r.mes,r.run_id,'posicao_financeira_periodo_fonte'::text tipo,count(*) total
+ from rodadas r join radar_private.pdde_financial_sources f
+ on (f.school_id,f.evidence_run_id)=(r.escola,r.run_id)
+ join radar_private.pdde_financial_statement_revisions s on (s.school_id,s.source_key)=(f.school_id,f.source_key)
+ cross join entrada e
+ where s.period_start<r.inicio+interval '1 month' and s.period_end>=r.inicio
+ and (e.corte is null or (f.recorded_at<=e.corte and s.recorded_at<=e.corte))
+ -- Lotes V2 ainda não fazem parte do schema publicado; não revelar linha
+ -- futuramente estagiada. A integração V2 substituirá esta guarda.
+ and to_jsonb(f)->>'batch_id' is null and to_jsonb(s)->>'batch_id' is null group by 1,2,3
+ union all
+ select r.escola,r.mes,r.run_id,'movimento_financeiro_data_bancaria',count(*)
+ from rodadas r join radar_private.pdde_financial_sources f
+ on (f.school_id,f.evidence_run_id)=(r.escola,r.run_id)
+ join radar_private.pdde_financial_movement_revisions m on (m.school_id,m.source_key)=(f.school_id,f.source_key)
+ cross join entrada e
+ where m.effective_on>=r.inicio and m.effective_on<r.inicio+interval '1 month'
+ and (e.corte is null or (f.recorded_at<=e.corte and m.recorded_at<=e.corte))
+ and to_jsonb(f)->>'batch_id' is null and to_jsonb(m)->>'batch_id' is null group by 1,2,3
+ union all
+ select r.escola,r.mes,r.run_id,'movimento_financeiro_competencia_declarada',count(*)
+ from rodadas r join radar_private.pdde_financial_sources f
+ on (f.school_id,f.evidence_run_id)=(r.escola,r.run_id)
+ join radar_private.pdde_financial_movement_revisions m on (m.school_id,m.source_key)=(f.school_id,f.source_key)
+ cross join entrada e
+ where m.competence_id=r.mes
+ and (e.corte is null or (f.recorded_at<=e.corte and m.recorded_at<=e.corte))
+ and to_jsonb(f)->>'batch_id' is null and to_jsonb(m)->>'batch_id' is null group by 1,2,3
 ), vinculos as (
- select r.escola,r.mes,r.run_id,'retrato_pendencias'::text tipo,count(*) total
+ select * from financeiros
+ union all select r.escola,r.mes,r.run_id,'retrato_pendencias'::text tipo,count(*) total
  from rodadas r join radar_private.pdde_pendency_snapshots p on (p.run_id,p.school_code,p.competence_origin)=(r.run_id,r.codigo,r.mes)
  group by 1,2,3
  union all select r.escola,r.mes,r.run_id,'comunicacao',count(*)
@@ -172,5 +205,5 @@ select a.escola,a.mes,a.tarefa tarefa_solicitada,a.programa programa_solicitado,
 
  coalesce((select jsonb_agg(to_jsonb(p)-array['escola','mes'] order by p.recorded_at desc,p.run_id) from pacote p where (p.escola,p.mes)=(a.escola,a.mes)),'[]'::jsonb) rodadas_identificadas,
  (select count(*) from rodadas r where r.escola=a.escola and r.mes=a.mes and not exists(select 1 from identificadas i where (i.escola,i.mes,i.run_id)=(r.escola,r.mes,r.run_id))) rodadas_periodo_sem_vinculo_individual,
- 'Somente referências e conteúdo ligados à unidade. Associação por período não comprova cobertura. Leia as regras vigentes, a ficha atual e as fontes antes de decidir.' limite
+ 'Somente referências e conteúdo ligados à unidade. Associação por período não comprova cobertura. Vínculos financeiros contam referências de versões, data bancária e competência declarada não se somam nem confirmam programa ou extrato completo. Leia as regras vigentes, a ficha atual e as fontes antes de decidir.' limite
 from alvo a order by a.escola;

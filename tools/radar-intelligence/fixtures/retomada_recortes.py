@@ -20,6 +20,7 @@ def register(ident,prev=None,prog='BASIC',task='analise_tecnica',expected='grava
     return sql
 steps.append({'setup':"create table public.programs(id text primary key,name text);insert into public.programs values('BASIC','PDDE Básico'),('PROEC','PROEC');create table public.schools(id text primary key,designation text);insert into public.schools values('04.99.987','04.99.987');"})
 steps.append({'setup':"create role anon;create role authenticated;create role service_role;\n"+(root/'supabase/migrations/20261203193122_pdde_operational_evidence.sql').read_text()})
+steps.append({"setup":'create table radar_private.pdde_financial_sources(school_id text,source_key text,evidence_run_id text,recorded_at timestamptz,batch_id text);\n create table radar_private.pdde_financial_statement_revisions(school_id text,source_key text,period_start date,period_end date,recorded_at timestamptz,batch_id text);\n create table radar_private.pdde_financial_movement_revisions(school_id text,source_key text,effective_on date,competence_id text,recorded_at timestamptz,batch_id text);'})
 register('analise-1')
 register('bonus-1',task='bonificacao')
 register('qualidade-1',prog='QUALITY')

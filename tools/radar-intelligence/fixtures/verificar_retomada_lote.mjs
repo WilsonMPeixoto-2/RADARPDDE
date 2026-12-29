@@ -16,7 +16,10 @@ try{
  create table radar_private.pdde_evidence_runs(run_id text primary key,kind text,observed_on date,scope_start date,scope_end date,title text,fingerprint_sha256 text,source_refs jsonb,recorded_at timestamptz default now());
  create table radar_private.pdde_pendency_snapshots(run_id text,school_code text,competence_origin text,pendency_id text);
  create table radar_private.pdde_mail_dispatches(run_id text,school_code text);
- create table radar_private.pdde_quality_sources(run_id text,school_code text);`);
+ create table radar_private.pdde_quality_sources(run_id text,school_code text);
+ create table radar_private.pdde_financial_sources(school_id text,source_key text,evidence_run_id text,recorded_at timestamptz,batch_id text);
+ create table radar_private.pdde_financial_statement_revisions(school_id text,source_key text,period_start date,period_end date,recorded_at timestamptz,batch_id text);
+ create table radar_private.pdde_financial_movement_revisions(school_id text,source_key text,effective_on date,competence_id text,recorded_at timestamptz,batch_id text);`);
  const codes=Array.from({length:27},(_,i)=>'04.99.'+String(i+1).padStart(3,'0'));
  for(const c of codes)await db.query('insert into schools values($1,$1)',[c]);
  const seed=async(id,refs,scope=['2026-01-01','2026-12-31'])=>db.query("insert into radar_private.pdde_evidence_runs(run_id,kind,observed_on,scope_start,scope_end,source_refs) values($1,'radar_pendencias','2026-12-29',$2,$3,$4)",[id,...scope,JSON.stringify(refs)]);

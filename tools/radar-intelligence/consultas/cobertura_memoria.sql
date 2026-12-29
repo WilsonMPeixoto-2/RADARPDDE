@@ -15,7 +15,7 @@ with entrada as (
  and scope_start<(select max(inicio)+interval '1 month' from meses)
  and scope_end>=(select min(inicio) from meses)
 ), rodadas_mes as (
- select r.run_id,m.mes,r.scope_start,r.scope_end from rodadas r join meses m
+ select r.run_id,m.mes,m.inicio,r.scope_start,r.scope_end from rodadas r join meses m
  on r.scope_start<m.inicio+interval '1 month' and r.scope_end>=m.inicio
 ), refs as (
  select r.run_id,j.ref from rodadas r cross join lateral jsonb_array_elements(r.source_refs) j(ref)
@@ -78,8 +78,33 @@ with entrada as (
  from refs x join escolas s on s.escola=x.ref->>'escola'
  join rodadas_mes m on m.run_id=x.run_id and m.mes=x.ref->>'competencia'
  where x.ref->>'role'='memoria_analise_v1'
+), financeiros as (
+ select s.escola,m.mes,f.evidence_run_id run_id,'posicao_financeira_periodo_fonte'::text tipo,count(*) total
+ from radar_private.pdde_financial_sources f join escolas s on s.escola=f.school_id
+ join radar_private.pdde_financial_statement_revisions p on (p.school_id,p.source_key)=(f.school_id,f.source_key)
+ join rodadas_mes m on m.run_id=f.evidence_run_id and p.period_start<m.inicio+interval '1 month' and p.period_end>=m.inicio
+ where to_jsonb(f)->>'batch_id' is null and to_jsonb(p)->>'batch_id' is null group by 1,2,3
+ union all
+ select s.escola,m.mes,f.evidence_run_id,'movimento_financeiro_data_bancaria',count(*)
+ from radar_private.pdde_financial_sources f join escolas s on s.escola=f.school_id
+ join radar_private.pdde_financial_movement_revisions v on (v.school_id,v.source_key)=(f.school_id,f.source_key)
+ join rodadas_mes m on m.run_id=f.evidence_run_id and v.effective_on>=m.inicio and v.effective_on<m.inicio+interval '1 month'
+ where to_jsonb(f)->>'batch_id' is null and to_jsonb(v)->>'batch_id' is null group by 1,2,3
+ union all
+ select s.escola,m.mes,f.evidence_run_id,'movimento_financeiro_competencia_declarada',count(*)
+ from radar_private.pdde_financial_sources f join escolas s on s.escola=f.school_id
+ join radar_private.pdde_financial_movement_revisions v on (v.school_id,v.source_key)=(f.school_id,f.source_key)
+ join rodadas_mes m on m.run_id=f.evidence_run_id and v.competence_id=m.mes
+ where to_jsonb(f)->>'batch_id' is null and to_jsonb(v)->>'batch_id' is null group by 1,2,3
+), agregados_financeiros as (
+ select mes,count(distinct escola) escolas_com_memoria_financeira,
+   coalesce(sum(total) filter(where tipo='posicao_financeira_periodo_fonte'),0) versoes_posicao_financeira,
+   coalesce(sum(total) filter(where tipo='movimento_financeiro_data_bancaria'),0) versoes_movimento_data_bancaria,
+   coalesce(sum(total) filter(where tipo='movimento_financeiro_competencia_declarada'),0) versoes_movimento_competencia
+ from financeiros group by mes
 ), vinculos as (
- select s.escola,m.mes,p.run_id from radar_private.pdde_pendency_snapshots p
+ select escola,mes,run_id from financeiros
+ union select s.escola,m.mes,p.run_id from radar_private.pdde_pendency_snapshots p
  join escolas s on s.codigo=p.school_code join rodadas_mes m on m.run_id=p.run_id and m.mes=p.competence_origin
  union select s.escola,m.mes,p.run_id from radar_private.pdde_mail_dispatches p
  join escolas s on s.codigo=p.school_code join rodadas_mes m on m.run_id=p.run_id
@@ -106,5 +131,10 @@ select m.mes,(select count(*) from escolas) escolas,
  coalesce(a.referencias_pagamento_novembro,0) referencias_pagamento_novembro,
  coalesce(a.referencias_periodo_sem_mes_item,0) referencias_periodo_sem_mes_item,
  coalesce(a.passagens,0) passagens,coalesce(a.escolas_com_passagem,0) escolas_com_passagem,
- 'Vínculos e referências (inclusive versões); não equivalem a análises completas, documentos únicos ou fatos financeiros distintos. Período amplo sem mês individual não comprova cobertura.' limite
-from meses m left join agregados a using(mes) left join ligadas l using(mes) order by m.mes;
+ coalesce(f.escolas_com_memoria_financeira,0) escolas_com_memoria_financeira,
+ coalesce(f.versoes_posicao_financeira,0) versoes_posicao_financeira,
+ coalesce(f.versoes_movimento_data_bancaria,0) versoes_movimento_data_bancaria,
+ coalesce(f.versoes_movimento_competencia,0) versoes_movimento_competencia,
+ 'Vínculos e referências (inclusive versões); não equivalem a análises completas, documentos únicos ou fatos financeiros distintos. Período amplo sem mês individual não comprova cobertura. Referências financeiras por período e competência não são aditivas e não atestam extratos completos.' limite
+from meses m left join agregados a using(mes) left join ligadas l using(mes)
+left join agregados_financeiros f using(mes) order by m.mes;
