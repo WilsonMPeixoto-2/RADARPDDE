@@ -114,11 +114,38 @@ with entrada as (
     and r.period_end>=to_date(r.mes||'-01','YYYY-MM-DD')
     and r.snapshot ?| array['saldos_mensais','pagamentos','creditos_externos','transferencias_internas','caso_comparativo']
 ), mensagens as (
-  select a.escola,d.run_id,r.recorded_at,d.sent_at,d.sent_subject,
+  select a.escola,d.run_id,r.recorded_at,r.scope_start,r.scope_end,d.sent_at,d.sent_subject,
     case when a.corte is null then d.status end situacao_atual,
-    case when a.corte is null then d.draft_checklist end checklist_atual
+    case when a.corte is null then d.draft_checklist end checklist_atual,
+    d.draft_subject,d.draft_file,d.draft_sha256,
+    case when a.corte is null then d.planned_to end destinatario_planejado_atual,
+    case when a.corte is null then d.planned_cc end copia_planejada_atual,
+    case when d.sent_at<=a.instante and d.status in ('enviado_rodada','enviado_anterior')
+      then d.sent_evidence end evidencia_envio_datado,
+    r.source_refs->0->>'precision' precisao_da_rodada,
+    (d.sent_at<=a.instante and d.status in ('enviado_rodada','enviado_anterior')
+      and nullif(btrim(d.sent_evidence),'') is not null) is true envio_com_evidencia,
+    coalesce(c.correspondencias,'[]'::jsonb) correspondencias_de_arquivo,
+    'Metadados da linha atual associados a rodada e comprovante registrados. Nao e historico integral do corpo, destinatarios ou status. Correspondencia de arquivo nao confirma um segundo envio.' limite
   from alvo a join radar_private.pdde_mail_dispatches d on d.school_code=a.escola
   join radar_private.pdde_evidence_runs r using(run_id)
+  left join lateral (
+    -- Correlacao conservadora: mesmo arquivo, escola, assunto e periodo. Nao muda status.
+    select jsonb_agg(jsonb_build_object('run_id',x.run_id,'sent_at',x.sent_at,
+      'sent_evidence',x.sent_evidence,'sent_subject',x.sent_subject,
+      'checklist_igual',x.draft_checklist=d.draft_checklist,
+      'destinatario_planejado_igual',x.planned_to=d.planned_to,
+      'copia_planejada_igual',x.planned_cc=d.planned_cc,
+      'limite','Mesmo hash, assunto e periodo. Nao comprova corpo enviado identico ou envio desta linha.')
+      order by x.sent_at,x.run_id) correspondencias
+    from radar_private.pdde_mail_dispatches x join radar_private.pdde_evidence_runs xr on xr.run_id=x.run_id
+    where d.status='envio_nao_apurado' and x.run_id<>d.run_id and x.school_code=d.school_code
+      and d.draft_sha256 ~ '^[0-9a-f]{64}$' and x.draft_sha256=d.draft_sha256
+      and nullif(btrim(d.draft_subject),'') is not null and x.draft_subject=d.draft_subject
+      and (xr.scope_start,xr.scope_end)=(r.scope_start,r.scope_end)
+      and xr.recorded_at<=a.instante and x.sent_at<=a.instante
+      and x.status in ('enviado_rodada','enviado_anterior') and nullif(btrim(x.sent_evidence),'') is not null
+  ) c on true
   where r.recorded_at<=a.instante and r.scope_start<to_date(a.mes||'-01','YYYY-MM-DD')+interval '1 month'
     and r.scope_end>=to_date(a.mes||'-01','YYYY-MM-DD')
     and (a.corte is null or d.sent_at<=a.corte)
@@ -156,7 +183,7 @@ select a.escola,a.mes,a.instante,
     else 'historico a partir da observacao inicial ou evento real, ausencia anterior nao prova zero' end,
     'provisorios_marco', (select min(observed_at) from radar_private.pdde_provisional_memory_baseline),
     'financeiro','revisoes registradas ate o corte, nao prova cobertura de todos os movimentos. Legado separado por data do item e contexto da fonte',
-    'comunicacoes',case when a.corte is null then 'metadados e checklist presentes, nao e corpo integral'
+    'comunicacoes',case when a.corte is null then 'metadados, hash de minuta, checklist e evidencia de envio datado quando existentes. Nao e corpo integral'
     else 'somente envios datados com rodada conhecida antes do corte, historico integral de mensagens nao comprovado' end,
     'contatos','contatos gerais nao sao atribuiveis automaticamente a competencia',
     'valores_demonstrativos','periodo da fonte, totais anuais nao sao movimento mensal nem saldo bancario',

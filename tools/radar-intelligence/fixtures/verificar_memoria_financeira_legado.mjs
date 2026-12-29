@@ -32,8 +32,8 @@ try{
  create table radar_private.pdde_provisional_memory_history(table_name text,record_id text,id bigint,action text,new_record jsonb,occurred_at timestamptz);
  create table radar_private.pdde_provisional_memory_baseline(observed_at timestamptz);
  create table radar_private.pdde_financial_memory(school_id text,memory_key text,revision integer,period_start date,period_end date,observed_on date,recorded_at timestamptz,revision_note text,snapshot jsonb);
- create table radar_private.pdde_evidence_runs(run_id text,recorded_at timestamptz,scope_start date,scope_end date);
- create table radar_private.pdde_mail_dispatches(school_code text,run_id text,sent_at timestamptz,sent_subject text,status text,draft_checklist jsonb);
+ create table radar_private.pdde_evidence_runs(run_id text,recorded_at timestamptz,scope_start date,scope_end date,source_refs jsonb);
+ create table radar_private.pdde_mail_dispatches(school_code text,run_id text,sent_at timestamptz,sent_subject text,status text,draft_checklist jsonb,draft_subject text,draft_file text,draft_sha256 text,planned_to text,planned_cc text,sent_evidence text);
  create table radar_private.pdde_quality_amounts(school_code text,run_id text,action text,field_no int,category text,reference_cents bigint,demonstrative_cents bigint,delta_cents bigint,status text,notes text);
  `);
  const old={
@@ -80,5 +80,35 @@ try{
  eq(hist.revision,1);eq(hist.fatos_da_competencia.saldos_mensais[0].saldo_final_centavos,100);
  assert.notEqual(hist.snapshot_sha256,leg.snapshot_sha256);checks++;
  eq((await query('2020-01','04.00.001','2020-04-02T00:00:00Z')).memoria_financeira_legado[0].revision,2);
- console.log(checks+' verificações SQL de memória financeira legada aprovadas');
+ // Draft correlation: same hash/subject/school/exact period, even if checklists differ.
+ const mailRun=(id,recorded,start='2020-01-01',end='2020-01-31')=>db.query(
+   'insert into radar_private.pdde_evidence_runs values ($1,$2,$3,$4,$5)',
+   [id,recorded,start,end,JSON.stringify([{precision:'fixture'}])]);
+ await mailRun('draft','2020-02-01T00:00:00Z');
+ await mailRun('sent','2020-02-02T00:00:00Z');
+ await mailRun('other-period','2020-02-02T00:00:00Z','2020-01-02','2020-01-31');
+ const mail=(id,school,subject,status,sent,evidence,checklist)=>db.query(
+   'insert into radar_private.pdde_mail_dispatches values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)',
+   [school,id,sent,subject,status,JSON.stringify(checklist),subject,'fixture.docx','a'.repeat(64),null,null,evidence]);
+ await mail('draft','04.00.001','Assunto fixture','envio_nao_apurado',null,null,['versao 1']);
+ await mail('sent','04.00.001','Assunto fixture','enviado_rodada','2020-02-01T12:00:00Z','evidencia fixture',['versao 2']);
+ await mail('other-period','04.00.001','Assunto fixture','enviado_rodada','2020-02-01T12:00:00Z','outro periodo',[]);
+ await mail('sent','04.00.002','Assunto fixture','enviado_rodada','2020-02-01T12:00:00Z','outra escola',[]);
+ const communications=(await query('2020-01')).comunicacoes;
+ eq(communications.length,3);
+ const draft=communications.find(x=>x.run_id==='draft'), sent=communications.find(x=>x.run_id==='sent');
+ eq(draft.situacao_atual,'envio_nao_apurado');eq(draft.envio_com_evidencia,false);
+ eq(draft.draft_sha256,'a'.repeat(64));eq(draft.draft_subject,'Assunto fixture');
+ eq(draft.correspondencias_de_arquivo.map(x=>x.run_id),['sent']);
+ eq(draft.correspondencias_de_arquivo[0].checklist_igual,false);
+ eq(draft.correspondencias_de_arquivo[0].destinatario_planejado_igual,null);
+ eq(sent.envio_com_evidencia,true);eq(sent.evidencia_envio_datado,'evidencia fixture');
+ eq(sent.precisao_da_rodada,'fixture');
+ const before=(await query('2020-01','04.00.001','2020-02-01T23:59:59Z')).comunicacoes;
+ eq(before,[]); // send known to catalogue only at later recording
+ const at=(await query('2020-01','04.00.001','2020-02-02T00:00:00Z')).comunicacoes;
+ eq(at.length,2);eq(at.find(x=>x.run_id==='sent').situacao_atual,null);
+ eq(at.find(x=>x.run_id==='sent').evidencia_envio_datado,'evidencia fixture');
+ eq(at.find(x=>x.run_id==='sent').checklist_atual,null);
+ console.log(checks+' verificações SQL de memória financeira e comunicações aprovadas');
 }finally{await db.close()}
