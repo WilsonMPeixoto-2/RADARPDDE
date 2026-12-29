@@ -34,7 +34,8 @@ try{
  create table radar_private.pdde_financial_memory(school_id text,memory_key text,revision integer,period_start date,period_end date,observed_on date,recorded_at timestamptz,revision_note text,snapshot jsonb);
  create table radar_private.pdde_evidence_runs(run_id text,recorded_at timestamptz,scope_start date,scope_end date,source_refs jsonb);
  create table radar_private.pdde_mail_dispatches(school_code text,run_id text,sent_at timestamptz,sent_subject text,status text,draft_checklist jsonb,draft_subject text,draft_file text,draft_sha256 text,planned_to text,planned_cc text,sent_evidence text);
- create table radar_private.pdde_quality_amounts(school_code text,run_id text,action text,field_no int,category text,reference_cents bigint,demonstrative_cents bigint,delta_cents bigint,status text,notes text);
+ create table radar_private.pdde_quality_amounts(school_code text,run_id text,action text,field_no int,category text,reference_cents bigint,demonstrative_cents bigint,delta_cents bigint,status text,notes text,reference_cell text,demonstrative_cell text,demonstrative_formula text,demonstrative_tab_state text);
+ create table radar_private.pdde_quality_sources(run_id text,school_code text,document_name text,document_uri text,document_version_at timestamptz,document_sha256 text,primary key(run_id,school_code));
  `);
  const old={
    rodada_documental:'origem-sintetica',contexto:{escopo:'serie trimestral'},
@@ -202,5 +203,61 @@ try{
  eq(indices[0].indices_conferidos.map(x=>x.run_id),['reconstruida']);
  eq(indices[1].indices_conferidos,[]);
  eq(indices[0].snapshot_sha256,hist.snapshot_sha256);
+ // Histórico anual: jamais tratar os campos 08/09 como movimento do mês.
+ const qrun=async(id,recorded,start='2020-01-01',end='2020-12-31')=>mailRun(id,recorded,start,end);
+ await qrun('qa1','2020-12-03T10:00:00Z');
+ await qrun('qa2','2020-12-04T10:00:00.123456Z');
+ await qrun('qa-other-year','2021-01-01T10:00:00Z','2021-01-01','2021-12-31');
+ const qsource=(id,school,hash,at)=>db.query('insert into radar_private.pdde_quality_sources values ($1,$2,$3,$4,$5,$6)',[id,school,'sintetico.xlsx','https://example.invalid/documento',at,hash]);
+ await qsource('qa1','04.00.001','a'.repeat(64),'2020-12-03T09:00:00Z');
+ await qsource('qa2','04.00.001','b'.repeat(64),null);
+ await qsource('qa2','04.00.002','c'.repeat(64),'2020-12-04T09:00:00Z');
+ await qsource('qa-other-year','04.00.001','d'.repeat(64),null);
+ const qa=(id,school,cents,status,ref='B8',cell='D8',formula='=SUM(D2:D7)')=>db.query('insert into radar_private.pdde_quality_amounts values ($1,$2,$3,8,$4,100,$5,$6,$7,$8,$9,$10,$11,$12)',[school,id,'PROG','Custeio',cents,cents===null?null:cents-100,status,'fixture',ref,cell,formula,'existente']);
+ await qa('qa1','04.00.001',120,'diverge');
+ await qa('qa2','04.00.001',100,'coincide');
+ await qa('qa2','04.00.002',999,'diverge');
+ await qa('qa-other-year','04.00.001',0,'diverge');
+ const qaHist=async(cut=null,mes='2020-11',school='04.00.001')=>query(mes,school,cut);
+ const qBefore=await qaHist('2020-12-04T10:00:00.123455Z');
+ eq(qBefore.valores_demonstrativos_por_periodo[0].demonstrative_cents,120);
+ eq(qBefore.historico_demonstrativos_por_periodo.length,1);
+ eq(qBefore.historico_demonstrativos_por_periodo[0].fonte.document_sha256,'a'.repeat(64));
+ eq(qBefore.historico_demonstrativos_por_periodo[0].campos[0].vigente_no_corte,true);
+ const qAt=await qaHist('2020-12-04T10:00:00.123456Z');
+ eq(qAt.valores_demonstrativos_por_periodo[0].demonstrative_cents,100);
+ eq(qAt.historico_demonstrativos_por_periodo.map(x=>x.run_id),['qa1','qa2']);
+ eq(qAt.historico_demonstrativos_por_periodo[0].campos[0].vigente_no_corte,false);
+ const qNew=qAt.historico_demonstrativos_por_periodo[1];
+ eq(qNew.fonte.document_sha256,'b'.repeat(64));eq(qNew.fonte.document_version_at,null);
+ eq(qNew.campos[0].reference_cell,'B8');eq(qNew.campos[0].demonstrative_cell,'D8');
+ eq(qNew.campos[0].demonstrative_formula,'=SUM(D2:D7)');eq(qNew.campos[0].status,'coincide');
+ eq(qNew.campos[0].vigente_no_corte,true);
+ eq(qNew.scope_start,'2020-01-01');eq(qNew.scope_end,'2020-12-31');
+ eq((await qaHist(null,'2021-01')).historico_demonstrativos_por_periodo.map(x=>x.run_id),['qa-other-year']);
+ eq((await qaHist(null,'2020-11','04.00.002')).historico_demonstrativos_por_periodo[0].fonte.document_sha256,'c'.repeat(64));
+ eq((await qaHist('2020-12-03T09:59:59Z')).historico_demonstrativos_por_periodo,[]);
+ // Registro simultâneo de reconferência e pós-correção: o nome não é ordem.
+ await qrun('aa-posterior','2020-12-04T10:00:00.123456Z');
+ await qsource('aa-posterior','04.00.001','e'.repeat(64),null);
+ await qa('aa-posterior','04.00.001',100,'coincide');
+ await db.query("update radar_private.pdde_evidence_runs set source_refs=$1 where run_id='aa-posterior'",[JSON.stringify([{role:'comparacao_com',run_id:'qa2'}])]);
+ let simultaneo=await qaHist();
+ eq(simultaneo.valores_demonstrativos_por_periodo[0].run_id,'aa-posterior');
+ eq(simultaneo.historico_demonstrativos_por_periodo.map(x=>x.run_id),['qa1','qa2','aa-posterior']);
+ eq(simultaneo.historico_demonstrativos_por_periodo.find(x=>x.run_id==='aa-posterior').antecessores_mesma_gravacao,['qa2']);
+ eq(simultaneo.historico_demonstrativos_por_periodo.find(x=>x.run_id==='qa2').campos[0].vigente_no_corte,false);
+ eq(simultaneo.historico_demonstrativos_por_periodo.find(x=>x.run_id==='aa-posterior').campos[0].vigente_no_corte,true);
+ await qrun('zz-sem-ordem','2020-12-04T10:00:00.123456Z');
+ await qsource('zz-sem-ordem','04.00.001','f'.repeat(64),null);
+ await qa('zz-sem-ordem','04.00.001',130,'diverge');
+ simultaneo=await qaHist();
+ eq(simultaneo.valores_demonstrativos_por_periodo,[]);
+ eq(simultaneo.historico_demonstrativos_por_periodo.filter(x=>x.campos[0].vigente_no_corte===null).map(x=>x.run_id).sort(),['aa-posterior','zz-sem-ordem']);
+ // Ciclo não legitima prevalência nem faz desaparecer valores candidatos.
+ await db.query("update radar_private.pdde_evidence_runs set source_refs=$1 where run_id='qa2'",[JSON.stringify([{role:'comparacao_com',run_id:'aa-posterior'}])]);
+ simultaneo=await qaHist();
+ eq(simultaneo.valores_demonstrativos_por_periodo,[]);
+ eq(simultaneo.historico_demonstrativos_por_periodo.filter(x=>x.campos[0].vigente_no_corte===null).length,3);
  console.log(checks+' verificações SQL de memória financeira e comunicações aprovadas');
 }finally{await db.close()}
