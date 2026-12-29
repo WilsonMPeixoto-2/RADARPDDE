@@ -46,3 +46,11 @@ A retomada operacional também foi separada do histórico amplo. A chave de cade
 O extrator também passou a identificar subtítulos/itens nominais de outra escola, não apenas códigos numéricos, em seções mistas. Releitura dos 18 blobs registrados no lote anterior com o cadastro institucional de 163 unidades: os 148 trechos permaneceram com a mesma classificação (dois explicitamente marcados para revisão). Nenhum dado privado individual foi publicado no GitHub.
 
 **Estado:** candidato, sem alteração institucional. A integração e a persistência do lote privado continuam dependentes de validação e autorização. Ainda há papéis históricos sem identificação explícita ou sem ligação inequívoca a uma unidade/competência. Esses pontos não devem ser completados por inferência.
+
+## Registro e releitura do primeiro lote (29/12/2026)
+
+Com autorização expressa do proprietário, as oito reconstruções e uma primeira passagem de consulta foram acrescentadas ao catálogo privado. A leitura posterior confirmou os nove IDs, fingerprints e igualdade integral do JSON proposto com o JSON gravado. Datas de observação e de gravação seguem separadas. Nenhum registro anterior das 13 tabelas examinadas foi modificado; a revisão do controle aponta exclusivamente nove novas entradas no catálogo.
+
+A primeira passagem, de modalidade consulta e estado parcial, preserva cinco fontes, três conclusões e duas lacunas materiais. A consulta de retomada recuperou uma única cabeça operacional no recorte da passagem e as referências reconstruídas pertinentes, sem abrir originais. A recuperação do estado registrado não equivale a reanálise da documentação nem a confirmação de ausência de novas entregas. O índice contém apenas referências e metadados neutros; o conteúdo, códigos individuais do piloto, SQL de carga e comprovantes permanecem privados.
+
+A próxima etapa é empregar a passagem na prática por outro agente autorizado, verificar novidades documentais e preencher as lacunas que não puderem ser recuperadas do histórico. O controle de continuidade precisa corresponder ao novo índice publicado; não declarar fechamento do marco até reler a versão efetivamente publicada e confirmar o registro.
