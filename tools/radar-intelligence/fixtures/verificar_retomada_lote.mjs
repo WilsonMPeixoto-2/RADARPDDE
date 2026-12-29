@@ -11,6 +11,8 @@ const render=(s,codes)=>s.replace("array['04.00.000']","array["+codes.map(x=>"'"
 const canon=(x)=>{if(Array.isArray(x))return x.map(canon).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));if(x&&typeof x==='object')return Object.fromEntries(Object.entries(x).filter(([k])=>k!=='consultado_em').sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>[k,canon(v)]));return x};
 try{
  await db.exec(`create schema radar_private;create table public.schools(id text primary key,designation text);
+ create table public.programs(id text primary key,name text);
+ insert into public.programs values ('BASIC','PDDE Básico'),('PROEC','PROEC'),('CONECTADA','Educação Conectada');
  create table radar_private.pdde_evidence_runs(run_id text primary key,kind text,observed_on date,scope_start date,scope_end date,title text,fingerprint_sha256 text,source_refs jsonb,recorded_at timestamptz default now());
  create table radar_private.pdde_pendency_snapshots(run_id text,school_code text,competence_origin text,pendency_id text);
  create table radar_private.pdde_mail_dispatches(run_id text,school_code text);
@@ -47,5 +49,38 @@ try{
  assert.equal(all.filter(x=>x.escopo==='pagamento_novembro_origem_outubro').length,24);
  assert.equal(all.filter(x=>x.tipo==='ficha').length,54);
  assert.equal(all.filter(x=>x.tipo==='registro_individual').length,1);
+ // Classificação de ação: nomes canônicos e os três campos históricos; agregados
+ // do Qualidade não comprovam uma ação integrada. Conflito não vira correspondência.
+ const scopeItems=[
+  {id:'id-exato',program_id:'BASIC'},{id:'alias-exato',programa:'BASIC'},
+  {id:'camel-exato',programaId:'BASIC'},{id:'alias-outro',programa:'PROEC'},
+  {id:'camel-outro',programaId:'CONECTADA'},{id:'id-outro',program_id:'PROEC'},
+  {id:'nome-basico',programa:'Básico'},{id:'nome-cadastrado',programa:'PDDE Básico'},
+  {id:'nome-outro',programa:'Educação Conectada'},
+  {id:'agregado',programa:'QUALIDADE_AGREGADA'},{id:'qualidade',programa:'Qualidade'},
+  {id:'desconhecido',program_id:'LEGADO_SEM_CODIGO'},{id:'ausente'},
+  {id:'vazio',program_id:' ',programa:'BASIC'},
+  {id:'concordantes',program_id:'BASIC',programa:'Básico'},
+  {id:'contraditorios',program_id:'BASIC',programa:'PROEC'},
+  {id:'incerto',program_id:'BASIC',programa:'Qualidade'},
+ ].map(x=>({escola:codes[0],competencia:'2026-11',...x}));
+ await seed('escopo-programa',[{role:'relatorio_historico_reconstruido_v1',itens:scopeItems}]);
+ const result=(await db.query(render(sql,[codes[0]]))).rows[0];
+ const scope=result.rodadas_identificadas.find(x=>x.run_id==='escopo-programa').memoria;
+ const byId=Object.fromEntries(scope.map(m=>[m.dados.id,m]));
+ const confirmed=['id-exato','alias-exato','camel-exato','nome-basico','nome-cadastrado','vazio','concordantes'];
+ const other=['alias-outro','camel-outro','id-outro','nome-outro'];
+ const unknown=['agregado','qualidade','desconhecido','ausente','contraditorios','incerto'];
+ assert.equal(scope.length,scopeItems.length);
+ for(const id of confirmed)assert.equal(byId[id].escopo_programa,'programa_confirmado_no_item',id);
+ for(const id of other)assert.equal(byId[id].escopo_programa,'outro_programa',id);
+ for(const id of unknown)assert.equal(byId[id].escopo_programa,'programa_nao_confirmado_no_item',id);
+ for(const id of confirmed)assert.equal(byId[id].programa_item_canonico,'BASIC',id);
+ for(const id of unknown)assert.equal(byId[id].programa_item_canonico,null,id);
+ assert.equal(byId['nome-basico'].programa_item,'Básico');
+ for(const m of scope)assert.deepEqual(m.dados,scopeItems.find(x=>x.id===m.dados.id));
+ const broad=(await db.query(sql.replace("array['04.00.000']", "array['"+codes[0]+"']"))).rows[0];
+ assert(broad.rodadas_identificadas.find(x=>x.run_id==='escopo-programa').memoria.every(m=>m.escopo_programa==='consulta_ampla'));
+ console.log('Escopo de programa: 17 itens com aliases, nomes, agregados e conflitos; identidade preservada.');
  console.log('Retomada: 27 escolas, 1188 referências, paridade integral dos recortes individuais; '+Math.round(elapsed)+' ms (sintético, sem limiar temporal).');
 }finally{await db.close()}

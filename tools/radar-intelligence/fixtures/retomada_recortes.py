@@ -18,7 +18,7 @@ def register(ident,prev=None,prog='BASIC',task='analise_tecnica',expected='grava
     sql=prepare_record(v,'docs/auditoria-operacional/handoffs/teste.md','b'*40,'c'*40)['sql']
     steps.append({'sql':sql,'expected':expected})
     return sql
-steps.append({'setup':"create table public.schools(id text primary key,designation text);insert into public.schools values('04.99.987','04.99.987');"})
+steps.append({'setup':"create table public.programs(id text primary key,name text);insert into public.programs values('BASIC','PDDE Básico'),('PROEC','PROEC');create table public.schools(id text primary key,designation text);insert into public.schools values('04.99.987','04.99.987');"})
 steps.append({'setup':"create role anon;create role authenticated;create role service_role;\n"+(root/'supabase/migrations/20261203193122_pdde_operational_evidence.sql').read_text()})
 register('analise-1')
 register('bonus-1',task='bonificacao')
