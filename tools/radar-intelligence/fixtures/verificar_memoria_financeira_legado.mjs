@@ -1,6 +1,7 @@
 // Database fixture only; no production connection or institutional data.
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
@@ -259,5 +260,82 @@ try{
  simultaneo=await qaHist();
  eq(simultaneo.valores_demonstrativos_por_periodo,[]);
  eq(simultaneo.historico_demonstrativos_por_periodo.filter(x=>x.campos[0].vigente_no_corte===null).length,3);
- console.log(checks+' verificações SQL de memória financeira e comunicações aprovadas');
+ // O retrato por corte usa o SQL de produção e a migração normalizada real.
+ // Extender somente o schema descartável; as 3 consultas executam no mesmo SELECT.
+ await db.exec(`
+ alter table public.schools add primary key(id);
+ alter table public.schools add column designation text;
+ update public.schools set designation=id;
+ alter table public.audit_events add primary key(id);
+ alter table radar_private.pdde_evidence_runs add primary key(run_id);
+ alter table radar_private.pdde_evidence_runs add column kind text default 'radar_pendencias';
+ alter table radar_private.pdde_evidence_runs add column observed_on date default '2020-01-01';
+ create table public.competences(id text primary key);
+ create table public.programs(id text primary key,name text);
+ insert into public.competences values ('2020-01');
+ insert into public.programs values ('BASIC','Básico');
+ create table radar_private.pdde_pendency_snapshots(run_id text,school_code text,competence_origin text,pendency_id text);
+ create role anon; create role authenticated; create role service_role;`);
+ await db.exec(readFileSync(fileURLToPath(new URL('../../../supabase/migrations/20261229050002_pdde_normalized_financial_memory.sql',import.meta.url)),'utf8'));
+ const stamp=async()=>(await db.query('select clock_timestamp()::text t')).rows[0].t;
+ const asIso=t=>t.replace(' ','T').replace(/\+00$/,'+00:00');
+ const cliPath=fileURLToPath(new URL('../retomar.py',import.meta.url));
+ const bundle=async(cut,school='04.00.001')=>{
+   const p=JSON.parse(execFileSync('python3',['-B',cliPath,'preparar','--mes','2020-01','--escola',school,'--tarefa','consulta','--programa','BASIC','--corte',asIso(cut)],{encoding:'utf8'}));
+   eq(Object.keys(p.consultas),['1_retrato_historico_leitura']);
+   return (await db.query(p.consultas['1_retrato_historico_leitura'])).rows[0];
+ };
+ const formal=(id,prior,recorded)=>db.query(
+  `insert into radar_private.pdde_evidence_runs(run_id,recorded_at,scope_start,scope_end,source_refs) values($1,$2,'2020-01-01','2020-01-31',$3)`,
+  [id,recorded,JSON.stringify([{role:'memoria_analise_v1',escola:'04.00.001',competencia:'2020-01',tarefa:'consulta',programa:'BASIC',anterior:prior}])]);
+ await formal('passagem-1',null,'2020-02-01T00:00:00Z');
+ await formal('passagem-2','passagem-1','2020-06-01T00:00:00Z');
+ const first=await bundle('2020-04-01T00:00:00Z');
+ eq(first.estado,'retrato_por_carimbos_registrados');
+ eq(first.retomada[0].pontos_de_retomada[0].candidatos[0].rodada,'passagem-1');
+ eq(first.retomada[0].rodadas_identificadas.some(r=>r.run_id==='passagem-2'),false);
+ eq(first.memoria_integral[0].memoria_financeira_legado[0].revision,1);
+ eq(first.memoria_financeira_normalizada[0].estado,'sem_conta_identificada');
+ const batch='atomic-fixture';
+ await db.exec(`begin;
+ insert into radar_private.pdde_evidence_runs(run_id,recorded_at,scope_start,scope_end,source_refs)
+ values ('${batch}',clock_timestamp(),'2020-01-01','2020-01-31','[{"role":"normalizacao_financeira_v1"}]');
+ insert into radar_private.pdde_financial_sources(school_id,source_key,document_key,version_key,kind,location,evidence_run_id,observed_on)
+ values ('04.00.001','source-a','doc-a','1','relatorio_memoria','fixture','${batch}','2020-02-01'),
+        ('04.00.002','source-b','doc-b','1','relatorio_memoria','fixture','${batch}','2020-02-01');
+ insert into radar_private.pdde_financial_accounts(school_id,account_key,label,account_kind,source_key,source_locator)
+ values ('04.00.001','cc','Conta A','corrente','source-a','linha'),
+        ('04.00.002','cc','Conta B','corrente','source-b','linha');
+ insert into radar_private.pdde_financial_movement_revisions(school_id,account_key,movement_key,revision,state,effective_on,kind,amount_cents,source_key,source_locator,observed_on,allocation_count,revision_note)
+ values ('04.00.001','cc','a1',1,'observado','2020-01-02','deposito',100,'source-a','linha 1','2020-02-01',0,'fixture'),
+        ('04.00.002','cc','b1',1,'observado','2020-01-03','deposito',200,'source-b','linha 1','2020-02-01',0,'fixture');
+ commit;`);
+ const inside=(await db.query("select recorded_at::text t from radar_private.pdde_evidence_runs where run_id='atomic-fixture'")).rows[0].t;
+ const afterBatch=await stamp();
+ const inBatch=await bundle(inside);
+ eq(inBatch.estado,'corte_em_lote_indeterminado');
+ eq(inBatch.retomada,null);eq(inBatch.memoria_integral,null);eq(inBatch.memoria_financeira_normalizada,null);
+ eq(inBatch.janelas_indeterminadas.length,1);
+ const finQuery=note=>execFileSync('python3',['-B',cliPath,'financeiro','--mes','2020-01','--escola','04.00.001','--corte',asIso(inside),...(note?['--nota','nf-nao-confirmada']:[])],{encoding:'utf8'});
+ const monthly=(await db.query(finQuery(false))).rows[0];
+ eq(monthly.estado,'corte_em_lote_indeterminado');eq(monthly.contas,null);
+ const inverse=(await db.query(finQuery(true))).rows[0];
+ eq(inverse.estado,'corte_em_lote_indeterminado');eq(inverse.vinculos,null);
+ const other=await bundle(inside,'04.00.002');
+ eq(other.estado,'corte_em_lote_indeterminado');
+ const prior=await bundle((await db.query("select (recorded_at-interval '1 microsecond')::text t from radar_private.pdde_evidence_runs where run_id='atomic-fixture'")).rows[0].t);
+ eq(prior.memoria_financeira_normalizada[0].contas,[]);
+ eq(prior.retomada[0].pontos_de_retomada[0].candidatos[0].rodada,'passagem-2');
+ const full=await bundle(afterBatch);
+ eq(full.memoria_financeira_normalizada[0].contas[0].memoria.observed_movements,1);
+ eq(full.memoria_financeira_normalizada[0].contas[0].memoria.observed_net_cents,100);
+ const future=await bundle('2999-01-01T12:00:00Z');
+ eq(future.estado,'corte_futuro');eq(future.retomada,null);eq(future.memoria_integral,null);eq(future.memoria_financeira_normalizada,null);
+ const missing=await bundle(afterBatch,'04.99.999');
+ eq(missing.estado,'escola_nao_identificada');eq(missing.retomada,null);eq(missing.memoria_integral,null);eq(missing.memoria_financeira_normalizada,null);
+ // Uma transação revertida não acrescenta janela, fonte ou movimento.
+ await db.exec(`begin; insert into radar_private.pdde_evidence_runs(run_id,recorded_at,scope_start,scope_end,source_refs) values ('rollback-fixture',clock_timestamp(),'2020-01-01','2020-01-31','[{"role":"normalizacao_financeira_v1"}]'); rollback;`);
+ eq((await bundle(await stamp())).janelas_indeterminadas,[]);
+ eq((await db.query("select count(*)::int n from radar_private.pdde_evidence_runs where run_id='rollback-fixture'")).rows[0].n,0);
+  console.log(checks+' verificações SQL de memória financeira e comunicações aprovadas');
 }finally{await db.close()}

@@ -2,15 +2,17 @@
 -- Não conclui que uma rodada anual cobriu o mês nem que um arquivo mudou.
 with entrada as (
  select '2026-11'::text as mes,array['04.00.000']::text[] as escolas,
-        null::text as tarefa,null::text as programa
+        null::text as tarefa,null::text as programa,null::timestamptz as corte
 ), alvo as (
  select s.id escola,s.designation codigo,e.mes,e.tarefa,e.programa,to_date(e.mes||'-01','YYYY-MM-DD') inicio
  from public.schools s cross join entrada e where s.id=any(e.escolas)
+ and (e.corte is null or e.corte<=statement_timestamp())
 ), rodadas_selecionadas as materialized (
  select r.run_id,r.kind,r.observed_on,r.recorded_at,r.scope_start,r.scope_end,r.source_refs
  from radar_private.pdde_evidence_runs r cross join entrada e
  where r.scope_start<to_date(e.mes||'-01','YYYY-MM-DD')+interval '1 month'
  and r.scope_end>=to_date(e.mes||'-01','YYYY-MM-DD')
+ and (e.corte is null or r.recorded_at<=e.corte)
  and r.source_refs->0->>'role' is distinct from 'marco_continuidade_v1'
 ), rodadas as (
  -- Apenas metadados por escola. Não multiplicar o JSON bruto da rodada.
@@ -21,7 +23,9 @@ with entrada as (
  from rodadas r join radar_private.pdde_pendency_snapshots p on (p.run_id,p.school_code,p.competence_origin)=(r.run_id,r.codigo,r.mes)
  group by 1,2,3
  union all select r.escola,r.mes,r.run_id,'comunicacao',count(*)
- from rodadas r join radar_private.pdde_mail_dispatches m on (m.run_id,m.school_code)=(r.run_id,r.codigo) group by 1,2,3
+ from rodadas r join radar_private.pdde_mail_dispatches m on (m.run_id,m.school_code)=(r.run_id,r.codigo)
+ cross join entrada e where e.corte is null
+ group by 1,2,3
  union all select r.escola,r.mes,r.run_id,'demonstrativo_periodo_fonte',count(*)
  from rodadas r join radar_private.pdde_quality_sources s on (s.run_id,s.school_code)=(r.run_id,r.codigo) group by 1,2,3
 ), refs as materialized (

@@ -38,6 +38,22 @@ select radar_private.pdde_financial_invoice_links(
 
 A primeira consulta retorna fontes, versões, movimentos, totais observados e conciliação. Um total reconciliado exige extrato integral para o intervalo exato, quantidade conferida, saldos comprovados e igualdade saldo inicial + movimentos = saldo final. Mesmo assim, `aritmetica_confere` não equivale a certificação documental substantiva; a cobertura declarada deve ter evidência real. Categorias reconciliadas exigem inexistência de movimentos não identificados. Zero só aparece quando o extrato e a conciliação sustentam a ausência; sem prova o agregado é nulo. A segunda consulta retorna vínculos ativos, valores documentais e valores efetivamente atribuídos, sem afirmar quitação automaticamente.
 
+## Cortes históricos e lotes
+
+A consulta por carimbos de linha não garante o instante de visibilidade de uma transação. Em uma gravação atômica, fontes, contas e movimentos recebem carimbos sucessivos, mas nenhum estado intermediário foi publicado. O PostgreSQL institucional não conserva o instante de commit (`track_commit_timestamp=off` na verificação de 29/12). Não retrodatamos registros e não deduzimos o commit do último carimbo.
+
+```bash
+python3 -B tools/radar-intelligence/retomar.py preparar --mes 2026-11 --escola 04.00.000 --tarefa consulta --programa BASIC --corte 2026-12-05T12:00:00-03:00
+```
+
+O pacote histórico `radar-retomada-historica-v1` recupera retomada (rodadas registradas até o corte), memória integral (eventos e revisões) e memória financeira normalizada em uma única instrução SELECT, sem gerar comprovante, ficha atual, fila atual ou ação de escrita. O catálogo atual de programas serve para classificação; as fontes de regras atuais são rotuladas como referências, não certificação histórica. Despachos mutáveis não são contados na retomada histórica: os envios comprovados e datados são recuperados na memória integral. O resultado distingue escola inexistente, corte futuro, corte por carimbos registrados e corte indeterminado.
+
+**Salvaguarda transitória:** para rodadas explicitamente marcadas `normalizacao_financeira_v1` e ligadas a fontes da unidade, compara-se o primeiro e o último carimbo observado de toda a rodada e de suas contas, posições, movimentos e vínculos, inclusive em outras escolas do lote. Um corte no intervalo semiaberto [primeiro, último) retorna `corte_em_lote_indeterminado` e **nenhum agregado parcial**. A CLI financeira por mês ou nota aplica a mesma guarda. A ausência de dados não é inferida. Após o último carimbo o resultado é uma reconstrução por timestamps registrados, não certificação do instante de commit. A janela pode ser conservadoramente maior quando uma fonte é reutilizada. Rodadas de outras naturezas e as consultas SQL de baixo nível não são uma trilha de commits.
+
+Para a próxima evolução, registrar explicitamente a publicação de cada novo lote atômico, com identidade estável, manifesto de membros e instante observado de disponibilização, separado dos carimbos de linha. Novas revisões terão sua própria referência de lote; é proibido modificar datas antigas para simular conhecimento pretérito. O mecanismo precisa de migração e testes próprios (rollback, concorrência, reutilização de fontes, revisões e invalidação). A informação anterior sem prova exata permanece rotulada como tal.
+
+**Verificação:** no primeiro lote real integrado, a consulta revelou uma janela de vários segundos entre o registro do índice e o último movimento de uma mesma transação; o corte imediatamente anterior não devolveu contas normalizadas, três cortes internos retornaram estado indeterminado e ausência de agregados, e após o último carimbo as duas contas e os movimentos do mês foram recuperados. Nenhuma alteração de dados na verificação. Testes sintéticos cobrem as três consultas, duas escolas em um lote, corte antes/durante/depois, passagens sucessivas, nota inversa, escola ausente, corte futuro e rollback.
+
 ## Reconstrução retroativa: começar pelos dados existentes
 
 1. Inventariar por escola, conta, competência, programa/ação e rodada as posições da memória mensal, o histórico de despesas, pagamentos já descritos nos relatórios, referências de documentos, e-mails e observações. Produzir manifesto de fontes e mapa de lacunas. Distinguir fatos com linha bancária identificável de totais meramente declarados. Estes últimos permanecem na memória mensal; jamais convertê-los automaticamente em movimentos.

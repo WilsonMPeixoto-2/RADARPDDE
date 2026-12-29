@@ -24,11 +24,12 @@ TASKS = {
     'comparacao':[BASE+'runbooks/CONSULTAS_ANALITICAS.md',BASE+'runbooks/OUTLOOK_DRIVE_E_MEMORIA.md'],
 }
 
-def prepare(mes,escola,tarefa,programa=None):
+def prepare(mes,escola,tarefa,programa=None,corte=None):
     valid(mes,r'[0-9]{4}-(0[1-9]|1[0-2])')
     valid(escola,r'[0-9]{2}[.][0-9]{2}[.][0-9]{3}')
     if tarefa not in TASKS: raise ValueError('Indique a modalidade')
     if programa is not None: valid(programa,r'[A-Za-z0-9_.-]{1,80}')
+    if corte is not None: corte=knowledge_cut(corte)
     snapshot,_=build_snapshot(ROOT,DEFAULT_MANIFEST)
     require_current(ROOT/DEFAULT_INDEX,snapshot)
     # Leitura obrigatória é materializada no pacote: não confiar em resumo de chat.
@@ -45,6 +46,16 @@ def prepare(mes,escola,tarefa,programa=None):
     sql=sql.replace("'2026-11'::text as mes","'"+mes+"'::text as mes",1).replace("array['04.00.000']","array['"+escola+"']",1)
     sql=sql.replace('null::text as tarefa', "'"+tarefa+"'::text as tarefa",1)
     if programa is not None: sql=sql.replace('null::text as programa', "'"+programa+"'::text as programa",1)
+    if corte is not None:
+        sql=sql.replace('null::timestamptz as corte', "'" + corte + "'::timestamptz as corte",1)
+        return {
+            'esquema':'radar-retomada-historica-v1',
+            'escopo':{'escola':escola,'competencia':mes,'tarefa':tarefa,'programa':programa,'corte_conhecimento':corte},
+            'consultas':{'1_retrato_historico_leitura':historical_bundle(escola,mes,corte,sql)},
+            'regras_atuais_apenas_referencia':sources,
+            'orientacao':'Pacote histórico de somente leitura, com um único comando e corte de conhecimento. Não emite ficha ou comprovante, não consulta fila ou situação atual. As regras atuais não são certificadas no passado. A comunicação datada vem da memória integral; não se contam despachos mutáveis na retomada histórica. Em corte indeterminado, não utilizar valores parciais. Para decidir ou alterar registros concretos, gere novo pacote operacional atual e aplique a autorização existente.',
+            'limite':'Reconstrução por registros e eventos até o corte, não prova do estado transacional exato nem da cobertura integral das fontes. Não confundir mês de origem com instante de conhecimento.'
+        }
     result={'esquema':'radar-retomada-v2','escopo':{'escola':escola,'competencia':mes,'tarefa':tarefa,'programa':programa},
       'regras':sources,
       'consultas':{'1_memoria_anteriores':sql,'2_fontes':render('fontes',mes=mes,escolas=[escola]),
@@ -74,6 +85,69 @@ def memory_queue(escola, mes, programa=None, antes_evento=None):
             "' and competencia='"+mes+"'"+scope+
             (" and event_id<"+str(antes_evento) if antes_evento is not None else "")+" order by event_id desc limit 200;")
 
+def knowledge_cut(corte):
+    valid(corte,r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{5,8}([.][0-9]{1,6})?([+-][0-9]{2}:[0-9]{2}|Z)')
+    return dt.datetime.fromisoformat(corte.replace('Z','+00:00')).isoformat()
+
+
+def atomic_batch_guard(escola):
+    """CTEs: conservatively identify cuts inside a declared normalization batch.
+
+    Source identity is not a general transaction identifier. Only explicitly
+    designated normalization runs are grouped. If a source is reused, this
+    can conservatively block a wider interval. Never assert a commit timestamp.
+    """
+    return f"""
+lotes_relevantes as materialized (
+ select distinct f.evidence_run_id run_id
+ from radar_private.pdde_financial_sources f join radar_private.pdde_evidence_runs r
+ on r.run_id=f.evidence_run_id
+ where f.school_id='{escola}' and exists (
+  select 1 from jsonb_array_elements(r.source_refs) x(ref)
+  where x.ref->>'role'='normalizacao_financeira_v1'
+ )
+), fontes_lote as materialized (
+ select f.school_id,f.source_key,f.evidence_run_id run_id,f.recorded_at
+ from radar_private.pdde_financial_sources f join lotes_relevantes l on l.run_id=f.evidence_run_id
+), carimbos_lote as (
+ select r.run_id,r.recorded_at from radar_private.pdde_evidence_runs r join lotes_relevantes l using(run_id)
+ union all select run_id,recorded_at from fontes_lote
+ union all select f.run_id,a.recorded_at from fontes_lote f join radar_private.pdde_financial_accounts a using(school_id,source_key)
+ union all select f.run_id,s.recorded_at from fontes_lote f join radar_private.pdde_financial_statement_revisions s using(school_id,source_key)
+ union all select f.run_id,m.recorded_at from fontes_lote f join radar_private.pdde_financial_movement_revisions m using(school_id,source_key)
+ union all select f.run_id,m.recorded_at from fontes_lote f join radar_private.pdde_financial_invoice_allocations a using(school_id,source_key)
+ join radar_private.pdde_financial_movement_revisions m on (m.school_id,m.account_key,m.movement_key,m.revision)=(a.school_id,a.account_key,a.movement_key,a.movement_revision)
+), janelas_lote as (
+ select run_id,min(recorded_at) primeiro,max(recorded_at) ultimo from carimbos_lote group by run_id
+), cortes_indeterminados as (
+ select j.* from janelas_lote j cross join entrada e where e.corte>=j.primeiro and e.corte<j.ultimo
+)"""
+
+
+def historical_bundle(escola,mes,corte,retomada_sql):
+    # Uma única instrução SELECT: as três leituras observam a mesma fotografia
+    # MVCC. A janela dentro do lote não é um estado confirmado.
+    integral=render('memoria_integral',mes=mes,escolas=[escola],corte=corte)
+    financeiro=financial_memory(escola,mes,corte=corte)
+    queries={'retomada':retomada_sql,'memoria_integral':integral,
+             'memoria_financeira_normalizada':financeiro}
+    escola_existe=f"exists(select 1 from public.schools where id='{escola}')"
+    payload=",".join(
+        f"case when e.corte<=statement_timestamp() and {escola_existe} and not exists(select 1 from cortes_indeterminados) "
+        f"then (select coalesce(jsonb_agg(to_jsonb(t)),'[]'::jsonb) from ({q.strip().rstrip(';')}) t) end as {name}"
+        for name,q in queries.items())
+    return f"""with entrada as (select '{corte}'::timestamptz as corte),
+{atomic_batch_guard(escola)}
+select e.corte,case when e.corte>statement_timestamp() then 'corte_futuro'
+  when not {escola_existe} then 'escola_nao_identificada'
+  when exists(select 1 from cortes_indeterminados) then 'corte_em_lote_indeterminado'
+  else 'retrato_por_carimbos_registrados' end estado,
+ coalesce((select jsonb_agg(to_jsonb(j) order by j.run_id) from cortes_indeterminados j),'[]'::jsonb) janelas_indeterminadas,
+ {payload},
+ 'Corte por carimbos registrados, não comprovação do instante de commit. Uma janela indeterminada não é ausência de dados.' limite
+from entrada e;"""
+
+
 def financial_memory(escola, mes, nota=None, corte=None):
     """Consulta normalizada por conta/mês e corte de conhecimento, sem somar notas e extratos."""
     valid(escola,r'[0-9]{2}[.][0-9]{2}[.][0-9]{3}')
@@ -82,26 +156,30 @@ def financial_memory(escola, mes, nota=None, corte=None):
     end=start.replace(day=calendar.monthrange(start.year,start.month)[1])
     instant='statement_timestamp()'
     if corte is not None:
-        valid(corte,r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{5,8}([.][0-9]{1,6})?([+-][0-9]{2}:[0-9]{2}|Z)')
-        instant="'"+dt.datetime.fromisoformat(corte.replace('Z','+00:00')).isoformat()+"'::timestamptz"
+        instant="'"+knowledge_cut(corte)+"'::timestamptz"
     entrada=f"with entrada as (select {instant} as corte)"
+    if corte is not None: entrada += "," + atomic_batch_guard(escola)
+    ok="e.corte<=statement_timestamp()" + (" and not exists(select 1 from cortes_indeterminados)" if corte is not None else "")
+    uncertain="when exists(select 1 from cortes_indeterminados) then 'corte_em_lote_indeterminado' " if corte is not None else ""
+    accounts_guard="case when exists(select 1 from cortes_indeterminados) then null else " if corte is not None else ""
+    accounts_end=" end" if corte is not None else ""
     if nota is not None:
         valid(nota,r'[A-Za-z0-9_:./-]{1,240}')
         return f"""{entrada}
-select e.corte,case when e.corte>statement_timestamp() then 'corte_futuro' else 'consulta_por_nota' end estado,
- case when e.corte<=statement_timestamp() then radar_private.pdde_financial_invoice_links('{escola}','{nota}',e.corte) end as vinculos
+select e.corte,case when e.corte>statement_timestamp() then 'corte_futuro' {uncertain}else 'consulta_por_nota' end estado,
+ case when {ok} then radar_private.pdde_financial_invoice_links('{escola}','{nota}',e.corte) end as vinculos
 from entrada e;"""
     return f"""{entrada}, contas as (
  select account_key,account_kind from radar_private.pdde_financial_accounts cross join entrada e
- where school_id='{escola}' and recorded_at<=e.corte and e.corte<=statement_timestamp()
+ where school_id='{escola}' and recorded_at<=e.corte and {ok}
 )
 select '{escola}' escola,'{mes}' competencia,e.corte,
  case when e.corte>statement_timestamp() then 'corte_futuro'
-      when exists(select 1 from contas) then 'contas_identificadas' else 'sem_conta_identificada' end estado,
- coalesce((select jsonb_agg(jsonb_build_object('tipo',account_kind,'memoria',
+      {uncertain}when exists(select 1 from contas) then 'contas_identificadas' else 'sem_conta_identificada' end estado,
+ {accounts_guard}coalesce((select jsonb_agg(jsonb_build_object('tipo',account_kind,'memoria',
  radar_private.pdde_financial_period('{escola}',account_key,'{start}'::date,'{end}'::date,e.corte))
- order by account_key) from contas),'[]'::jsonb) contas,
- 'Ausência de conta ou extrato não prova valor zero. Não some notas e movimentos.' limite
+ order by account_key) from contas),'[]'::jsonb){accounts_end} contas,
+ 'Ausência de conta ou extrato não prova valor zero. Janela indeterminada não é ausência de dados. Não some notas e movimentos.' limite
 from entrada e;
 """
 
@@ -300,7 +378,7 @@ def confirm_record(prepared, rows):
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     subs=cli.add_subparsers(dest='cmd',required=True)
-    p=subs.add_parser('preparar');p.add_argument('--mes',required=True);p.add_argument('--escola',required=True);p.add_argument('--tarefa',choices=TASKS,required=True);p.add_argument('--programa')
+    p=subs.add_parser('preparar');p.add_argument('--mes',required=True);p.add_argument('--escola',required=True);p.add_argument('--tarefa',choices=TASKS,required=True);p.add_argument('--programa');p.add_argument('--corte')
     f=subs.add_parser('fila');f.add_argument('--mes',required=True);f.add_argument('--escola',required=True);f.add_argument('--programa');f.add_argument('--antes-evento',type=int)
     m=subs.add_parser('financeiro');m.add_argument('--mes',required=True);m.add_argument('--escola',required=True);m.add_argument('--nota');m.add_argument('--corte')
     c=subs.add_parser('confirmar-registro');c.add_argument('proposta',type=Path);c.add_argument('releitura',type=Path)
@@ -311,7 +389,7 @@ def main():
     for arg in ('caminho','commit','blob'):r.add_argument('--'+arg,required=True)
     a=cli.parse_args()
     try:
-        if a.cmd=='preparar': result=prepare(a.mes,a.escola,a.tarefa,a.programa)
+        if a.cmd=='preparar': result=prepare(a.mes,a.escola,a.tarefa,a.programa,a.corte)
         elif a.cmd=='fila':
             print(memory_queue(a.escola,a.mes,a.programa,a.antes_evento));return
         elif a.cmd=='financeiro':
