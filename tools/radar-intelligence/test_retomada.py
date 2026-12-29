@@ -96,6 +96,18 @@ class RetomadaTest(unittest.TestCase):
         self.assertIn("'2026-11-30'::date",q)
         self.assertIn('pdde_financial_invoice_links',financial_memory('04.99.987','2026-11','id:nota'))
         with self.assertRaises(ValueError):financial_memory('04.99.987','2026-11',"x'; drop table t")
+    def test_financeiro_corte_de_conhecimento(self):
+        cut='2026-12-05T01:37:57.083022Z'
+        q=financial_memory('04.99.987','2026-11',corte=cut)
+        self.assertIn("'2026-12-05T01:37:57.083022+00:00'::timestamptz",q)
+        self.assertIn('recorded_at<=e.corte',q)
+        self.assertIn('e.corte<=statement_timestamp()',q)
+        self.assertIn("'2026-11-01'::date,'2026-11-30'::date,e.corte",q)
+        reverse=financial_memory('04.99.987','2026-11','id:nota',corte=cut)
+        self.assertIn("'id:nota',e.corte",reverse)
+        self.assertIn('corte_futuro',reverse)
+        for invalid in ['2026-12-05','2026-12-05T01:37:57','2026-02-31T01:37:57Z',"2026-12-05T01:37:57Z'; DROP TABLE t"]:
+            with self.assertRaises(ValueError):financial_memory('04.99.987','2026-11',corte=invalid)
     def test_passagem(self):
         v=self.checkpoint();self.assertEqual(validate_checkpoint(v)['status'],'estrutura_validada')
         self.assertEqual(validate_checkpoint(v)['fingerprint_sha256'],validate_checkpoint(dict(v))['fingerprint_sha256'])

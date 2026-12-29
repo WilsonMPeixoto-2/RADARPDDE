@@ -18,6 +18,13 @@ O instante de gravação é imposto pelo banco. Para consulta histórica, escolh
 
 Acesso por operador autorizado no banco privado, sem concessão de API a anon/authenticated/service_role. Antes de disponibilizar para agentes, integrar a camada de autorização institucional existente; não abrir o schema para o navegador nem expor contas brutas.
 
+Para recuperação histórica pelos agentes, a CLI aceita `--corte` (instante de conhecimento com fuso) tanto na consulta mensal por contas quanto na busca inversa por nota. Sem corte, usa a posição atual. Uma conta criada após o corte não aparece; uma revisão posterior não altera a resposta histórica. Corte futuro é explicitamente inválido e não devolve dados. O mês delimita a consulta de conta; a consulta por nota vincula pagamentos em todos os períodos até o corte.
+
+```bash
+python3 -B tools/radar-intelligence/retomar.py financeiro --mes 2026-11 --escola 04.00.000 --corte 2026-12-05T12:00:00-03:00
+python3 -B tools/radar-intelligence/retomar.py financeiro --mes 2026-11 --escola 04.00.000 --nota id-nota-ficticia --corte 2026-12-05T12:00:00-03:00
+```
+
 Exemplos sintéticos:
 
 ```sql
@@ -45,6 +52,6 @@ A entrega de fundação não afirma que os dados institucionais já estejam reco
 
 ## Evidência de teste e integração
 
-- Teste executado em PostgreSQL descartável via PGlite (schema mínimo de escolas/programas/competências/auditoria, migração real de evidência e nova migração): **51 asserções aprovadas** em dados sintéticos. Executar com `node tools/radar-intelligence/fixtures/testar_memoria_financeira_normalizada.mjs` em ambiente que disponibilize `@electric-sql/pglite`.
+- Teste executado em PostgreSQL descartável via PGlite (schema mínimo de escolas/programas/competências/auditoria, migração real de evidência e nova migração): **60 asserções aprovadas** (incluindo a consulta histórica gerada pela CLI, após retificação, e a proteção contra corte futuro) em dados sintéticos. O gate de continuidade no CI também executa essa fixture descartável. Executar com `node tools/radar-intelligence/fixtures/testar_memoria_financeira_normalizada.mjs` em ambiente que disponibilize `@electric-sql/pglite`.
 - Teste pgTAP com 28 verificações preparado em `supabase/tests/database/pdde-normalized-financial-memory.test.sql`; integra o gate descartável da cadeia de migrações. O gate remoto e as 14 verificações do PR #673 foram aprovados antes da aplicação institucional; nenhuma carga financeira foi feita.
 - Nenhuma gravação institucional, deploy, mudança de permissões existente ou acesso a produção foi realizada nesta frente.
