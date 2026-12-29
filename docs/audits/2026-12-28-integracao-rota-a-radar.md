@@ -32,4 +32,19 @@ Os cinco heads foram combinados sem substituir as branches dos agentes. As duas 
 5. Publicar a candidata na main e verificar a produção Vercel pelo commit. Acompanhar latência e erros de leitura/gravação sem induzir operações reais de teste.
 6. A carga de reconstrução privada de oito registros derivados é separada da migration; manter as fontes históricas, inserir apenas IDs inéditos após comprovar referência oficial e confirmar a recuperação em nova sessão. Nenhuma cópia dos documentos institucionais originais ou conteúdo individual deve entrar no GitHub.
 
-**Estado:** candidato; nenhuma migration ou publicação institucional executada neste marco.
+**Estado após a primeira validação:** os 20 workflows do PR #670, head `30165e143c367f0e3e06ec48016893ed45121dc1`, foram aprovados. A main continuava no mesmo commit e os cinco heads de origem não mudaram.
+
+## Aplicação institucional, 28/12/2026 às 23h00–23h01 BRT
+
+As duas migrations foram aplicadas com autorização, via ferramenta administrativa que gera o identificador de versão pelo relógio do servidor. A ordem e o SQL foram preservados integralmente:
+
+| Candidata | Versão real registrada | Resultado |
+|---|---|---|
+| `20261220163000_optimize_operational_reads_and_rls_helpers.sql` | `20261229020021` | RPC JSON instalada; 8 políticas de leitura set-based e RLS mantida em 8 tabelas, 3 helpers com security definer; RPC security invoker, anon sem execução |
+| `20261229002000_pdde_provisional_memory.sql` | `20261229020110` | 58 observações iniciais iguais aos provisórios; 0 eventos fabricados; trigger habilitado e view restrita |
+
+A comparação direta do SQL de cada migration com `supabase_migrations.schema_migrations.statements[1]` retornou verdadeiro. Foram confirmadas 77 versões em ordem. A versão do servidor substitui o nome de arquivo candidato (byte do SQL preservado). Não foi alterado o histórico remoto. O contrato completo `supabase/verification/remote-post-apply.sql` foi executado em leitura contra o projeto institucional, retornando `CONTRATO_POS_APLICACAO_OK`, sem qualquer erro.
+
+As contagens e os digests das 13 tabelas preexistentes foram idênticos antes e depois de cada migration: 163 escolas, 2.929 fichas, 1.427 despesas, 255 bens, 1.811 pendências, 633 tentativas, 164 contatos, 58 provisórios, 49.491 eventos de auditoria, 58 rodadas/marcos de evidência, 14.107 posições de pendências, 29 memórias financeiras e 183 registros de comunicação. A memória inicial de 58 provisórios ocupa sua própria tabela privada, com RLS e sem acesso anon/authenticated/service_role. O histórico não simula eventos antigos. Nenhuma bonificação, análise, despesa ou pendência foi alterada.
+
+**Estado:** Supabase confirmado e reconciliado neste candidato. O site ainda usa a versão anterior até a validação da reconciliação de nomes, integração e confirmação Vercel. Não reaplicar migrations.
