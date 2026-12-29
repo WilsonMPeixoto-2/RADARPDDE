@@ -1,7 +1,7 @@
 {
   "esquema": 1,
-  "marco": "2026-12-28-continuidade-pdde-06",
-  "revisao": "4704c6c2e439cdb41699c7b9ae69683fd2737d230e6a42619f93c6c366ec786f",
+  "marco": "2026-12-29-continuidade-pdde-07",
+  "revisao": "d20bd8c8658bc07dc60b53ed045335e98be86985052366a916cced7006bc010c",
   "referencia": "docs/radar-intelligence/CONSULTAR.md",
   "rodadas": [
     {
@@ -846,6 +846,123 @@
       "mes_principal": "2026-11",
       "commit": "389a3f59dd1012df4eb44322c2adb9e0b7ddf6be",
       "blob": "f3b094f9504e28087154dd841cd709f6e24f8760"
+    },
+    {
+      "id": "2026-12-28-memoria-reconstruida-relatorio-novembro",
+      "tipo": "reconstrucao_historica",
+      "data": "2026-12-28",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/radar-intelligence/RECONSTRUCAO_LEGADO.md",
+      "mes_principal": "2026-11",
+      "commit": "fb091f5833f71bf112080746efdc7f47e76c7bf2",
+      "blob": "a029ec0e88a8ff7011127e7265ff618a532e987d"
+    },
+    {
+      "id": "2026-12-28-reconstrucao-basico-2026-11-plus-01",
+      "tipo": "reconstrucao_historica",
+      "data": "2026-12-28",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/radar-intelligence/RECONSTRUCAO_LEGADO.md",
+      "mes_principal": "2026-11",
+      "commit": "fb091f5833f71bf112080746efdc7f47e76c7bf2",
+      "blob": "a029ec0e88a8ff7011127e7265ff618a532e987d"
+    },
+    {
+      "id": "2026-12-28-reconstrucao-basico-2026-11-plus-02",
+      "tipo": "reconstrucao_historica",
+      "data": "2026-12-28",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/radar-intelligence/RECONSTRUCAO_LEGADO.md",
+      "mes_principal": "2026-11",
+      "commit": "fb091f5833f71bf112080746efdc7f47e76c7bf2",
+      "blob": "a029ec0e88a8ff7011127e7265ff618a532e987d"
+    },
+    {
+      "id": "2026-12-28-reconstrucao-basico-2026-11-plus-03",
+      "tipo": "reconstrucao_historica",
+      "data": "2026-12-28",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/radar-intelligence/RECONSTRUCAO_LEGADO.md",
+      "mes_principal": "2026-11",
+      "commit": "fb091f5833f71bf112080746efdc7f47e76c7bf2",
+      "blob": "a029ec0e88a8ff7011127e7265ff618a532e987d"
+    },
+    {
+      "id": "2026-12-28-reconstrucao-basico-2026-11-plus-04",
+      "tipo": "reconstrucao_historica",
+      "data": "2026-12-28",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/radar-intelligence/RECONSTRUCAO_LEGADO.md",
+      "mes_principal": "2026-11",
+      "commit": "fb091f5833f71bf112080746efdc7f47e76c7bf2",
+      "blob": "a029ec0e88a8ff7011127e7265ff618a532e987d"
+    },
+    {
+      "id": "2026-12-28-reconstrucao-qualidade-2026-09-plus-01",
+      "tipo": "reconstrucao_historica",
+      "data": "2026-12-28",
+      "periodo": [
+        "2026-09-01",
+        "2026-09-30"
+      ],
+      "caminho": "docs/radar-intelligence/RECONSTRUCAO_LEGADO.md",
+      "mes_principal": "2026-09",
+      "commit": "fb091f5833f71bf112080746efdc7f47e76c7bf2",
+      "blob": "a029ec0e88a8ff7011127e7265ff618a532e987d"
+    },
+    {
+      "id": "2026-12-28-reconstrucao-qualidade-2026-10-business-01",
+      "tipo": "reconstrucao_historica",
+      "data": "2026-12-28",
+      "periodo": [
+        "2026-10-01",
+        "2026-10-31"
+      ],
+      "caminho": "docs/radar-intelligence/RECONSTRUCAO_LEGADO.md",
+      "mes_principal": "2026-10",
+      "commit": "fb091f5833f71bf112080746efdc7f47e76c7bf2",
+      "blob": "a029ec0e88a8ff7011127e7265ff618a532e987d"
+    },
+    {
+      "id": "2026-12-28-reconstrucao-qualidade-2026-11-business-01",
+      "tipo": "reconstrucao_historica",
+      "data": "2026-12-28",
+      "periodo": [
+        "2026-01-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/radar-intelligence/RECONSTRUCAO_LEGADO.md",
+      "mes_principal": "2026-11",
+      "commit": "fb091f5833f71bf112080746efdc7f47e76c7bf2",
+      "blob": "a029ec0e88a8ff7011127e7265ff618a532e987d"
+    },
+    {
+      "id": "2026-12-29-piloto-continuidade-consulta-01",
+      "tipo": "retomada_analise",
+      "data": "2026-12-29",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/radar-intelligence/CONTRATO_MEMORIA_COLETIVA.md",
+      "mes_principal": "2026-11",
+      "commit": "fb091f5833f71bf112080746efdc7f47e76c7bf2",
+      "blob": "fa651ed53d32742f2d4a6a807726ed16223a8c8d"
     }
   ]
 }
