@@ -27,7 +27,7 @@ try{
  create table public.pendencies(id text,school_id text,competence_origin text);
  create table public.assets(id text,school_id text,competence_id text);
  create table public.quality_provisional_movements(id text,school_id text,competence_id text);
- create table public.audit_events(table_name text,record_id text,id bigint,action text,new_record jsonb,occurred_at timestamptz);
+ create table public.audit_events(table_name text,record_id text,id bigint,action text,new_record jsonb,occurred_at timestamptz,old_record jsonb);
  create table public.pendency_attempts(id text,pendency_id text);
  create table public.pendency_contacts(id text,pendency_id text,school_id text,contact_date date);
  create table radar_private.pdde_provisional_memory_history(table_name text,record_id text,id bigint,action text,new_record jsonb,occurred_at timestamptz);
@@ -114,7 +114,7 @@ try{
  eq(at.find(x=>x.run_id==='sent').checklist_atual,null);
  // Provas locais à revisão. Não associar por coincidência de valor, mês ou arquivo.
  const evento=(tabela,id,n,data,item,acao='INSERT')=>db.query(
-   'insert into public.audit_events values ($1,$2,$3,$4,$5,$6)',
+   'insert into public.audit_events(table_name,record_id,id,action,new_record,occurred_at) values ($1,$2,$3,$4,$5,$6)',
    [tabela,id,n,acao,JSON.stringify(item),data]);
  const escopo={school_id:'04.00.001',competence_id:'2020-04',program_id:'PROG'};
  const nota={...escopo,id:'n1',row_version:2,verification_id:'f1',amount:17.35,

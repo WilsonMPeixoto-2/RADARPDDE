@@ -17,6 +17,11 @@ with entrada as (
  then r.ref->'itens' else '[]'::jsonb end) x(item)
  where x.item->>'tipo'='evento_auditoria_recente' and x.item->>'event_id' ~ '^[0-9]+$'
 
+), catalogo_unico as materialized (
+ -- Mesmo recorte e versão textual única; referências repetidas não criam outro evento.
+ select evento,jsonb_agg(distinct item)->0 item,min(recorded_at) primeira_indexacao
+ from eventos
+ group by evento having count(distinct item)=1
 ), alvo as (
  select distinct v.evento from eventos v cross join entrada e
  where v.item->>'competencia'=e.mes and (e.escolas is null or v.item->>'escola'=any(e.escolas))
@@ -57,8 +62,63 @@ with entrada as (
              or exists(select 1 from jsonb_array_elements(case when jsonb_typeof(s.v)='array' then s.v else '[]'::jsonb end) a
                         where jsonb_typeof(a)='string' and nullif(btrim(a#>>'{}'),'') is not null))
  ) t on true
+
+), registros_alvo as materialized (
+ select distinct item->>'table_name' tabela,item->>'record_id' registro
+ from textos where variantes=1 and item->>'table_name' is not null and item->>'record_id' is not null
+), trilha_adjacente as materialized (
+ -- Calcule adjacência em uma única leitura dos registros alvo, em vez de
+ -- repetir buscas e ordenações sobre a trilha para cada evento indexado.
+ select a.id,lead(a.id) over(partition by a.table_name,a.record_id order by a.occurred_at,a.id) sucessor
+ from public.audit_events a join registros_alvo r
+ on (a.table_name,a.record_id)=(r.tabela,r.registro)
+), pares as materialized (
+ -- Primeiro vincule apenas IDs já indexados. Materialização evita que a
+ -- estimativa baixa de cardinalidade reexecute a trilha por cada linha final.
+ select t.evento,t.item item_anterior,c.item item_posterior,c.primeira_indexacao,
+        adj.id,adj.sucessor
+ from textos t join trilha_adjacente adj
+ on adj.id=case when t.evento ~ '^[0-9]{1,18}$' then t.evento::bigint end
+ join catalogo_unico c on c.evento=adj.sucessor::text
+ where t.variantes=1
+ and c.item->>'table_name'=t.item->>'table_name'
+ and c.item->>'record_id'=t.item->>'record_id'
+ and c.item->>'old_sha'=t.item->>'new_sha'
+ and c.item->>'versao_anterior'=t.item->>'versao_posterior'
+ and c.item->>'escola'=t.item->>'escola'
+ and c.item->>'competencia'=t.item->>'competencia'
+ and c.item->>'programa' is not distinct from t.item->>'programa'
+), sequencia as materialized (
+ -- Eventos adjacentes do MESMO registro na trilha canônica, com igualdade
+ -- exata da versão intermediária. Um evento posterior não fundamenta
+ -- retroativamente o primeiro nem certifica a decisão documental.
+ select p.evento,s.id sucessor_id,s.occurred_at sucessor_ocorrido_em,
+        p.primeira_indexacao sucessor_indexado_em,
+        extract(epoch from (s.occurred_at-a.occurred_at))*1000 intervalo_ms,
+        p.item_posterior->>'versao_posterior' sucessor_versao,
+        case when nullif(btrim(p.item_posterior->'detalhes_registrados'->'observacaoAnalise'->>'depois'),'') is not null
+             and s.new_record->'payload'->>'observacaoAnalise' =
+                 p.item_posterior->'detalhes_registrados'->'observacaoAnalise'->>'depois'
+             then p.item_posterior->'detalhes_registrados'->'observacaoAnalise'->>'depois' end
+             texto_reanalise_posterior,
+        case when a.table_name='pendency_attempts' then coalesce(s.new_record->>'result',s.new_record->'payload'->>'resultado') end
+             resultado_reanalise_posterior,
+        case when a.table_name='pendency_attempts' then coalesce(s.new_record->>'analyzed_at',s.new_record->'payload'->>'dataAnalise') end
+             data_reanalise_posterior
+ from pares p cross join entrada e
+ join public.audit_events a on a.id=p.id
+  and a.table_name=p.item_anterior->>'table_name' and a.record_id=p.item_anterior->>'record_id'
+  and a.action=p.item_anterior->>'action'
+  and a.new_record is not null
+  and encode(sha256(convert_to(a.new_record::text,'UTF8')),'hex')=p.item_anterior->>'new_sha'
+  and a.new_record->>'row_version'=p.item_anterior->>'versao_posterior'
+ join public.audit_events s on s.id=p.sucessor and s.old_record=a.new_record and s.new_record is not null
+  and p.item_posterior->>'action'=s.action
+  and p.item_posterior->>'new_sha'=encode(sha256(convert_to(s.new_record::text,'UTF8')),'hex')
+  and p.item_posterior->>'versao_posterior'=s.new_record->>'row_version'
+ where e.corte is null or (a.occurred_at<=e.corte and s.occurred_at<=e.corte)
 )
-select evento,item->>'escola' escola,item->>'competencia' competencia,item->>'programa' programa,
+select t.evento,item->>'escola' escola,item->>'competencia' competencia,item->>'programa' programa,
  item->>'table_name' tabela,item->>'record_id' registro,item->>'action' acao,
  item->>'occurred_at' ocorrido_em,item->>'versao_anterior' versao_anterior,
  item->>'versao_posterior' versao_posterior,rodadas,referencias,
@@ -73,5 +133,12 @@ select evento,item->>'escola' escola,item->>'competencia' competencia,item->>'pr
  case when variantes=1 then item->'origens_catalogo' end origens_catalogo,
  case when variantes=1 then item->'envio_verificado' end envio_verificado,
  case when variantes<>1 then itens end variantes_em_conflito,
+ case when s.sucessor_id is not null then jsonb_strip_nulls(jsonb_build_object(
+   'estado','sucessor_exato_indexado','evento',s.sucessor_id,'ocorrido_em',s.sucessor_ocorrido_em,
+   'indexado_em',s.sucessor_indexado_em,'intervalo_ms',s.intervalo_ms,
+   'versao_posterior',s.sucessor_versao,'texto_reanalise_posterior',s.texto_reanalise_posterior,
+   'resultado_reanalise_posterior',s.resultado_reanalise_posterior,'data_reanalise_posterior',s.data_reanalise_posterior,
+   'limite','Vínculo cronológico por igualdade do estado intermediário. Não é prova do motivo original, de uma mesma transação ou de regularidade documental.'))
+ end sucessor_auditoria,
  'Não inferir o critério aplicado. Texto e referências são pistas da decisão. Conferir a fonte e vigência antes de concluir.' limite
-from textos order by evento::numeric;
+from textos t left join sequencia s using(evento) order by t.evento::numeric;
