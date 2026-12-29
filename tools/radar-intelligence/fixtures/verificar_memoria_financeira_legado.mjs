@@ -41,7 +41,7 @@ try{
    fontes:[{id:'origem-a',sha256_versao_lida:'a'.repeat(64)}],
    cobertura_medida:{extratos:6},mudancas:[{descricao:'contexto de periodo'}],
    saldos_mensais:[{competencia:'2020-01',saldo_final_centavos:100},{competencia:'2020-02',saldo_final_centavos:200},{competencia:'2020-03',saldo_final_centavos:300}],
-   pagamentos:[{id:'p1',data_debito:'2020-01-02',competencia_no_radar:'2020-02',valor_debitado_centavos:10},{id:'p2',data_debito:'2020-02-01',valor_debitado_centavos:20},{id:'p-sem-data'},{id:'p-invalido',data_debito:'2020-02-99'}],
+   pagamentos:[{id:'p1',data_debito:'2020-01-02',competencia_no_radar:'2020-02',valor_debitado_centavos:10},{id:'p2',data_debito:'2020-02-01',valor_debitado_centavos:20},{id:'p-sem-data'},{id:'p-invalido',data_debito:'2020-02-99'},{id:'p-impossivel',data_debito:'2020-02-30'}],
    creditos_externos:[{id:'c1',data_credito:'2020-02-15',valor_centavos:1000}],
    transferencias_internas:[{id:'t1',data:'2020-01-08',valor_centavos:50},{id:'t2',data:'2020-03-07',valor_centavos:30}],
    caso_comparativo:{competencia:'2020-01',analise:'comparacao sintetica'}
@@ -63,7 +63,7 @@ try{
  eq(f.saldos_mensais.map(x=>x.saldo_final_centavos),[111]);
  eq(f.pagamentos.map(x=>x.id),['p1']);eq(f.creditos_externos,[]);
  eq(f.transferencias_internas.map(x=>x.id),['t1']);eq(f.caso_comparativo.competencia,'2020-01');
- eq(leg.itens_sem_competencia.pagamentos,2);
+ eq(leg.itens_sem_competencia.pagamentos,3);
  eq(leg.contexto_da_revisao.cobertura_medida.extratos,6);
  eq(leg.contexto_da_revisao.fontes[0].id,'origem-a');
  eq(leg.rodada_declarada,'origem-sintetica');
@@ -110,5 +110,97 @@ try{
  eq(at.length,2);eq(at.find(x=>x.run_id==='sent').situacao_atual,null);
  eq(at.find(x=>x.run_id==='sent').evidencia_envio_datado,'evidencia fixture');
  eq(at.find(x=>x.run_id==='sent').checklist_atual,null);
+ // Provas locais à revisão. Não associar por coincidência de valor, mês ou arquivo.
+ const evento=(tabela,id,n,data,item,acao='INSERT')=>db.query(
+   'insert into public.audit_events values ($1,$2,$3,$4,$5,$6)',
+   [tabela,id,n,acao,JSON.stringify(item),data]);
+ const escopo={school_id:'04.00.001',competence_id:'2020-04',program_id:'PROG'};
+ const nota={...escopo,id:'n1',row_version:2,verification_id:'f1',amount:17.35,
+   payload:{analiseDocumentoFiscal:'primeira leitura'}};
+ const ficha={...escopo,id:'f1',row_version:7,bonus_result:'registrado',
+   bonification:{criterio:true},analysis:{texto:'anterior'}};
+ await evento('verifications','f1',1,'2020-05-01',ficha);
+ await evento('registered_invoices','n1',2,'2020-05-02',nota);
+ await evento('registered_invoices','outra',3,'2020-05-02',{...nota,id:'outra',school_id:'04.00.002'});
+ await evento('registered_invoices','n1',4,'2020-05-10',{...nota,row_version:3,
+   payload:{analiseDocumentoFiscal:'retificação'}},'UPDATE');
+ await evento('verifications','f1',5,'2020-05-10',{...ficha,row_version:8},'UPDATE');
+ const banco={fonte:'cc',papel:'debito_bancario',paginas:[1]};
+ const pg={id:'pag1',data_debito:'2020-05-01',evidencias:[banco],despesa_id:'n1',
+   versao_despesa_ao_consultar:2,competencia_no_radar:'2020-04',acao_no_demonstrativo:'PROG',
+   valor_cadastrado_centavos:1735,valor_debitado_centavos:1740};
+ const extrato={id:'cc',sha256_versao_lida:'a'.repeat(64),paginas:2};
+ const gravada='2020-05-07T12:10:00.123456Z';
+ const piloto={fontes:[extrato,{...extrato,id:'ap'}, {...extrato,id:'dup'}, {...extrato,id:'dup'},
+     {id:'semhash',paginas:1}],
+   pagamentos:[pg,{...pg,id:'aberto',despesa_id:null,movimento_provisorio:{id:'q1',status:'open'},
+     evidencias:[{...banco,papel:'arquivo_consultado_que_se_refere_a_outra_despesa'}]},
+     {...pg,id:'semversao',versao_despesa_ao_consultar:null,evidencias:[{...banco,fonte:'dup'}]},
+     {...pg,id:'fora',despesa_id:'outra',evidencias:[{...banco,fonte:'semhash'}]},
+     {...pg,id:'cedo',versao_despesa_ao_consultar:3,evidencias:[{...banco,paginas:[3]}]},
+     {...pg,id:'conflito',valor_cadastrado_centavos:1200,evidencias:[{...banco,paginas:[0]}]},
+     {...pg,id:'programa',acao_no_demonstrativo:'DIFERENTE',evidencias:null},
+     {...pg,id:'mes',competencia_no_radar:'2020-05',evidencias:[{...banco,paginas:'1'}]}],
+   creditos_externos:[{id:'cred',data_credito:'2020-05-02',evidencias:[{...banco,papel:'credito_no_extrato'}]}],
+   transferencias_internas:[{id:'transf',data:'2020-05-02',evidencias:[
+     {...banco,papel:'lado_conta_corrente'},{...banco,fonte:'ap',papel:'lado_aplicacao'}]},
+     {id:'faltante',data:'2020-05-03',evidencias:[{...banco,papel:'lado_conta_corrente'}]}],
+   saldos_mensais:[{competencia:'2020-05',evidencias:[
+     {...banco,papel:'extrato_conta_corrente_integral'},{...banco,fonte:'ap',papel:'extrato_aplicacao_integral'}]}]};
+ await insert('04.00.001','piloto',1,gravada,piloto,'2020-04-01','2020-05-31');
+ const rastrear=async corte=>(await query('2020-05','04.00.001',corte)).memoria_financeira_legado[0]?.rastreio_por_item;
+ eq(await rastrear('2020-05-07T12:10:00.123455Z'),undefined);
+ const linhas=await rastrear(gravada);
+ eq(linhas?.length,12);
+ const porId=id=>linhas.find(x=>x.id===id);
+ const pago=porId('pag1');
+ eq(pago.origens_bancarias[0].fonte,'cc');eq(pago.origens_bancarias[0].paginas,[1]);
+ eq(pago.origens_bancarias[0].sha256_versao_lida,extrato.sha256_versao_lida);
+ eq(pago.despesa.evento,2);eq(pago.despesa.analise_fiscal,'primeira leitura');
+ eq(pago.despesa.versao,2);eq(pago.despesa.competencia,'2020-04');
+ eq(pago.ficha_na_gravacao.evento,1);eq(pago.ficha_na_gravacao.versao,7);
+ eq(pago.ficha_na_gravacao.analise_tecnica.texto,'anterior');
+ eq(pago.ficha_na_gravacao.bonificacao.criterio,true);
+ eq(pago.despesa_no_corte.versao,2);eq(pago.despesa_no_corte.analise_fiscal_alterada,false);
+ eq(porId('aberto').estado_despesa,'provisorio_na_memoria');
+ for(const id of ['aberto','semversao','fora','cedo','conflito','programa','mes']){
+   const linha=porId(id);
+   eq(linha.despesa,null);eq(linha.ficha_na_gravacao,null);eq(linha.despesa_no_corte,null);
+   eq(linha.fontes_bancarias_localizadas,false);
+ }
+ eq(porId('cred').fontes_bancarias_localizadas,true);
+ eq(porId('transf').origens_bancarias.length,2);eq(porId('faltante').fontes_bancarias_localizadas,false);
+ eq(linhas.find(x=>x.grupo==='saldos_mensais').fontes_bancarias_localizadas,true);
+ const depois=(await rastrear(null)).find(x=>x.id==='pag1');
+ eq(depois.despesa.versao,2);eq(depois.ficha_na_gravacao.versao,7);
+ eq(depois.despesa_no_corte.versao,3);eq(depois.despesa_no_corte.analise_fiscal_alterada,true);
+ eq((await query('2020-04')).memoria_financeira_legado[0].rastreio_por_item,[]);
+ await evento('registered_invoices','n1',6,'2020-05-16',null,'DELETE');
+ eq((await rastrear(null)).find(x=>x.id==='pag1').despesa_no_corte,null);
+ eq((await rastrear(null)).find(x=>x.id==='pag1').despesa.evento,2);
+ await evento('registered_invoices','n1',7,'2020-05-03',nota);
+ const ambiguo=(await rastrear(null)).find(x=>x.id==='pag1');
+ eq(ambiguo.estado_despesa,'vinculo_nao_confirmado');eq(ambiguo.despesa,null);
+ // A referência de uma reconstrução tardia não pode aparecer no corte original.
+ const trilha=async corte=>(await query('2020-01','04.00.001',corte)).versoes_financeiras
+   .filter(x=>x.memory_key==='legacy');
+ eq((await trilha('2020-04-01T00:00:00Z')).map(x=>x.revision),[1]);
+ eq((await trilha(null)).map(x=>x.vigente_no_corte),[false,true]);
+ const ref={school_id:'04.00.001',memory_key:'legacy',revision:1,declared_run:'origem-sintetica',
+   period_start:'2020-01-01',period_end:'2020-03-31',observed_on:'2020-01-01',
+   recorded_at:'2020-04-01 00:00:00+00',snapshot_sha256:hist.snapshot_sha256};
+ const indexar=(nome,references)=>db.query(
+   'insert into radar_private.pdde_evidence_runs values ($1,$2,$3,$4,$5)',
+   [nome,'2020-06-01T00:00:00Z',ref.period_start,ref.period_end,
+    JSON.stringify([{role:'memoria_financeira_legado_v1',origem:'radar_private.pdde_financial_memory',
+      rotulo_rodada_original:ref.declared_run,fichas:{'04.00.001':{referencias:references}}}])]);
+ await indexar('errada',[{...ref,snapshot_sha256:'f'.repeat(64)},{...ref,school_id:'04.00.002'},
+   {...ref,recorded_at:'invalido'},{...ref,period_end:'2020-02-29'},{...ref,revision:2}]);
+ await indexar('reconstruida',[ref]);
+ eq((await trilha('2020-05-31T23:59:59.999999Z'))[0].indices_conferidos,[]);
+ const indices=await trilha('2020-06-01T00:00:00Z');
+ eq(indices[0].indices_conferidos.map(x=>x.run_id),['reconstruida']);
+ eq(indices[1].indices_conferidos,[]);
+ eq(indices[0].snapshot_sha256,hist.snapshot_sha256);
  console.log(checks+' verificações SQL de memória financeira e comunicações aprovadas');
 }finally{await db.close()}

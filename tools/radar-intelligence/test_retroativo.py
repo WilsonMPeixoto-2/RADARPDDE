@@ -2,8 +2,10 @@
 import tempfile
 import unittest
 from decimal import Decimal
+from itertools import product
 from pathlib import Path
 from unittest.mock import patch
+from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
 import retroativo as ri
@@ -64,6 +66,48 @@ class InventarioTest(unittest.TestCase):
 PARTE = "xl/worksheets/sheet3.xml"
 URI = ri.NS[1:-1]
 REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+
+
+class VariacoesDePlanilha(unittest.TestCase):
+    def test_320_variacoes_com_releitura_e_repeticao(self):
+        """5 pares de colunas × 2 aspas × 2 prefixos × 2 ordens × 2 rótulos × 4 vazios."""
+        rotulos = ["Mês", "Rendimento 1", "janeiro", "fevereiro"]
+        estilos = ET.fromstring(f'<cellXfs xmlns="{URI}"><xf/><xf>'
+                                    '<protection locked="false"/></xf></cellXfs>')
+        pares = [("A", "B"), ("Z", "AA"), ("AA", "AB"), ("AZ", "BA"), ("ZZ", "AAA")]
+        variantes = product(pares, ["'", '"'], ["", "s:"], [True, False],
+                            ["inline", "tabela"], ["v1", "v2", "c1", "c2"])
+        executadas = 0
+        for (a, b), aspas, ns, inverter, modo, forma in variantes:
+            with self.subTest(col=b, aspas=aspas, ns=ns, inverter=inverter, modo=modo, forma=forma):
+                def rotulo(chave, i):
+                    if modo == "inline":
+                        return (f'<{ns}c t="inlineStr" r="{chave}"><{ns}is><{ns}t>{rotulos[i]}'
+                                f'</{ns}t></{ns}is></{ns}c>')
+                    return f'<{ns}c t="s" r="{chave}"><{ns}v>{i}</{ns}v></{ns}c>'
+
+                destino = b+"32"
+                atributos = [f'r={aspas}{destino}{aspas}', f's={aspas}1{aspas}', f't={aspas}n{aspas}']
+                inicio = f'<{ns}c ' + "  \n".join(atributos[::-1] if inverter else atributos)
+                fim = f'</{ns}c>'
+                vazia = inicio + {"v1": f'><{ns}v/>'+fim, "v2": f'><{ns}v></{ns}v>'+fim,
+                                  "c1": "/>", "c2": ">"+fim}[forma]
+                esperado = inicio+f'><{ns}v>1.21</{ns}v>'+fim
+                xmlns = 'xmlns:s' if ns else 'xmlns'
+                xml = (f'<{ns}worksheet {xmlns}="{URI}"><{ns}sheetData><{ns}row r="27">'
+                       + rotulo(a+"27", 0) + rotulo(b+"27", 1)
+                       + f'</{ns}row><{ns}row r="29">' + rotulo(a+"29", 2)
+                       + f'</{ns}row><{ns}row r="32">' + rotulo(a+"32", 3)
+                       + f'<!-- <c r="{destino}" s="1"/> -->' + vazia
+                       + f'</{ns}row></{ns}sheetData></{ns}worksheet>').encode()
+                provas = [dict(celula=destino, centavos=121, mes="2028-02")]
+                tabela = rotulos if modo == "tabela" else []
+                novo, mudancas = ri._editar(xml, tabela, estilos, provas)
+                self.assertEqual(mudancas, {destino: Decimal("1.21")})
+                self.assertEqual(novo, xml.replace(vazia.encode(), esperado.encode()))
+                self.assertEqual(ri._editar(novo, tabela, estilos, provas), (novo, {}))
+                executadas += 1
+        self.assertEqual(executadas, 320)
 
 
 class MemoriaTest(unittest.TestCase):
