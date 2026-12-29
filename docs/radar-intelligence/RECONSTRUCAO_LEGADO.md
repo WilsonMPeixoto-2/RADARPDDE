@@ -54,3 +54,39 @@ Com autorização expressa do proprietário, as oito reconstruções e uma prime
 A primeira passagem, de modalidade consulta e estado parcial, preserva cinco fontes, três conclusões e duas lacunas materiais. A consulta de retomada recuperou uma única cabeça operacional no recorte da passagem e as referências reconstruídas pertinentes, sem abrir originais. A recuperação do estado registrado não equivale a reanálise da documentação nem a confirmação de ausência de novas entregas. O índice contém apenas referências e metadados neutros; o conteúdo, códigos individuais do piloto, SQL de carga e comprovantes permanecem privados.
 
 A próxima etapa é empregar a passagem na prática por outro agente autorizado, verificar novidades documentais e preencher as lacunas que não puderem ser recuperadas do histórico. O controle de continuidade precisa corresponder ao novo índice publicado; não declarar fechamento do marco até reler a versão efetivamente publicada e confirmar o registro.
+
+## Do movimento à análise anterior
+
+Use a etapa 4 do pacote de retomada ou gere a mesma consulta. Substitua o código fictício. Execute o SQL gerado no Supabase autorizado. O primeiro exemplo consulta o que está registrado hoje. O segundo mostra o que já era conhecido no instante indicado, em horário de Brasília.
+
+```sh
+python3 -B tools/radar-intelligence/consulta.py memoria_integral --escola 04.00.000 --mes 2026-11
+python3 -B tools/radar-intelligence/consulta.py memoria_integral --escola 04.00.000 --mes 2026-11 --corte 2026-12-20T12:00:00-03:00
+```
+
+1. Leia `versoes_financeiras` em ordem de gravação. Compare escola, chave, revisão, período, datas, motivo e SHA-256. A última revisão conhecida é escolhida antes do filtro mensal. Um intervalo anual por si só não comprova análise de cada mês. Preserve o histórico sem somar as versões.
+2. Em `memoria_financeira_legado`, abra `fatos_da_competencia` e procure em `rastreio_por_item` o mesmo grupo e a mesma ordem, contada a partir de 1. O mês do débito pode ser diferente da competência da nota. Casos comparativos continuam separados dos movimentos. Datas impossíveis ficam entre os itens sem competência.
+3. Use a referência em `origens_bancarias` na lista de fontes da própria revisão. A consulta exige identificação única, versão por SHA-256 e páginas dentro do documento. Para saldos e transferências, procura os dois lados. Isso localiza a evidência examinada à época. Para afirmar que o original continua igual, confronte a versão no inventário autorizado. Reabra só o que mudou ou ficou insuficiente para a tarefa.
+4. Em pagamentos, `despesa` recupera o evento da versão citada na memória. Confira a avaliação fiscal e consulte `ficha_na_gravacao` para a bonificação e análise técnica disponíveis quando a revisão foi salva. A seleção usa o ID da ficha da despesa e o último evento no instante da gravação. Não presume que o agente tenha usado uma regra ou uma ficha específica sem prova. A mesma ficha pode contextualizar vários pagamentos.
+5. Compare com `despesa_no_corte`. A versão posterior pode conter outra avaliação. Abra a trajetória pelo ID se precisar dos eventos intermediários. Ausência ou conflito de ID, versão, escola, competência, programa ou valor cadastrado impede a associação automática. A conferência usa o valor cadastrado na memória, preservando o débito bancário separado. Um provisório permanece identificado como tal na memória daquele momento. Consulte a posição atual antes de tirar conclusões.
+6. `indices_conferidos` lista apenas referências reconstruídas conhecidas até o corte. O formato `memoria_financeira_legado_v1` exige coincidência de origem, escola, chave, revisão, período, datas de observação e gravação em UTC, rótulo e SHA-256 do conteúdo. Lista vazia indica falta de referência confirmada. A revisão privada continua recuperável. Uma reconstrução posterior não se torna a rodada original.
+
+Mantenha a consulta de conta e extrato na etapa 6. A referência a uma página não autoriza criar linhas bancárias, conciliar uma conta ou considerar quitada uma despesa. Antes de uma ação ou comunicação, cumpra a conferência de uso do [roteiro vigente](CONSULTAR.md).
+
+### Verificação de retomada em 29/12/2026
+
+Pedido do proprietário para continuar a partir das entregas existentes. Base de código `22ad01ff`, após as mudanças de consulta das PRs #674 e #675. Trabalho limitado a leitura e testes. Sem gravação de dados institucionais, reabertura de originais ou nova análise escolar. Identificadores individuais, conteúdo, valores e provas privadas ficam fora do repositório.
+
+| Verificação no Supabase institucional, em horário de Brasília | Resultado observado |
+| --- | --- |
+| Catálogo e posição de controle | 61 rodadas mapeadas e 7 marcos. Versões do banco coincidiram com o marco 07. O guia na revisão do marco foi conferido. As mudanças posteriores no guia descrevem a consulta financeira e as comunicações. |
+| Retomada de outra sessão, pela conexão disponível | Uma passagem parcial de consulta recuperada com 5 fontes, 3 conclusões, 2 lacunas e próximo ato. Ainda falta provar a passagem com outra identidade. |
+| Novembro, carteira de 25 escolas, 04h15 | 377 registros operacionais confrontados por tabela, escola, ID e todos os campos devolvidos, sem falta ou divergência. Abrange fichas, despesas, pendências, bens e provisórios. As 83 fichas tinham bonificação e análise. As 153 referências de comunicação incluem 48 com envio datado e evidência. Não medem corpos integrais. |
+| Dois cortes de 20/12 às 12h e 20h, uma escola em novembro | 19 pendências abertas no primeiro. No segundo, 7 abertas e 12 resolvidas. A revisão financeira passou de 1 a 2. |
+| Movimento, fonte e análise, uma escola de setembro a novembro | 12 pagamentos, 2 créditos e 10 transferências com página e versão localizadas. Três posições mensais com dois lados. 11 pagamentos recuperaram despesa e ficha. Um provisório ficou sem associação fiscal. Três versões de despesa posteriores, uma com avaliação fiscal diferente. |
+| Limite entre versões | Um microssegundo antes da gravação a revisão não aparece. No instante exato os itens já aparecem e as modificações posteriores ainda não. |
+| Memória financeira das 25 escolas, recorte de setembro | 29 revisões distintas, 27 vigentes. A comparação das 29 com a proposta privada conferiu. Zero referências de reconstrução gravadas nesse formato às 04h15. Simulação somente em leitura das duas entradas candidatas encontrou exatamente uma referência por revisão. |
+
+O teste inicial mostrou que a consulta ainda não devolvia os vínculos por item. Um segundo teste aceitou uma data impossível. Após as correções, passaram 106 verificações de memória financeira e comunicação no PostgreSQL descartável, 51 do livro de movimentos e 26 de fechamento. A cobertura sintética também passou. A suíte Python passou nos 145 testes da base desta entrega, incluindo uma matriz reproduzível de 320 combinações de XML, com releitura e repetição. São variações sintéticas. O catálogo de 28 fontes e as 9 revisões de critérios foram conferidos.
+
+**Próximo ato.** Antes de qualquer gravação autorizada, conferir se outra sessão já publicou as duas referências candidatas. Revalidar os 29 conteúdos, usar apenas as referências que ainda faltarem e conferir a leitura posterior. Acompanhar índice, marco e cobertura. A etapa por conta continua sem movimentos normalizados no corte. Uma linha sem conta, versão ou localização adequada fica para verificação dirigida. Esta prova não certifica as demais escolas e competências.
