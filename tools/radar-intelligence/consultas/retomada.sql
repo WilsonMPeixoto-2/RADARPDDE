@@ -100,14 +100,35 @@ with entrada as (
 ), referencias_por_rodada as (
  select x.run_id,jsonb_agg(jsonb_strip_nulls(jsonb_build_object('papel',x.ref->'role','git',x.ref->'git','commit',coalesce(x.ref->'commit',x.ref->'github'),'metodo_sha256',x.ref->'metodo_sha256','proximo_ato',x.ref->'proximo_ato','limite',x.ref->'limite')) order by x.ref->>'role') referencias
  from refs x group by x.run_id
+), programa_aliases as materialized (
+ -- O catálogo canônico define códigos e nomes. Apenas o rótulo histórico
+ -- inequívoco Básico é adicional; Qualidade é conta agregada, não ação.
+ select alias,min(id) id from (
+  select lower(btrim(id)) alias,id from public.programs
+  union all select lower(btrim(name)),id from public.programs
+  union all select 'básico',id from public.programs where id='BASIC'
+ ) p where nullif(alias,'') is not null
+ group by alias having count(distinct id)=1
 ), memoria_por_rodada as (
  select v.escola,v.mes,v.run_id,jsonb_agg(jsonb_build_object('papel',v.papel,'tipo',v.chave,'escopo',v.escopo,
  'programa_item',coalesce(v.valor->>'program_id',v.valor->>'programa',v.valor->>'programaId'),
+ 'programa_item_canonico',c.id,
  'escopo_programa',case when a.programa is null then 'consulta_ampla'
- when coalesce(v.valor->>'program_id',v.valor->>'programa',v.valor->>'programaId')=a.programa then 'programa_confirmado_no_item'
- when v.valor->>'program_id' is not null or v.chave='passagem' then 'outro_programa'
+ when c.id is not null and c.id=solicitado.id then 'programa_confirmado_no_item'
+ when c.id is not null and solicitado.id is not null then 'outro_programa'
  else 'programa_nao_confirmado_no_item' end,'dados',v.valor) order by v.papel,v.chave) memoria
- from itens v join alvo a using(escola,mes) group by v.escola,v.mes,v.run_id
+ from itens v join alvo a using(escola,mes)
+ left join programa_aliases solicitado on solicitado.alias=lower(btrim(a.programa))
+ -- Nomes divergentes ou não reconhecidos são lacuna, não escolha arbitrária
+ -- pelo primeiro campo encontrado. Conserve o campo bruto e o conteúdo.
+ cross join lateral (
+  select case when count(distinct p.id)=1 and bool_and(p.id is not null)
+         then min(p.id) end id
+  from (values(v.valor->>'program_id'),(v.valor->>'programa'),(v.valor->>'programaId')) x(alias)
+  left join programa_aliases p on p.alias=lower(btrim(x.alias))
+  where nullif(btrim(x.alias),'') is not null
+ ) c
+ group by v.escola,v.mes,v.run_id
 ), vinculos_por_rodada as (
  select escola,mes,run_id,jsonb_agg(jsonb_build_object('tipo',tipo,'quantidade',total) order by tipo) vinculos
  from vinculos group by escola,mes,run_id
