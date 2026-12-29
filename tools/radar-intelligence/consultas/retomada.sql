@@ -83,11 +83,23 @@ with entrada as (
 ), pacote as (
  select r.escola,r.mes,r.run_id,r.observed_on,r.recorded_at,r.scope_start,r.scope_end,
  coalesce((select jsonb_agg(jsonb_build_object('tipo',v.tipo,'quantidade',v.total) order by v.tipo) from vinculos v where (v.escola,v.mes,v.run_id)=(r.escola,r.mes,r.run_id)),'[]'::jsonb) vinculos,
- coalesce((select jsonb_agg(jsonb_build_object('papel',v.papel,'tipo',v.chave,'escopo',v.escopo,'dados',v.valor) order by v.papel,v.chave) from itens v where (v.escola,v.mes,v.run_id)=(r.escola,r.mes,r.run_id)),'[]'::jsonb) memoria,
+ coalesce((select jsonb_agg(jsonb_build_object('papel',v.papel,'tipo',v.chave,'escopo',v.escopo,
+ 'programa_item',coalesce(v.valor->>'program_id',v.valor->>'programa',v.valor->>'programaId'),
+ 'escopo_programa',case when r.programa is null then 'consulta_ampla'
+ when coalesce(v.valor->>'program_id',v.valor->>'programa',v.valor->>'programaId')=r.programa then 'programa_confirmado_no_item'
+ when v.valor->>'program_id' is not null or v.chave='passagem' then 'outro_programa'
+ else 'programa_nao_confirmado_no_item' end,'dados',v.valor) order by v.papel,v.chave) from itens v where (v.escola,v.mes,v.run_id)=(r.escola,r.mes,r.run_id)),'[]'::jsonb) memoria,
  coalesce((select jsonb_agg(jsonb_strip_nulls(jsonb_build_object('papel',x.ref->'role','git',x.ref->'git','commit',coalesce(x.ref->'commit',x.ref->'github'),'metodo_sha256',x.ref->'metodo_sha256','proximo_ato',x.ref->'proximo_ato','limite',x.ref->'limite')) order by x.ref->>'role') from refs x where (x.escola,x.mes,x.run_id)=(r.escola,r.mes,r.run_id)),'[]'::jsonb) referencias_da_rodada
  from rodadas r join identificadas i using(escola,mes,run_id)
 )
 select a.escola,a.mes,a.tarefa tarefa_solicitada,a.programa programa_solicitado,statement_timestamp() consultado_em,
+ case when not exists(select 1 from pontos p where (p.escola,p.mes)=(a.escola,a.mes)
+  and (a.tarefa is null or a.tarefa=p.tarefa) and (a.programa is null or a.programa=p.programa))
+   then 'sem_passagem_formal_no_recorte'
+  when exists(select 1 from pontos p where (p.escola,p.mes)=(a.escola,a.mes)
+    and (a.tarefa is null or a.tarefa=p.tarefa) and (a.programa is null or a.programa=p.programa) and p.estado<>'retomada_unica')
+   then 'retomada_exige_conciliacao'
+  else 'retomada_formal_disponivel' end estado_retomada,
  coalesce((select jsonb_agg(to_jsonb(p)-array['escola','mes'] order by p.tarefa,p.programa) from pontos p
  where (p.escola,p.mes)=(a.escola,a.mes) and (a.tarefa is null or a.tarefa=p.tarefa)
  and (a.programa is null or a.programa=p.programa)),'[]'::jsonb) pontos_de_retomada,

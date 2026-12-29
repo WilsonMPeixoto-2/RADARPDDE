@@ -61,6 +61,8 @@ jobs:
           fi
           python3 -B tools/radar-intelligence/continuity_catalog.py --check
           python3 -B tools/radar-intelligence/test_continuity_catalog.py
+          python3 -B tools/radar-intelligence/criterios.py check
+          python3 -B -m unittest discover -s tools/radar-intelligence -p test_criterios.py
           python3 -B -m unittest discover -s tools/radar-intelligence -p test_retomada.py
           python3 -B -m unittest discover -s tools/radar-intelligence -p test_reconstrucao.py
           python3 -B tools/radar-intelligence/test_operational_memory.py

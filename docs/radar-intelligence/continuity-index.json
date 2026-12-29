@@ -16,8 +16,8 @@
     {
       "id": "agent-router",
       "path": "AGENTS.md",
-      "sha256": "470aa3fcc2d54603fa2800ad4d31afc656404696c67721f5afd444c632f2c2a0",
-      "git_blob_sha1": "67e7229a61f584054c1df1fc9835f408937d2486",
+      "sha256": "f1118afc34e76336f024909759bf1aed62bcd8da5daab1640fc3470e5a0f271f",
+      "git_blob_sha1": "4660548e63b3e10219b194add8aeab3abdbca543",
       "search_body": false,
       "title": "AGENTS.md — RADAR PDDE 2026",
       "title_line": 7,

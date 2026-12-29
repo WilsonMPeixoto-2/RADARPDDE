@@ -28,6 +28,8 @@ import tempfile
 import unicodedata
 from urllib.parse import quote
 
+from criterios import MANIFEST as CRITERIA_MANIFEST, CriterionError, load_catalog, lookup as lookup_criteria
+
 
 DEFAULT_MANIFEST = "docs/radar-intelligence/continuity-sources.json"
 DEFAULT_INDEX = "docs/radar-intelligence/continuity-index.json"
@@ -413,6 +415,9 @@ def main(argv: list[str] | None = None) -> int:
     lookup = commands.add_parser("search", help="Buscar referências e regras aplicáveis")
     lookup.add_argument("query")
     lookup.add_argument("--limit", type=int, default=8)
+    lookup.add_argument("--tarefa", help="Modalidade para localizar critérios")
+    lookup.add_argument("--programa", help="Programa para localizar critérios")
+    lookup.add_argument("--data-analise", help="Data de análise AAAA-MM-DD; não competência")
     args = parser.parse_args(argv)
     if args.check and args.command:
         parser.error("Use --check sem subcomando")
@@ -425,8 +430,15 @@ def main(argv: list[str] | None = None) -> int:
         repo = args.repo.resolve(strict=True)
         if not repo.is_dir():
             raise CatalogError("--repo deve apontar para um diretório")
+        has_criteria = (repo / CRITERIA_MANIFEST).is_file()
+        # Check the referenced passages before returning a criterion; custom legacy
+        # catalogs without routing continue to support the original lexical API.
+        if has_criteria and command != "search":
+            load_catalog(repo)
         passages = {} if command == "search" else None
         snapshot, inputs = build_snapshot(repo, args.manifest, passages=passages)
+        if has_criteria:
+            inputs.add((repo / CRITERIA_MANIFEST).resolve())
         target = output_path(repo, args.index, inputs)
         if command == "build":
             write_index(target, snapshot)
@@ -436,12 +448,17 @@ def main(argv: list[str] | None = None) -> int:
             require_current(target, snapshot)
             if command == "search":
                 result = search(snapshot, args.query, args.limit, passages=passages)
+                if has_criteria:
+                    result["criterios"] = lookup_criteria(args.query, repo=repo,
+                        task=args.tarefa, program=args.programa, as_of=args.data_analise, limit=args.limit)
+                elif any((args.tarefa, args.programa, args.data_analise)):
+                    raise CatalogError("Catálogo de critérios não configurado; confira as fontes")
             else:
                 result = {"status": "current", "sources": len(snapshot["sources"]),
                           "index": args.index}
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
-    except (CatalogError, OSError) as error:
+    except (CatalogError, CriterionError, OSError, UnicodeError, json.JSONDecodeError) as error:
         print(f"continuity-catalog: {error}", file=sys.stderr)
         return 1
 

@@ -43,6 +43,25 @@ with entrada as (
     and (r.source_refs->0->'fichas') ? a.id
     and r.scope_start<a.inicio+interval '1 month' and r.scope_end>=a.inicio
   union all
+  select a.id,'memoria_reconstruida',r.run_id,r.observed_on,r.recorded_at,
+    jsonb_build_object('origem',ref->>'origem','guia',ref->>'git','commit',ref->>'commit','blob',ref->>'blob',
+      'periodo',jsonb_build_array(r.scope_start,r.scope_end),
+      'escopo','referência histórica por escola, período da rodada não comprova competência individual',
+      'limite',ref->>'limite')
+  from alvo a join radar_private.pdde_evidence_runs r
+    on r.scope_start<a.inicio+interval '1 month' and r.scope_end>=a.inicio
+  cross join lateral jsonb_array_elements(r.source_refs) ref
+  where ref->>'role'='memoria_reconstruida_v1' and (ref->'fichas') ? a.id
+  union all
+  select a.id,'passagem_operacional',r.run_id,r.observed_on,r.recorded_at,
+    jsonb_build_object('programa',ref->>'programa','tarefa',ref->>'tarefa','estado',ref->>'estado',
+      'contrato',ref->'contrato','anterior',ref->>'anterior','guia',ref->>'git','commit',ref->>'commit','blob',ref->>'blob',
+      'limite','passagem do recorte indicado, consultar a cabeça da cadeia, não a data mais recente')
+  from alvo a join radar_private.pdde_evidence_runs r
+    on r.scope_start<a.inicio+interval '1 month' and r.scope_end>=a.inicio
+  cross join lateral jsonb_array_elements(r.source_refs) ref
+  where ref->>'role'='memoria_analise_v1' and ref->>'escola'=a.id and ref->>'competencia'=a.mes
+  union all
   -- O mês filtra as provas e as lacunas. Um arquivo da busca ainda não tem competência comprovada.
   select a.id,'inventario_parcial',r.run_id,r.observed_on,r.recorded_at,
     jsonb_build_object('escopo',ref->>'escopo','completa',false,'limite',ref->>'limite',
