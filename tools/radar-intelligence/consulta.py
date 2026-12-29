@@ -15,7 +15,7 @@ MODES = ('resumo','ficha','minuta','relatorio','preparar_alteracao','conferir')
 USOS = ('minuta', 'relatorio', 'preparar_alteracao')
 UUID = r'[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}'
 # O SQL de 'atual' chama uma função que também emite comprovantes privados.
-READS = ('recibos', 'alteracoes', 'historico', 'corte', 'fontes', 'trajetoria', 'controle', 'auditoria', 'entrega', 'memoria_integral')
+READS = ('recibos', 'alteracoes', 'historico', 'corte', 'fontes', 'trajetoria', 'controle', 'auditoria', 'entrega', 'memoria_integral', 'fundamentacao_recente')
 
 
 def valid(value, expr):
@@ -179,7 +179,7 @@ def render(kind, *, mes=None, escolas=None, todas=False, modo='resumo',
         valid(corte, r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{5,8}([.][0-9]{1,6})?([+-][0-9]{2}:[0-9]{2}|Z)')
         instant = dt.datetime.fromisoformat(corte.replace('Z','+00:00'))
         s = change(s, '2026-12-19T23:59:59-03:00', instant.isoformat())
-    if kind == 'memoria_integral' and corte is not None:
+    if kind in ('memoria_integral','fundamentacao_recente') and corte is not None:
         valid(corte, r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{5,8}([.][0-9]{1,6})?([+-][0-9]{2}:[0-9]{2}|Z)')
         instant = dt.datetime.fromisoformat(corte.replace('Z','+00:00'))
         s = change(s, 'null::timestamptz as corte', "'" + instant.isoformat() + "'::timestamptz as corte")
@@ -231,10 +231,10 @@ def main():
         allowed = {'kind','modo'}
         if kind == 'cronologia':
             allowed.add('mes')
-        if kind in ('atual','historico','alteracoes','corte','fontes','recibos','entrega','memoria_integral'):
+        if kind in ('atual','historico','alteracoes','corte','fontes','recibos','entrega','memoria_integral','fundamentacao_recente'):
             allowed.update(('mes','escolas','todas'))
         allowed.update({'atual':['revisao','comprovante'],'entrega':['revisao','comprovante','origem'],
-                        'alteracoes':['corte'],'historico':['corte'],'memoria_integral':['corte'],'corte':['rodada'],
+                        'alteracoes':['corte'],'historico':['corte'],'memoria_integral':['corte'],'fundamentacao_recente':['corte'],'corte':['rodada'],
                         'trajetoria':['tabela','registro']}.get(kind, []))
         if any(v and k not in allowed for k,v in args.items()) or (
                 args['modo'] != 'resumo' and kind not in ('atual','historico','entrega')):
