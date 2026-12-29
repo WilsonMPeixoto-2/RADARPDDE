@@ -1,0 +1,74 @@
+[
+  {
+    "file": "RADAR-Atlas-3-Foco.html",
+    "width": 1440,
+    "passed": true,
+    "errors": []
+  },
+  {
+    "file": "RADAR-Atlas-3-Foco.html",
+    "width": 1024,
+    "passed": true,
+    "errors": []
+  },
+  {
+    "file": "RADAR-Atlas-3-Foco.html",
+    "width": 390,
+    "passed": true,
+    "errors": []
+  },
+  {
+    "file": "RADAR-Atlas-3-Matriz.html",
+    "width": 1440,
+    "passed": true,
+    "errors": []
+  },
+  {
+    "file": "RADAR-Atlas-3-Matriz.html",
+    "width": 1024,
+    "passed": true,
+    "errors": []
+  },
+  {
+    "file": "RADAR-Atlas-3-Matriz.html",
+    "width": 390,
+    "passed": true,
+    "errors": []
+  },
+  {
+    "file": "RADAR-Atlas-3-Mesa.html",
+    "width": 1440,
+    "passed": true,
+    "errors": []
+  },
+  {
+    "file": "RADAR-Atlas-3-Mesa.html",
+    "width": 1024,
+    "passed": true,
+    "errors": []
+  },
+  {
+    "file": "RADAR-Atlas-3-Mesa.html",
+    "width": 390,
+    "passed": true,
+    "errors": []
+  },
+  {
+    "file": "RADAR-Atlas-3-Sintese.html",
+    "width": 1440,
+    "passed": true,
+    "errors": []
+  },
+  {
+    "file": "RADAR-Atlas-3-Sintese.html",
+    "width": 1024,
+    "passed": true,
+    "errors": []
+  },
+  {
+    "file": "RADAR-Atlas-3-Sintese.html",
+    "width": 390,
+    "passed": true,
+    "errors": []
+  }
+]
