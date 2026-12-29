@@ -314,11 +314,10 @@ test('mede jornadas críticas do baseline atual sem alterar runtime', async ({ b
 
     for (const sample of samples.filter(item => item.label === 'operational-context-refresh')) {
       expect(sample.contextLoadMs).toBeGreaterThan(0);
-      expect(observedRequestCount(
-        sample,
-        'POST',
-        '/rest/v1/rpc/read_operational_context'
-      )).toBe(1);
+      expect(
+        observedRequestCount(sample, 'POST', '/rest/v1/rpc/read_operational_context_json')
+        + observedRequestCount(sample, 'POST', '/rest/v1/rpc/read_operational_context')
+      ).toBe(1);
       expect(directOperationalGetCount(sample)).toBe(0);
       expect(sample.requestCount).toBeLessThanOrEqual(3);
       expect(sample.pendingFetchCount).toBe(0);

@@ -183,7 +183,11 @@ async function observeOperationalSession(page) {
         focusedId: document.activeElement?.id || null
         });
       });
-      const reads = requests.filter(r => ['/rest/v1/rpc/read_operational_context', '/rest/v1/rpc/read_school_operational_context'].includes(r.path));
+      const reads = requests.filter(r => [
+        '/rest/v1/rpc/read_operational_context',
+        '/rest/v1/rpc/read_operational_context_json',
+        '/rest/v1/rpc/read_school_operational_context'
+      ].includes(r.path));
       const writePaths = new Set(['/rest/v1/rpc/save_verification_with_log',
         '/rest/v1/rpc/save_invoice_with_effects', '/rest/v1/rpc/save_invoice_with_effects_v2',
         '/rest/v1/rpc/delete_invoice_with_effects']);

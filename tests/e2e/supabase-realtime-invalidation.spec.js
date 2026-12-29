@@ -313,7 +313,9 @@ test('gravação auditável pela UI aborta leitura do Broadcast sem perder a atu
     let reloads = 0;
     pageB.on('load', () => { reloads += 1; });
     pageB.on('request', request => {
-      if (new URL(request.url()).pathname === '/rest/v1/rpc/read_operational_context') globalReads += 1;
+      const pathname = new URL(request.url()).pathname;
+      if (pathname === '/rest/v1/rpc/read_operational_context'
+        || pathname === '/rest/v1/rpc/read_operational_context_json') globalReads += 1;
     });
 
     await pageB.route('**/rest/v1/rpc/read_school_operational_context', async route => {
@@ -486,7 +488,9 @@ async function checkTimeoutRecovery(page, testInfo, changeTheme) {
   page.on('response', response => {
     if (response.request().method() !== 'POST') return;
     const rpc = new URL(response.url()).pathname.split('/').pop();
-    if (rpc === 'read_school_operational_context' || rpc === 'read_operational_context') {
+    if (rpc === 'read_school_operational_context'
+      || rpc === 'read_operational_context'
+      || rpc === 'read_operational_context_json') {
       reads.push([rpc, response.status()]);
     }
   });
@@ -540,8 +544,15 @@ async function checkTimeoutRecovery(page, testInfo, changeTheme) {
   await expect(notice).toHaveCount(0);
   await expect(region).toBeHidden();
   await expectVisibleExtCC(page, original);
-  const expectedRpc = changeTheme ? 'read_operational_context' : 'read_school_operational_context';
-  expect(reads).toEqual([...failures, [expectedRpc, 200]]);
+  expect(reads).toHaveLength(failures.length + 1);
+  expect(reads.slice(0, failures.length)).toEqual(failures);
+  const [recoveryRpc, recoveryStatus] = reads.at(-1);
+  expect(recoveryStatus).toBe(200);
+  if (changeTheme) {
+    expect(['read_operational_context', 'read_operational_context_json']).toContain(recoveryRpc);
+  } else {
+    expect(recoveryRpc).toBe('read_school_operational_context');
+  }
   expect(writes).toBe(0);
   fs.writeFileSync(testInfo.outputPath('aggregate-timeout-' + theme + '.json'), JSON.stringify({ layouts, reads, writes }));
 }

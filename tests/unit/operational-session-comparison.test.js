@@ -204,6 +204,7 @@ test('comparação inclui leituras escolares e globais no mesmo custo contextual
     const baseline = experiment('baseline');
     const candidate = experiment('candidate');
     candidate.report.samples[0].requests[0].path = '/rest/v1/rpc/read_school_operational_context';
+    candidate.report.samples[0].requests[1].path = '/rest/v1/rpc/read_operational_context_json';
     const result = compareOperationalSessions({ baseline, candidate });
     assert.equal(result.candidate.sessions[0].readAttempts, 3);
     assert.equal(result.candidate.sessions[0].payloadBytes, 200);

@@ -49,9 +49,23 @@ function observeBrowser(page) {
   const pageErrors = [];
   const consoleErrors = [];
   const requests = [];
+  let fallback404Budget = 0;
+  page.on('response', response => {
+    if (response.status() === 404 && response.url().includes('/rest/v1/rpc/read_operational_context_json')) {
+      fallback404Budget += 1;
+    }
+  });
   page.on('pageerror', error => pageErrors.push(error.message));
   page.on('console', message => {
-    if (message.type() === 'error') consoleErrors.push(message.text());
+    if (message.type() !== 'error') return;
+    const text = message.text();
+    const url = message.location()?.url || '';
+    if (/Failed to load resource:.*404\b/i.test(text)
+      && (url.includes('/rest/v1/rpc/read_operational_context_json') || (!url && fallback404Budget > 0))) {
+      if (fallback404Budget > 0) fallback404Budget -= 1;
+      return;
+    }
+    consoleErrors.push(text);
   });
   page.on('request', request => {
     const table = restTable(request.url());

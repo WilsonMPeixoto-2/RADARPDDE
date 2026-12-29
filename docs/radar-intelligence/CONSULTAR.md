@@ -2,6 +2,19 @@
 
 **Entrada para situação atual, histórico e preparação de comunicações.** Abra a versão de `main` e anote o commit. Use o Supabase do RADAR PDDE 2026 com a autorização disponível. Uma conta nova precisa de acesso às fontes institucionais. O histórico do chat é dispensável.
 
+## Memória integral por escola e competência
+
+Para retomar o trabalho sem repetir uma análise já registrada, use a consulta consolidada. Ela é de leitura, não emite comprovantes para minutas ou alterações. Os controles operacionais descritos abaixo continuam obrigatórios quando houver ação de escrita ou envio.
+
+```sh
+python3 -B tools/radar-intelligence/consulta.py memoria_integral --mes 2026-11 --escola 04.00.000
+python3 -B tools/radar-intelligence/consulta.py memoria_integral --mes 2026-11 --escola 04.00.000 --corte 2026-12-20T12:00:00-03:00
+```
+
+Substitua o código ilustrativo. Execute o SQL gerado no Supabase autorizado depois da migration de memória dos movimentos provisórios. O primeiro comando retorna a situação registrada hoje; o segundo retorna o que já era conhecido até a data escolhida. Os resultados incluem fichas de avaliação e bonificação, despesas e itens, bens, pendências e tentativas, contatos, revisões financeiras e registros de comunicações. Não confunda dados anuais com movimentações mensais ou metadados de envio com corpo de e-mail. A observação inicial dos movimentos provisórios é separada de eventos de inclusão; antes dela, ausência de histórico não prova saldo ou quantidade zero. Reabra somente fontes novas, alteradas, ainda não examinadas ou insuficientes para o fato consultado.
+
+[Contrato de memória coletiva e limites da cobertura](CONTRATO_MEMORIA_COLETIVA.md).
+
 ## Entregas posteriores
 
 A cada análise, leia a [decisão de redação e atualização](../auditoria-operacional/DECISION_LOG.md#entregas-posteriores-e-redação). Consulte a última rodada, os arquivos da pasta compartilhada da unidade e os e-mails enviados e recebidos. Mantenha as datas de competência, apresentação e conferência separadas. Compare o que foi pedido com o que a escola entregou e o que ainda está aberto. Uma resposta em dezembro pode sanar parte de setembro, outubro e novembro. Conserve a versão anterior.

@@ -88,6 +88,7 @@ test('classifica somente autenticação e RPC expressamente somente leitura como
   assert.deepEqual([...ALLOWED_READ_RPC_PATHS], [
     '/rest/v1/rpc/current_app_role',
     '/rest/v1/rpc/read_operational_context',
+    '/rest/v1/rpc/read_operational_context_json',
     '/rest/v1/rpc/read_school_operational_context'
   ]);
   assert.equal(isSuspiciousMutationRequest('GET', 'https://example.test/rest/v1/schools'), false);
@@ -115,7 +116,7 @@ test('erros publicados preservam apenas categoria conhecida, sem conteúdo insti
 });
 
 test('aceita as RPCs contextuais somente leitura usadas pelo repositório atual', () => {
-  for (const name of ['read_operational_context', 'read_school_operational_context']) {
+  for (const name of ['read_operational_context', 'read_operational_context_json', 'read_school_operational_context']) {
     assert.equal(isSuspiciousMutationRequest('POST', `https://example.test/rest/v1/rpc/${name}`), false);
   }
   assert.equal(isSuspiciousMutationRequest('POST', 'https://example.test/rest/v1/rpc/read_unknown'), true);
