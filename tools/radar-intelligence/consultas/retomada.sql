@@ -64,10 +64,22 @@ with entrada as (
  from refs x join rodadas r on (r.run_id,r.escola)=(x.run_id,x.ref->>'escola')
  where x.ref->>'role'='minuta_revisao_documental'
  union all
- select r.escola,r.mes,x.run_id,x.ref->>'role','ficha',f.valor,'periodo_declarado_na_rodada'
+ select r.escola,r.mes,x.run_id,x.ref->>'role','ficha',f.valor,
+ case when c.competencia=r.mes then 'competencia_confirmada_no_item'
+ when c.total>0 then 'competencia_ambigua_no_item' else 'periodo_declarado_na_rodada' end
  from refs x cross join lateral jsonb_each(case when jsonb_typeof(x.ref->'fichas')='object'
  then x.ref->'fichas' else '{}'::jsonb end) f(unidade,valor)
+ -- Só restringir uma ficha a um mês quando todos os campos fornecidos
+ -- forem válidos e concordarem. Conflito/invalidez permanece consultável.
+ cross join lateral (
+   select count(*) total, case when count(distinct btrim(v))=1
+     and bool_and(btrim(v) ~ '^[0-9]{4}-(0[1-9]|1[0-2])$') then min(btrim(v)) end competencia
+   from (values(f.valor->>'mes'),(f.valor->>'competencia'),(f.valor->>'competence_id'),(f.valor->>'competence_origin')) a(v)
+   where nullif(btrim(v),'') is not null
+ ) c
  join rodadas r on (r.run_id,r.escola)=(x.run_id,f.unidade)
+ and (c.competencia is null or c.competencia=r.mes
+      or c.competencia not between to_char(r.scope_start,'YYYY-MM') and to_char(r.scope_end,'YYYY-MM'))
  union all
  select r.escola,r.mes,x.run_id,x.ref->>'role','passagem',x.ref,'competencia_confirmada_no_item'
  from refs x join rodadas r on (r.run_id,r.escola,r.mes)=(x.run_id,x.ref->>'escola',x.ref->>'competencia')
