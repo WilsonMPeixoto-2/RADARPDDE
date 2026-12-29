@@ -53,6 +53,21 @@ def prepare(mes,escola,tarefa,programa=None):
       'fechamento':'Registrar a passagem validada com cada conclusão ligada a fonte/regra e cada intervenção relida; não considerar encerrada antes da persistência e confirmação no destino.'}
     return result
 
+def coverage(inicio,fim,escolas=None):
+    """Gera cobertura agregada sem carregar conteúdo integral de cada registro."""
+    valid(inicio,r'[0-9]{4}-(0[1-9]|1[0-2])')
+    valid(fim,r'[0-9]{4}-(0[1-9]|1[0-2])')
+    first,last=[dt.date.fromisoformat(x+'-01') for x in (inicio,fim)]
+    if first>last or (last.year-first.year)*12+last.month-first.month>11:
+        raise ValueError('Informe intervalo de até 12 competências consecutivas')
+    if escolas is not None and (not escolas or len(set(escolas))!=len(escolas)):
+        raise ValueError('Informe escolas distintas ou omita para todas')
+    ids=["'"+valid(x,r'[0-9]{2}[.][0-9]{2}[.][0-9]{3}')+"'" for x in escolas or []]
+    sql=(SQL/'cobertura_memoria.sql').read_text(encoding='utf-8')
+    return sql.replace("'2026-01'::text as inicio","'"+inicio+"'::text as inicio",1).replace(
+        "'2026-12'::text as fim","'"+fim+"'::text as fim",1).replace(
+        'null::text[] as escolas',('array['+','.join(ids)+']' if ids else 'null')+'::text[] as escolas',1)
+
 def need(condition,message):
     if not condition: raise ValueError(message)
 def nonblank(x):return isinstance(x,str) and bool(x.strip())
@@ -167,12 +182,15 @@ def main():
     cli=argparse.ArgumentParser(description=__doc__)
     subs=cli.add_subparsers(dest='cmd',required=True)
     p=subs.add_parser('preparar');p.add_argument('--mes',required=True);p.add_argument('--escola',required=True);p.add_argument('--tarefa',choices=TASKS,required=True);p.add_argument('--programa')
+    c=subs.add_parser('cobertura');c.add_argument('--inicio',required=True);c.add_argument('--fim',required=True);c.add_argument('--escola',action='append')
     v=subs.add_parser('validar-passagem');v.add_argument('json',type=Path)
     r=subs.add_parser('preparar-registro');r.add_argument('json',type=Path)
     for arg in ('caminho','commit','blob'):r.add_argument('--'+arg,required=True)
     a=cli.parse_args()
     try:
         if a.cmd=='preparar': result=prepare(a.mes,a.escola,a.tarefa,a.programa)
+        elif a.cmd=='cobertura':
+            print(coverage(a.inicio,a.fim,a.escola));return
         else:
             data=json.loads(a.json.read_text(encoding='utf-8'))
             result=validate_checkpoint(data) if a.cmd=='validar-passagem' else prepare_record(data,a.caminho,a.commit,a.blob)

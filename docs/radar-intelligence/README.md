@@ -222,3 +222,15 @@ Para avaliar benefício, registrar tempo de recuperação, quantidade de origina
 A investigação leu código, schema versionado e documentação pública do próprio repositório, incluindo a contribuição ainda aberta do #587 após a indicação do proprietário. Não verificou o banco hospedado, originais institucionais, relatórios privados de outras contas ou instalações em todas as máquinas. Os pontos ainda desconhecidos são esses fatos de ambiente e cobertura, e não a existência ou a localização nominal de Radar Intelligence.
 
 A atualização inicial de ferramentas permanece documentada no [PR #595](https://github.com/WilsonMPeixoto-2/RADARPDDE/pull/595). Seu piloto DuckDB continua válido como prova sintética delimitada. A hipótese inicial de falta de um projeto separado foi corrigida após o esclarecimento do proprietário e a leitura das fontes por conteúdo.
+
+### Cobertura agregada de memória (sem abrir conteúdo de todas as unidades)
+
+Para aferir a extensão da memória disponível em até 12 competências consecutivas,
+use `python3 -B tools/radar-intelligence/retomar.py cobertura --inicio 2026-01 --fim 2026-12`.
+Para uma carteira, acrescente `--escola CODIGO` uma vez por unidade. Execute o SQL gerado em um conector autorizado, somente leitura. O resultado tem uma linha por competência e não retorna payloads individuais.
+
+A consulta distingue unidades com vínculo a rodadas, unidades com conteúdo recuperável, referências com mês explícito, despesas de outubro pagas em novembro, referências de período sem mês confirmado no item e passagens operacionais. A contagem inclui versões; não é quantidade de análises completas, fatos financeiros únicos ou documentos. Use a retomada individual para examinar o conteúdo de um recorte. Não amplie a consulta individual para materializar todo o ano e todas as unidades de uma só vez: isso pode multiplicar os JSON históricos e o volume temporário no banco.
+
+Verificação reproduzível em PostgreSQL descartável: execute
+`node CAMINHO/tools/radar-intelligence/fixtures/verificar_cobertura_memoria.mjs`
+de uma pasta separada com `@electric-sql/pglite` instalado. Compara os agregados da consulta nova com o conteúdo devolvido pela consulta original em múltiplas escolas/competências, distingue ausência de conteúdo e testa volume sintético de 163 escolas, 12 meses e 52 rodadas. Nenhuma credencial ou dado institucional entra na fixture.
