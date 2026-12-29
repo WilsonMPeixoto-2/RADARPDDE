@@ -7,11 +7,14 @@ with entrada as (
   from entrada e join public.schools s on e.escolas is null or s.id=any(e.escolas)
   where e.mes ~ '^[0-9]{4}-(0[1-9]|1[0-2])$'
 ), ultimas as (
-  select distinct on (m.school_id,m.memory_key) m.*,a.mes,a.inicio
+  select distinct on (m.school_id,m.memory_key) m.school_id,m.memory_key,m.revision,a.mes,a.inicio
   from radar_private.pdde_financial_memory m join alvo a on a.id=m.school_id
   order by m.school_id,m.memory_key,m.revision desc
 ), memoria as (
-  select * from ultimas where period_start<inicio+interval '1 month' and period_end>=inicio
+  -- Classifique antes do filtro mensal. Uma revisão antiga nunca volta a ser a vigente.
+  select m.*,u.mes,u.revision ultima_revisao
+  from ultimas u join radar_private.pdde_financial_memory m using(school_id,memory_key)
+  where period_start<u.inicio+interval '1 month' and period_end>=u.inicio
 ), fontes as (
   select a.id escola,'corte'::text tipo,r.run_id referencia,r.observed_on,r.recorded_at,
     jsonb_build_object('ocorrencias',count(*),'versoes_diferentes',
@@ -73,8 +76,9 @@ with entrada as (
   join radar_private.pdde_evidence_runs r using(run_id)
   where r.scope_start<a.inicio+interval '1 month' and r.scope_end>=a.inicio
   union all
-  select m.school_id,'memoria_financeira',m.memory_key,m.observed_on,m.recorded_at,
-    jsonb_build_object('revisao',m.revision,'titulo',m.title,'nota',m.revision_note,
+  select m.school_id,case when m.revision=m.ultima_revisao then 'memoria_financeira'
+                         else 'memoria_financeira_anterior' end,m.memory_key,m.observed_on,m.recorded_at,
+    jsonb_build_object('revisao',m.revision,'ultima_revisao',m.ultima_revisao,'titulo',m.title,'nota',m.revision_note,
       'programas',(select jsonb_object_agg(p.key,jsonb_build_object(
         'arquivo',p.value->>'arquivo','aba',p.value->>'aba','sha256',p.value->>'sha256_copia_relida',
         'mes',p.value->'meses'->m.mes))
@@ -83,4 +87,5 @@ with entrada as (
   from memoria m
 )
 select a.id escola,a.mes,f.tipo,f.referencia,f.observed_on,f.recorded_at,f.info
-from alvo a left join fontes f on a.id=f.escola order by a.id,f.recorded_at desc,f.referencia;
+from alvo a left join fontes f on a.id=f.escola
+order by a.id,f.recorded_at desc,f.referencia,(f.info->>'revisao')::int desc;

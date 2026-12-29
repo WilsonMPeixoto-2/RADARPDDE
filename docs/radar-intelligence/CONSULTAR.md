@@ -2,6 +2,19 @@
 
 **Entrada para situação atual, histórico e preparação de comunicações.** Abra a versão de `main` e anote o commit. Use o Supabase do RADAR PDDE 2026 com a autorização disponível. Uma conta nova precisa de acesso às fontes institucionais. O histórico do chat é dispensável.
 
+## Memória integral por escola e competência
+
+Para retomar o trabalho sem repetir uma análise já registrada, use a consulta consolidada. Ela é de leitura, não emite comprovantes para minutas ou alterações. Os controles operacionais descritos abaixo continuam obrigatórios quando houver ação de escrita ou envio.
+
+```sh
+python3 -B tools/radar-intelligence/consulta.py memoria_integral --mes 2026-11 --escola 04.00.000
+python3 -B tools/radar-intelligence/consulta.py memoria_integral --mes 2026-11 --escola 04.00.000 --corte 2026-12-20T12:00:00-03:00
+```
+
+Substitua o código ilustrativo. Execute o SQL gerado no Supabase autorizado depois da migration de memória dos movimentos provisórios. O primeiro comando retorna a situação registrada hoje; o segundo retorna o que já era conhecido até a data escolhida. Os resultados incluem fichas de avaliação e bonificação, despesas e itens, bens, pendências e tentativas, contatos, revisões financeiras e registros de comunicações. Não confunda dados anuais com movimentações mensais ou metadados de envio com corpo de e-mail. A observação inicial dos movimentos provisórios é separada de eventos de inclusão; antes dela, ausência de histórico não prova saldo ou quantidade zero. Reabra somente fontes novas, alteradas, ainda não examinadas ou insuficientes para o fato consultado.
+
+[Contrato de memória coletiva e limites da cobertura](CONTRATO_MEMORIA_COLETIVA.md).
+
 ## Entregas posteriores
 
 A cada análise, leia a [decisão de redação e atualização](../auditoria-operacional/DECISION_LOG.md#entregas-posteriores-e-redação). Consulte a última rodada, os arquivos da pasta compartilhada da unidade e os e-mails enviados e recebidos. Mantenha as datas de competência, apresentação e conferência separadas. Compare o que foi pedido com o que a escola entregou e o que ainda está aberto. Uma resposta em dezembro pode sanar parte de setembro, outubro e novembro. Conserve a versão anterior.
@@ -25,6 +38,8 @@ Em cada análise, para cada demonstrativo com extrato de investimento identifica
 python3 "$RI/retroativo.py" "$DEMONSTRATIVO" "$COPIA" --sha256 "$VERSAO" < provas.json > fila.json
 ```
 
+Confirme na aba de memória a célula de cada mês e informe o endereço em `celula`. O auxiliar reconhece os títulos vizinhos **Mês** e **Rendimento 1** mesmo quando mudam de posição. Aceita linhas vazias entre meses em sequência a partir de janeiro. Se encontrar um mês repetido, dois pares de títulos, uma fórmula no destino, endereço incompatível ou valor divergente, interrompe a preparação. Confira a diferença no original. Registre o valor apurado e o motivo pelo qual o lançamento continua pendente.
+
 A rotina prepara as células autorizadas, confere valores já existentes e devolve os passos de reanálise por mês. Se houver cópia nova, publique e releia no SharePoint. Confira o hash, a versão e os saldos. Grave no RADAR o que foi atendido, atualize a memória central e confira as duas gravações. Apenas gerar a cópia não confirma a baixa. Se o arquivo tiver mudado, recomece pelo demonstrativo mais recente. Se o extrato faltar, confirme se é exigível, procure uma pendência equivalente e registre a ausência confirmada sem inventar rendimento.
 
 Para novembro, consulte as rodadas `2026-12-20-triagem-novembro-02` e `2026-12-20-triagem-novembro-03` e as prévias em `2026-12-20-minutas-novembro-v5`. Cada texto preserva em `draft_checklist` os IDs e versões por pedido, o comprovante de preparação e a referência à versão 4 quando disponível. Nenhuma prévia constitui prova de envio. Antes da comunicação, procure entregas posteriores, refaça a ficha e confira o arquivo novamente. Continua pendente a prova de retomada em outra conta autorizada.
@@ -34,6 +49,23 @@ Para novembro, consulte as rodadas `2026-12-20-triagem-novembro-02` e `2026-12-2
 Execute `python3 -B tools/radar-intelligence/consulta.py cronologia --mes 2026-08` ou omita o mês para ver o índice cronológico. Cada fonte traz seu próprio período. A missão de novembro contém um complemento fiscal de janeiro a agosto. Isso não representa uma revisão integral desses meses. As sete missões anteriores foram recuperadas com 18 fontes e referências à versão do repositório. Consulte o caminho no commit indicado. Quando uma fonte mencionar literalmente o código da unidade, a consulta `fontes` também dá essa pista. A menção não confirma atendimento, nem a ausência de menção prova ausência de ocorrências.
 
 Para saber o que constava no sistema em uma data, use `historico` com o fuso explícito e confira a abrangência dos eventos. Para conferir o desfecho hoje use `alteracoes` por ID e a ficha atual. Para valores, veja a revisão da memória e as fontes de cada mês. Não use a data de indexação, de publicação ou de vencimento como substituta da data de um pagamento.
+
+### Recuperar e conferir a versão usada na análise
+
+Preserve os comprovantes de consulta, as versões anteriores das análises e os vínculos entre elas por prazo indeterminado. Uma correção gera uma nova versão com data real, motivo e referência à anterior. Mantenha o original examinado e o recibo do documento no acervo institucional autorizado. Registre onde encontrá-los, a versão e o identificador de conteúdo. A troca de agente e o encerramento do mês não são motivos para apagar o histórico. Um comprovante antigo explica a análise daquela data. Para uma decisão atual, refaça a conferência de uso.
+
+1. Procure o código completo e a competência de origem em `fontes`. Para cada memória, `memoria_financeira` indica a revisão vigente e `memoria_financeira_anterior` permite examinar a versão antiga. Confira o programa e o mês. Uma revisão antiga continua histórica mesmo se a revisão atual deixar de abranger o mês.
+2. Em `cronologia`, abra o documento no commit indicado e confira o identificador do arquivo (`blob`). Quando a referência for `roteiro_consultar_rodada_no_supabase`, use o ID da rodada no catálogo privado. O guia orienta a busca. Na consulta `ligacoes`, resolva também qualquer aviso `conferir_versao` antes do fechamento.
+3. Para demonstrativos do bloco 2, localize `document_uri` em `radar_private.pdde_quality_sources` pela rodada e pelo código da escola. Abra o histórico do item na pasta compartilhada. A data ajuda a escolher uma edição. Baixe a cópia candidata sem restaurá-la sobre a atual. Mesmo nome e data não comprovam conteúdo idêntico.
+4. Salve em ambiente privado a lista JSON retornada por `fontes`. Use [conferir_fonte.py](../../tools/radar-intelligence/conferir_fonte.py) com o recorte que está sendo investigado. O exemplo usa a referência de uma rodada. Troque os parâmetros conforme o caso.
+
+```sh
+python3 -B tools/radar-intelligence/conferir_fonte.py "$COPIA" \
+  --escola 04.31.001 --mes 2026-11 --tipo bloco_2 \
+  --referencia 2026-12-03-qualidade-bloco-2 < fontes.json
+```
+
+Para uma planilha da memória use `--tipo memoria_financeira`, a chave em `--referencia`, o programa e a revisão exata, por exemplo `--programa Qualidade --revisao 1`. Para um relatório ou arquivo de minuta use `relatorio_historico` ou `comunicacao`. A confirmação vale apenas para o conteúdo associado àquela referência. Ela não comprova o envio, a cobertura integral do mês ou o atendimento de uma pendência. Se faltar prova ou o conteúdo diferir, registre a lacuna e suspenda somente o uso afetado. Preserve o arquivo atual.
 
 ## Alinhamento obrigatório antes de usar os dados em outra tarefa
 

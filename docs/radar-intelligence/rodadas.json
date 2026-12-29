@@ -1,7 +1,7 @@
 {
   "esquema": 1,
-  "marco": "2026-12-20-continuidade-pdde-05",
-  "revisao": "573fcbbcb8c55718f617c949207cad0202169f9a674ea3416a5e22b044da47a0",
+  "marco": "2026-12-28-continuidade-pdde-06",
+  "revisao": "4704c6c2e439cdb41699c7b9ae69683fd2737d230e6a42619f93c6c366ec786f",
   "referencia": "docs/radar-intelligence/CONSULTAR.md",
   "rodadas": [
     {
@@ -297,7 +297,9 @@
         "2026-09-01",
         "2026-11-30"
       ],
-      "caminho": "docs/auditoria-operacional/relatorios/2026/2026-12-03-outlook-drive-radar.md"
+      "caminho": "docs/auditoria-operacional/relatorios/2026/2026-12-03-outlook-drive-radar.md",
+      "commit": "cc28da684fc54678d1a129438fca7cd65769cec0",
+      "blob": "7b6a03eb2cf67768146b15968ab02b8d2ca4d0e3"
     },
     {
       "id": "2026-12-03-qualidade-bloco-2",
@@ -307,7 +309,9 @@
         "2026-01-01",
         "2026-12-31"
       ],
-      "caminho": "docs/auditoria-operacional/relatorios/2026/2026-12-03-outlook-drive-radar.md"
+      "caminho": "docs/auditoria-operacional/relatorios/2026/2026-12-03-outlook-drive-radar.md",
+      "commit": "cc28da684fc54678d1a129438fca7cd65769cec0",
+      "blob": "7b6a03eb2cf67768146b15968ab02b8d2ca4d0e3"
     },
     {
       "id": "2026-12-03-radar-pendencias",
@@ -317,7 +321,9 @@
         "2026-01-01",
         "2026-12-31"
       ],
-      "caminho": "docs/auditoria-operacional/relatorios/2026/2026-12-03-outlook-drive-radar.md"
+      "caminho": "docs/auditoria-operacional/relatorios/2026/2026-12-03-outlook-drive-radar.md",
+      "commit": "cc28da684fc54678d1a129438fca7cd65769cec0",
+      "blob": "7b6a03eb2cf67768146b15968ab02b8d2ca4d0e3"
     },
     {
       "id": "2026-12-04-qualidade-bloco-2-pos-correcao-proec",
@@ -327,7 +333,9 @@
         "2026-01-01",
         "2026-12-31"
       ],
-      "caminho": "docs/auditoria-operacional/aprendizados/REUTILIZACAO_E_HISTORICO_PDDE_2026-12-04.md"
+      "caminho": "docs/auditoria-operacional/aprendizados/REUTILIZACAO_E_HISTORICO_PDDE_2026-12-04.md",
+      "commit": "cc28da684fc54678d1a129438fca7cd65769cec0",
+      "blob": "656af40aaa7e707e62e11f37522351b0fe74cc75"
     },
     {
       "id": "2026-12-04-qualidade-bloco-2-reconferencia",
@@ -337,7 +345,9 @@
         "2026-01-01",
         "2026-12-31"
       ],
-      "caminho": "docs/auditoria-operacional/aprendizados/REUTILIZACAO_E_HISTORICO_PDDE_2026-12-04.md"
+      "caminho": "docs/auditoria-operacional/aprendizados/REUTILIZACAO_E_HISTORICO_PDDE_2026-12-04.md",
+      "commit": "cc28da684fc54678d1a129438fca7cd65769cec0",
+      "blob": "656af40aaa7e707e62e11f37522351b0fe74cc75"
     },
     {
       "id": "2026-12-17-minutas-novembro-v4",
@@ -357,7 +367,9 @@
         "2026-11-01",
         "2026-11-30"
       ],
-      "caminho": "docs/auditoria-operacional/handoffs/2026-12-17-revisao-de-pendencias-novembro.md"
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-17-revisao-de-pendencias-novembro.md",
+      "commit": "2b6ab95aa42f605e6f02daa6111aa525eb78d894",
+      "blob": "a06757f694959516a487a9fde87cd00fa5bca27f"
     },
     {
       "id": "2026-12-17-radar-pendencias-nov-revisao-01",
@@ -367,7 +379,9 @@
         "2026-10-01",
         "2026-11-30"
       ],
-      "caminho": "docs/auditoria-operacional/handoffs/2026-12-17-revisao-de-pendencias-novembro.md"
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-17-revisao-de-pendencias-novembro.md",
+      "commit": "9131ebe5465e57bc480250cdfa77076970becfcc",
+      "blob": "0a6cc2ac99cade8667a89385de06e97ccfb67197"
     },
     {
       "id": "2026-12-17-relatorio-conferencia-novembro-v3",
@@ -387,7 +401,9 @@
         "2026-07-01",
         "2026-11-30"
       ],
-      "caminho": "docs/auditoria-operacional/handoffs/2026-12-19-retificacao-tecnica-38.md"
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-19-retificacao-tecnica-38.md",
+      "commit": "904d75c5a5187ada771e6d28984cae6de2502797",
+      "blob": "bbd048df28bf2ab3756b82515042653564e63152"
     },
     {
       "id": "2026-12-19-radar-retificacao-tecnica-38-01-plano",
@@ -397,7 +413,9 @@
         "2026-07-01",
         "2026-11-30"
       ],
-      "caminho": "docs/auditoria-operacional/handoffs/2026-12-19-retificacao-tecnica-38.md"
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-19-retificacao-tecnica-38.md",
+      "commit": "904d75c5a5187ada771e6d28984cae6de2502797",
+      "blob": "bbd048df28bf2ab3756b82515042653564e63152"
     },
     {
       "id": "2026-12-19-radar-retificacao-tecnica-38-01",
@@ -407,7 +425,9 @@
         "2026-07-01",
         "2026-11-30"
       ],
-      "caminho": "docs/auditoria-operacional/handoffs/2026-12-19-retificacao-tecnica-38.md"
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-19-retificacao-tecnica-38.md",
+      "commit": "904d75c5a5187ada771e6d28984cae6de2502797",
+      "blob": "bbd048df28bf2ab3756b82515042653564e63152"
     },
     {
       "id": "2026-12-20-triagem-novembro-01",
@@ -491,9 +511,11 @@
         "2026-09-01",
         "2026-09-30"
       ],
-      "caminho": "docs/radar-intelligence/CONSULTAR.md",
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-revisadas.md",
       "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-revisadas.md",
-      "programa": "Básico"
+      "programa": "Básico",
+      "commit": "6c9194d7bb1fd012a7c46111d184a3773602493a",
+      "blob": "d320aef251217d8a6c5b68b6e13774ce08510f05"
     },
     {
       "id": "2026-12-22-minuta-outubro-basico-revisao-01",
@@ -503,9 +525,11 @@
         "2026-10-01",
         "2026-10-31"
       ],
-      "caminho": "docs/radar-intelligence/CONSULTAR.md",
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-revisadas.md",
       "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-revisadas.md",
-      "programa": "Básico"
+      "programa": "Básico",
+      "commit": "6c9194d7bb1fd012a7c46111d184a3773602493a",
+      "blob": "d320aef251217d8a6c5b68b6e13774ce08510f05"
     },
     {
       "id": "2026-12-22-minutas-novembro-v6",
@@ -515,8 +539,10 @@
         "2026-11-01",
         "2026-11-30"
       ],
-      "caminho": "docs/radar-intelligence/CONSULTAR.md",
-      "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-revisadas.md"
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-revisadas.md",
+      "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-revisadas.md",
+      "commit": "6c9194d7bb1fd012a7c46111d184a3773602493a",
+      "blob": "d320aef251217d8a6c5b68b6e13774ce08510f05"
     },
     {
       "id": "2026-12-22-minutas-novembro-v7",
@@ -526,8 +552,10 @@
         "2026-11-01",
         "2026-11-30"
       ],
-      "caminho": "docs/radar-intelligence/CONSULTAR.md",
-      "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md"
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
+      "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
+      "commit": "6c9194d7bb1fd012a7c46111d184a3773602493a",
+      "blob": "236d4902d50d0f141f47804163aec49bad43e9ff"
     },
     {
       "id": "2026-12-22-minutas-novembro-reconferencia-01",
@@ -537,8 +565,10 @@
         "2026-11-01",
         "2026-11-30"
       ],
-      "caminho": "docs/radar-intelligence/CONSULTAR.md",
-      "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md"
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
+      "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
+      "commit": "6c9194d7bb1fd012a7c46111d184a3773602493a",
+      "blob": "236d4902d50d0f141f47804163aec49bad43e9ff"
     },
     {
       "id": "2026-12-22-minuta-joseph-bloch-novembro-01",
@@ -548,9 +578,11 @@
         "2026-11-01",
         "2026-11-30"
       ],
-      "caminho": "docs/radar-intelligence/CONSULTAR.md",
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
       "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
-      "programa": "Qualidade"
+      "programa": "Qualidade",
+      "commit": "6c9194d7bb1fd012a7c46111d184a3773602493a",
+      "blob": "236d4902d50d0f141f47804163aec49bad43e9ff"
     },
     {
       "id": "2026-12-22-entregas-retroativas-01",
@@ -560,8 +592,10 @@
         "2026-11-01",
         "2026-11-30"
       ],
-      "caminho": "docs/radar-intelligence/CONSULTAR.md",
-      "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md"
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
+      "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
+      "commit": "6c9194d7bb1fd012a7c46111d184a3773602493a",
+      "blob": "236d4902d50d0f141f47804163aec49bad43e9ff"
     },
     {
       "id": "2026-12-22-minutas-novembro-alinhamento-02",
@@ -571,8 +605,10 @@
         "2026-11-01",
         "2026-11-30"
       ],
-      "caminho": "docs/radar-intelligence/CONSULTAR.md",
-      "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md"
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
+      "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
+      "commit": "6c9194d7bb1fd012a7c46111d184a3773602493a",
+      "blob": "236d4902d50d0f141f47804163aec49bad43e9ff"
     },
     {
       "id": "2026-12-22-minutas-novembro-alinhamento-03",
@@ -582,8 +618,10 @@
         "2026-11-01",
         "2026-11-30"
       ],
-      "caminho": "docs/radar-intelligence/CONSULTAR.md",
-      "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md"
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
+      "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
+      "commit": "6c9194d7bb1fd012a7c46111d184a3773602493a",
+      "blob": "236d4902d50d0f141f47804163aec49bad43e9ff"
     },
     {
       "id": "2026-12-22-triagem-jorge-glink-04",
@@ -604,8 +642,10 @@
         "2026-11-01",
         "2026-11-30"
       ],
-      "caminho": "docs/radar-intelligence/CONSULTAR.md",
-      "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md"
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
+      "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
+      "commit": "6c9194d7bb1fd012a7c46111d184a3773602493a",
+      "blob": "236d4902d50d0f141f47804163aec49bad43e9ff"
     },
     {
       "id": "2026-12-22-minutas-novembro-redacao-05",
@@ -615,8 +655,10 @@
         "2026-11-01",
         "2026-11-30"
       ],
-      "caminho": "docs/radar-intelligence/CONSULTAR.md",
-      "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md"
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
+      "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
+      "commit": "c2c3b718df70272d8274e4a4c7cca61aea68ae45",
+      "blob": "d893284a41dc3c886b41b89cf1b8c0abeacbf5b2"
     },
     {
       "id": "2026-12-22-triagem-cruzada-nf12624101-06",
@@ -626,9 +668,11 @@
         "2026-11-01",
         "2026-11-30"
       ],
-      "caminho": "docs/radar-intelligence/CONSULTAR.md",
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
       "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
-      "programa": "Básico"
+      "programa": "Básico",
+      "commit": "0140367d16f271229ffa0c9737769fbf09c1d1bf",
+      "blob": "f2f9ef438925ab36dc6886002983062fb3ae22fb"
     },
     {
       "id": "2026-12-22-triagem-raul-graciliano-07",
@@ -638,9 +682,11 @@
         "2026-11-01",
         "2026-11-30"
       ],
-      "caminho": "docs/radar-intelligence/CONSULTAR.md",
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
       "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
-      "programa": "Básico"
+      "programa": "Básico",
+      "commit": "8142877ced3f93a2c2694130c4bca3b8c78abec7",
+      "blob": "ede55c0badfd2a0d1b81697461c64b5cc488753a"
     },
     {
       "id": "2026-12-22-triagem-roraima-nf91110001-08",
@@ -650,9 +696,11 @@
         "2026-11-01",
         "2026-11-30"
       ],
-      "caminho": "docs/radar-intelligence/CONSULTAR.md",
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
       "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
-      "programa": "Qualidade"
+      "programa": "Qualidade",
+      "commit": "f4fdb4eb6b1cd9160c408868de06336ba7d57bc7",
+      "blob": "881d8067d141eafb13ca349f7ef6585514c48eed"
     },
     {
       "id": "2026-12-22-triagem-herbert-novembro-09",
@@ -662,8 +710,10 @@
         "2026-11-01",
         "2026-11-30"
       ],
-      "caminho": "docs/radar-intelligence/CONSULTAR.md",
-      "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md"
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
+      "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
+      "commit": "021c733824d9e1b431a01d4248fc9285f512047d",
+      "blob": "4e9337247d7e8dbff54a3a7e84108e65f186c3ab"
     },
     {
       "id": "2026-12-22-triagem-cardeal-novembro-10",
@@ -673,9 +723,11 @@
         "2026-11-01",
         "2026-11-30"
       ],
-      "caminho": "docs/radar-intelligence/CONSULTAR.md",
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
       "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
-      "programa": "Qualidade"
+      "programa": "Qualidade",
+      "commit": "04ea9fa199e5af798d820321feb48e23add22e2a",
+      "blob": "b38c3899868ffbfe16b789c299ad557f337832a7"
     },
     {
       "id": "2026-12-22-triagem-odilon-novembro-11",
@@ -685,9 +737,115 @@
         "2026-11-01",
         "2026-11-30"
       ],
-      "caminho": "docs/radar-intelligence/CONSULTAR.md",
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
       "passagem": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
-      "programa": "Qualidade"
+      "programa": "Qualidade",
+      "commit": "39eaa28baf5b979ea3f84f26d6472991707ddcd0",
+      "blob": "236d4902d50d0f141f47804163aec49bad43e9ff"
+    },
+    {
+      "id": "2026-12-22-minuta-cardeal-novembro-10",
+      "tipo": "minutas",
+      "data": "2026-12-22",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
+      "mes_principal": "2026-11",
+      "commit": "04ea9fa199e5af798d820321feb48e23add22e2a",
+      "blob": "b38c3899868ffbfe16b789c299ad557f337832a7"
+    },
+    {
+      "id": "2026-12-22-minuta-cruzada-novembro-06",
+      "tipo": "minutas",
+      "data": "2026-12-22",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
+      "mes_principal": "2026-11",
+      "commit": "0140367d16f271229ffa0c9737769fbf09c1d1bf",
+      "blob": "f2f9ef438925ab36dc6886002983062fb3ae22fb"
+    },
+    {
+      "id": "2026-12-22-minuta-cruzada-novembro-06-retificacao",
+      "tipo": "minutas",
+      "data": "2026-12-22",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
+      "mes_principal": "2026-11",
+      "commit": "f4fdb4eb6b1cd9160c408868de06336ba7d57bc7",
+      "blob": "881d8067d141eafb13ca349f7ef6585514c48eed"
+    },
+    {
+      "id": "2026-12-22-minuta-herbert-novembro-09",
+      "tipo": "minutas",
+      "data": "2026-12-22",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
+      "mes_principal": "2026-11",
+      "commit": "021c733824d9e1b431a01d4248fc9285f512047d",
+      "blob": "4e9337247d7e8dbff54a3a7e84108e65f186c3ab"
+    },
+    {
+      "id": "2026-12-22-minuta-odilon-novembro-11",
+      "tipo": "minutas",
+      "data": "2026-12-22",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
+      "mes_principal": "2026-11",
+      "commit": "39eaa28baf5b979ea3f84f26d6472991707ddcd0",
+      "blob": "236d4902d50d0f141f47804163aec49bad43e9ff"
+    },
+    {
+      "id": "2026-12-22-minuta-roraima-novembro-08",
+      "tipo": "minutas",
+      "data": "2026-12-22",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
+      "mes_principal": "2026-11",
+      "commit": "f4fdb4eb6b1cd9160c408868de06336ba7d57bc7",
+      "blob": "881d8067d141eafb13ca349f7ef6585514c48eed"
+    },
+    {
+      "id": "2026-12-22-minutas-raul-graciliano-07",
+      "tipo": "minutas",
+      "data": "2026-12-22",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-minutas-novembro-v7.md",
+      "mes_principal": "2026-11",
+      "commit": "8142877ced3f93a2c2694130c4bca3b8c78abec7",
+      "blob": "ede55c0badfd2a0d1b81697461c64b5cc488753a"
+    },
+    {
+      "id": "2026-12-22-outlook-novembro-25-wilson",
+      "tipo": "envios",
+      "data": "2026-12-22",
+      "periodo": [
+        "2026-11-01",
+        "2026-11-30"
+      ],
+      "caminho": "docs/auditoria-operacional/handoffs/2026-12-22-outlook-novembro-25-wilson.md",
+      "mes_principal": "2026-11",
+      "commit": "389a3f59dd1012df4eb44322c2adb9e0b7ddf6be",
+      "blob": "f3b094f9504e28087154dd841cd709f6e24f8760"
     }
   ]
 }

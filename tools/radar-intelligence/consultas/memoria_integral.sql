@@ -3,12 +3,12 @@
 -- As tabelas de análise são canônicas. Não consulta o SharePoint, não cria recibos,
 -- não executa lançamentos e não torna uma fonte documental dispensável para novos fatos.
 with entrada as (
-  select '2026-11'::text mes,
-    array['04.00.000']::text[] escolas,
-    null::timestamptz corte
+  select '2026-11'::text as mes,
+    array['04.00.000']::text[] as escolas,
+    null::timestamptz as corte
 ), alvo as (
   select s.id escola,e.mes,e.corte,coalesce(e.corte,statement_timestamp()) instante
-  from entrada e join public.schools s on s.id=any(e.escolas)
+  from entrada e join public.schools s on (e.escolas is null or s.id=any(e.escolas))
   where e.mes ~ '^[0-9]{4}-(0[1-9]|1[0-2])$'
     and (e.corte is null or e.corte<=statement_timestamp())
 ), atual as (
@@ -26,14 +26,22 @@ with entrada as (
   union all
   select 'quality_provisional_movements',q.id::text,q.school_id,q.competence_id,to_jsonb(q)
   from public.quality_provisional_movements q join alvo a on (a.escola,a.mes)=(q.school_id,q.competence_id) where a.corte is null
+), fontes_eventos as (
+  select table_name,record_id,id,action,new_record,occurred_at from public.audit_events
+  where table_name in ('verifications','registered_invoices','pendencies','assets','pendency_attempts','pendency_contacts')
+  union all
+  select table_name,record_id,id,action,new_record,occurred_at
+  from radar_private.pdde_provisional_memory_history
 ), eventos as materialized (
   select distinct on (a.table_name,a.record_id) a.table_name tabela,a.record_id id,a.action,a.new_record registro,a.occurred_at
-  from public.audit_events a cross join entrada e
+  from fontes_eventos a cross join entrada e
   where e.corte is not null and e.corte<=statement_timestamp() and a.occurred_at<=e.corte
-   and a.table_name in ('verifications','registered_invoices','pendencies','assets','quality_provisional_movements','pendency_attempts','pendency_contacts')
-  order by a.table_name,a.record_id,a.occurred_at desc,a.id desc
+  order by a.table_name,a.record_id,a.occurred_at desc,a.id desc nulls last
 ), historico as (
-  select v.tabela,v.id,a.escola,a.mes,v.registro
+  select v.tabela,v.id,a.escola,a.mes,
+    case when v.tabela='quality_provisional_movements' then v.registro ||
+      jsonb_build_object('_memoria_origem',v.action,'_memoria_observada_em',v.occurred_at)
+      else v.registro end
   from eventos v join alvo a on v.registro->>'school_id'=a.escola
   and (case when v.tabela='pendencies' then v.registro->>'competence_origin' else v.registro->>'competence_id' end)=a.mes
   where v.action<>'DELETE' and v.tabela in ('verifications','registered_invoices','pendencies','assets','quality_provisional_movements')
@@ -100,11 +108,12 @@ select a.escola,a.mes,a.instante,
   coalesce((select jsonb_agg(g.registro order by g.registro->>'contact_date',g.registro->>'id') from gerais g where g.escola=a.escola),'[]'::jsonb) contatos_gerais_sem_competencia,
   coalesce((select jsonb_agg(to_jsonb(v)-'escola' order by v.action,v.field_no,v.category) from valores_anuais v where v.escola=a.escola),'[]'::jsonb) valores_demonstrativos_por_periodo,
   jsonb_build_object('provisorios',case when a.corte is null then 'registro_atual'
-    else 'historico_parcial: eventos antigos podem estar ausentes; nao inferir zero' end,
-    'financeiro','revisoes registradas ate o corte; nao prova cobertura de todos os movimentos',
-    'comunicacoes',case when a.corte is null then 'metadados e checklist presentes; nao e corpo integral'
-    else 'somente envios datados com rodada conhecida antes do corte; historico integral de mensagens nao comprovado' end,
+    else 'historico a partir da observacao inicial ou evento real, ausencia anterior nao prova zero' end,
+    'provisorios_marco', (select min(observed_at) from radar_private.pdde_provisional_memory_baseline),
+    'financeiro','revisoes registradas ate o corte, nao prova cobertura de todos os movimentos',
+    'comunicacoes',case when a.corte is null then 'metadados e checklist presentes, nao e corpo integral'
+    else 'somente envios datados com rodada conhecida antes do corte, historico integral de mensagens nao comprovado' end,
     'contatos','contatos gerais nao sao atribuiveis automaticamente a competencia',
-    'valores_demonstrativos','periodo da fonte; totais anuais nao sao movimento mensal nem saldo bancario',
-    'originais','nao consultados; estado registrado nao prova inexistencia de novas entregas') limites
+    'valores_demonstrativos','periodo da fonte, totais anuais nao sao movimento mensal nem saldo bancario',
+    'originais','nao consultados, estado registrado nao prova inexistencia de novas entregas') limites
 from alvo a order by a.escola;

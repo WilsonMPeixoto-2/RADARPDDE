@@ -76,7 +76,8 @@ declare
         '20261205013707',
         '20261208030446',
         '20261218053000',
-        '20261220152351'
+        '20261220152351',
+        '20261229002000'
     ];
     v_actual text[];
     v_missing_extensions text[];
@@ -95,7 +96,8 @@ begin
 
     foreach v_memory_table in array array[
         'pdde_evidence_runs', 'pdde_quality_sources', 'pdde_quality_amounts',
-        'pdde_mail_dispatches', 'pdde_pendency_snapshots', 'pdde_financial_memory', 'pdde_consulta_recibos'
+        'pdde_mail_dispatches', 'pdde_pendency_snapshots', 'pdde_financial_memory', 'pdde_consulta_recibos',
+        'pdde_provisional_memory_baseline'
     ] loop
         if to_regclass('radar_private.' || v_memory_table) is null
            or to_regclass('public.' || v_memory_table) is not null then
@@ -112,6 +114,15 @@ begin
             raise exception 'PRIVATE_EVIDENCE_SERVICE_ROLE_GRANT: %', v_memory_table;
         end if;
     end loop;
+
+    if to_regclass('radar_private.pdde_provisional_memory_history') is null
+       or has_table_privilege('authenticated','radar_private.pdde_provisional_memory_history','SELECT')
+       or has_table_privilege('anon','radar_private.pdde_provisional_memory_history','SELECT')
+       or has_table_privilege('service_role','radar_private.pdde_provisional_memory_history','SELECT')
+       or not exists (select 1 from pg_trigger where tgrelid='public.quality_provisional_movements'::regclass
+          and tgname='quality_provisional_movements_capture_audit' and tgenabled='O') then
+        raise exception 'PROVISIONAL_MEMORY_CONTRACT_MISMATCH';
+    end if;
 
     v_memory_function := 'radar_private.pdde_consultar(text,text[],text,uuid,text)';
     if to_regprocedure(v_memory_function) is null then

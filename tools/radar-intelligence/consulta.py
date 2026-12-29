@@ -15,7 +15,7 @@ MODES = ('resumo','ficha','minuta','relatorio','preparar_alteracao','conferir')
 USOS = ('minuta', 'relatorio', 'preparar_alteracao')
 UUID = r'[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}'
 # O SQL de 'atual' chama uma função que também emite comprovantes privados.
-READS = ('recibos', 'alteracoes', 'historico', 'corte', 'fontes', 'trajetoria', 'controle', 'auditoria', 'entrega')
+READS = ('recibos', 'alteracoes', 'historico', 'corte', 'fontes', 'trajetoria', 'controle', 'auditoria', 'entrega', 'memoria_integral')
 
 
 def valid(value, expr):
@@ -55,6 +55,9 @@ def read_map(filename=INDEX, root=ROOT):
                 if ('..' in Path(path).parts or path in paths or not a <= ini <= fim <= b):
                     raise ValueError('Fonte inválida ou repetida')
                 paths.add(path)
+        elif 'commit' in entry or 'blob' in entry:
+            valid(entry.get('commit'), r'[a-f0-9]{40}')
+            valid(entry.get('blob'), r'[a-f0-9]{40}')
     return data
 
 
@@ -70,7 +73,9 @@ def cronologia(indice, mes=None):
                 continue
             linhas.append(dict(rodada=r['id'], tipo=r['tipo'], registrado_no_documento=f['data'],
                                periodo=[a,b], caminho=f['caminho'], commit=r.get('commit'),
-                               blob=f.get('blob'), recorte=f.get('descricao'), programa=r.get('programa')))
+                               blob=f.get('blob'), recorte=f.get('descricao'), programa=r.get('programa'),
+                               referencia='roteiro_consultar_rodada_no_supabase'
+                               if f['caminho'] == indice['referencia'] else 'documento'))
     return sorted(linhas, key=lambda r: (r['registrado_no_documento'], r['periodo'][0], r['rodada'], r['caminho']))
 
 
@@ -174,18 +179,25 @@ def render(kind, *, mes=None, escolas=None, todas=False, modo='resumo',
         valid(corte, r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{5,8}([.][0-9]{1,6})?([+-][0-9]{2}:[0-9]{2}|Z)')
         instant = dt.datetime.fromisoformat(corte.replace('Z','+00:00'))
         s = change(s, '2026-12-19T23:59:59-03:00', instant.isoformat())
+    if kind == 'memoria_integral' and corte is not None:
+        valid(corte, r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{5,8}([.][0-9]{1,6})?([+-][0-9]{2}:[0-9]{2}|Z)')
+        instant = dt.datetime.fromisoformat(corte.replace('Z','+00:00'))
+        s = change(s, 'null::timestamptz as corte', "'" + instant.isoformat() + "'::timestamptz as corte")
     if kind == 'corte':
         s = change(s, '2026-12-19-radar-retificacao-tecnica-38-01', valid(rodada, '[a-z0-9-]{1,120}'))
     return s
 
 
 def links_sql(data):
-    rows = ',\n'.join("('%s','%s','%s'::date,'%s'::date,'%s'::date)" %
-                     (r['id'],r['caminho'],r['data'],*r['periodo']) for r in data['rodadas'])
-    return f"""with mapa(id,caminho,dia,inicio,fim) as (values {rows}),
+    rows = ',\n'.join("('%s','%s','%s'::date,'%s'::date,'%s'::date,'%s')" %
+                     (r['id'],r['caminho'],r['data'],*r['periodo'],r.get('commit','')) for r in data['rodadas'])
+    return f"""with mapa(id,caminho,dia,inicio,fim,versao) as (values {rows}),
 banco as (
  select run_id,observed_on,scope_start,scope_end,
-        array(select distinct f->>'git' from jsonb_array_elements(source_refs) f where f ? 'git') refs
+        array(select distinct f->>'git' from jsonb_array_elements(source_refs) f where f ? 'git') refs,
+        array(select distinct v from jsonb_array_elements(source_refs) f
+              cross join lateral (values(f->>'commit'),(f->>'github')) as versoes(v)
+              where v ~ '^[0-9a-f]{{40}}$') commits
  from radar_private.pdde_evidence_runs where source_refs->0->>'role' is distinct from 'marco_continuidade_v1'
 )
 select coalesce(m.id,b.run_id) rodada,m.caminho,b.refs,
@@ -193,6 +205,7 @@ select coalesce(m.id,b.run_id) rodada,m.caminho,b.refs,
       when b.run_id is null then 'sem_registro_visivel'
       when (b.observed_on,b.scope_start,b.scope_end) is distinct from (m.dia,m.inicio,m.fim) then 'conferir_periodo'
       when exists(select from unnest(b.refs) x where x is distinct from m.caminho) then 'conferir_caminho'
+      when exists(select from unnest(b.commits) x where x is distinct from m.versao) then 'conferir_versao'
       else 'mapeada' end controle
 from mapa m full join banco b on b.run_id=m.id order by 1;"""
 
@@ -218,10 +231,10 @@ def main():
         allowed = {'kind','modo'}
         if kind == 'cronologia':
             allowed.add('mes')
-        if kind in ('atual','historico','alteracoes','corte','fontes','recibos','entrega'):
+        if kind in ('atual','historico','alteracoes','corte','fontes','recibos','entrega','memoria_integral'):
             allowed.update(('mes','escolas','todas'))
         allowed.update({'atual':['revisao','comprovante'],'entrega':['revisao','comprovante','origem'],
-                        'alteracoes':['corte'],'historico':['corte'],'corte':['rodada'],
+                        'alteracoes':['corte'],'historico':['corte'],'memoria_integral':['corte'],'corte':['rodada'],
                         'trajetoria':['tabela','registro']}.get(kind, []))
         if any(v and k not in allowed for k,v in args.items()) or (
                 args['modo'] != 'resumo' and kind not in ('atual','historico','entrega')):

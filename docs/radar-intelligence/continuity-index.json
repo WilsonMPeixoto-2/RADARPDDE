@@ -2083,8 +2083,8 @@
     {
       "id": "current-queries",
       "path": "docs/radar-intelligence/CONSULTAR.md",
-      "sha256": "584d0871458dc45ad9699506e7e012b61dd65850b61ec886166790acdb9114f7",
-      "git_blob_sha1": "eca0d3f10054141c5b8986dd1fc444635a76e568",
+      "sha256": "2ceb7983d1236512e88b72f828b4740e27a706cf5bed84696117ca2a3de45bb6",
+      "git_blob_sha1": "9551064444d22bf699d81c80eb0305bc2712ceb7",
       "search_body": true,
       "title": "Consultar o RADAR Intelligence em outra sessão",
       "title_line": 1,
@@ -2115,108 +2115,118 @@
         },
         {
           "level": 2,
-          "text": "Entregas posteriores",
+          "text": "Memória integral por escola e competência",
           "line": 5
         },
         {
-          "level": 3,
-          "text": "Retomar a conferência de extratos e minutas",
+          "level": 2,
+          "text": "Entregas posteriores",
           "line": 18
         },
         {
           "level": 3,
+          "text": "Retomar a conferência de extratos e minutas",
+          "line": 31
+        },
+        {
+          "level": 3,
           "text": "Localizar as rodadas documentais",
-          "line": 32
+          "line": 47
+        },
+        {
+          "level": 3,
+          "text": "Recuperar e conferir a versão usada na análise",
+          "line": 53
         },
         {
           "level": 2,
           "text": "Alinhamento obrigatório antes de usar os dados em outra tarefa",
-          "line": 38
+          "line": 70
         },
         {
           "level": 2,
           "text": "Comprovante de consulta entre contas",
-          "line": 48
+          "line": 80
         },
         {
           "level": 3,
           "text": "Caminho rápido no Supabase",
-          "line": 58
+          "line": 90
         },
         {
           "level": 2,
           "text": "Conferência final entre contas",
-          "line": 95
+          "line": 127
         },
         {
           "level": 3,
           "text": "Conferir o arquivo final",
-          "line": 109
-        },
-        {
-          "level": 2,
-          "text": "Correção retroativa e novo envio",
           "line": 141
         },
         {
           "level": 2,
+          "text": "Correção retroativa e novo envio",
+          "line": 173
+        },
+        {
+          "level": 2,
           "text": "Como conferir a publicação antes de responder",
-          "line": 153
+          "line": 185
         },
         {
           "level": 2,
           "text": "Escolha a pergunta",
-          "line": 159
+          "line": 191
         },
         {
           "level": 2,
           "text": "Exemplo de leitura de outubro",
-          "line": 189
+          "line": 221
         },
         {
           "level": 2,
           "text": "Como comparar os números da tela com o banco",
-          "line": 193
+          "line": 225
         },
         {
           "level": 2,
           "text": "Onde estão os contatos sem vínculo com uma ocorrência?",
-          "line": 214
+          "line": 246
         },
         {
           "level": 2,
           "text": "Como preparar minutas sem repetir cobranças",
-          "line": 222
+          "line": 254
         },
         {
           "level": 2,
           "text": "Reutilizar evidência e saber onde parar",
-          "line": 230
+          "line": 262
         },
         {
           "level": 2,
           "text": "Recuperar a ficha do relatório e a minuta de novembro",
-          "line": 240
+          "line": 272
         },
         {
           "level": 2,
           "text": "Limites do histórico",
-          "line": 259
+          "line": 291
         },
         {
           "level": 3,
           "text": "Por que a estrutura de duas versões pode mudar",
-          "line": 265
+          "line": 297
         },
         {
           "level": 2,
           "text": "Como conferir uma posição antiga sem reabrir pastas",
-          "line": 276
+          "line": 308
         },
         {
           "level": 2,
           "text": "Fechar uma rodada e verificar o GitHub",
-          "line": 303
+          "line": 335
         }
       ]
     },
