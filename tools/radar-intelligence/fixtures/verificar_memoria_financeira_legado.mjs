@@ -1,0 +1,84 @@
+// Database fixture only; no production connection or institutional data.
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+const require = createRequire(resolve(process.cwd(),'package.json'));
+const { PGlite } = require('@electric-sql/pglite');
+const sql=readFileSync(fileURLToPath(new URL('../consultas/memoria_integral.sql',import.meta.url)),'utf8');
+const db=new PGlite();
+let checks=0;
+const eq=(a,b)=>{assert.deepEqual(a,b);checks++;};
+const query=async(mes,escola='04.00.001',cut=null)=>{
+  const text=sql.replace("'2026-11'::text as mes",`'${mes}'::text as mes`)
+    .replace("array['04.00.000']",`array['${escola}']`)
+    .replace('null::timestamptz as corte',cut?`'${cut}'::timestamptz as corte`:'null::timestamptz as corte');
+  return (await db.query(text)).rows[0];
+};
+try{
+ await db.exec(`
+ create schema radar_private;
+ create table public.schools(id text);
+ insert into public.schools values ('04.00.001'),('04.00.002');
+ create table public.verifications(id text,school_id text,competence_id text);
+ create table public.registered_invoices(id text,school_id text,competence_id text);
+ create table public.pendencies(id text,school_id text,competence_origin text);
+ create table public.assets(id text,school_id text,competence_id text);
+ create table public.quality_provisional_movements(id text,school_id text,competence_id text);
+ create table public.audit_events(table_name text,record_id text,id bigint,action text,new_record jsonb,occurred_at timestamptz);
+ create table public.pendency_attempts(id text,pendency_id text);
+ create table public.pendency_contacts(id text,pendency_id text,school_id text,contact_date date);
+ create table radar_private.pdde_provisional_memory_history(table_name text,record_id text,id bigint,action text,new_record jsonb,occurred_at timestamptz);
+ create table radar_private.pdde_provisional_memory_baseline(observed_at timestamptz);
+ create table radar_private.pdde_financial_memory(school_id text,memory_key text,revision integer,period_start date,period_end date,observed_on date,recorded_at timestamptz,revision_note text,snapshot jsonb);
+ create table radar_private.pdde_evidence_runs(run_id text,recorded_at timestamptz,scope_start date,scope_end date);
+ create table radar_private.pdde_mail_dispatches(school_code text,run_id text,sent_at timestamptz,sent_subject text,status text,draft_checklist jsonb);
+ create table radar_private.pdde_quality_amounts(school_code text,run_id text,action text,field_no int,category text,reference_cents bigint,demonstrative_cents bigint,delta_cents bigint,status text,notes text);
+ `);
+ const old={
+   rodada_documental:'origem-sintetica',contexto:{escopo:'serie trimestral'},
+   fontes:[{id:'origem-a',sha256_versao_lida:'a'.repeat(64)}],
+   cobertura_medida:{extratos:6},mudancas:[{descricao:'contexto de periodo'}],
+   saldos_mensais:[{competencia:'2020-01',saldo_final_centavos:100},{competencia:'2020-02',saldo_final_centavos:200},{competencia:'2020-03',saldo_final_centavos:300}],
+   pagamentos:[{id:'p1',data_debito:'2020-01-02',competencia_no_radar:'2020-02',valor_debitado_centavos:10},{id:'p2',data_debito:'2020-02-01',valor_debitado_centavos:20},{id:'p-sem-data'},{id:'p-invalido',data_debito:'2020-02-99'}],
+   creditos_externos:[{id:'c1',data_credito:'2020-02-15',valor_centavos:1000}],
+   transferencias_internas:[{id:'t1',data:'2020-01-08',valor_centavos:50},{id:'t2',data:'2020-03-07',valor_centavos:30}],
+   caso_comparativo:{competencia:'2020-01',analise:'comparacao sintetica'}
+ };
+ const newer={...old,saldos_mensais:[{competencia:'2020-01',saldo_final_centavos:111},{competencia:'2020-02',saldo_final_centavos:222}]};
+ const insert=(school,key,rev,time,data,start='2020-01-01',end='2020-03-31')=>db.query(
+   'insert into radar_private.pdde_financial_memory values ($1,$2,$3,$4,$5,$4,$6,$7,$8)',
+   [school,key,rev,start,end,time,'fixture',JSON.stringify(data)]);
+ await insert('04.00.001','legacy',1,'2020-04-01T00:00:00Z',old);
+ await insert('04.00.001','legacy',2,'2020-04-02T00:00:00Z',newer);
+ await insert('04.00.001','income',1,'2020-04-01T00:00:00Z',{programas:{BASIC:{meses:{'2020-01':{valor_centavos:5}}}}});
+ await insert('04.00.002','other',1,'2020-04-01T00:00:00Z',{pagamentos:[{id:'exclusivo-outra',data_debito:'2020-01-01'}]});
+ const curr=await query('2020-01');
+ eq(curr.memoria_financeira.length,1);
+ eq(curr.memoria_financeira[0].dados.valor_centavos,5);
+ eq(curr.memoria_financeira_legado.length,1);
+ const leg=curr.memoria_financeira_legado[0],f=leg.fatos_da_competencia;
+ eq(leg.revision,2);eq(leg.snapshot_sha256.length,64);
+ eq(f.saldos_mensais.map(x=>x.saldo_final_centavos),[111]);
+ eq(f.pagamentos.map(x=>x.id),['p1']);eq(f.creditos_externos,[]);
+ eq(f.transferencias_internas.map(x=>x.id),['t1']);eq(f.caso_comparativo.competencia,'2020-01');
+ eq(leg.itens_sem_competencia.pagamentos,2);
+ eq(leg.contexto_da_revisao.cobertura_medida.extratos,6);
+ eq(leg.contexto_da_revisao.fontes[0].id,'origem-a');
+ eq(leg.rodada_declarada,'origem-sintetica');
+ const feb=(await query('2020-02')).memoria_financeira_legado[0].fatos_da_competencia;
+ eq(feb.pagamentos.map(x=>x.id),['p2']);eq(feb.creditos_externos.map(x=>x.id),['c1']);
+ eq(feb.caso_comparativo,null);eq(feb.transferencias_internas,[]);
+ const mar=(await query('2020-03')).memoria_financeira_legado[0].fatos_da_competencia;
+ eq(mar.saldos_mensais,[]); // latest revision removed March; old revision does not reappear
+ eq(mar.transferencias_internas.map(x=>x.id),['t2']);
+ eq((await query('2020-04')).memoria_financeira_legado,[]);
+ eq((await query('2020-01','04.00.002')).memoria_financeira_legado[0].fatos_da_competencia.pagamentos.map(x=>x.id),['exclusivo-outra']);
+ eq((await query('2020-01','04.00.001','2020-03-31T23:59:59.999999Z')).memoria_financeira_legado,[]);
+ const hist=(await query('2020-01','04.00.001','2020-04-01T00:00:00Z')).memoria_financeira_legado[0];
+ eq(hist.revision,1);eq(hist.fatos_da_competencia.saldos_mensais[0].saldo_final_centavos,100);
+ assert.notEqual(hist.snapshot_sha256,leg.snapshot_sha256);checks++;
+ eq((await query('2020-01','04.00.001','2020-04-02T00:00:00Z')).memoria_financeira_legado[0].revision,2);
+ console.log(checks+' verificações SQL de memória financeira legada aprovadas');
+}finally{await db.close()}

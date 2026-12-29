@@ -69,6 +69,50 @@ with entrada as (
   from revisoes r cross join lateral jsonb_each(case when jsonb_typeof(r.snapshot->'programas')='object' then r.snapshot->'programas' else '{}'::jsonb end) p
   where r.period_start<to_date(r.mes||'-01','YYYY-MM-DD')+interval '1 month'
     and r.period_end>=to_date(r.mes||'-01','YYYY-MM-DD') and (p.value->'meses') ? r.mes
+), financeiro_legado as (
+  -- Memórias documentais de saldo/fluxo preexistentes não usam programas.meses.
+  -- Ler a mesma revisão vigente no corte; o mês vem do item, não só do intervalo.
+  select r.school_id escola,r.memory_key,r.revision,r.period_start,r.period_end,
+    r.observed_on,r.recorded_at,r.revision_note,
+    encode(sha256(convert_to(r.snapshot::text,'UTF8')),'hex') snapshot_sha256,
+    r.snapshot->>'rodada_documental' rodada_declarada,
+    m.fatos || jsonb_build_object('caso_comparativo',
+      case when r.snapshot->'caso_comparativo'->>'competencia'=r.mes
+        then r.snapshot->'caso_comparativo' end) fatos_da_competencia,
+    m.sem_data || jsonb_build_object('caso_comparativo',
+      case when r.snapshot ? 'caso_comparativo' and
+        coalesce(r.snapshot->'caso_comparativo'->>'competencia','') !~ '^[0-9]{4}-(0[1-9]|1[0-2])$'
+        then 1 else 0 end) itens_sem_competencia,
+    jsonb_strip_nulls(jsonb_build_object(
+      'contexto',r.snapshot->'contexto','fontes',r.snapshot->'fontes',
+      'cobertura_medida',r.snapshot->'cobertura_medida',
+      'mudancas',r.snapshot->'mudancas','consultas_de_controle',r.snapshot->'consultas_de_controle'
+    )) contexto_da_revisao,
+    'Memoria anterior reaproveitada. Fontes e totais do contexto cobrem a revisao, nao necessariamente o mes. Ausencia de item nao prova valor zero.' limite
+  from revisoes r
+  cross join lateral (
+    select jsonb_object_agg(k.campo,coalesce(x.confirmados,'[]'::jsonb)) fatos,
+      jsonb_object_agg(k.campo,x.sem_data) sem_data
+    from (values
+      ('saldos_mensais','competencia',false),
+      ('pagamentos','data_debito',true),
+      ('creditos_externos','data_credito',true),
+      ('transferencias_internas','data',true)
+    ) k(campo,data_key,tem_dia)
+    cross join lateral (
+      select jsonb_agg(j order by ord) filter(where
+        d.valida and left(j->>k.data_key,7)=r.mes) confirmados,
+        count(*) filter(where not d.valida) sem_data
+      from jsonb_array_elements(case when jsonb_typeof(r.snapshot->k.campo)='array'
+        then r.snapshot->k.campo else '[]'::jsonb end) with ordinality item(j,ord)
+      cross join lateral (select case when k.tem_dia
+        then coalesce(j->>k.data_key,'') ~ '^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$'
+        else coalesce(j->>k.data_key,'') ~ '^[0-9]{4}-(0[1-9]|1[0-2])$' end valida) d
+    ) x
+  ) m
+  where r.period_start<to_date(r.mes||'-01','YYYY-MM-DD')+interval '1 month'
+    and r.period_end>=to_date(r.mes||'-01','YYYY-MM-DD')
+    and r.snapshot ?| array['saldos_mensais','pagamentos','creditos_externos','transferencias_internas','caso_comparativo']
 ), mensagens as (
   select a.escola,d.run_id,r.recorded_at,d.sent_at,d.sent_subject,
     case when a.corte is null then d.status end situacao_atual,
@@ -104,13 +148,14 @@ select a.escola,a.mes,a.instante,
   case when a.corte is null then 'estado_atual' else 'reconstrucao_por_eventos' end modalidade,
   coalesce((select jsonb_object_agg(g.tabela,jsonb_build_object('quantidade',g.quantidade,'dados',g.registros)) from agrupado g where g.escola=a.escola),'{}'::jsonb) operacional,
   coalesce((select jsonb_agg(to_jsonb(f)-'escola' order by f.memory_key,f.programa) from financeiro f where f.escola=a.escola),'[]'::jsonb) memoria_financeira,
+  coalesce((select jsonb_agg(to_jsonb(f)-'escola' order by f.memory_key) from financeiro_legado f where f.escola=a.escola),'[]'::jsonb) memoria_financeira_legado,
   coalesce((select jsonb_agg(to_jsonb(m)-'escola' order by m.recorded_at,m.run_id) from mensagens m where m.escola=a.escola),'[]'::jsonb) comunicacoes,
   coalesce((select jsonb_agg(g.registro order by g.registro->>'contact_date',g.registro->>'id') from gerais g where g.escola=a.escola),'[]'::jsonb) contatos_gerais_sem_competencia,
   coalesce((select jsonb_agg(to_jsonb(v)-'escola' order by v.action,v.field_no,v.category) from valores_anuais v where v.escola=a.escola),'[]'::jsonb) valores_demonstrativos_por_periodo,
   jsonb_build_object('provisorios',case when a.corte is null then 'registro_atual'
     else 'historico a partir da observacao inicial ou evento real, ausencia anterior nao prova zero' end,
     'provisorios_marco', (select min(observed_at) from radar_private.pdde_provisional_memory_baseline),
-    'financeiro','revisoes registradas ate o corte, nao prova cobertura de todos os movimentos',
+    'financeiro','revisoes registradas ate o corte, nao prova cobertura de todos os movimentos. Legado separado por data do item e contexto da fonte',
     'comunicacoes',case when a.corte is null then 'metadados e checklist presentes, nao e corpo integral'
     else 'somente envios datados com rodada conhecida antes do corte, historico integral de mensagens nao comprovado' end,
     'contatos','contatos gerais nao sao atribuiveis automaticamente a competencia',
