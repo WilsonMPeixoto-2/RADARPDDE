@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 from consulta import ROOT, SQL, render, valid
 from continuity_catalog import build_snapshot, require_current, DEFAULT_MANIFEST, DEFAULT_INDEX
+from criterios import resolve_binding
 
 BASE = 'docs/auditoria-operacional/'
 COMMON = [BASE+'DECISION_LOG.md',BASE+'PROMPT_MESTRE.md']
@@ -44,14 +45,54 @@ def prepare(mes,escola,tarefa,programa=None):
     sql=sql.replace("'2026-11'::text as mes","'"+mes+"'::text as mes",1).replace("array['04.00.000']","array['"+escola+"']",1)
     sql=sql.replace('null::text as tarefa', "'"+tarefa+"'::text as tarefa",1)
     if programa is not None: sql=sql.replace('null::text as programa', "'"+programa+"'::text as programa",1)
-    result={'esquema':'radar-retomada-v1','escopo':{'escola':escola,'competencia':mes,'tarefa':tarefa,'programa':programa},
+    result={'esquema':'radar-retomada-v2','escopo':{'escola':escola,'competencia':mes,'tarefa':tarefa,'programa':programa},
       'regras':sources,
       'consultas':{'1_memoria_anteriores':sql,'2_fontes':render('fontes',mes=mes,escolas=[escola]),
         '3_posicao_atual_resumo':render('atual',mes=mes,escolas=[escola],modo='resumo'),
-        '4_ficha_com_comprovante_privado':render('atual',mes=mes,escolas=[escola],modo='ficha')},
-      'orientacao':'Consultar as etapas 1–3 antes de abrir o acervo. Use pontos_de_retomada para a modalidade e programa, não o último relatório histórico. Sem programa explícito, examine os programas separadamente; cabeças concorrentes exigem conciliação. A ficha em 4 emite comprovante privado; necessária para ação, relatório comprovado e minuta. Quando disponível na main, a consulta memoria_integral recupera conteúdo completo. Não repetir leitura por troca de agente. Verificar apenas novas versões, lacunas materiais ou regra/dependência alterada. Ausência de evidência não significa falta da escola.',
-      'fechamento':'Registrar a passagem validada com cada conclusão ligada a fonte/regra e cada intervenção relida; não considerar encerrada antes da persistência e confirmação no destino.'}
+        '4_memoria_integral_leitura':render('memoria_integral',mes=mes,escolas=[escola]),
+        '5_fila_memoria_leitura':memory_queue(escola,mes,programa),
+        '6_memoria_financeira_normalizada':financial_memory(escola,mes),
+        '7_ficha_com_comprovante_privado':render('atual',mes=mes,escolas=[escola],modo='ficha')},
+      'contrato_fechamento':2,
+      'criterios_com_proveniencia':{'catalogo':'docs/radar-intelligence/criterios-sources.json',
+        'consulta':'python3 -B tools/radar-intelligence/criterios.py buscar "PERGUNTA"',
+        'orientacao':'Use criterio_id e criterio_versao quando houver correspondência comprovada; para outro critério, vincule documento e seção com hash exato. Não reatribuia regras vigentes a conclusões históricas.'},
+      'orientacao':'Consultar as etapas 1, 2, 4 e 5 antes de abrir o acervo; a etapa 3 é leitura resumida conforme contrato de pdde_consultar. Use pontos_de_retomada para a modalidade e programa, não o último relatório histórico. Sem programa explícito, examine os programas separadamente; cabeças concorrentes exigem conciliação. A consulta financeira 6 separa contas, movimentos e saldos comprovados; ausência de conta ou extrato não significa zero. A ficha em 7 emite comprovante privado; necessária para ação, relatório comprovado e minuta. A memória integral em 4 recupera os dados registrados. A fila em 5 marca eventos posteriores ao marco sem passagem comprovada (não prova atuação de IA nem erro); investigue somente os relevantes. Se total_na_pagina_ou_restante exceder 200, prossiga com fila --antes-evento ULTIMO_ID. Não repetir leitura por troca de agente. Verificar apenas novas versões, lacunas materiais ou regra/dependência alterada. Ausência de evidência não significa falta da escola.',
+      'fechamento':'Registrar nova passagem com contrato=2, conclusão ligada a fonte/regra versionada e cada intervenção confirmada ao evento de auditoria exato (tabela, registro, ação, versões antes/depois, releitura). Não considerar encerrada antes da persistência e confirmação no destino; nunca confundir memória de consulta com nova análise.'}
     return result
+
+def memory_queue(escola, mes, programa=None, antes_evento=None):
+    """Eventos recentes para conferir no recorte, sem recuperar payload individual."""
+    valid(escola,r'[0-9]{2}[.][0-9]{2}[.][0-9]{3}')
+    valid(mes,r'[0-9]{4}-(0[1-9]|1[0-2])')
+    if programa is not None: valid(programa,r'[A-Za-z0-9_.-]{1,80}')
+    if antes_evento is not None: need(type(antes_evento) is int and antes_evento>0,'Cursor de evento inválido')
+    scope=" and (programa='"+programa+"' or programa is null)" if programa and programa!='SEM_PROGRAMA' else (" and programa is null" if programa=='SEM_PROGRAMA' else '')
+    return ("select event_id,table_name,record_id,action,occurred_at,escola,competencia,programa,"
+            "versao_anterior,versao_posterior,estado_memoria,inicio_observacao,count(*) over() as total_na_pagina_ou_restante "
+            "from radar_private.pdde_analysis_memory_queue where escola='"+escola+
+            "' and competencia='"+mes+"'"+scope+
+            (" and event_id<"+str(antes_evento) if antes_evento is not None else "")+" order by event_id desc limit 200;")
+
+def financial_memory(escola, mes, nota=None):
+    """Consulta normalizada por conta/mês, sem somar notas e extratos."""
+    valid(escola,r'[0-9]{2}[.][0-9]{2}[.][0-9]{3}')
+    valid(mes,r'[0-9]{4}-(0[1-9]|1[0-2])')
+    start=dt.date.fromisoformat(mes+'-01')
+    end=start.replace(day=calendar.monthrange(start.year,start.month)[1])
+    if nota is not None:
+        valid(nota,r'[A-Za-z0-9_:./-]{1,240}')
+        return "select radar_private.pdde_financial_invoice_links('"+escola+"','"+nota+"',statement_timestamp()) as vinculos;"
+    return f"""with contas as (
+ select account_key,account_kind from radar_private.pdde_financial_accounts where school_id='{escola}'
+)
+select '{escola}' escola,'{mes}' competencia,
+ case when exists(select 1 from contas) then 'contas_identificadas' else 'sem_conta_identificada' end estado,
+ coalesce((select jsonb_agg(jsonb_build_object('tipo',account_kind,'memoria',
+ radar_private.pdde_financial_period('{escola}',account_key,'{start}'::date,'{end}'::date,statement_timestamp()))
+ order by account_key) from contas),'[]'::jsonb) contas,
+ 'Ausência de conta ou extrato não prova valor zero. Não some notas e movimentos.' limite;
+"""
 
 def coverage(inicio,fim,escolas=None):
     """Gera cobertura agregada sem carregar conteúdo integral de cada registro."""
@@ -72,10 +113,39 @@ def need(condition,message):
     if not condition: raise ValueError(message)
 def nonblank(x):return isinstance(x,str) and bool(x.strip())
 
+def verified_rule(c, v):
+    """Verifica a referência exata; não certifica o mérito nem inventa vigência."""
+    has_id=nonblank(c.get('criterio_id'))
+    has_version=nonblank(c.get('criterio_versao'))
+    need(has_id==has_version,'Informe ID e versão do critério conjuntamente')
+    day=dt.datetime.fromisoformat(v['analisado_em'].replace('Z','+00:00')).astimezone(ZoneInfo('America/Sao_Paulo')).date()
+    today=dt.datetime.now(ZoneInfo('America/Sao_Paulo')).date()
+    if has_id:
+        binding=resolve_binding(c['criterio_id'],c['criterio_versao'],task=v['tarefa'],program=v['programa'],
+            as_of=day.isoformat() if day<today else None,repo=ROOT)
+        need(c['regra_sha256']==binding['version_sha256'] or any(f.get('source_sha256')==c['regra_sha256'] for f in binding['sources']),
+             'Digest da regra não corresponde à versão vinculada')
+        return {'conclusao':c['id'],'tipo':'criterio_versionado','vinculo':binding}
+    # A primeira versão do catálogo cobre somente critérios comprovados.
+    # Um critério não catalogado demanda fonte atual e seção verificável, não aproximação.
+    f=c.get('regra_fonte')
+    need(isinstance(f,dict) and nonblank(f.get('secao')),'Vincule critério ou documento/seção da regra')
+    path=valid(f.get('caminho'),r'docs/[-_./a-zA-Z0-9]+[.]md')
+    target=(ROOT/path).resolve()
+    need('..' not in Path(path).parts and target.is_relative_to(ROOT/'docs') and target.is_file(),'Fonte da regra fora do repositório')
+    b=target.read_bytes()
+    need(hashlib.sha256(b).hexdigest()==c['regra_sha256'],'A versão da fonte da regra mudou')
+    need(f['secao'] in b.decode('utf-8'),'Seção da regra ausente na fonte')
+    need(day==today,'Passagem anterior exige critério com vigência comprovada, não fonte atual')
+    return {'conclusao':c['id'],'tipo':'fonte_regra_atual','caminho':path,'secao':f['secao'],
+            'sha256':c['regra_sha256'],'limite':'Referência verificada, validade contextual depende do analista.'}
+
 def validate_checkpoint(v):
     """Contrato mínimo para novas análises, sem fabricar memória de rodadas antigas."""
     need(isinstance(v,dict),'Passagem deve ser objeto')
     need(v.get('role')=='memoria_analise_v1','Tipo de passagem inválido')
+    need('contrato' not in v or v['contrato'] in (1,2),'Contrato desconhecido')
+    strict=v.get('contrato')==2
     valid(v.get('escola'),r'[0-9]{2}[.][0-9]{2}[.][0-9]{3}')
     valid(v.get('competencia'),r'[0-9]{4}-(0[1-9]|1[0-2])')
     need(v.get('tarefa') in TASKS and nonblank(v.get('executor')),'Identifique tarefa e executor')
@@ -102,7 +172,7 @@ def validate_checkpoint(v):
             need(nonblank(f.get('versao')) and nonblank(f.get('localizacao')),'Fonte examinada exige versão e localização')
             need(nonblank(f.get('observacao')),'Preserve o dado/observação extraído')
         refs[f['id']]=f
-    ids=set()
+    ids=set();bindings=[]
     for c in v['conclusoes']:
         need(isinstance(c,dict) and nonblank(c.get('id')) and c['id'] not in ids,'Conclusão sem identidade ou duplicada')
         ids.add(c['id'])
@@ -113,30 +183,47 @@ def validate_checkpoint(v):
             need(bool(c['fontes']) and all(refs[x]['estado'] in ('reutilizada','nova','alterada') for x in c['fontes']),'Conclusão comprovada exige evidência examinada')
             need(nonblank(c.get('regra')),'Conclusão comprovada exige regra aplicável')
             valid(c.get('regra_sha256'),r'[a-f0-9]{64}')
+            if strict: bindings.append(verified_rule(c,v))
     need(v['estado']!='concluida' or v['conclusoes'],'Não conclua uma análise sem conclusão registrada')
     for o in v['operacoes']:
         need(isinstance(o,dict) and o.get('conclusao') in ids and nonblank(o.get('registro')),'Operação sem vínculo')
         need(o.get('estado') in ('nao_executada','confirmada','impedida'),'Classifique a operação')
         if o['estado']=='confirmada':
-            need(nonblank(o.get('releitura')) and o.get('depois') is not None,'Gravação precisa de releitura e versão posterior')
+            need(nonblank(o.get('releitura')),'Gravação precisa de releitura')
+            if strict:
+                need(o.get('tabela') in ('pendencies','verifications','registered_invoices','assets',
+                    'pendency_attempts','pendency_contacts','quality_provisional_movements'),'Tabela auditada obrigatória')
+                need(type(o.get('evento_auditoria')) is int and 0<int(o['evento_auditoria'])<10**18,'Evento de auditoria obrigatório')
+                need(o.get('acao_auditoria') in ('INSERT','UPDATE','DELETE'),'Ação auditada obrigatória')
+                need('antes' in o and 'depois' in o,'Informe ambas versões, nula apenas em inclusão/exclusão')
+                for k in ('antes','depois'):
+                    n=o[k]; need(n is None or (type(n) is int and n>0),'Versão inválida')
+                action=o['acao_auditoria']
+                need((o['antes'] is None)==(action=='INSERT') and (o['depois'] is None)==(action=='DELETE'),'Versões não correspondem ao tipo de evento')
+            else:
+                need(o.get('depois') is not None,'Gravação precisa de versão posterior')
         if v['estado']=='concluida': need(o['estado']!='impedida','Não conclua com operação impedida')
     need(v['estado']!='concluida' or all(c['estado'] in ('comprovada','nao_aplicavel') for c in v['conclusoes']),'Não conclua com análise parcial ou sem prova')
     for l in v['lacunas']:
         need(isinstance(l,dict) and nonblank(l.get('descricao')) and type(l.get('material')) is bool,'Classifique se a lacuna é material')
     need(v['estado']!='concluida' or not any(l['material'] for l in v['lacunas']),'Não conclua com lacuna material')
+    if strict:
+        ids_eventos=[o['evento_auditoria'] for o in v['operacoes'] if o['estado']=='confirmada']
+        need(len(ids_eventos)==len(set(ids_eventos)),'Não duplique evento no fechamento')
     if not v['aprendizados']: need(nonblank(v.get('sem_novo_aprendizado')),'Explique ausência de aprendizado novo')
     for a in v['aprendizados']:
         need(all(nonblank(a.get(k)) for k in ('problema','tentativa','solucao','prova','limite')),'Aprendizado precisa ser reutilizável e comprovado')
     return {'status':'estrutura_validada','fingerprint_sha256':hashlib.sha256(json.dumps(v,sort_keys=True,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode()).hexdigest(),
-        'source_ref':v,'limite':'Estrutura e vínculos validados, não o mérito. Persistir na rodada privada autorizada, indexar na main e reler antes de declarar conclusão.'}
+        'source_ref':v,'criterios_verificados':bindings,'limite':'Estrutura e vínculos validados, não o mérito. Persistir na rodada privada autorizada, indexar na main e reler antes de declarar conclusão.'}
 
 def prepare_record(v, path, commit, blob):
     """Prepara registro imutável e entrada do índice, não executa gravação."""
-    validate_checkpoint(v)
+    validation=validate_checkpoint(v)
+    need(v.get('contrato')==2,'Novas passagens devem usar contrato de fechamento v2')
     valid(path,r'docs/[-_./a-zA-Z0-9]+[.]md')
     need('..' not in Path(path).parts, 'Caminho inválido')
     valid(commit,r'[a-f0-9]{40}');valid(blob,r'[a-f0-9]{40}')
-    ref=dict(v,git=path,commit=commit,blob=blob)
+    ref=dict(v,git=path,commit=commit,blob=blob,criterios_verificados=validation['criterios_verificados'])
     fingerprint=hashlib.sha256(json.dumps(ref,sort_keys=True,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode()).hexdigest()
     month=v['competencia'];year,mon=map(int,month.split('-'))
     start=month+'-01';end=month+'-'+str(calendar.monthrange(year,mon)[1])
@@ -167,21 +254,46 @@ novo as (
          'Passagem estruturada de análise RADAR Intelligence','{fingerprint}',
          convert_from(decode('{encoded}','base64'),'UTF8')::jsonb
  where {predecessor}
- on conflict(run_id) do nothing returning run_id
+ on conflict do nothing returning run_id
 )
 select case when exists(select 1 from novo) then 'gravado'
  when exists(select 1 from radar_private.pdde_evidence_runs where run_id='{ident}' and fingerprint_sha256='{fingerprint}') then 'ja_registrado_identico'
  when not ({predecessor}) then 'antecessor_ausente_incompativel_ou_superado'
  else 'conflito_ou_releitura_necessaria' end resultado;"""
-    return {'sql':sql,'entrada_indice':{'id':ident,'tipo':'retomada_analise','data':day,'periodo':[start,end],
+    verify=f"""with proposta as (select convert_from(decode('{encoded}','base64'),'UTF8')::jsonb refs)
+select run_id,fingerprint_sha256,recorded_at,source_refs=p.refs as conteudo_igual,
+ scope_start='{start}'::date and scope_end='{end}'::date as periodo_igual,
+ observed_on='{day}'::date as observacao_igual
+from radar_private.pdde_evidence_runs cross join proposta p
+where run_id='{ident}';"""
+    return {'sql':sql,'sql_verificacao':verify,'entrada_indice':{'id':ident,'tipo':'retomada_analise','data':day,'periodo':[start,end],
          'caminho':path,'mes_principal':month,'commit':commit,'blob':blob},
          'fingerprint_sha256':fingerprint,
          'orientacao':'Confirme o caminho e o blob em main antes de executar. Registre a entrada no índice e releia a linha no Supabase. Não publique source_ref ou o SQL com conteúdo privado no GitHub. Conflito requer releitura; nunca sobrescrever uma rodada.'}
+
+def confirm_record(prepared, rows):
+    """Verifica a releitura exata da proposta; o índice/marco ainda é outra etapa."""
+    need(isinstance(prepared,dict) and isinstance(rows,list) and len(rows)==1,'Releitura exige uma única passagem')
+    r=rows[0]; idx=prepared['entrada_indice']
+    need(r.get('run_id')==idx['id'] and r.get('fingerprint_sha256')==prepared['fingerprint_sha256'],
+         'ID ou fingerprint da passagem diverge')
+    need(all(r.get(k) is True for k in ('conteudo_igual','periodo_igual','observacao_igual')),
+         'Conteúdo ou datas da gravação divergem')
+    need(nonblank(r.get('recorded_at')),'Instante de registro ausente')
+    stamp=dt.datetime.fromisoformat(r['recorded_at'].replace('Z','+00:00'))
+    need(stamp.tzinfo is not None,'Instante sem fuso')
+    return {'status':'registro_privado_confirmado','rodada':idx['id'],'fingerprint_sha256':r['fingerprint_sha256'],
+      'recorded_at':r['recorded_at'],'entrada_indice':idx,
+      'limite':'Confirma a passagem gravada, não certifica mérito nem fechamento do índice/marco. Valide o controle após publicar.'}
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     subs=cli.add_subparsers(dest='cmd',required=True)
     p=subs.add_parser('preparar');p.add_argument('--mes',required=True);p.add_argument('--escola',required=True);p.add_argument('--tarefa',choices=TASKS,required=True);p.add_argument('--programa')
+    f=subs.add_parser('fila');f.add_argument('--mes',required=True);f.add_argument('--escola',required=True);f.add_argument('--programa');f.add_argument('--antes-evento',type=int)
+    m=subs.add_parser('financeiro');m.add_argument('--mes',required=True);m.add_argument('--escola',required=True);m.add_argument('--nota')
+    c=subs.add_parser('confirmar-registro');c.add_argument('proposta',type=Path);c.add_argument('releitura',type=Path)
+
     c=subs.add_parser('cobertura');c.add_argument('--inicio',required=True);c.add_argument('--fim',required=True);c.add_argument('--escola',action='append')
     v=subs.add_parser('validar-passagem');v.add_argument('json',type=Path)
     r=subs.add_parser('preparar-registro');r.add_argument('json',type=Path)
@@ -189,6 +301,13 @@ def main():
     a=cli.parse_args()
     try:
         if a.cmd=='preparar': result=prepare(a.mes,a.escola,a.tarefa,a.programa)
+        elif a.cmd=='fila':
+            print(memory_queue(a.escola,a.mes,a.programa,a.antes_evento));return
+        elif a.cmd=='financeiro':
+            print(financial_memory(a.escola,a.mes,a.nota));return
+        elif a.cmd=='confirmar-registro':
+            result=confirm_record(json.loads(a.proposta.read_text(encoding='utf-8')),json.loads(a.releitura.read_text(encoding='utf-8')))
+
         elif a.cmd=='cobertura':
             print(coverage(a.inicio,a.fim,a.escola));return
         else:

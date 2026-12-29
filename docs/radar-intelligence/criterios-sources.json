@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "notice": "Roteamento de referências, não criação de critérios nem autorização de operação. A fonte vigente e o contexto comprovado determinam a aplicação; exemplo histórico não é precedente automático.",
+  "rules": [
+    {
+      "id": "pdde.financeiro.estornos-recomposicoes",
+      "label": "Estorno, devolução, ressarcimento ou recomposição",
+      "authority": "procedimento_metodologico",
+      "precedence": 20,
+      "valid_from": null,
+      "valid_until": null,
+      "validity_basis": "Procedimento atual sem data de vigência individual explícita; não presumir aplicação retroativa.",
+      "scope": {"tasks": ["consulta", "analise_tecnica", "reanálise", "comparacao", "comunicacao"], "programs": ["todos"], "condition": "Reconstrução de crédito e débito, com origem e vínculo comprovados; não classificar apenas pela coincidência de valores."},
+      "aliases": ["devolução de saldo por erro no pagamento", "devolução por erro de pagamento", "pix devolvido", "estorno de pagamento", "ressarcimento de despesa", "recomposição de saldo"],
+      "intent_groups": [["devolução", "devolvido", "estorno", "estornado", "ressarcimento", "recomposição"], ["pagamento", "pix", "débito", "crédito", "saldo", "despesa", "valor"]],
+      "sources": [
+        {"path": "docs/auditoria-operacional/METODOLOGIA.md", "marker": "- Verifique cobranças agrupadas, parcelas,", "mode": "line", "role": "metodo"},
+        {"path": "docs/auditoria-operacional/aprendizados/README.md", "marker": "| Pix devolvido |", "mode": "line", "role": "exemplo"},
+        {"path": "docs/auditoria-operacional/aprendizados/CADERNO_2026-11-28.md", "marker": "Esses exemplos foram extraídos da memória remota examinada;", "mode": "line", "role": "limite"},
+        {"path": "docs/auditoria-operacional/DECISION_LOG.md", "marker": "4. **Quem resolve.**", "mode": "line", "role": "decisao"}
+      ]
+    },
+    {
+      "id": "pdde.financeiro.competencia-pagamento",
+      "label": "Nota fiscal, extrato e pagamento em competências diferentes",
+      "authority": "procedimento_metodologico",
+      "precedence": 20,
+      "valid_from": null,
+      "valid_until": null,
+      "validity_basis": "Procedimento atual; não inferir data individual de vigência da seção.",
+      "scope": {"tasks": ["consulta", "analise_tecnica", "reanálise", "comparacao", "comunicacao"], "programs": ["todos"], "condition": "Conciliação do documento fiscal, comprovante e débito bancário; distinguir emissão, pagamento e contabilização."},
+      "aliases": ["nota fiscal e extrato em meses diferentes", "nota fiscal paga em outro mês", "nota paga em outro mês", "data de emissão e competência", "competência financeira", "nota fiscal e pagamento em competências diferentes"],
+      "intent_groups": [["nota", "nf", "emissão", "fatura"], ["mês", "meses", "competência", "competências", "outubro", "novembro", "setembro"], ["diferentes", "outro", "anterior", "posterior", "pagamento", "extrato", "pix"]],
+      "sources": [
+        {"path": "docs/auditoria-operacional/METODOLOGIA.md", "marker": "**Nota paga em outro mês.**", "mode": "line", "role": "metodo"},
+        {"path": "docs/auditoria-operacional/METODOLOGIA.md", "marker": "- Compare cada pagamento externo com a linha do Demonstrativo,", "mode": "line", "role": "metodo"},
+        {"path": "docs/auditoria-operacional/aprendizados/README.md", "marker": "- **Data de emissão ≠ competência:**", "mode": "line", "role": "exemplo"},
+        {"path": "docs/auditoria-operacional/DECISION_LOG.md", "marker": "4. **Quem resolve.**", "mode": "line", "role": "decisao"}
+      ]
+    },
+    {
+      "id": "pdde.financeiro.pagamentos-multiplos",
+      "label": "Parcelas, pagamentos complementares e débitos agrupados",
+      "authority": "procedimento_metodologico",
+      "precedence": 20,
+      "valid_from": null,
+      "valid_until": null,
+      "validity_basis": "Procedimento atual; não inferir data individual de vigência da seção.",
+      "scope": {"tasks": ["consulta", "analise_tecnica", "reanálise", "comparacao", "comunicacao"], "programs": ["todos"], "condition": "Conciliação de relações múltiplas entre despesa e pagamentos com identidade e evidência; sem duplicar o valor."},
+      "aliases": ["pagamento em duas parcelas", "pagamentos parciais de uma nota", "pagamento fracionado", "débito que quita mais de uma nota", "pagamentos complementares", "duas transferências para uma nota", "parcelamento"],
+      "intent_groups": [["pagamento", "pagamentos", "débito", "débitos", "pix", "transferências", "nota"], ["parcela", "parcelas", "parcelado", "parcelamento", "fracionado", "complementar", "complementares", "agrupado", "agrupados"]],
+      "sources": [
+        {"path": "docs/auditoria-operacional/METODOLOGIA.md", "marker": "- Verifique cobranças agrupadas, parcelas,", "mode": "line", "role": "metodo"},
+        {"path": "docs/auditoria-operacional/runbooks/CONSULTAS_ANALITICAS.md", "marker": "Registre as referências com identificador de fonte, período, versão e página ou célula.", "mode": "line", "role": "metodo"},
+        {"path": "docs/auditoria-operacional/aprendizados/README.md", "marker": "| Dois pagamentos de mesmo valor |", "mode": "line", "role": "exemplo"},
+        {"path": "docs/auditoria-operacional/DECISION_LOG.md", "marker": "4. **Quem resolve.**", "mode": "line", "role": "decisao"}
+      ]
+    },
+    {
+      "id": "pdde.entregas.posteriores",
+      "label": "Entrega posterior e reanálise antes da cobrança",
+      "authority": "decisao_proprietario",
+      "precedence": 100,
+      "valid_from": "2026-12-03",
+      "valid_until": "2026-12-20",
+      "validity_basis": "Decisão de 03/12, posteriormente ampliada em 20/12. Limite exclusivo representa substituição do roteiro de recuperação para consultas atuais; não revoga os critérios compatíveis.",
+      "scope": {"tasks": ["consulta", "analise_tecnica", "reanálise", "comunicacao"], "programs": ["todos"], "condition": "Revisão de pendências e documentos antes de redigir comunicação."},
+      "aliases": ["entrega posterior", "nova entrega", "documento entregue depois", "reanálise da pendência", "cobrança já atendida", "correção retroativa"],
+      "intent_groups": [["entrega", "documento", "documentos", "arquivo", "correção", "pendência"], ["posterior", "posteriores", "depois", "retroativa", "retroativo", "corrigido", "corrigidos", "reanálise", "reenviado", "reenviados", "atendida", "atendido"]],
+      "sources": [
+        {"path": "docs/auditoria-operacional/DECISION_LOG.md", "marker": "## Revisão de pendências antes do e-mail à escola — 03/12/2026", "mode": "section", "role": "decisao"}
+      ]
+    },
+    {
+      "id": "pdde.entregas.posteriores",
+      "label": "Entrega posterior em análise atual ou retroativa — decisão de 20/12",
+      "authority": "decisao_proprietario",
+      "precedence": 100,
+      "valid_from": "2026-12-20",
+      "valid_until": null,
+      "validity_basis": "Orientação expressa de 20/12 amplia o alcance a cada análise, inclusive retroativa, de ambas as carteiras; preserva versões e autorizações.",
+      "scope": {"tasks": ["consulta", "analise_tecnica", "reanálise", "comunicacao", "comparacao"], "programs": ["todos"], "condition": "Entrega posterior localizada: preservar competência de origem, versão anterior, evidência, providência e reanálise; cobrar apenas o remanescente."},
+      "aliases": ["entrega posterior", "nova entrega", "documento entregue depois", "reanálise da pendência", "cobrança já atendida", "correção retroativa", "entrega retroativa", "novos documentos"],
+      "intent_groups": [["entrega", "documento", "documentos", "arquivo", "correção", "pendência"], ["posterior", "posteriores", "depois", "retroativa", "retroativo", "corrigido", "corrigidos", "reanálise", "reenviado", "reenviados", "atendida", "atendido"]],
+      "sources": [
+        {"path": "docs/auditoria-operacional/DECISION_LOG.md", "marker": "### Entregas posteriores e redação", "mode": "section", "role": "decisao"},
+        {"path": "docs/auditoria-operacional/DECISION_LOG.md", "marker": "## Continuidade das consultas em 20/12/2026", "mode": "section", "role": "decisao"},
+        {"path": "docs/auditoria-operacional/DECISION_LOG.md", "marker": "### Quem deve resolver o achado", "mode": "section", "role": "decisao"}
+      ]
+    },
+    {
+      "id": "pdde.financeiro.rendimento-desconhecido",
+      "label": "Rendimento desconhecido não equivale a zero",
+      "authority": "decisao_proprietario",
+      "precedence": 100,
+      "valid_from": "2026-12-20",
+      "valid_until": null,
+      "validity_basis": "Decisão de 20/12, sob Entregas posteriores e redação.",
+      "scope": {"tasks": ["consulta", "analise_tecnica", "reanálise", "comparacao", "comunicacao"], "programs": ["todos"], "condition": "Ausência de prova de rendimento, inclusive extrato não localizado; não confundir valor desconhecido com inexistência ou ausência de movimentação."},
+      "aliases": ["rendimento zero", "rendimento desconhecido", "rendimento sem extrato", "juros sem comprovante", "investimento sem movimento"],
+      "intent_groups": [["rendimento", "rendimentos", "juros", "investimento"], ["zero", "desconhecido", "ausência", "sem", "vazio", "negativo"]],
+      "sources": [
+        {"path": "docs/auditoria-operacional/DECISION_LOG.md", "marker": "### Entregas posteriores e redação", "mode": "section", "role": "decisao"}
+      ]
+    },
+    {
+      "id": "pdde.financeiro.despesa-a-identificar",
+      "label": "Despesa a identificar não equivale a ação a classificar",
+      "authority": "decisao_proprietario",
+      "precedence": 100,
+      "valid_from": "2026-11-29",
+      "valid_until": null,
+      "validity_basis": "Esclarecimento expresso de 29/11 corrigindo orientação anterior.",
+      "scope": {"tasks": ["consulta", "analise_tecnica", "reanálise", "comparacao", "comunicacao"], "programs": ["BASIC", "QUALITY", "qualidade", "basico"], "condition": "Identificar a despesa por evidência antes de tratar apenas a classificação da ação financiadora."},
+      "aliases": ["despesa a identificar", "débito sem documentação", "ação a identificar", "despesa sem ação definida"],
+      "intent_groups": [["despesa", "débito", "ação"], ["identificar", "classificar", "identificação", "classificação"]],
+      "sources": [
+        {"path": "docs/auditoria-operacional/DECISION_LOG.md", "marker": "## Despesa a identificar", "mode": "section", "role": "decisao"}
+      ]
+    },
+    {
+      "id": "pdde.cobranca.exigibilidade-responsabilidade",
+      "label": "Exigibilidade, responsabilidade e limitação das cobranças",
+      "authority": "decisao_proprietario",
+      "precedence": 100,
+      "valid_from": "2026-12-13",
+      "valid_until": null,
+      "validity_basis": "Diretrizes explícitas de 13/12, mantidas sob a orientação vigente; consulte também a matriz de responsabilidades e as decisões posteriores.",
+      "scope": {"tasks": ["consulta", "analise_tecnica", "reanálise", "comunicacao"], "programs": ["todos"], "condition": "Só classificar erro ou pendência e comunicar quando critério já expresso, aplicável e responsabilidade da escola comprovada; dúvida exige consulta."},
+      "aliases": ["critérios de aceite", "critério de pendência", "quem deve resolver", "erro interno da gad", "cobrança documental", "documento obrigatório"],
+      "intent_groups": [["critério", "cobrança", "pendência", "erro", "documento"], ["aceite", "exigibilidade", "exigível", "responsabilidade", "interno", "obrigatório", "resolver"]],
+      "sources": [
+        {"path": "docs/auditoria-operacional/DECISION_LOG.md", "marker": "## Diretrizes de 13 de dezembro de 2026", "mode": "heading_intro", "role": "data"},
+        {"path": "docs/auditoria-operacional/DECISION_LOG.md", "marker": "4. **Quem resolve.**", "mode": "line", "role": "decisao"}
+      ]
+    },
+    {
+      "id": "pdde.documental.pesquisa-de-precos",
+      "label": "Conferência de pesquisa de preços e justificativas",
+      "authority": "procedimento_metodologico",
+      "precedence": 20,
+      "valid_from": null,
+      "valid_until": null,
+      "validity_basis": "Procedimento atual, subordinado à exigibilidade e responsabilidade expressas pelo proprietário.",
+      "scope": {"tasks": ["consulta", "analise_tecnica", "reanálise", "comparacao", "comunicacao"], "programs": ["todos"], "condition": "Conferência do documento, propostas, objeto, preços, cálculo, justificativas e versão assinada. Não criar exigência por analogia."},
+      "aliases": ["pesquisa de preços", "cotação divergente", "fornecedor não foi o menor preço", "menor proposta"],
+      "intent_groups": [["pesquisa", "proposta", "cotação", "fornecedor"], ["preço", "preços", "menor", "vencedor", "divergente"]],
+      "sources": [
+        {"path": "docs/auditoria-operacional/METODOLOGIA.md", "marker": "- Examine as abas relevantes da pesquisa.", "mode": "line", "role": "metodo"},
+        {"path": "docs/auditoria-operacional/PROMPT_MESTRE_INTEGRAL.md", "marker": "Verifique divergências entre o fornecedor vencedor e a proposta de menor valor,", "mode": "line", "role": "metodo"},
+        {"path": "docs/auditoria-operacional/DECISION_LOG.md", "marker": "4. **Quem resolve.**", "mode": "line", "role": "decisao"}
+      ]
+    }
+  ]
+}

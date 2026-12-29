@@ -78,7 +78,9 @@ declare
         '20261218053000',
         '20261220152351',
         '20261229020021',
-        '20261229020110'
+        '20261229020110',
+        '20261229050002',
+        '20261229050031'
     ];
     v_actual text[];
     v_missing_extensions text[];
@@ -98,7 +100,9 @@ begin
     foreach v_memory_table in array array[
         'pdde_evidence_runs', 'pdde_quality_sources', 'pdde_quality_amounts',
         'pdde_mail_dispatches', 'pdde_pendency_snapshots', 'pdde_financial_memory', 'pdde_consulta_recibos',
-        'pdde_provisional_memory_baseline'
+        'pdde_provisional_memory_baseline',
+        'pdde_financial_sources','pdde_financial_accounts','pdde_financial_statement_revisions',
+        'pdde_financial_movement_revisions','pdde_financial_invoice_allocations','pdde_analysis_memory_start'
     ] loop
         if to_regclass('radar_private.' || v_memory_table) is null
            or to_regclass('public.' || v_memory_table) is not null then
@@ -123,6 +127,37 @@ begin
        or not exists (select 1 from pg_trigger where tgrelid='public.quality_provisional_movements'::regclass
           and tgname='quality_provisional_movements_capture_audit' and tgenabled='O') then
         raise exception 'PROVISIONAL_MEMORY_CONTRACT_MISMATCH';
+    end if;
+
+    -- A memória financeira normalizada e a fila de fechamento são privadas.
+    foreach v_memory_table in array array['pdde_analysis_audit_scope','pdde_analysis_memory_queue'] loop
+        if to_regclass('radar_private.' || v_memory_table) is null
+           or (select reloptions @> array['security_invoker=true'] from pg_class
+               where oid=to_regclass('radar_private.' || v_memory_table)) is not true
+           or has_table_privilege('anon','radar_private.'||v_memory_table,'SELECT')
+           or has_table_privilege('authenticated','radar_private.'||v_memory_table,'SELECT')
+           or has_table_privilege('service_role','radar_private.'||v_memory_table,'SELECT') then
+            raise exception 'ANALYSIS_MEMORY_VIEW_MISMATCH: %',v_memory_table;
+        end if;
+    end loop;
+    foreach v_memory_function in array array[
+        'radar_private.pdde_financial_period(text,text,date,date,timestamp with time zone)',
+        'radar_private.pdde_financial_invoice_links(text,text,timestamp with time zone)',
+        'radar_private.pdde_validate_analysis_passage()'
+    ] loop
+        if to_regprocedure(v_memory_function) is null
+           or has_function_privilege('anon',v_memory_function,'EXECUTE')
+           or has_function_privilege('authenticated',v_memory_function,'EXECUTE')
+           or has_function_privilege('service_role',v_memory_function,'EXECUTE') then
+            raise exception 'ANALYSIS_MEMORY_PRIVATE_FUNCTION_MISMATCH: %',v_memory_function;
+        end if;
+    end loop;
+    if (select count(*) from radar_private.pdde_analysis_memory_start)<>1
+       or not exists(select 1 from pg_trigger where tgrelid='radar_private.pdde_evidence_runs'::regclass
+          and tgname='pdde_analysis_passage_integrity' and tgenabled='O')
+       or not exists(select 1 from pg_index where indexrelid=to_regclass('radar_private.pdde_memory_passage_chain_unique')
+          and indisunique and indisvalid) then
+        raise exception 'ANALYSIS_MEMORY_CLOSURE_CONTRACT_MISMATCH';
     end if;
 
     v_memory_function := 'radar_private.pdde_consultar(text,text[],text,uuid,text)';

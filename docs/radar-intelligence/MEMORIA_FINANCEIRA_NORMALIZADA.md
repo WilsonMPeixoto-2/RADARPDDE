@@ -1,0 +1,50 @@
+# Memória financeira normalizada — fundação P0
+
+## Objetivo e limite
+
+Guardar fatos financeiros versionados e consultáveis entre agentes sem replicar documentos originais ou reanalisar o que já foi conferido. A migração aplicada em 29/12/2026 (`20261229050002`) é exclusivamente aditiva: não modifica despesas, bonificação, análises técnicas, saldos ou a memória mensal já existente. Nenhum movimento é criado por inferência. Uma base vazia NÃO significa saldo, despesa, rendimento ou repasse zero.
+
+O registro mensal legado `pdde_financial_memory` continua válido para seus propósitos; sua granularidade não equivale a um extrato. Não o somar ao novo livro de movimentos. O cadastro de despesas e o histórico `audit_events` continuam sendo a autoridade operacional sobre as notas.
+
+## Modelo e consulta
+
+- **Fonte:** identidade estável do documento, versão, localização, tipo, data de observação, hash quando disponível e referência à rodada de evidência existente. A localização referencia o documento arquivado, não guarda cópia.
+- **Conta:** chave opaca estável por escola, tipo (corrente/investimento/outra) e fonte identificadora. Não inferir conta a partir apenas de programa, escola ou mês. Uma conta pode conter múltiplas ações.
+- **Extrato:** intervalo efetivo exato, saldos inicial/final em centavos, número de movimentos declarado e cobertura integral/parcial/não apurada. Revisões sequenciais preservam a evidência anterior.
+- **Movimento:** chave estável de fato bancário dentro da conta, data efetiva, data de observação, competência/programa quando demonstrados, valor em centavos com sinal, fonte/linha e revisão. Créditos positivos, débitos negativos; repasse, depósito, rendimento, juros, ressarcimento, pagamento, tarifa, devolução, transferência interna, aplicação, resgate, estorno e não identificado têm classificação explícita. Não confundir depósito, repasse e ressarcimento. Transferências internas, aplicação e resgate não contam como receitas/consumo: a consulta expõe os valores separadamente, por conta.
+- **Pagamento/documento:** ponte de muitos para muitos entre movimentos e versões exatas das despesas já auditadas. Uma nota pode ter parcelas, um débito pode pagar várias notas, e um ressarcimento/estorno pode corrigir a atribuição. Valor da nota é exibido separadamente do total atribuído; não recalcular despesa pelo valor de um débito. O valor alocado não pode exceder o valor absoluto do movimento; alocações pertencem atomicamente à revisão e não podem ser inseridas retrospectivamente.
+
+O instante de gravação é imposto pelo banco. Para consulta histórica, escolher primeiro a última revisão conhecida até o corte de conhecimento e só depois filtrar a data efetiva bancária. Isso evita que uma linha corrigida para outro mês seja contabilizada em dois. Correções ou retiradas são novas revisões, nunca edição ou exclusão. Uma revisão de extrato não multiplica seu saldo.
+
+Acesso por operador autorizado no banco privado, sem concessão de API a anon/authenticated/service_role. Antes de disponibilizar para agentes, integrar a camada de autorização institucional existente; não abrir o schema para o navegador nem expor contas brutas.
+
+Exemplos sintéticos:
+
+```sql
+select radar_private.pdde_financial_period(
+ '04.99.947','cc-ficticia','2039-04-01','2039-04-30','2039-05-02T12:00:00-03:00'
+);
+select radar_private.pdde_financial_invoice_links(
+ '04.99.947','id-nota-ficticia','2039-05-02T12:00:00-03:00'
+);
+```
+
+A primeira consulta retorna fontes, versões, movimentos, totais observados e conciliação. Um total reconciliado exige extrato integral para o intervalo exato, quantidade conferida, saldos comprovados e igualdade saldo inicial + movimentos = saldo final. Mesmo assim, `aritmetica_confere` não equivale a certificação documental substantiva; a cobertura declarada deve ter evidência real. Categorias reconciliadas exigem inexistência de movimentos não identificados. Zero só aparece quando o extrato e a conciliação sustentam a ausência; sem prova o agregado é nulo. A segunda consulta retorna vínculos ativos, valores documentais e valores efetivamente atribuídos, sem afirmar quitação automaticamente.
+
+## Reconstrução retroativa: começar pelos dados existentes
+
+1. Inventariar por escola, conta, competência, programa/ação e rodada as posições da memória mensal, o histórico de despesas, pagamentos já descritos nos relatórios, referências de documentos, e-mails e observações. Produzir manifesto de fontes e mapa de lacunas. Distinguir fatos com linha bancária identificável de totais meramente declarados. Estes últimos permanecem na memória mensal; jamais convertê-los automaticamente em movimentos.
+2. Reusar evidência já lida: primeiro registros estruturados e relatórios preservados, versões históricas e saída de análise; recuperar páginas/planilhas específicas no SharePoint original somente para preencher lacunas de conta, linha, data, valor ou versão. Não reabrir todo o acervo quando a análise preservada for suficiente.
+3. Para cada linha real, identificar a conta e o documento/versão. Reusar a chave de transação da instituição ou um identificador atribuído depois de confrontar posição/linha/descrição/código de transação e continuidade do extrato. Dois movimentos no mesmo dia e pelo mesmo valor podem ser distintos. O banco bloqueia dupla identidade pela mesma linha da mesma fonte/conta, mas fontes distintas exigem reconciliação explícita; a igualdade apenas de data/valor não autoriza agrupamento. Se ambíguo, guardar como candidato de investigação e ainda não publicar no livro normalizado.
+4. Associar pagamentos às versões auditadas das notas quando houver evidência, incluindo pagamentos múltiplos e rateios. Baixar pendências somente com prova própria e fluxo autorizado. Não somar memória mensal/planilha/nota novamente ao movimento. Para transferências entre contas, mapear os dois lados e excluir ambos de receita e despesa de uma consolidação entre contas; não inventar contrapartida se ela estiver ausente.
+5. Por conta e período, confrontar quantidade de linhas, saldos e classificação. Preservar intervalos incompletos e valores desconhecidos como nulos; usar os estados de cobertura para orientar recuperação incremental, sem lançar zero na falta de extrato. Contrastar com os agregados legados, sem substituí-los automaticamente. Registrar divergências, comprovação e decisão.
+6. Separar data de fato, data de observação original documentada e data da nova reconstrução. Não retrodatá-la artificialmente. Cortes anteriores à reconstrução permanecem recuperáveis no histórico legado; a nova reconstrução é uma versão de conhecimento do presente sobre fatos passados. Acompanhar cobertura por escola/período e listar lacunas até atingir todos os escopos reais.
+7. Executar em lote de revisão, comparar um relatório financeiro independentemente com as fontes, testar pagamentos parciais, duplicidades e informação ausente, validar a autorização e só então gravar transacionalmente. Reexecução deve recuperar as identidades originais: compare a revisão corrente e não grave outra quando for a mesma evidência e interpretação. Quando houver mudança, append de revisão; nunca sobrescrever saldo histórico. Registrar lote, método, responsáveis, contagem e divergências na continuidade autorizada.
+
+A entrega de fundação não afirma que os dados institucionais já estejam reconstruídos. A migração não inclui backfill; as funções devolvem apenas fatos comprovados que vierem a ser registrados. A próxima aceitação é provar recuperação real em todas as escolas, comparar períodos com os registros anteriores e medir cobertura de extratos/movimentos/nota, sem extrapolar do piloto. Dados institucionais não devem ser adicionados ao GitHub.
+
+## Evidência de teste e integração
+
+- Teste executado em PostgreSQL descartável via PGlite (schema mínimo de escolas/programas/competências/auditoria, migração real de evidência e nova migração): **51 asserções aprovadas** em dados sintéticos. Executar com `node tools/radar-intelligence/fixtures/testar_memoria_financeira_normalizada.mjs` em ambiente que disponibilize `@electric-sql/pglite`.
+- Teste pgTAP com 28 verificações preparado em `supabase/tests/database/pdde-normalized-financial-memory.test.sql`; integra o gate descartável da cadeia de migrações. O gate remoto e as 14 verificações do PR #673 foram aprovados antes da aplicação institucional; nenhuma carga financeira foi feita.
+- Nenhuma gravação institucional, deploy, mudança de permissões existente ou acesso a produção foi realizada nesta frente.
