@@ -31,7 +31,21 @@ const fixtures=[
    row('memoria_analise_v1',{escola:B,competencia:'2026-11',programa:'BASIC',tarefa:'consulta',anterior:null})]),
  make('marco-ignore',['2026-10-01','2026-11-30'],[
    row('marco_continuidade_v1',{}),row('despesas',{dados:[{escola:C,id:'nao-contar'}]})]),
- make('vinculos-apenas',['2026-09-01','2026-09-30'],[row('outro',{})])
+ make('vinculos-apenas',['2026-09-01','2026-09-30'],[row('outro',{})]),
+ ...[
+   ['competencia-exata',{competencia:'2026-10'},'2026-10'],
+   ['mes-exato',{mes:'2026-11'},'2026-11'],
+   ['competence-id',{competence_id:'2026-10'},'2026-10'],
+   ['origem-exata',{competence_origin:'2026-11'},'2026-11'],
+   ['concordantes',{competencia:'2026-10',mes:' 2026-10 '},'2026-10'],
+   ['conflitantes',{competencia:'2026-10',mes:'2026-11'},null],
+   ['invalida',{competencia:'2026-13'},null],
+   ['fora-da-rodada',{competencia:'2026-09'},null],
+   ['ausente',{},null],
+   ['vazio',{competencia:' ',mes:'2026-11'},'2026-11']
+ ].map(([id,fields])=>make('ficha-'+id,['2026-10-01','2026-11-30'],[
+   row('relatorio_historico_reconstruido_v1',{fichas:{[A]:{...fields,escola:A,id}}})
+ ]))
 ];
 try{
   await db.exec("create role anon;create role authenticated;create role service_role;create table public.schools(id text primary key,designation text);create table public.programs(id text primary key,name text);insert into public.programs values('BASIC','PDDE Básico');"+migrations);
@@ -57,13 +71,37 @@ try{
       expected.referencias_mes_confirmado+=refs.filter(v=>v.escopo==='competencia_confirmada_no_item').length;
       expected.escolas_mes_confirmado+=Number(refs.some(v=>v.escopo==='competencia_confirmada_no_item'));
       expected.referencias_pagamento_novembro+=refs.filter(v=>v.escopo==='pagamento_novembro_origem_outubro').length;
-      expected.referencias_periodo_sem_mes_item+=refs.filter(v=>['mes_nao_identificado_no_item','periodo_declarado_na_rodada'].includes(v.escopo)).length;
+      expected.referencias_periodo_sem_mes_item+=refs.filter(v=>['mes_nao_identificado_no_item','periodo_declarado_na_rodada','competencia_ambigua_no_item'].includes(v.escopo)).length;
       expected.passagens+=active.length;
       expected.escolas_com_passagem+=Number(active.length>0);
     }
     const cur=rows.find(r=>r.mes===mes);
     for(const [k,v] of Object.entries(expected))assert.equal(Number(cur[k]),v,mes+' '+k);
   }
+  // Independent expected behaviour, not derived from the coverage SQL.
+  const expectedMonths={
+    'competencia-exata':'2026-10','mes-exato':'2026-11','competence-id':'2026-10',
+    'origem-exata':'2026-11','concordantes':'2026-10','vazio':'2026-11'
+  };
+  for(const mes of ['2026-10','2026-11']){
+    const q=orig.replace("'2026-11'::text as mes","'"+mes+"'::text as mes").replace("array['04.00.000']","array['"+A+"']");
+    const result=(await db.query(q)).rows[0];
+    const found=result.rodadas_identificadas.filter(r=>r.run_id.startsWith('ficha-')).flatMap(r=>r.memoria);
+    const byId=Object.fromEntries(found.map(v=>[v.dados.id,v]));
+    for(const [id,expected] of Object.entries(expectedMonths)){
+      if(expected===mes) assert.equal(byId[id]?.escopo,'competencia_confirmada_no_item',id+' '+mes);
+      else assert.equal(byId[id],undefined,id+' cannot bleed into '+mes);
+    }
+    assert.equal(byId.conflitantes.escopo,'competencia_ambigua_no_item');
+    assert.equal(byId.invalida.escopo,'competencia_ambigua_no_item');
+    assert.equal(byId['fora-da-rodada'].escopo,'competencia_ambigua_no_item');
+    assert.equal(byId.ausente.escopo,'periodo_declarado_na_rodada');
+    for(const v of found){
+      const original=fixtures.find(x=>x.id==='ficha-'+v.dados.id).refs[0].fichas[A];
+      assert.deepEqual(v.dados,original);
+    }
+  }
+  console.log('10 fichas multimensais: confirmação única, sem vazamento, conflitos e conteúdo preservados.');
   const one=(await db.query(query.replace('null::text[] as escolas',"array['"+C+"']::text[] as escolas"))).rows;
   assert.equal(Number(one[0].escolas),1);
   assert.equal(Number(one[0].escolas_vinculadas),1);

@@ -15,7 +15,7 @@ with entrada as (
  and scope_start<(select max(inicio)+interval '1 month' from meses)
  and scope_end>=(select min(inicio) from meses)
 ), rodadas_mes as (
- select r.run_id,m.mes from rodadas r join meses m
+ select r.run_id,m.mes,r.scope_start,r.scope_end from rodadas r join meses m
  on r.scope_start<m.inicio+interval '1 month' and r.scope_end>=m.inicio
 ), refs as (
  select r.run_id,j.ref from rodadas r cross join lateral jsonb_array_elements(r.source_refs) j(ref)
@@ -58,10 +58,21 @@ with entrada as (
  from refs x join escolas s on s.escola=x.ref->>'escola' join rodadas_mes m on m.run_id=x.run_id
  where x.ref->>'role'='minuta_revisao_documental'
  union all
- select s.escola,m.mes,x.run_id,x.ref->>'role','ficha','periodo_declarado_na_rodada'
- from refs x cross join lateral jsonb_object_keys(case when jsonb_typeof(x.ref->'fichas')='object'
- then x.ref->'fichas' else '{}'::jsonb end) k(unidade)
+ select s.escola,m.mes,x.run_id,x.ref->>'role','ficha',
+ case when c.competencia=m.mes then 'competencia_confirmada_no_item'
+ when c.total>0 then 'competencia_ambigua_no_item' else 'periodo_declarado_na_rodada' end
+ from refs x cross join lateral jsonb_each(case when jsonb_typeof(x.ref->'fichas')='object'
+ then x.ref->'fichas' else '{}'::jsonb end) k(unidade,valor)
+ -- Mesmo contrato de retomada.sql; não materializa o payload no agregado.
+ cross join lateral (
+   select count(*) total, case when count(distinct btrim(v))=1
+     and bool_and(btrim(v) ~ '^[0-9]{4}-(0[1-9]|1[0-2])$') then min(btrim(v)) end competencia
+   from (values(k.valor->>'mes'),(k.valor->>'competencia'),(k.valor->>'competence_id'),(k.valor->>'competence_origin')) a(v)
+   where nullif(btrim(v),'') is not null
+ ) c
  join escolas s on s.escola=k.unidade join rodadas_mes m on m.run_id=x.run_id
+ and (c.competencia is null or c.competencia=m.mes
+      or c.competencia not between to_char(m.scope_start,'YYYY-MM') and to_char(m.scope_end,'YYYY-MM'))
  union all
  select s.escola,m.mes,x.run_id,x.ref->>'role','passagem','competencia_confirmada_no_item'
  from refs x join escolas s on s.escola=x.ref->>'escola'
@@ -81,7 +92,7 @@ with entrada as (
  count(*) filter(where escopo='competencia_confirmada_no_item') referencias_mes_confirmado,
  count(distinct escola) filter(where escopo='competencia_confirmada_no_item') escolas_mes_confirmado,
  count(*) filter(where escopo='pagamento_novembro_origem_outubro') referencias_pagamento_novembro,
- count(*) filter(where escopo in ('mes_nao_identificado_no_item','periodo_declarado_na_rodada')) referencias_periodo_sem_mes_item,
+ count(*) filter(where escopo in ('mes_nao_identificado_no_item','periodo_declarado_na_rodada','competencia_ambigua_no_item')) referencias_periodo_sem_mes_item,
  count(*) filter(where chave='passagem') passagens,count(distinct escola) filter(where chave='passagem') escolas_com_passagem
  from itens group by mes
 ), ligadas as (
