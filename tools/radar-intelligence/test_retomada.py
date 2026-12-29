@@ -20,6 +20,21 @@ class RetomadaTest(unittest.TestCase):
         self.assertIn('memoria_financeira',p['consultas']['4_memoria_integral_leitura'])
         self.assertIn('pdde_analysis_memory_queue',p['consultas']['5_fila_memoria_leitura'])
         self.assertIn('pdde_financial_period',p['consultas']['6_memoria_financeira_normalizada'])
+    def test_pacote_historico_explicito(self):
+        cut='2026-12-05T01:37:57.083022Z'
+        p=prepare('2026-11','04.99.987','consulta','BASIC',corte=cut)
+        self.assertEqual(p['escopo']['corte_conhecimento'],'2026-12-05T01:37:57.083022+00:00')
+        self.assertEqual(set(p['consultas']),{'1_retrato_historico_leitura'})
+        sql=p['consultas']['1_retrato_historico_leitura']
+        self.assertIn('corte_em_lote_indeterminado',sql)
+        self.assertIn('memoria_integral',sql)
+        self.assertIn('memoria_financeira_normalizada',sql)
+        self.assertIn('r.recorded_at<=e.corte',sql)
+        self.assertNotIn('pdde_consultar(',sql)
+        self.assertNotIn('pdde_analysis_memory_queue',sql)
+        self.assertIn('somente leitura',p['orientacao'].lower())
+        for invalid in ['2026-12-05','2026-02-31T00:00:00Z',"2026-12-05T01:37:57Z'; DROP TABLE t"]:
+            with self.assertRaises(ValueError):prepare('2026-11','04.99.987','consulta',corte=invalid)
     def test_cobertura_agregada(self):
         sql=coverage('2026-01','2026-12')
         self.assertIn('null::text[] as escolas',sql)
